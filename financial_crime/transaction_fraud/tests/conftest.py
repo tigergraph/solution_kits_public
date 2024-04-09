@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-def drop_graph(conn = None):
+def drop_graph(conn = None, graphname = None):
     """ Drops everything from the instance
 
     Args:
