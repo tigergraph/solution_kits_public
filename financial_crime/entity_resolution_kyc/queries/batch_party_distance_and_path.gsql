@@ -1,0 +1,70 @@
+CREATE DISTRIBUTED QUERY batch_party_distance_and_path(INT depth=5, STRING output_file_path = "/home/tigergraph/gsql_output/batch_party_distance_and_path_features.csv") { 
+
+  MapAccum<VERTEX<Party>, VERTEX<Connected_Component>> @@cc_map;
+  MaxAccum<INT> @dis;
+  MaxAccum<BOOL> @visited;
+  SetAccum<VERTEX<Party>> @@fraud_app, @@all_apps;
+  ListAccum<STRING> @path_of_connection;
+  SetAccum<STRING> @@edge_type_set = (
+    "Has_Full_Name",
+    "Has_DOB",
+    "Has_Email",
+    "Has_Phone",
+    "Has_Address",
+    "Has_IP",
+    "Has_ID",
+    "Has_Device",
+    "Has_Party",
+    "Has_Account",
+    "Has_Card"
+  );
+  
+  FILE f (output_file_path);
+  
+  f.println("Party", "Party_Fraud_Status", "Party_Connected_Component", "Fraud_Party", "Fraud_Party_Connected_Component", "Degree_Of_Connection_To_Fraud_Party", "Path_Of_Connection_To_Fraud_Party");
+  
+  apps = {Party.*};
+  
+  apps = select s from apps:s post-accum @@all_apps += s;
+  
+  cc = select s from apps:s -(Entity_In_Ring)- Connected_Component:t
+       accum @@cc_map += (s -> t);
+  
+  foreach a in @@all_apps do
+
+    Start={a};
+
+     ##### Initialization
+    Start (ANY) = SELECT s FROM Start:s
+                  POST-ACCUM s.@visited += True, s.@dis = 0;
+
+     ##### Calculate  distance
+
+    WHILE Start.size() > 0 limit depth DO
+
+      Start = SELECT t FROM Start:s - (@@edge_type_set) - :t
+              where t.@visited == FALSE
+              ACCUM t.@dis += s.@dis + 1, t.@path_of_connection += s.type
+              post-accum
+                t.@visited += TRUE,
+                if t.type == "Party" and t.is_fraud == 1 then  
+                  @@fraud_app += t,
+                  f.println(a, a.is_fraud, @@cc_map.get(a), t, @@cc_map.get(t), t.@dis, t.@path_of_connection)
+                end;
+
+    END;
+  
+    if @@fraud_app.size() == 0 then
+  
+      f.println(a, a.is_fraud, @@cc_map.get(a), "N/A", "N/A", "N/A", "N/A");
+  
+    end;
+  
+    apps = select s from apps:s post-accum s.@visited = False, s.@dis = 0, s.@path_of_connection.clear();
+    @@fraud_app.clear();
+  
+  end;
+  
+  PRINT "Results file created!" AS result;
+  
+}
