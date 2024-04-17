@@ -118,6 +118,33 @@
           "param_types": {
               "output_file_path" : "string"
           }
+        },
+        {
+          "function_header": "find_shared_piis_of_two_parties",
+          "description": "This query returns all shared PII attribute type, value, and degree between the provided Party parameters.",
+          "docstring": "This query returns all shared PII attribute type, value, and degree between the provided party_1 and party_2 Party vertex parameters. Run the query with `runInstalledQuery('find_shared_piis_of_two_parties', params={'party_1': 'INSERT_APPLICATION_1_HERE', 'party_2': 'INSERT_APPLICATION_2_HERE'})`",
+          "param_types": {
+              "party_1" : "Party vertex",
+              "party_2" : "Party vertex"
+          }
+        },
+        {
+          "function_header": "batch_party_cc_features",
+          "description": "This query outputs a file containing the following graph features for each Party in the graph: Party, Party.is_fraud, Party Connected_Component, Party nodes in Connected_Component, Fraud Party Nodes in Connected_Component, distinct PII nodes in Connected_Component, number of Party nodes in Connected_Component connected by PII, number of Party nodes in Connected_Component only connected by PII.  PII includes Name, DOB, Email, Phone, Address, IP, ID, Device, Party, Account, and Card vertices",
+          "docstring": "This query outputs a file at the provided string output_file_path location including the following graph features for every Party in the graph: Party, Party.is_fraud, Party Connected_Component, Party nodes in Connected_Component, Fraud Party Nodes in Connected_Component, distinct PII nodes in Connected_Component, number of Party nodes in Connected_Component connected by PII, number of Party nodes in Connected_Component only connected by PII. PII includes Name, DOB, Email, Phone, Address, IP, ID, Device, Party, Account, and Card vertices. Run the query with `runInstalledQuery('batch_party_cc_features', params={'connections': 'INSERT_CONNECTIONS_HERE'})` connections defaults to '25000'. output_file_path defaults to '/home/tigergraph/gsql_output/batch_party_cc_features.csv'. ",
+          "param_types": {
+              "connections": "int",
+              "output_file_path" : "string"
+          }
+        },
+        {
+          "function_header": "batch_party_distance_and_path",
+          "description": "This query outputs a file containing the following graph features for each Party in the graph: Party, Party.is_fraud, Party Connected_Component, Fraud Party, Fraud Party Connected_Component, Degree of Connection from Party to Fraud Party, Path of Connection from Party to Fraud Party",
+          "docstring": "This query outputs a file at the provided string output_file_path location including the following graph features for every Party in the graph: Party, Party.is_fraud, Party Connected_Component, Fraud Party, Fraud Party Connected_Component, Degree of Connection from Party to Fraud Party, Path of Connection from Party to Fraud Party. Run the query with `runInstalledQuery('batch_party_distance_and_path', params={'depth': 'INSERT_DEPTH_HERE', 'output_file_path': 'INSERT_OUTPUT_FILE_PATH_HERE'})` depth defaults to 5. output_file_path defaults to '/home/tigergraph/gsql_output/batch_party_distance_and_path_features.csv'. ",
+          "param_types": {
+              "depth": "int",
+              "output_file_path" : "string"
+          }
         }
     ]
 }
