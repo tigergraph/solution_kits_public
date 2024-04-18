@@ -54,6 +54,15 @@
             "param_types": {
                 "output_file": "string"
             }
+        },
+        {
+          "function_header": "find_shared_piis_of_two_entities",
+          "description": "This query returns all shared PII attribute type, value, and degree between the provided Entity parameters.",
+          "docstring": "This query returns all shared PII attribute type, value, and degree between the provided entity_1 and entity_2 Entity vertex parameters. Run the query with `runInstalledQuery('find_shared_piis_of_two_entities', params={'entity_1': 'INSERT_APPLICATION_1_HERE', 'entity_2': 'INSERT_APPLICATION_2_HERE'})`",
+          "param_types": {
+              "entity_1" : "Entity vertex",
+              "entity_2" : "Entity vertex"
+          }
         }
     ]
 }
