@@ -1,0 +1,70 @@
+CREATE DISTRIBUTED QUERY batch_application_distance_and_path(INT depth=5, STRING output_file_path = "/home/tigergraph/gsql_output/batch_application_distance_and_path_features.csv") { 
+
+  MapAccum<VERTEX<Application>, VERTEX<Connected_Component>> @@cc_map;
+  MaxAccum<INT> @dis;
+  MaxAccum<BOOL> @visited;
+  SetAccum<VERTEX<Application>> @@fraud_app, @@all_apps;
+  ListAccum<STRING> @path_of_connection;
+  SetAccum<STRING> @@edge_type_set = (
+    "Application_Has_Full_Name",
+    "Application_Has_DOB",
+    "Application_Has_Email",
+    "Application_Has_Phone",
+    "Application_Has_Address",
+    "Application_Has_IP",
+    "Application_Has_ID",
+    "Application_Has_Device",
+    "Application_Has_Party",
+    "Application_Has_Account",
+    "Application_Has_Card"
+  );
+  
+  FILE f (output_file_path);
+  
+  f.println("Application", "Application_Fraud_Status", "Application_Connected_Component", "Fraud_Application", "Fraud_Application_Connected_Component", "Degree_Of_Connection_To_Fraud_Application", "Path_Of_Connection_To_Fraud_Application");
+  
+  apps = {Application.*};
+  
+  apps = select s from apps:s post-accum @@all_apps += s;
+  
+  cc = select s from apps:s -(Application_In_Ring)- Connected_Component:t
+       accum @@cc_map += (s -> t);
+  
+  foreach a in @@all_apps do
+
+    Start={a};
+
+     ##### Initialization
+    Start (ANY) = SELECT s FROM Start:s
+                  POST-ACCUM s.@visited += True, s.@dis = 0;
+
+     ##### Calculate  distance
+
+    WHILE Start.size() > 0 limit depth DO
+
+      Start = SELECT t FROM Start:s - (@@edge_type_set) - :t
+              where t.@visited == FALSE
+              ACCUM t.@dis += s.@dis + 1, t.@path_of_connection += s.type
+              post-accum
+                t.@visited += TRUE,
+                if t.type == "Application" and t.is_fraud then  
+                  @@fraud_app += t,
+                  f.println(a, a.is_fraud, @@cc_map.get(a), t, @@cc_map.get(t), t.@dis, t.@path_of_connection)
+                end;
+
+    END;
+  
+    if @@fraud_app.size() == 0 then
+  
+      f.println(a, a.is_fraud, @@cc_map.get(a), "N/A", "N/A", "N/A", "N/A");
+  
+    end;
+  
+    apps = select s from apps:s post-accum s.@visited = False, s.@dis = 0, s.@path_of_connection.clear();
+    @@fraud_app.clear();
+  
+  end;
+  
+  PRINT "Results file created!" AS result;
+  
+}

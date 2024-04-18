@@ -1,0 +1,184 @@
+CREATE OR REPLACE QUERY get_application_cc_features(VERTEX<Application> application, INT connections=25000) {
+
+  MapAccum<INT, INT> @@connect_component, @@distinct_name, @@distinct_dob, @@distinct_email, @@distinct_phone, @@distinct_address, @@distinct_ip, @@distinct_id, @@distinct_device, @@distinct_party, @@distinct_account, @@distinct_card, @@connected_via_name, @@connected_via_dob, @@connected_via_email, @@connected_via_phone, @@connected_via_address, @@connected_via_ip, @@connected_via_id, @@connected_via_device, @@connected_via_party, @@connected_via_account, @@connected_via_card, @@only_connected_via_name, @@only_connected_via_dob, @@only_connected_via_email, @@only_connected_via_phone, @@only_connected_via_address, @@only_connected_via_ip, @@only_connected_via_id, @@only_connected_via_device, @@only_connected_via_party, @@only_connected_via_account, @@only_connected_via_card;
+  OrAccum @connected_via_name, @connected_via_dob, @connected_via_email, @connected_via_phone, @connected_via_address, @connected_via_ip, @connected_via_id, @connected_via_device, @connected_via_party, @connected_via_account, @connected_via_card;
+  SetAccum<STRING> @middle_type;
+  SetAccum<INT> @comm_ids;
+  MinAccum<INT> @cc_id; //each vertex's tentative component id
+  SumAccum<INT> @@total_count, @@unified_count, @@fraud_apps;
+  ListAccum<int> @result;
+  SetAccum<STRING> @@edge_type_set = (
+    "Application_Has_Full_Name",
+    "Application_Has_DOB",
+    "Application_Has_Email",
+    "Application_Has_Phone",
+    "Application_Has_Address",
+    "Application_Has_IP",
+    "Application_Has_ID",
+    "Application_Has_Device",
+    "Application_Has_Party",
+    "Application_Has_Account",
+    "Application_Has_Card"
+  );
+  
+  Start(ANY) = {application};
+
+  # Iterate from the input app into its connected component node
+  Start = SELECT t
+      FROM Start:s - (Application_In_Ring) - :t
+  ;
+  
+  # Iterate from the connected component node into all of the fraudulent apps connected to it
+  cc_apps = SELECT t
+      FROM Start:s - (Application_In_Ring) - :t
+      WHERE t.is_fraud
+      POST-ACCUM @@fraud_apps += 1
+  ;
+
+  # If the connected component node exists
+  IF Start.size() > 0 THEN
+
+      # Iteraet from the connected component to its apps
+      Start = SELECT t
+          FROM Start:s - (Application_In_Ring) - :t
+          ACCUM s.@cc_id += getvid(t)
+      ;
+
+      # Iteraet from the apps to the connected component (Start remains a set of apps)
+      Start = SELECT s
+          FROM Start:s - (Application_In_Ring) - :t
+          ACCUM s.@cc_id += t.@cc_id
+      ;
+
+      # Calculate the first part
+      Part_one = SELECT s FROM Start:s -(@@edge_type_set:e)- :t
+          ACCUM
+              t.@comm_ids += s.@cc_id
+          POST-ACCUM
+              @@connect_component += (s.@cc_id -> 1),
+              FOREACH comm_id in t.@comm_ids DO
+                  IF t.type == "Full_Name" THEN @@distinct_name += (comm_id->1) END,
+                  IF t.type == "DOB" THEN @@distinct_dob += (comm_id->1) END,
+                  IF t.type == "Email" THEN @@distinct_email += (comm_id->1) END,
+                  IF t.type == "Phone" THEN @@distinct_phone += (comm_id->1) END,
+                  IF t.type == "Address" THEN @@distinct_address += (comm_id->1) END,
+                  IF t.type == "IP" THEN @@distinct_ip += (comm_id->1) END,
+                  IF t.type == "ID" THEN @@distinct_id += (comm_id->1) END,
+                  IF t.type == "Device" THEN @@distinct_device += (comm_id->1) END,
+                  IF t.type == "Party" THEN @@distinct_party += (comm_id->1) END,
+                  IF t.type == "Account" THEN @@distinct_account += (comm_id->1) END,
+                  IF t.type == "Card" THEN @@distinct_card += (comm_id->1) END
+              END
+      ;
+
+      # Calculate the second part
+      Part_two = SELECT s FROM Start:s-(@@edge_type_set:e)->:t
+          WHERE t.outdegree(@@edge_type_set) >= 2 AND t.outdegree() < connections
+          ACCUM
+
+              s.@middle_type += t.type,
+
+              IF t.type == "Full_Name" THEN s.@connected_via_name += true END,
+              IF t.type == "DOB" THEN s.@connected_via_dob += true END,
+              IF t.type == "Email" THEN s.@connected_via_email += true END,
+              IF t.type == "Phone" THEN s.@connected_via_phone += true END,
+              IF t.type == "Address" THEN s.@connected_via_address += true END,
+              IF t.type == "IP" THEN s.@connected_via_ip += true END,
+              IF t.type == "ID" THEN s.@connected_via_id += true END,
+              IF t.type == "Device" THEN s.@connected_via_device += true END,
+              IF t.type == "Party" THEN s.@connected_via_party += true END,
+              IF t.type == "Account" THEN s.@connected_via_account += true END,
+              IF t.type == "Card" THEN s.@connected_via_card += true END
+
+          POST-ACCUM
+
+              IF s.@connected_via_name THEN @@connected_via_name += (s.@cc_id->1) END,
+              IF s.@connected_via_dob THEN @@connected_via_dob += (s.@cc_id->1) END,
+              IF s.@connected_via_email THEN @@connected_via_email += (s.@cc_id->1) END,
+              IF s.@connected_via_phone THEN @@connected_via_phone += (s.@cc_id->1) END,
+              IF s.@connected_via_address THEN @@connected_via_address += (s.@cc_id->1) END,
+              IF s.@connected_via_ip THEN @@connected_via_ip += (s.@cc_id->1) END ,
+              IF s.@connected_via_id THEN @@connected_via_id += (s.@cc_id->1) END,
+              IF s.@connected_via_device THEN @@connected_via_device += (s.@cc_id->1) END,
+              IF s.@connected_via_party THEN @@connected_via_party += (s.@cc_id->1) END,
+              IF s.@connected_via_account THEN @@connected_via_account += (s.@cc_id->1) END,
+              IF s.@connected_via_card THEN @@connected_via_card += (s.@cc_id->1) END
+        
+          HAVING s.@middle_type.size() ==1
+      ;
+
+      # Calculate the third part
+      Part_three = SELECT s
+          FROM Part_two:s
+          POST-ACCUM
+              IF "Full_Name" in s.@middle_type THEN @@only_connected_via_name += (s.@cc_id->1) END,
+              IF "DOB" in s.@middle_type THEN @@only_connected_via_dob += (s.@cc_id->1) END,
+              IF "Email" in s.@middle_type THEN @@only_connected_via_email += (s.@cc_id->1) END,
+              IF "Phone" in s.@middle_type THEN @@only_connected_via_phone += (s.@cc_id->1) END,
+              IF "Address" in s.@middle_type THEN @@only_connected_via_address += (s.@cc_id->1) END,
+              IF "IP" in s.@middle_type THEN @@only_connected_via_ip += (s.@cc_id->1) END,
+              IF "ID" in s.@middle_type THEN @@only_connected_via_id += (s.@cc_id->1) END,
+              IF "Device" in s.@middle_type THEN @@only_connected_via_device += (s.@cc_id->1) END,
+              IF "Party" in s.@middle_type THEN @@only_connected_via_party += (s.@cc_id->1) END,
+              IF "Account" in s.@middle_type THEN @@only_connected_via_account += (s.@cc_id->1) END,
+              IF "Card" in s.@middle_type THEN @@only_connected_via_card += (s.@cc_id->1) END
+      ;
+
+      # json output
+      result = Start;
+      PRINT result[result.@cc_id AS connectedComponentID,
+          @@connect_component.get(result.@cc_id) AS total_cc_nodes,
+          @@fraud_apps AS fraud_applications_in_cc,
+
+          @@distinct_name.get(result.@cc_id) AS name_distinct_in_cc,
+          @@connected_via_name.get(result.@cc_id) AS name_number_nodes,
+          @@only_connected_via_name.get(result.@cc_id) AS name_number_nodes_only_connected,
+
+          @@distinct_dob.get(result.@cc_id) AS dob_distinct_in_cc,
+          @@connected_via_dob.get(result.@cc_id) AS dob_number_nodes,
+          @@only_connected_via_dob.get(result.@cc_id) AS dob_number_nodes_only_connected,
+
+          @@distinct_email.get(result.@cc_id) AS email_distinct_in_cc,
+          @@connected_via_email.get(result.@cc_id) AS email_number_nodes,
+          @@only_connected_via_email.get(result.@cc_id) AS email_number_nodes_only_connected,
+
+          @@distinct_phone.get(result.@cc_id) AS phone_distinct_in_cc,
+          @@connected_via_phone.get(result.@cc_id) AS phone_number_nodes,
+          @@only_connected_via_phone.get(result.@cc_id) AS phone_number_nodes_only_connected,
+
+          @@distinct_address.get(result.@cc_id) AS address_distinct_in_cc,
+          @@connected_via_address.get(result.@cc_id) AS address_number_nodes,
+          @@only_connected_via_address.get(result.@cc_id) AS address_number_nodes_only_connected,
+
+          @@distinct_ip.get(result.@cc_id) AS ip_distinct_in_cc,
+          @@connected_via_ip.get(result.@cc_id) AS ip_number_nodes,
+          @@only_connected_via_ip.get(result.@cc_id) AS ip_number_nodes_only_connected,
+
+          @@distinct_id.get(result.@cc_id) AS id_distinct_in_cc,
+          @@connected_via_id.get(result.@cc_id) AS id_number_nodes,
+          @@only_connected_via_id.get(result.@cc_id) AS id_number_nodes_only_connected,
+
+          @@distinct_device.get(result.@cc_id) AS device_distinct_in_cc,
+          @@connected_via_device.get(result.@cc_id) AS device_number_nodes,
+          @@only_connected_via_device.get(result.@cc_id) AS device_number_nodes_only_connected,
+
+          @@distinct_party.get(result.@cc_id) AS party_distinct_in_cc,
+          @@connected_via_party.get(result.@cc_id) AS party_number_nodes,
+          @@only_connected_via_party.get(result.@cc_id) AS party_number_nodes_only_connected,
+
+          @@distinct_account.get(result.@cc_id) AS account_distinct_in_cc,
+          @@connected_via_account.get(result.@cc_id) AS account_number_nodes,
+          @@only_connected_via_account.get(result.@cc_id) AS account_number_nodes_only_connected,
+
+          @@distinct_card.get(result.@cc_id) AS card_distinct_in_cc,
+          @@connected_via_card.get(result.@cc_id) AS card_number_nodes,
+          @@only_connected_via_card.get(result.@cc_id) AS card_number_nodes_only_connected]
+      ;
+
+  ELSE
+
+      PRINT "Connected Component not found for Application" AS result;
+
+  END;
+
+}
