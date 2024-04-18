@@ -1,0 +1,18 @@
+USE GRAPH Entity_Resolution
+DROP QUERY results_file
+CREATE OR REPLACE QUERY output_entity_cc_to_file(STRING output_file_path = "/home/tigergraph/gsql_output/entity_cc_output.csv") { 
+  
+  FILE f (output_file_path);
+  
+  f.println("Entity", "Connected_Component");
+  
+  entities = {Entity.*};
+  
+  components = SELECT t
+      FROM entities:s-(Entity_In_Ring:e)-Connected_Component:t
+      ACCUM f.println(s.id, t.id)
+  ;
+  
+  PRINT "Results file created!" AS result;
+  
+}

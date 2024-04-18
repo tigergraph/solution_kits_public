@@ -48,11 +48,11 @@
             }
         },
         {
-            "function_header": "results_file",
-            "description": "This query outputs the Entity Resolution results to a file.",
-            "docstring": "This query prints out the Entity Resolution results to a file. This query is optional. Run the query with `runInstalledQuery('results_file', params={'output_file': 'INSERT_OUTPUT_FILE_PATH_HERE' })`",
+            "function_header": "output_entity_cc_to_file",
+            "description": "This query outputs a file containing a mapping of all Entity vertices to their respective Connected_Component community vertex",
+            "docstring": "This query outputs a file at the provided string output_file_path location mapping all Entity vertices to their respective Connected_Component community vertex. Run the query with `runInstalledQuery('output_entity_cc_to_file', params={'output_file_path': 'INSERT_OUTPUT_FILE_PATH_HERE'})` output_file_path defaults to '/home/tigergraph/gsql_output/entity_cc_output.csv'. ",
             "param_types": {
-                "output_file": "string"
+                "output_file_path" : "string"
             }
         },
         {
