@@ -1,9 +1,11 @@
 # Transaction Fraud Solution Kit
-### Leveraging Graph Features to Build ML Models for Fraud Detection
+### Leveraging Graph Features for Building ML Models for Fraud Detection
 
-This tutorial showcases the power of graph features in predicting and preventing fraudulent transactions, which are part of the Transaction Fraud Solution Kit, a powerful tool developed by TigerGraph to solve your business problems with advanced graph and AI technologies. By integrating over 25 meticulously engineered graph features into your machine learning pipeline, you'll unlock new dimensions of data that significantly enhance existing ML models. Explore the **Features Documentation** for an in-depth look at how these features can be seamlessly calculated on your financial transaction graph. Prerequisites for this tutorial are working knowledge of TigerGraph database and experience on building ML models such as tree-based models.
+This tutorial showcases the power of graph features in predicting and preventing fraudulent transactions, which are part of the Transaction Fraud Solution Kit, a powerful tool developed by TigerGraph to solve your business problems with advanced graph and AI technologies. By integrating over 25 meticulously engineered graph features into your machine learning pipeline, you'll unlock new dimensions of data that significantly enhance existing ML models. Explore the **Solution Kit Documentation** for an in-depth look at how these features can be seamlessly calculated on your financial transaction graph. 
 
-Our journey begins with an exploration of a sample graph included in the Solution Kit, embodying transactions between credit cards and merchants, alongside cardholders ('Party') and their attributes such as addresses. For a visual guide and more details on our graph schema, please refer to our **Schema Documentation**.
+Prerequisites for this tutorial are working knowledge of TigerGraph database and experience on building ML models such as tree-based models.
+
+Our journey begins with an exploration of a sample graph included in the Solution Kit, embodying transactions between credit cards and merchants, alongside cardholders ('Party') and their attributes such as addresses. For a visual guide and more details on the graph schema, please refer to the **Solution Kit Documentation**.
 
 Utilizing an XGBoost model, we will demonstrate the stark contrast in performance between models trained with and without our graph features. Here’s a glimpse of the empirical evidence highlighting the effectiveness of incorporating graph features:
 
@@ -11,7 +13,7 @@ Utilizing an XGBoost model, we will demonstrate the stark contrast in performanc
 | Model | Precision | Recall | 
 |---------------------------------------------------|-----------------|-----------|
 | XGBoost without Graph Features                    | 0.29    | 0.76 | 
-| XGBoost with Graph Features                       | 0.34 (+5%)    | 0.78 (+2%) | 
+| XGBoost with Graph Features                       | 0.34 (**+5%**)    | 0.78 (**+2%**) | 
 
 The addition of graph features not only enhances precision by 5% but also improves recall by 2%, showcasing the capability of our graph-based approach to reduce false positives and increase the detection rate of fraudulent transactions. *This translates to significant cost savings and improved customer experience, as fewer legitimate transactions are falsely flagged as fraudulent.*
 
@@ -30,9 +32,9 @@ To connect to your specific database, kindly fill in your database's address, us
 from pyTigerGraph import TigerGraphConnection
    
 conn = TigerGraphConnection(
-    host="http://18.217.164.69",
-    username="tigergraph",
-    password="tigergraph",
+    host="http://DB_ADDRESS",
+    username="USERNAME",
+    password="PASSWORD",
     graphname="Transaction_Fraud"
 )
 ```
@@ -424,13 +426,9 @@ test(base_model, test_data[non_graph_features], test_data["is_fraud"])
 
 The testing result shows that the precision is dropped to 29% and recall is dropped to 76%. In other words, the graph features improve the model's precision by 5% and recall by 2%. The Average Precision for the Precision-Recall curve also witnesses a drop from 61% to 54%.
 
-## Model Deployment
+## Model Saving
 
-After the model is trained, we need to deploy it to the production (or the online testing) environment for real-time inference. The detailed steps would depend heavily on your model serving platform and vary from case to case. Below we demonstrate two common approaches to help you develop your own deployment pipeline.
-
-### Option 1: Save to local
-
-The easist way is to save the trained model to a local file. Next, in a follow-up tutorial for model inference, we will demostrate how to load the model from the file and perform predictions for any given transaction. This also lays the foundation for more complex deployment methods.
+After the model is trained, typically we need to deploy it to the production (or the testing) environment for online inference. The follow-up tutorial on model inference will demonstrate how to achieve that. For now, we are just saving the trained model to disk as a file. 
 
 
 ```python
