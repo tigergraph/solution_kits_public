@@ -1,8 +1,5 @@
 USE GRAPH Transaction_Fraud
 
-# schema change job
-DROP JOB change_schema_of_Transaction_Fraud
-
 # data loading job && data source
 DROP JOB loading_data
 DROP DATA_SOURCE s1

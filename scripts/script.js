@@ -154,6 +154,28 @@ function concatFiles(files) {
   return content;
 }
 
+function concatFilesForQuery(files, lastFiles, graphName) {
+  let content = `USE GRAPH ${graphName}\n`;
+
+  const fileContents = files.map((file) => fs.readFileSync(file, "utf8"));
+  for (let i = 0; i < files.length; i++) {
+    content += "#File: " + files[i] + "\n";
+    content += fileContents[i];
+    content += "\n\n";
+  }
+
+  content += `INSTALL QUERY ALL\n`;
+
+  const lastFileContents = lastFiles.map((file) => fs.readFileSync(file, "utf8"));
+  for (let i = 0; i < lastFiles.length; i++) {
+    content += "#File: " + lastFiles[i] + "\n";
+    content += lastFileContents[i];
+    content += "\n\n";
+  }
+
+  return content;
+}
+
 // we need to concat loading job files separately
 // replace bucket name in loading job files
 function concatLoadingFiles(files) {
@@ -171,7 +193,7 @@ function concatLoadingFiles(files) {
   return content;
 }
 
-async function getSolutionDetail(dir, first, last) {
+async function getSolutionDetail(dir, first, last, graphName) {
   const schemaFiles = globSync(`${dir}/schema/*.gsql`);
   const schema = concatFiles(schemaFiles);
 
@@ -204,8 +226,7 @@ async function getSolutionDetail(dir, first, last) {
     (file) => !firstFiles.includes(file) && !lastFiles.includes(file)
   );
 
-  const allQueryFiles = [...firstFiles, ...middleFiles, ...lastFiles];
-  const query = concatFiles(allQueryFiles);
+  const query = concatFilesForQuery([...firstFiles, ...middleFiles], lastFiles, graphName);
 
   const sampleLoadingJobFiles = globSync(`${dir}/loading_job/*.gsql`);
   const sampleLoadingJob = concatLoadingFiles(sampleLoadingJobFiles);
@@ -220,8 +241,6 @@ async function getSolutionDetail(dir, first, last) {
     ).queries;
   } catch (error) {}
 
-  const hasUDF = fs.existsSync(`${dir}/udfs`);
-
   const insightsFiles = await globSync(`${dir}/meta/Insights*.json`);
   const insightsApplications = [];
   for (let insightsFile of insightsFiles) {
@@ -233,12 +252,12 @@ async function getSolutionDetail(dir, first, last) {
     schema,
     schemaJSON: schemaJSON ? JSON.parse(schemaJSON) : undefined,
     styleJSON: styleJSON ? JSON.parse(styleJSON) : undefined,
+    // disable copilot integration for now
     queriesDocs: queriesDocs ? [] : [],
 
     query,
     sampleLoadingJob,
     reset,
-    hasUDF,
     insightsApplications,
   };
 }
@@ -254,7 +273,7 @@ async function main() {
       path: solution,
     });
 
-    const solutionDetails = await getSolutionDetail(solution, first, last);
+    const solutionDetails = await getSolutionDetail(solution, first, last, metadata.graph);
     const params = {
       ...commonBucketConfig,
       Key: `${solution}/meta.json`,

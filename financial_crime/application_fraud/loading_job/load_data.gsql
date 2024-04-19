@@ -1,11 +1,18 @@
 # 1. Use graph
 USE GRAPH Application_Fraud
 
+CREATE DATA_SOURCE s1 = """{
+    "type": "s3",
+    "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+    "access.key": "none",
+    "secret.key": "none"
+}""" FOR GRAPH Application_Fraud
+
 # 2. Create loading job
 CREATE LOADING JOB loading_application_data FOR GRAPH Application_Fraud {
 
-    DEFINE FILENAME application = "data/application_fraud.csv";
-    DEFINE FILENAME products = "data/products.csv";
+    DEFINE FILENAME application = "$s1:s3://tigergraph-solution-kits/financial_crime/application_fraud/data/application_fraud.csv";
+    DEFINE FILENAME products = "$s1:s3://tigergraph-solution-kits/financial_crime/application_fraud/data/products.csv";
 
     LOAD application TO VERTEX Application VALUES($0, $1, $2, $3, $4, $5) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
