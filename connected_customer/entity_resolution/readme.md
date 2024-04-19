@@ -53,19 +53,19 @@ The `match_entities` query creates `Same_As` edges (similarity edges) between En
 
 This query has weights for each PII attribute and threshold parameters used by the weighted WCC matching process:
 
-  - FLOAT customer_has_birthdate_weight = 0.2
-  - FLOAT customer_has_email_address_weight = 0.2
+  - FLOAT customer_has_birthdate_weight = 0.5
+  - FLOAT customer_has_email_address_weight = 0.5
   - FLOAT customer_has_name_weight = 0.2
-  - FLOAT customer_has_phone_weight = 0.2
+  - FLOAT customer_has_phone_weight = 0.5
   - FLOAT customer_has_std_city_weight = 0.2
   - FLOAT customer_has_std_postcode_weight = 0.2
   - FLOAT customer_has_std_state_weight = 0.2
   - FLOAT customer_has_std_street_address_weight = 0.2
-  - FLOAT customer_has_tax_id_number_weight = 0.2
-  - FLOAT customer_has_source_customer_id_weight = 0.2
+  - FLOAT customer_has_tax_id_number_weight = 0.5
+  - FLOAT customer_has_source_customer_id_weight = 0.5
   - FLOAT threshold = 1.0
 
-When an Entity matches another Entity through shared PII attribute(s) the respective weight(s) will accumulate and any accumulated weights equal or over threshold is considered a match. For example if tax id has a weight of 1.0 and the threshold is 1.0 then any single matching tax id between any Entities will cause those respective Entities to be put into the same Connected_Component community. If tax id has a weight of 0.5 and threshold is 1.0 then it would require at least two shared tax ids between any Entities to match etc. Default weights and thresholds are assigned to these queries but should be adapted if there are different business rules for matching required to satisfy.
+When an Entity matches another Entity through shared PII attribute(s) the respective weight(s) will accumulate and any accumulated weights equal or over threshold is considered a match. For example if a phone number has a weight of 1.0 and the threshold is 1.0 then any single matching phone between any Entities will cause those respective Entities to be put into the same Connected_Component community. If phone number has a weight of 0.5 and threshold is 1.0 then it would require at least two shared phones between any Entities to match etc. Default weights and thresholds are assigned to these queries but should be adapted if there are different business rules for matching required to satisfy.
 
 This query also has batching parameters:
 

@@ -1,16 +1,16 @@
 USE GRAPH Entity_Resolution
 DROP QUERY match_entities
 CREATE OR REPLACE DISTRIBUTED QUERY match_entities(
-  FLOAT customer_has_birthdate_weight = 0.2,
-  FLOAT customer_has_email_address_weight = 0.2,
+  FLOAT customer_has_birthdate_weight = 0.5,
+  FLOAT customer_has_email_address_weight = 0.5,
   FLOAT customer_has_name_weight = 0.2,
-  FLOAT customer_has_phone_weight = 0.2,
+  FLOAT customer_has_phone_weight = 0.5,
   FLOAT customer_has_std_city_weight = 0.2,
   FLOAT customer_has_std_postcode_weight = 0.2,
   FLOAT customer_has_std_state_weight = 0.2,
   FLOAT customer_has_std_street_address_weight = 0.2,
-  FLOAT customer_has_tax_id_number_weight = 0.2,
-  FLOAT customer_has_source_customer_id_weight = 0.2,
+  FLOAT customer_has_tax_id_number_weight = 0.5,
+  FLOAT customer_has_source_customer_id_weight = 0.5,
   INT num_of_source_batches = 10, // number of source batches
   INT num_of_target_batches = 1, // number of target batches
   FLOAT threshold = 1, // if a total matching score between two entities exceed the threshold, a similarity edge will be created between the matching entities
