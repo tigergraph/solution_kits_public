@@ -19,10 +19,10 @@ CREATE LOADING JOB loading_application_data FOR GRAPH Application_Fraud {
     LOAD products TO VERTEX Product VALUES($0, $1, $2, $3) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Product VALUES($0, $18) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
-    LOAD application TO VERTEX Device VALUES($26) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD application TO VERTEX Device VALUES($26, _) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Device VALUES($0, $26) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
-    LOAD application TO VERTEX IP VALUES($25) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD application TO VERTEX IP VALUES($25, _) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_IP VALUES($0, $25) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
     LOAD application TO VERTEX ID VALUES($23, $24) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
