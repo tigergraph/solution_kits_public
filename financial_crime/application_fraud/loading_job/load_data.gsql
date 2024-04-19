@@ -63,3 +63,8 @@ CREATE LOADING JOB loading_application_data FOR GRAPH Application_Fraud {
 
 # 3. Run loading job
 RUN LOADING JOB loading_application_data
+
+# 4. Drop loading job
+DROP JOB loading_application_data
+
+DROP DATA_SOURCE s1
