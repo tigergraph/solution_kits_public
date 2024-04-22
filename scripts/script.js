@@ -13,7 +13,7 @@ const disableCacheControl = "max-age=0,no-cache,no-store";
 const imageCacheControl = "max-age=86400"; // cache image for  1 day
 
 function getBucketName() {
-  return process.env.BUCKET_NAME || defaultBucketName();
+  return process.env.BUCKET_NAME || defaultBucketName;
 }
 
 const s3 = new AWS.S3();
@@ -154,8 +154,8 @@ function concatFiles(files) {
   return content;
 }
 
-function concatFilesForQuery(files, lastFiles, graphName) {
-  let content = `USE GRAPH ${graphName}\n`;
+function concatFilesForQuery(files, lastFiles, graphName, is_library) {
+  let content = is_library ? `` : `USE GRAPH ${graphName}\n`;
 
   const fileContents = files.map((file) => fs.readFileSync(file, "utf8"));
   for (let i = 0; i < files.length; i++) {
@@ -164,7 +164,10 @@ function concatFilesForQuery(files, lastFiles, graphName) {
     content += "\n\n";
   }
 
-  content += `INSTALL QUERY ALL\n`;
+  // We assume the library do not have any queries to install
+  if (!is_library) {
+    content += `INSTALL QUERY ALL\n`;
+  }
 
   const lastFileContents = lastFiles.map((file) => fs.readFileSync(file, "utf8"));
   for (let i = 0; i < lastFiles.length; i++) {
@@ -193,7 +196,7 @@ function concatLoadingFiles(files) {
   return content;
 }
 
-async function getSolutionDetail(dir, first, last, graphName) {
+async function getSolutionDetail(dir, first, last, graphName, is_library) {
   const schemaFiles = globSync(`${dir}/schema/*.gsql`);
   const schema = concatFiles(schemaFiles);
 
@@ -226,7 +229,12 @@ async function getSolutionDetail(dir, first, last, graphName) {
     (file) => !firstFiles.includes(file) && !lastFiles.includes(file)
   );
 
-  const query = concatFilesForQuery([...firstFiles, ...middleFiles], lastFiles, graphName);
+  const query = concatFilesForQuery(
+    [...firstFiles, ...middleFiles],
+    lastFiles,
+    graphName,
+    is_library
+  );
 
   const sampleLoadingJobFiles = globSync(`${dir}/loading_job/*.gsql`);
   const sampleLoadingJob = concatLoadingFiles(sampleLoadingJobFiles);
@@ -273,7 +281,13 @@ async function main() {
       path: solution,
     });
 
-    const solutionDetails = await getSolutionDetail(solution, first, last, metadata.graph);
+    const solutionDetails = await getSolutionDetail(
+      solution,
+      first,
+      last,
+      metadata.graph,
+      metadata.is_library
+    );
     const params = {
       ...commonBucketConfig,
       Key: `${solution}/meta.json`,
