@@ -31,13 +31,13 @@ CREATE LOADING JOB loading_application_data FOR GRAPH Application_Fraud {
     LOAD application TO VERTEX DOB VALUES($21) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_DOB VALUES($0, $21) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
-    LOAD application TO VERTEX Party VALUES($20) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD application TO VERTEX Party VALUES($20, _, _, _, _, _, _) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Party VALUES($20, $0) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
     LOAD application TO VERTEX Email VALUES($19) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Email VALUES($0, $19) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
-    LOAD application TO VERTEX Card VALUES($17) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD application TO VERTEX Card VALUES($17, _, _, _, _, _) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Card VALUES($0, $17) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
     LOAD application TO VERTEX Full_Name VALUES($16) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
@@ -46,7 +46,7 @@ CREATE LOADING JOB loading_application_data FOR GRAPH Application_Fraud {
     LOAD application TO VERTEX Phone VALUES($14) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Phone VALUES($0, $14) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
-    LOAD application TO VERTEX Account VALUES($22) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD application TO VERTEX Account VALUES($22, _, _, _, _) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Account VALUES($0, $22) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
     LOAD application TO VERTEX Address VALUES(gsql_concat($7, " ", $9, " ", $10, " ", $11, " ", $12, " ", $13)) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
