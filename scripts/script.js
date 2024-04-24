@@ -203,11 +203,11 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
   let schemaJSON = "";
   try {
     schemaJSON = fs.readFileSync(`${dir}/meta/schema.json`, "utf8");
-  } catch (error) {}
+  } catch (error) { }
   let styleJSON = "";
   try {
     styleJSON = fs.readFileSync(`${dir}/meta/style.json`, "utf8");
-  } catch (error) {}
+  } catch (error) { }
 
   const queryFiles = globSync([`${dir}/queries/*.gsql`, `${dir}/queries/*/*.gsql`]);
 
@@ -247,7 +247,7 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
     queriesDocs = JSON.parse(
       fs.readFileSync(`${dir}/meta/metadata_descriptor.json`, "utf8")
     ).queries;
-  } catch (error) {}
+  } catch (error) { }
 
   const insightsFiles = await globSync(`${dir}/meta/Insights*.json`);
   const insightsApplications = [];
@@ -261,7 +261,7 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
     schemaJSON: schemaJSON ? JSON.parse(schemaJSON) : undefined,
     styleJSON: styleJSON ? JSON.parse(styleJSON) : undefined,
     // disable copilot integration for now
-    queriesDocs: queriesDocs ? [] : [],
+    queriesDocs: queriesDocs ? queriesDocs : [],
 
     query,
     sampleLoadingJob,
