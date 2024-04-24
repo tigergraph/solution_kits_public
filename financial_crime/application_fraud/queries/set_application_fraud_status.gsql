@@ -5,3 +5,9 @@ CREATE OR REPLACE QUERY set_application_fraud_status(VERTEX<Application> applica
   start = select s from start:s post-accum s.is_fraud = fraud_status;
   
 }
+
+UPDATE DESCRIPTION OF QUERY set_application_fraud_status "This query sets the boolean is_fraud attribute for the provided Application vertex to the provided fraud_status boolean value in near real time."
+
+UPDATE DESCRIPTION OF QUERY_PARAM set_application_fraud_status.application "Application vertex for which to set the respective is_fraud attribute."
+
+UPDATE DESCRIPTION OF QUERY_PARAM set_application_fraud_status.fraud_status "New Application.is_fraud value for the provided Application vertex."
