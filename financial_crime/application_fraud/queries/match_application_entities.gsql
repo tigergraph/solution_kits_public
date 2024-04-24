@@ -230,3 +230,39 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_application_entities(
   PRINT execution_time AS execution_time_in_seconds;
 
 }
+
+UPDATE DESCRIPTION OF QUERY match_application_entities "This query parses a JSON payload containing Application and associated PII vertex data, upserts the data into the graph, and returns whether the provided Application is able to be matched with any existing Applications using approximate weighted weakly connected components algorithm matching.  The matching is controlled by the provided parameter weights for each PII attribute which must accumulate to the threshold to match."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Full_Name_weight "Weight accumulation for matching Full_Name PII vertices between each Application and every other Application in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_DOB_weight "Weight accumulation for matching DOB PII vertices between all Application vertices in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Email_weight "Weight accumulation for matching Email PII vertices between all Application vertices in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Phone_weight "Weight accumulation for matching Phone PII vertices between all Application vertices in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Address_weight "Weight accumulation for matching Address PII vertices between all Application vertices in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_IP_weight "Weight accumulation for matching IP PII vertices between all Application vertices in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_ID_weight "Weight accumulation for matching ID PII vertices between all Application vertices in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Device_weight "Weight accumulation for matching Device PII vertices between all Application vertices in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Party_weight "Weight accumulation for matching Party vertices between all Application vertices in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Account_weight "Weight accumulation for matching Account PII vertices between all Application vertices in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Card_weight "Weight accumulation for matching Card PII vertices between all Application vertices in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.num_of_source_batches "Number of source batches to process.  Defaults to 10."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.num_of_target_batches "Number of target batches to process.  Defaults to 1."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.threshold "Accumulated weight threshold required for matching Application vertices into a Connected_Component community using the provided weight for each PII vertex type.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.pii_low_connections_limit "Maximum outdegree of PII vertex considered for 'low connection' matching. The case will be skipped if the same vertex is connected to too many entities.  Defaults to 100."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.pii_high_connections_limit "Maximum outdegree of PII vertex considered for 'high connection' matching. The case will be skipped if the same vertex is connected to too many entities.  Defaults to 25000."
+
+UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.compute_entities_after_date "All Application vertices with created_at after this date will be computed to find similarity edges related to these new entities. Defaults to 1970-01-01 00:00:00 (which is the earliest possible created_at and great for the initial running of this query)."
