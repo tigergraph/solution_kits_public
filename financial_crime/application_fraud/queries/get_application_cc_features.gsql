@@ -20,14 +20,14 @@ CREATE OR REPLACE QUERY get_application_cc_features(VERTEX<Application> applicat
     "Application_Has_Account",
     "Application_Has_Card"
   );
-  
+
   Start(ANY) = {application};
 
   # Iterate from the input app into its connected component node
   Start = SELECT t
       FROM Start:s - (Application_In_Ring) - :t
   ;
-  
+
   # Iterate from the connected component node into all of the fraudulent apps connected to it
   cc_apps = SELECT t
       FROM Start:s - (Application_In_Ring) - :t
@@ -103,7 +103,7 @@ CREATE OR REPLACE QUERY get_application_cc_features(VERTEX<Application> applicat
               IF s.@connected_via_party THEN @@connected_via_party += (s.@cc_id->1) END,
               IF s.@connected_via_account THEN @@connected_via_account += (s.@cc_id->1) END,
               IF s.@connected_via_card THEN @@connected_via_card += (s.@cc_id->1) END
-        
+
           HAVING s.@middle_type.size() ==1
       ;
 
@@ -182,3 +182,9 @@ CREATE OR REPLACE QUERY get_application_cc_features(VERTEX<Application> applicat
   END;
 
 }
+
+UPDATE DESCRIPTION OF QUERY get_application_cc_features "This query returns the following graph features for the provided Application vertex parameter in near real time: Application Connected_Component community, Application nodes in Connected_Component, Fraud Application Nodes in Connected_Component, distinct PII nodes in Connected_Component, number of Application nodes in Connected_Component connected by PII, number of Application nodes in Connected_Component only connected by PII.  PII includes Name, DOB, Email, Phone, Address, IP, ID, Device, Party, Account, and Card vertices"
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_application_cc_features.application "Source Application vertex for generating graph features."
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_application_cc_features.connections "Maximum outdegree of each PII vertex allowed in search used to filter out hub nodes.  Defaults to 25000."
