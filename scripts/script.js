@@ -36,6 +36,9 @@ async function syncFile(file, cacheControl = disableCacheControl) {
     const length = object.ContentLength;
     const fileLength = fileStat.size;
 
+    console.log(object.Metadata);
+    console.log(fileStat.mtimeMs);
+
     if (length === fileLength && object.Metadata.mtimems === String(fileStat.mtimeMs)) {
       shouldUpload = false;
     }
