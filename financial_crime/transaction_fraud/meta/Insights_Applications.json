@@ -543,6 +543,15 @@
                         "y": 0
                     },
                     {
+                        "h": 12,
+                        "i": "hc3PGbtqu6SMVqYJTCaNbR",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 69
+                    },
+                    {
                         "h": 39,
                         "i": "i3MCNi1xFiNzMzZrF6qRTk",
                         "moved": false,
@@ -553,8 +562,8 @@
                     }
                 ]
             },
-            "title": "Transaction_Frequency",
-            "version": "1713251207406002469",
+            "title": "Card Transaction Frequency",
+            "version": "1713560245804022095",
             "weight": 50
         },
         {
@@ -889,15 +898,6 @@
                         "y": 7
                     },
                     {
-                        "h": 38,
-                        "i": "nLdSm9KfPcJrmCcdi8Y1gW",
-                        "moved": false,
-                        "static": false,
-                        "w": 6,
-                        "x": 0,
-                        "y": 0
-                    },
-                    {
                         "h": 7,
                         "i": "d3UvsqzXpUWp8BroNYLgqM",
                         "moved": false,
@@ -905,11 +905,49 @@
                         "w": 5,
                         "x": 6,
                         "y": 0
+                    },
+                    {
+                        "h": 38,
+                        "i": "nLdSm9KfPcJrmCcdi8Y1gW",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 31,
+                        "i": "4QYhdJVbfoeUnGjAzhi5sG",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 38,
+                        "i": "nLdSm9KfPcJrmCcdi8Y1gW",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 31
+                    },
+                    {
+                        "h": 7,
+                        "i": "d3UvsqzXpUWp8BroNYLgqM",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 69
                     }
                 ]
             },
             "title": "Merchant_Network_Pagerank",
-            "version": "1713220689226848382",
+            "version": "1714001635440098240",
             "weight": 20
         },
         {
@@ -1151,14 +1189,14 @@
                         "i": "sVeY3Bbne8wkk3q5xTmqZ5",
                         "moved": false,
                         "static": false,
-                        "w": 4,
+                        "w": 5,
                         "x": 7,
                         "y": 0
                     }
                 ]
             },
             "title": "Large_Total_Amount_Transaction",
-            "version": "1713251356966758272",
+            "version": "1713260562621453908",
             "weight": 40
         },
         {
@@ -1265,8 +1303,8 @@
                     }
                 ]
             },
-            "title": "Community",
-            "version": "1713252053061807413",
+            "title": "WCC Community",
+            "version": "1713560172939011164",
             "weight": 35
         }
     ],

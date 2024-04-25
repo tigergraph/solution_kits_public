@@ -1,0 +1,1033 @@
+{
+    "defaultGraph": "Transaction_Fraud",
+    "iconURL": "/studio/assets/gvis/icons/builtin/64/060-atomic.png",
+    "id": "7CP5XNyxfcaNDhRZ7pKQDT",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "2MnnSZ6Yd9KScQBZ3viiSF": {
+                    "chartSettings": {
+                        "borderRadius": 0,
+                        "borderWidth": 50,
+                        "category": [
+                            {
+                                "id": "Legend",
+                                "type": "string"
+                            }
+                        ],
+                        "direction": "Horizontal",
+                        "groupMode": [
+                            {
+                                "id": "Stacked"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            80
+                        ],
+                        "roseType": false,
+                        "series": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "showLabel": true,
+                        "showLegend": true,
+                        "sortBy": "category",
+                        "tableHeaders": [
+                            "Amount_Dollar",
+                            "Category",
+                            "Legend"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Amount_Dollar",
+                                "type": "number"
+                            }
+                        ],
+                        "valueAggregation": [],
+                        "xNameGap": 84,
+                        "xRotate": 0,
+                        "yRotate": 90
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "2MnnSZ6Yd9KScQBZ3viiSF",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n  TYPEDEF TUPLE <STRING Category, FLOAT Amount_Dollar, STRING Legend> entry;\n  ListAccum<entry> @@Stats;\n  SumAccum<FLOAT> @@total, @@normal;\n \n  rlt = SELECT s \n        FROM Payment_Transaction:s \n        POST-ACCUM @@total += s.amount,\n        IF s.is_fraud ==0 THEN @@normal += s.amount END;\n    \n  \n\n  //@@Stats += entry(\"Total Transaction Amount\", @@total);\n  //@@Stats += entry(\"Normal Transaction Amount\", @@normal);\n  \n  @@Stats += entry(\"Net Detected Fraud\", (@@total -@@normal)*0.02, \"Net Benefit\");\n  @@Stats += entry(\"Less Blocked Legitimate\", @@total*0.01172835803*0.05, \"Net Benefit\");\n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 900,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Net Benefit of Using Graph",
+                    "type": "bar",
+                    "version": "1713867732287827602"
+                },
+                "8Q74gGcRSfhEeeeDyRjWCS": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "inputStates": [
+                            {
+                                "dataType": "Number",
+                                "id": "input_koq72kUPMxZzonSzxkHtSA",
+                                "label": "w/o Graph Precision",
+                                "name": "other_precision",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_kzWrToJgvKnPnGXzAB43pq",
+                                "label": "TigerGraph Precision",
+                                "name": "tg_precision",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_cpZ4airFVs2HXkhkovo2y1",
+                                "label": "w/o Graph Recall",
+                                "name": "other_recall",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_dNY5ZiQrksd33w3ciT3DgX",
+                                "label": "TigerGraph Recall",
+                                "name": "tg_recall",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ],
+                        "showBrush": false,
+                        "tableHeaders": [
+                            "Category",
+                            "Percentage"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Percentage",
+                                "type": "number"
+                            }
+                        ],
+                        "valueAggregation": []
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "8Q74gGcRSfhEeeeDyRjWCS",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n  TYPEDEF TUPLE <STRING Category, FLOAT Percentage> entry;\n  ListAccum<entry> @@Stats;\n\n  @@Stats += entry(\"Precision other\", 0.29);\n  @@Stats += entry(\"Precision TG\", 0.34);\n  @@Stats += entry(\"Recall other\", 0.76);\n  @@Stats += entry(\"Recall TG\", 0.78);\n  \n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "ML Model Enhancement",
+                    "type": "Inputs",
+                    "version": "1713865549580313812"
+                },
+                "aCW2SLk8haBaHtbF4Kymgg": {
+                    "chartSettings": {
+                        "iconURL": "/studio/assets/gvis/icons/builtin/64/260-bank-card-1.png"
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "aCW2SLk8haBaHtbF4Kymgg",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\n  FLOAT dtc, \n  FLOAT tg_recall, \n  FLOAT other_recall) FOR GRAPH Transaction_Fraud {\n    SumAccum<INT> @@fraud;\n    fraud = SELECT s\n            FROM Payment_Transaction:s\n       \n            POST-ACCUM (s) @@fraud += 1;\n    \n    INT increased;\n  increased = @@fraud * 0.001349811026;\n  \n  PRINT increased AS False_Positive_Reduced;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Additional Legit Allowed",
+                    "type": "value",
+                    "version": "1713865254583324355"
+                },
+                "ciGvbgD39geZwEgNfYiFD9": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "v_id",
+                                "type": "string"
+                            }
+                        ],
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "cat.@count"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "cat.@amount"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "cat.@amount",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "ciGvbgD39geZwEgNfYiFD9",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n \n  SumAccum<FLOAT> @amount;\n  cat = SELECT s   \n        FROM Merchant_Category:s -(Merchant_Assigned:e)- Merchant:m -(Merchant_Receive_Transaction:e2)- Payment_Transaction:t\n        WHERE t.is_fraud == 1\n        ACCUM s.@amount  += t.amount\n        ORDER BY s.@amount DESC;\n  PRINT cat[cat.@amount];\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Fraud Purchase Category",
+                    "type": "pie",
+                    "version": "1713861260662380272"
+                },
+                "dvwiGfnjdVjaeDcBWRLoL9": {
+                    "chartSettings": {
+                        "iconURL": "/studio/assets/gvis/icons/builtin/64/101-alarm.png"
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "dvwiGfnjdVjaeDcBWRLoL9",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\n  FLOAT dtc, \n  FLOAT tg_recall, \n  FLOAT other_recall) FOR GRAPH Transaction_Fraud {\n    SumAccum<INT> @@fraud;\n    fraud = SELECT s\n            FROM Payment_Transaction:s\n       \n            POST-ACCUM (s) @@fraud += 1;\n    \n    INT increased;\n  increased = @@fraud * 0.0001199832024;\n  \n  PRINT increased AS False_Positive_Reduced;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Additional Frauds Blocked",
+                    "type": "value",
+                    "version": "1713865266096938017"
+                },
+                "hxRkPCmkom4RtsvuanjV1a": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": false,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Card"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Fraud_Amount"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Fraud_Count"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "Card",
+                            "Fraud_Amount",
+                            "Fraud_Count"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [
+                                    {
+                                        "children": [
+                                            {
+                                                "id": "card_number",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            },
+                                            {
+                                                "id": "is_fraud",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            },
+                                            {
+                                                "id": "pagerank",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            },
+                                            {
+                                                "id": "c_id",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            },
+                                            {
+                                                "id": "c_size",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            },
+                                            {
+                                                "id": "occupation",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            }
+                                        ],
+                                        "id": "Card",
+                                        "isChecked": "true",
+                                        "type": "vertex"
+                                    }
+                                ],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "Card",
+                            "Fraud_Amount",
+                            "Fraud_Count"
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "hxRkPCmkom4RtsvuanjV1a",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n  SumAccum<FLOAT> @amount;\n  SumAccum<INT> @count;\n  card = SELECT s   \n        FROM Card:s -(Card_Send_Transaction:e)- Payment_Transaction:t \n        WHERE t.is_fraud == 1\n        ACCUM s.@amount += t.amount,\n              s.@count  += 1\n        ORDER BY s.@amount DESC;\n  PRINT card[\n    card.card_number AS Card,\n    card.@count AS Fraud_Count,\n    card.@amount AS Fraud_Amount];\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Top Fraudulent Activity Card",
+                    "type": "table",
+                    "version": "1713861804271977198"
+                },
+                "k1Jw7Z1dB6gQFHDiwYeguV": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "Category",
+                            "Results"
+                        ],
+                        "tableIndex": 0
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "k1Jw7Z1dB6gQFHDiwYeguV",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n  TYPEDEF TUPLE <STRING Category, STRING Results> entry;\n  ListAccum<entry> @@Stats;\n\n  @@Stats += entry(\"Proven True Positive Rate\", \"22% Improvement\");\n  @@Stats += entry(\"Efficiency in Fraud Investigations\", \"300%\");\n  @@Stats += entry(\"Costing Savings\", \"100s of millions\");\n  \n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "TigerGraph Success Story",
+                    "type": "table",
+                    "version": "1713515297340830183"
+                },
+                "mKTSHTKc3mNxFmbyG4re7c": {
+                    "chartSettings": {
+                        "borderRadius": 0,
+                        "borderWidth": 50,
+                        "category": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "direction": "Vertical",
+                        "groupMode": [
+                            {
+                                "id": "Grouped"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            80
+                        ],
+                        "roseType": false,
+                        "series": [
+                            {
+                                "id": "Group",
+                                "type": "string"
+                            }
+                        ],
+                        "showLabel": true,
+                        "showLegend": true,
+                        "sortBy": "category",
+                        "tableHeaders": [
+                            "Amount_Dollar",
+                            "Category",
+                            "Group"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Amount_Dollar",
+                                "type": "number"
+                            }
+                        ],
+                        "valueAggregation": [],
+                        "xNameGap": 84,
+                        "xRotate": 0,
+                        "yRotate": 50
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "mKTSHTKc3mNxFmbyG4re7c",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n  TYPEDEF TUPLE <STRING Group, FLOAT Amount_Dollar, STRING Category> entry;\n  ListAccum<entry> @@Stats;\n  SumAccum<FLOAT> @@total, @@normal;\n \n  rlt = SELECT s \n        FROM Payment_Transaction:s \n        POST-ACCUM @@total += s.amount,\n        IF s.is_fraud ==0 THEN @@normal += s.amount END;\n    \n  \n\n  //@@Stats += entry(\"Total Transaction Amount\", @@total);\n  //@@Stats += entry(\"Normal Transaction Amount\", @@normal);\n  \n  @@Stats += entry(\"Missed Fraud\", (@@total -@@normal)*(1-0.78), \"with TigerGraph\");\n  @@Stats += entry(\"Blocked Legitimate\", @@total*0.007798908153, \"with TigerGraph\");\n  @@Stats += entry(\"Missed Fraud\", (@@total -@@normal)*(1-0.76), \"w/o TigerGraph\");\n  @@Stats += entry(\"Blocked Legitimate\", @@total*0.009148719179, \"w/o TigerGraph\");\n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 900,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Fraud Related Losses",
+                    "type": "bar",
+                    "version": "1713868104823505405"
+                },
+                "mUx6m5iqMxTL43nDDPm9D1": {
+                    "chartSettings": {
+                        "markdown": "|                | w/o Graph | with TigerGraph |\n|----------------|-----------|------------|\n| True Negative  | 847963     | 849124    |\n| False Positive | 7869       | 6708      |\n| True Positive  | 3277       | 3380      |\n| False Negative | 1032       | 929       |"
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "hideWidgetName": true,
+                    "id": "mUx6m5iqMxTL43nDDPm9D1",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "New Widget",
+                    "type": "markdown",
+                    "version": "1713864635703814551"
+                },
+                "qxiQhp22euibKsrpczZxFx": {
+                    "chartSettings": {
+                        "markdown": "## Dataset Characteristics"
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "hideWidgetName": true,
+                    "id": "qxiQhp22euibKsrpczZxFx",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "New Widget",
+                    "type": "markdown",
+                    "version": "1713992894554963262"
+                },
+                "rAy18fDeWE3XeQmLH4SzMP": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            70
+                        ],
+                        "roseType": false,
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "Number"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Transaction"
+                            }
+                        ],
+                        "showLabel": true,
+                        "showLegend": false,
+                        "sortedColumns": [
+                            "Transaction",
+                            "Number"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "Number",
+                            "Transaction"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Percentage",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "hideWidgetName": true,
+                    "id": "rAy18fDeWE3XeQmLH4SzMP",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n  TYPEDEF TUPLE <STRING Transaction, INT Number> entry;\n  ListAccum<entry> @@Stats;\n  SumAccum<INT> @@normal, @@fraudulent;\n  tmp = SELECT s \n        FROM Payment_Transaction:s \n        POST-ACCUM IF s.is_fraud ==0 THEN @@normal+=1\n                   ELSE @@fraudulent += 1 END;\n  @@Stats += entry(\"Legitimate\", @@normal);\n  @@Stats += entry(\"Fraudulent\", @@fraudulent);\n  @@Stats += entry(\"Total\", @@normal + @@fraudulent);\n  \n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 900,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "[duplicate] Live Fraud Rate",
+                    "type": "table",
+                    "version": "1713861119217617728"
+                },
+                "rhY44pdQmnpD4KNpS8h7Rz": {
+                    "chartSettings": {
+                        "markdown": "## Economic Impact"
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "hideWidgetName": true,
+                    "id": "rhY44pdQmnpD4KNpS8h7Rz",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "[duplicate] [duplicate] New Widget",
+                    "type": "markdown",
+                    "version": "1713992910649922798"
+                },
+                "uZ1C7HAeVW6YGPPYSyyrXJ": {
+                    "chartSettings": {
+                        "markdown": "**Precision** = TP / (TP + FP)\n\n**Recall** = TP / (TP + FN)\n\n\n- **TP** (True Positive) = Detected Fraud\n- **FP** (False Positive) = Blocked Legitimate\n- **TN** (True Negative) = Allowed Legitimate\n- **FN** (False Negative) = Missed Fraud\n\nAbbreviations:\n- **pos**: point of sale\n- **net**: online\n"
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "hideWidgetName": true,
+                    "id": "uZ1C7HAeVW6YGPPYSyyrXJ",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Notes",
+                    "type": "markdown",
+                    "version": "1713865907112999363"
+                },
+                "wJbA8qeVdQ9kopxbqGnrNG": {
+                    "chartSettings": {
+                        "markdown": "## Detection Performance"
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "hideWidgetName": true,
+                    "id": "wJbA8qeVdQ9kopxbqGnrNG",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "[duplicate] New Widget",
+                    "type": "markdown",
+                    "version": "1713992903285953673"
+                },
+                "wxmWuvgJk6qmVbg4i23uMs": {
+                    "chartSettings": {},
+                    "graphName": "Transaction_Fraud",
+                    "id": "wxmWuvgJk6qmVbg4i23uMs",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\n \n  FLOAT tg_recall, \n  FLOAT other_recall) FOR GRAPH Transaction_Fraud {\n  FLOAT eff;\n  eff = (tg_recall - other_recall)/other_recall * 100;\n  \n  PRINT eff AS Gained_Efficiency;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Relative Recall Gain(%)",
+                    "type": "value",
+                    "version": "1713861540774430050"
+                },
+                "wyKubp1Ec719zzKwSwRK5v": {
+                    "chartSettings": {},
+                    "graphName": "Transaction_Fraud",
+                    "id": "wyKubp1Ec719zzKwSwRK5v",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\n \n  FLOAT tg_precision, \n  FLOAT other_precision) FOR GRAPH Transaction_Fraud {\n  FLOAT eff;\n  eff = (tg_precision - other_precision)/other_precision * 100;\n  \n  PRINT eff AS Gained_Efficiency;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Relative Precision Gain(%)",
+                    "type": "value",
+                    "version": "1713861510690823265"
+                },
+                "xih3vLW1JodnAvsN7wYLgm": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            70
+                        ],
+                        "roseType": false,
+                        "showLabel": true,
+                        "showLegend": false,
+                        "tableHeaders": [
+                            "Category",
+                            "Percentage"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Percentage",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "xih3vLW1JodnAvsN7wYLgm",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Transaction_Fraud {\n  TYPEDEF TUPLE <STRING Category, FLOAT Percentage> entry;\n  ListAccum<entry> @@Stats;\n  SumAccum<INT> @@normal, @@fraudulent;\n  tmp = SELECT s \n        FROM Payment_Transaction:s \n        POST-ACCUM IF s.is_fraud ==0 THEN @@normal+=1\n                   ELSE @@fraudulent += 1 END;\n  @@Stats += entry(\"Legitimate\", @@normal);\n  @@Stats += entry(\"Fraudulent\", @@fraudulent);\n  \n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 900,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Live Fraud Rate",
+                    "type": "pie",
+                    "version": "1713861208552965897"
+                }
+            },
+            "globalParameters": {
+                "dtc": {
+                    "id": "input_1k96VxvfLRSjGUe14LVmsk",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 391
+                },
+                "other_precision": {
+                    "id": "input_koq72kUPMxZzonSzxkHtSA",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 0.29
+                },
+                "other_recall": {
+                    "id": "input_cpZ4airFVs2HXkhkovo2y1",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 0.76
+                },
+                "tg_precision": {
+                    "id": "input_kzWrToJgvKnPnGXzAB43pq",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 0.34
+                },
+                "tg_recall": {
+                    "id": "input_dNY5ZiQrksd33w3ciT3DgX",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 0.78
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/285-asset.png",
+            "id": "5s79GAycUNW4mGAwYx45Fy",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 12,
+                        "i": "2MnnSZ6Yd9KScQBZ3viiSF",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 4
+                    },
+                    {
+                        "h": 11,
+                        "i": "8Q74gGcRSfhEeeeDyRjWCS",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 4,
+                        "y": 12
+                    },
+                    {
+                        "h": 6,
+                        "i": "aCW2SLk8haBaHtbF4Kymgg",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 22
+                    },
+                    {
+                        "h": 20,
+                        "i": "ciGvbgD39geZwEgNfYiFD9",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 28
+                    },
+                    {
+                        "h": 6,
+                        "i": "dvwiGfnjdVjaeDcBWRLoL9",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 16
+                    },
+                    {
+                        "h": 20,
+                        "i": "hxRkPCmkom4RtsvuanjV1a",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 48
+                    },
+                    {
+                        "h": 10,
+                        "i": "k1Jw7Z1dB6gQFHDiwYeguV",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 47
+                    },
+                    {
+                        "h": 19,
+                        "i": "mKTSHTKc3mNxFmbyG4re7c",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 28
+                    },
+                    {
+                        "h": 12,
+                        "i": "mUx6m5iqMxTL43nDDPm9D1",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 4,
+                        "y": 23
+                    },
+                    {
+                        "h": 4,
+                        "i": "qxiQhp22euibKsrpczZxFx",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 8,
+                        "i": "rAy18fDeWE3XeQmLH4SzMP",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 4
+                    },
+                    {
+                        "h": 4,
+                        "i": "rhY44pdQmnpD4KNpS8h7Rz",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 0
+                    },
+                    {
+                        "h": 17,
+                        "i": "uZ1C7HAeVW6YGPPYSyyrXJ",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 4,
+                        "y": 35
+                    },
+                    {
+                        "h": 4,
+                        "i": "wJbA8qeVdQ9kopxbqGnrNG",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 4,
+                        "y": 0
+                    },
+                    {
+                        "h": 8,
+                        "i": "wxmWuvgJk6qmVbg4i23uMs",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 6,
+                        "y": 4
+                    },
+                    {
+                        "h": 8,
+                        "i": "wyKubp1Ec719zzKwSwRK5v",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 4,
+                        "y": 4
+                    },
+                    {
+                        "h": 16,
+                        "i": "xih3vLW1JodnAvsN7wYLgm",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 12
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 11,
+                        "i": "8Q74gGcRSfhEeeeDyRjWCS",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 12
+                    },
+                    {
+                        "h": 6,
+                        "i": "aCW2SLk8haBaHtbF4Kymgg",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 23
+                    },
+                    {
+                        "h": 20,
+                        "i": "ciGvbgD39geZwEgNfYiFD9",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 29
+                    },
+                    {
+                        "h": 6,
+                        "i": "dvwiGfnjdVjaeDcBWRLoL9",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 49
+                    },
+                    {
+                        "h": 20,
+                        "i": "hxRkPCmkom4RtsvuanjV1a",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 55
+                    },
+                    {
+                        "h": 10,
+                        "i": "k1Jw7Z1dB6gQFHDiwYeguV",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 75
+                    },
+                    {
+                        "h": 8,
+                        "i": "wxmWuvgJk6qmVbg4i23uMs",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 2,
+                        "y": 4
+                    },
+                    {
+                        "h": 8,
+                        "i": "wyKubp1Ec719zzKwSwRK5v",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 2,
+                        "y": 85
+                    },
+                    {
+                        "h": 16,
+                        "i": "xih3vLW1JodnAvsN7wYLgm",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 93
+                    },
+                    {
+                        "h": 12,
+                        "i": "2MnnSZ6Yd9KScQBZ3viiSF",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 109
+                    },
+                    {
+                        "h": 4,
+                        "i": "qxiQhp22euibKsrpczZxFx",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 4,
+                        "i": "wJbA8qeVdQ9kopxbqGnrNG",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 121
+                    },
+                    {
+                        "h": 4,
+                        "i": "rhY44pdQmnpD4KNpS8h7Rz",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 125
+                    },
+                    {
+                        "h": 8,
+                        "i": "rAy18fDeWE3XeQmLH4SzMP",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 129
+                    },
+                    {
+                        "h": 12,
+                        "i": "mUx6m5iqMxTL43nDDPm9D1",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 137
+                    },
+                    {
+                        "h": 17,
+                        "i": "uZ1C7HAeVW6YGPPYSyyrXJ",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 149
+                    },
+                    {
+                        "h": 19,
+                        "i": "mKTSHTKc3mNxFmbyG4re7c",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 166
+                    }
+                ]
+            },
+            "title": "ROI",
+            "version": "1713992867452460910",
+            "weight": 10
+        }
+    ],
+    "title": "ROI Dashboard",
+    "userRoleForApp": "owner",
+    "version": "1712610699112704606"
+}
