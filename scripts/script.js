@@ -22,13 +22,7 @@ const commonBucketConfig = {
 };
 
 async function syncFile(file, cacheControl = disableCacheControl) {
-  const params = {
-    ...commonBucketConfig,
-    Key: file,
-    Body: fs.readFileSync(file),
-    ContentType: mime.getType(path.extname(file)),
-    CacheControl: cacheControl,
-  };
+  const fileStat = fs.statSync(file);
 
   let shouldUpload = true;
   try {
@@ -38,10 +32,11 @@ async function syncFile(file, cacheControl = disableCacheControl) {
         Key: file,
       })
       .promise();
-    const length = object.ContentLength;
-    const fileLength = params.Body.length;
 
-    if (length === fileLength) {
+    const length = object.ContentLength;
+    const fileLength = fileStat.size;
+
+    if (length === fileLength && object.Metadata.mtimems === String(fileStat.mtimeMs)) {
       shouldUpload = false;
     }
   } catch (error) {
@@ -53,6 +48,17 @@ async function syncFile(file, cacheControl = disableCacheControl) {
 
   console.log(file, shouldUpload);
   if (shouldUpload) {
+    const params = {
+      ...commonBucketConfig,
+      Key: file,
+      Body: fs.readFileSync(file),
+      ContentType: mime.getType(path.extname(file)),
+      CacheControl: cacheControl,
+      Metadata: {
+        mtimeMs: String(fileStat.mtimeMs),
+      }
+    };
+
     try {
       const data = await s3.upload(params).promise();
       console.log(`${file} => ${data.Location}`);
@@ -66,6 +72,23 @@ async function syncFile(file, cacheControl = disableCacheControl) {
 }
 
 async function syncFolder(folder, cacheControl = disableCacheControl) {
+  const result = await s3.listObjectsV2({
+    Bucket: getBucketName(),
+    Prefix: folder,
+  }).promise();
+  const conents = result.Contents;
+
+  // delete all remote file not existed on local
+  for (let content of conents) {
+    if (!fs.existsSync(content.Key)) {
+      console.log(`${content.Key} not existed on local, delete it.`)
+      await s3.deleteObject({
+        Bucket: getBucketName(),
+        Key: content.Key
+      }).promise();
+    }
+  }
+
   const files = globSync([`${folder}/*`, `${folder}/*/*`]);
   let results = [];
   for (let file of files) {
