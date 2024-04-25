@@ -30,3 +30,7 @@ CREATE DISTRIBUTED QUERY merchant_transactions_stats(
    
    
 }
+
+UPDATE DESCRIPTION OF QUERY merchant_transactions_stats "This query offers crucial insights into a merchant's transactional behavior by providing detailed statistics, including the count of transactions, total transaction amount, and the maximum, average, and minimum transaction amounts. It is instrumental for financial analysis, aiding in the detection of anomalies, fraud prevention, and the assessment of merchant performance."
+
+UPDATE DESCRIPTION OF QUERY_PARAM merchant_transactions_stats.v "The single Merchant vertex of interest."

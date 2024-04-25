@@ -28,3 +28,9 @@ SetAccum<EDGE> @@edges;
    ACCUM @@edges +=e;
    PRINT @@edges;
 }
+
+UPDATE DESCRIPTION OF QUERY merchant_has_large_total_amount "This query identifies and retrieves all merchants whose total transaction amount exceeds m dollars within a specified time period. It is used for detecting potential fraudulent or unusual business activity by highlighting merchants with exceptionally high total sales, which could indicate fraudulent transactions or money laundering activities."
+
+UPDATE DESCRIPTION OF QUERY_PARAM merchant_has_large_total_amount.min_createTime "The earliest time to look back in history. Defaults to 2020-01-01"
+UPDATE DESCRIPTION OF QUERY_PARAM merchant_has_large_total_amount.max_createTime "The latest time to look back in history. Defaults to 2024-01-01"
+UPDATE DESCRIPTION OF QUERY_PARAM merchant_has_large_total_amount.m "The threshold amount for transaction values. Defaults to 200000"

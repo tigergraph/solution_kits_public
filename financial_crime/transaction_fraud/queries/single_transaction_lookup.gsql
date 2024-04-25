@@ -17,3 +17,6 @@ CREATE QUERY single_transaction_lookup(
   PRINT rlt;
  
 }
+UPDATE DESCRIPTION OF QUERY single_transaction_lookup "This query retrieves the comprehensive attributes of a single Payment_Transaction vertex, including all features such as transaction amount, date, graph algoarithm features and aggregated features required for downstream machine learning models. It is used to gather detailed information on individual transactions, facilitating the development and refinement of ML models aimed at detecting fraudulent activity by providing a rich dataset for analysis and model training."
+
+UPDATE DESCRIPTION OF QUERY_PARAM single_transaction_lookup.ver "The single Payment_Transaction vertex of interest."
