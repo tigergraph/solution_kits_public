@@ -36,10 +36,10 @@ async function syncFile(file, cacheControl = disableCacheControl) {
     const length = object.ContentLength;
     const fileLength = fileStat.size;
 
-    console.log(object.Metadata);
-    console.log(fileStat.mtimeMs);
+    // github action use git checkout and will make the following compare failed
+    // object.Metadata.mtimems === String(fileStat.mtimeMs)
 
-    if (length === fileLength && object.Metadata.mtimems === String(fileStat.mtimeMs)) {
+    if (length === fileLength) {
       shouldUpload = false;
     }
   } catch (error) {
