@@ -13,7 +13,6 @@ metadata:
 queries:
   first:
     - mer_shortest_path_length.gsql
-  last:
     - merchant_merchant_with_weights.gsql
     - card_card_with_weights.gsql
     - tg_wcc_card_weight_based.gsql
