@@ -43,7 +43,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_application_entities(
   );
 
   DATETIME start_time = now();
-  log(true, "UDF:: match_entities start time: " + datetime_format(start_time));
+  log(true, "UDF:: match_application_entities start time: " + datetime_format(start_time));
 
   all_entities = {Application.*};
 
@@ -218,8 +218,8 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_application_entities(
   
   DATETIME end_time = now();
   STRING execution_time = to_string(datetime_diff(end_time, start_time));
-  log(true, "UDF:: match_entities end time: " + datetime_format(end_time));
-  log(true, "UDF:: match_entities execution time (seconds): " + execution_time);
+  log(true, "UDF:: match_application_entities end time: " + datetime_format(end_time));
+  log(true, "UDF:: match_application_entities execution time (seconds): " + execution_time);
 
   PRINT to_string(@@count) AS pairs_matched_count,
       to_string(@@max) AS max_match_score,
@@ -231,7 +231,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_application_entities(
 
 }
 
-UPDATE DESCRIPTION OF QUERY match_application_entities "This query parses a JSON payload containing Application and associated PII vertex data, upserts the data into the graph, and returns whether the provided Application is able to be matched with any existing Applications using approximate weighted weakly connected components algorithm matching.  The matching is controlled by the provided parameter weights for each PII attribute which must accumulate to the threshold to match."
+UPDATE DESCRIPTION OF QUERY match_application_entities "This query finds matches and creates similarity edges between entities that match. It is used as the second step in the Entity Resolution process, right after running delete_all_application_cc_connections."
 
 UPDATE DESCRIPTION OF QUERY_PARAM match_application_entities.Application_Full_Name_weight "Weight accumulation for matching Full_Name PII vertices between each Application and every other Application in the graph.  Defaults to 0.2."
 
