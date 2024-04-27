@@ -1,5 +1,5 @@
 USE GRAPH Entity_Resolution
-DROP QUERY unify_entities
+
 CREATE OR REPLACE DISTRIBUTED QUERY unify_entities() FOR GRAPH Entity_Resolution { 
 
   MinAccum<INT> @cc_id; // Each vertex's tentative component id

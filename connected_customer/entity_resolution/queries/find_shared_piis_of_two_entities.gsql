@@ -1,5 +1,5 @@
 USE GRAPH Entity_Resolution
-DROP QUERY find_shared_piis_of_two_entities
+
 CREATE OR REPLACE QUERY find_shared_piis_of_two_entities(VERTEX<Entity> entity_1, VERTEX<Entity> entity_2) { 
   
   TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
