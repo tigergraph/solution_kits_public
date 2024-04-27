@@ -1,0 +1,32 @@
+CREATE OR REPLACE QUERY find_shared_piis_of_two_parties(VERTEX<Party> party_1, VERTEX<Party> party_2) { 
+  
+  TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
+  ListAccum<pii_info> @@degrees_of_shared_piis;
+
+  Entity_1 = {party_1};
+  Entity_2 = {party_2};
+  
+  piis_1 = SELECT t
+      FROM Entity_1:s-(:e)-:t
+  ;
+  
+  piis_2 = SELECT t
+      FROM Entity_2:s-(:e)-:t
+  ;
+  
+  piis = piis_1 INTERSECT piis_2;
+  
+  final = SELECT t
+      FROM piis:t
+      ACCUM @@degrees_of_shared_piis += pii_info(t.type, t, t.outdegree())
+  ;
+  
+  PRINT @@degrees_of_shared_piis;
+  
+}
+
+UPDATE DESCRIPTION OF QUERY find_shared_piis_of_two_parties "This query returns all shared PII vertex type, value, and degree between the two provided Party vertex parameters."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_parties.party_1 "First Party vertex used to search for shared PII vertices."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_parties.party_2 "Second Party vertex used to search for shared PII vertices."
