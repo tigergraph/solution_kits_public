@@ -160,3 +160,10 @@ CREATE OR REPLACE QUERY get_party_cc_features(VERTEX<Party> party, INT connectio
   END;
 
 }
+
+
+UPDATE DESCRIPTION OF QUERY get_party_cc_features "This query returns the following graph features for the provided Party vertex parameter in near real time: Party Connected_Component community, Party nodes in Connected_Component, Fraud Party Nodes in Connected_Component, distinct PII nodes in Connected_Component, number of Party nodes in Connected_Component connected by PII, number of Party nodes in Connected_Component only connected by PII.  PII includes Name, DOB, Email, Phone, Address, IP, ID, Device, Party, Account, and Card vertices"
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_party_cc_features.party "Source Party vertex for generating graph features."
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_party_cc_features.connections "Maximum outdegree of each PII vertex allowed in search used to filter out hub nodes.  Defaults to 25000."

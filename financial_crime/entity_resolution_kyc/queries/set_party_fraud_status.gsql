@@ -5,3 +5,9 @@ CREATE DISTRIBUTED QUERY set_party_fraud_status(VERTEX<Party> party, INT fraud_s
   start = select s from start:s post-accum s.is_fraud = fraud_status;
   
 }
+
+UPDATE DESCRIPTION OF QUERY set_party_fraud_status "This query sets the integer is_fraud attribute for the provided Party vertex to the provided fraud_status integer value in near real time."
+
+UPDATE DESCRIPTION OF QUERY_PARAM set_party_fraud_status.party "Party vertex for which to set the respective is_fraud attribute."
+
+UPDATE DESCRIPTION OF QUERY_PARAM set_party_fraud_status.fraud_status "New Party.is_fraud value for the provided Party vertex."

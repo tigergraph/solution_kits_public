@@ -430,3 +430,31 @@ CREATE OR REPLACE QUERY incremental_party_match(
   PRINT party AS Party, erv as entity_resolution;
   
 }
+
+UPDATE DESCRIPTION OF QUERY incremental_party_match "This query parses a JSON payload containing Party and associated PII vertex data, upserts the data into the graph, and returns whether the provided Party is able to be matched with any existing Parties using approximate weighted weakly connected components algorithm matching.  The matching is controlled by the provided parameter weights for each PII attribute which must accumulate to the threshold to match."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.input "input is a JSON string containing a new or updated Party and associated PII vertex data with following structure {\"party\": \"string\", \"created_at\": \"string datetime\", \"name\": \"string\", \"party_type\": \"string\", \"gender\": \"string\", \"dob\": \"string datetime\", \"fraud\": \"int\", \"email\": \"string\", \"phone_numbers\": [{\"type\": \"string\", \"id\": \"string\"}], \"addresses\": [{\"type\": \"string\", \"line_1\": \"string\", \"line_2\": \"string\", \"city\": \"string\", \"state\": \"string\", \"zipcode\": \"string\", \"county\": \"string\", \"country\": \"string\"}], \"ip_address\": \"string\", \"ids\": [{\"type\": \"string\", \"id\": \"string\"}], \"device_id\": \"string\", \"application\": \"string\", \"accounts\": [{\"type\": \"string\", \"id\": \"string\"}], \"cards\": [{\"type\": \"string\", \"id\": \"int\"}]}"
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Full_Name_weight "Weight accumulation for matching Full_Name PII vertices between provided input Party and every other Party in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_DOB_weight "Weight accumulation for matching DOB PII vertices between provided input Party and every other Party in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Email_weight "Weight accumulation for matching Email PII vertices between provided input Party and every other Party in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Phone_weight "Weight accumulation for matching Phone PII vertices between provided input Party and every other Party in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Address_weight "Weight accumulation for matching Address PII vertices between provided input Party and every other Party in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_IP_weight "Weight accumulation for matching IP PII vertices between provided input Party and every other Party in the graph.  Defaults to 0.2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_ID_weight "Weight accumulation for matching ID PII vertices between provided input Party and every other Party in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Device_weight "Weight accumulation for matching Device PII vertices between provided input Party and every other Party in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Application_weight "Weight accumulation for matching Application vertices between provided input Party and every other Party in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Account_weight "Weight accumulation for matching Account PII vertices between provided input Party and every other Party in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.Customer_Card_weight "Weight accumulation for matching Card PII vertices between provided input Party and every other Party in the graph.  Defaults to 1.0."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_match.threshold "Accumulated weight threshold required for matching Party vertices into a Connected_Component community using the provided weight for each PII vertex type.  Defaults to 1.0."

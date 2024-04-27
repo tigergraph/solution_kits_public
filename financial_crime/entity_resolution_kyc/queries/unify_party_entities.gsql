@@ -38,3 +38,5 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_party_entities() {
   ;
   
 }
+
+UPDATE DESCRIPTION OF QUERY unify_party_entities "This query associates all Party vertices in the graph to a Connected_Component vertex using Same_As edge previously inserted by match_party_entities query."
