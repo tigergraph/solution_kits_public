@@ -1,12 +1,5 @@
-DROP QUERY delete_all_cc_connections
-DROP QUERY match_entities
-DROP QUERY unify_entities
-DROP QUERY delete_unused_cc_nodes
-DROP QUERY results_file
-DROP JOB load_data_to_er_graph
-DROP JOB load_hash_to_er_graph
-DROP GRAPH Entity_Resolution
 CREATE GRAPH Entity_Resolution ()
+
 CREATE SCHEMA_CHANGE JOB add_to_er_graph FOR GRAPH Entity_Resolution {
   ADD VERTEX Entity (PRIMARY_ID id STRING, created_at DATETIME) WITH primary_id_as_attribute="true";
   ADD VERTEX Connected_Component (PRIMARY_ID id INT) WITH primary_id_as_attribute="true";
@@ -69,5 +62,7 @@ CREATE SCHEMA_CHANGE JOB add_to_er_graph FOR GRAPH Entity_Resolution {
   ADD UNDIRECTED EDGE Customer_Has_Name_Hash (From Entity, To Name_Hash);
   ADD UNDIRECTED EDGE Customer_Has_Phone_Hash (From Entity, To Phone_Hash);
 }
+
 RUN SCHEMA_CHANGE JOB add_to_er_graph
+
 DROP JOB add_to_er_graph
