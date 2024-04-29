@@ -143,6 +143,9 @@ async function getSolution(dir) {
   await syncFolder(`${dir}/model`);
   await syncFolder(`${dir}/doc`);
 
+  const insightsFiles = await globSync(`${dir}/meta/Insights*.json`);
+  content.metadata.hasInsights = insightsFiles.length > 0;
+
   const markdownFiles = globSync([`${dir}/model/**/*.md`, `${dir}/doc/**/*.md`]);
   const htmlFiles = [];
   for (let markdownFile of markdownFiles) {
