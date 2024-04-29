@@ -3,7 +3,7 @@ metadata:
   graph: Entity_Resolution_KYC
   depends: financial_crime/library
   description: >
-      Know Your Customer Entity Resolution (\"KYC ER\") is a graph database solution empowering financial institutions to resolve disparate entity customers, uncover their hidden relationships, and prevent fraud. By leveraging advanced graph analytics and algorithms financial institutions are enabled to make informed decisions, reduce risk, and drive business growth. With KYC ER financial institutions can now confidently onboard new customers, detect and prevent fraud, and optimize customer relationships.
+      Know Your Customer Entity Resolution ("KYC ER") is a graph database solution empowering financial institutions to resolve disparate entity customers, uncover their hidden relationships, and prevent fraud. By leveraging advanced graph analytics and algorithms financial institutions are enabled to make informed decisions, reduce risk, and drive business growth. With KYC ER financial institutions can now confidently onboard new customers, detect and prevent fraud, and optimize customer relationships.
   categories:
     - Banking
     - Finance
