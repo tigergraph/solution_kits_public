@@ -1,0 +1,11 @@
+USE GRAPH Entity_Resolution_KYC
+
+# data loading job && data source
+DROP JOB loading_kyc_data
+DROP DATA_SOURCE s1
+
+# clear query
+DROP QUERY ALL
+
+# clear schema
+DROP GRAPH Entity_Resolution_KYC
