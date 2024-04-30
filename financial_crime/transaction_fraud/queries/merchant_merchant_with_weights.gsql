@@ -32,5 +32,5 @@ CREATE DISTRIBUTED QUERY merchant_merchant_with_weights(
                     INSERT INTO Merchant_Merchant VALUES (m, merc, w)
                 END
               END;
-    PRINT "Inserted " AS Status;
+    PRINT "Merchant_Merchant Edges Inserted " AS Status;
     }
