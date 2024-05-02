@@ -1,0 +1,35 @@
+CREATE OR REPLACE DISTRIBUTED QUERY get_parties_from_concepts(Set<Vertex<Concept>> concept_verts, Set<Vertex<Concept>> exclude_verts, BOOL disp=FALSE) FOR GRAPH Transaction_Fraud SYNTAX V2{ 
+  SumAccum<INT> @conceptCount;
+  OrAccum @include;
+  Concepts = {concept_verts};
+  ExcludeConcepts = {exclude_verts};
+
+  V = SELECT v FROM Concepts -(_>)- _:v
+      ACCUM v.@conceptCount += 1
+      POST-ACCUM 
+        IF v.@conceptCount == concept_verts.size() then
+          v.@include += TRUE
+        end;
+  
+
+  // exclude
+  IF ExcludeConcepts.size() > 0 THEN
+    a = SELECT v FROM ExcludeConcepts -(_>)- _:v
+        POST-ACCUM 
+          IF v.@include then
+            v.@include += FALSE
+          end;
+  END;
+
+  Parties = SELECT p FROM V:v -(_)- Card -(_)- Party:p
+            WHERE v.@include;
+  
+
+  IF disp THEN
+    PRINT Parties;
+  END;
+
+  PRINT Parties.size() as numPeople;
+  PRINT V.size() as numTransactions;
+}
+
