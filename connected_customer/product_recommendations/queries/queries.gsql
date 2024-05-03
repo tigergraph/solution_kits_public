@@ -1,12 +1,11 @@
 CREATE QUERY kmeans(
-  STRING v_type,
+  STRING v_type="Customer",
   SET<STRING> attr_set,
-  STRING distance_type="EUCLIDEAN",
   INT min_cluster_count,
   INT max_cluster_count,
   INT cluster_inc=1,
-  INT random_iter_count,
-  INT conv_iter_limit=100,
+  INT random_iter_count=1,
+  INT conv_iter_limit=25,
   FLOAT conv_threshold=0.1,
   INT random_seed=42,
   BOOL use_custom_timestamp=FALSE,
@@ -26,7 +25,7 @@ CREATE QUERY kmeans(
   MapAccum<INT, MinAccum<FLOAT>> @@cluster_count_sse_map;
 
   ListAccum<FLOAT> @attr_values;
-  SumAccum<FLOAT> @random_init, @@sse, @value, @speed_limit;
+  SumAccum<FLOAT> @random_init, @@sse;
   AvgAccum @avg_value;
   SumAccum<INT> @random_base;
   MaxAccum<INT> @cluster_id;
@@ -63,6 +62,10 @@ CREATE QUERY kmeans(
     verts =
       SELECT s FROM verts:s
       ACCUM
+        FLOAT value = 0
+        IF s.attr_map.containsKey(attr_name) THEN
+          value = s.attr_map.get(attr_name)
+        END,
         @@max_attr_value += s.attr_map.get(attr_name),
         @@min_attr_value += s.attr_map.get(attr_name)
       POST-ACCUM
@@ -121,7 +124,7 @@ CREATE QUERY kmeans(
           ACCUM
             FOREACH (centroid, centroid_values) IN @@centroid_read_values DO
               // compute distance
-              s.@centroid_distance_heap += Centroid_Distance(tg_similarity_accum(s.@attr_values, centroid_values, distance_type), centroid)
+              s.@centroid_distance_heap += Centroid_Distance(tg_similarity_accum(s.@attr_values, centroid_values, "EUCLIDEAN"), centroid)
             END
           POST-ACCUM
             FOREACH i IN RANGE[0, feature_count-1] DO
@@ -149,7 +152,7 @@ CREATE QUERY kmeans(
             IF
                 centroid != s AND
                 getvid(s) < getvid(centroid) AND
-                tg_similarity_accum(@@centroid_read_values.get(s), centroid_values, distance_type) < merge_threshold
+                tg_similarity_accum(@@centroid_read_values.get(s), centroid_values, "EUCLIDEAN") < merge_threshold
                 THEN
               @@merge_map += (cluster_count, iter, getvid(s) -> getvid(centroid)),
               @@terminate_count += 1,
@@ -189,7 +192,7 @@ CREATE QUERY kmeans(
       s.@cluster_id = cluster_id,
       @@cluster_rep_verts += (cluster_id -> s)
     POST-ACCUM
-      INSERT INTO In_Cluster VALUES (s, s.@cluster_id, cluster_timestamp)
+      INSERT INTO In_Cluster VALUES (s, s.@cluster_id, cluster_timestamp, _)
     HAVING
       @@cluster_rep_verts.get(s.@cluster_id) == s;
 
@@ -201,10 +204,24 @@ CREATE QUERY kmeans(
   PRINT "Created Cluster Count:", rep_verts.size();
 }
 
+UPDATE DESCRIPTION OF QUERY k_means "This query clusters vertices according to some subset of their numerical attributes using the KMeans algorithm, which is a vector quantization clustering algorithm. The algorithm iteratively attempts to cluster the vertices using an incremental number of centroids and then selects the centroid assignment which results in the best sum of squared errors, such that the clusters are not under or overfit to the dataset. The algorithm inserts the centroids as Cluster vertices and links all vertices to their respective centroids via the In_Cluster edge type."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.v_type "This is the target vertex type to cluster. It defaults to Customer."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.attr_set "This is a JSON-formatted string representing a list of tuples containing an index and the key of a numerical value contained in the MAP attribute, 'attr_map', on the target vertex type. Example: '[0, \"Age\"]'"
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.min_cluster_count "This is the minimum number of centroids to try out when clustering."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.max_cluster_count "This is the maximum number of centroids to try out when clustering. Must be greater than or equal to min_cluster_count."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.cluster_inc "This is the value by which the centroid count is incremented when moving onto the next centroid count. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.random_iter_count "The is the number of random initializations to attempt for a given centroid count. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.conv_iter_limit "This is the maximum number of iterations to perform for a given centroid count. Defaults to 25."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.conv_threshold "This is the minimum change in SSE during a clustering attempt before the algorithm considers a clustering to have converged. Defaults to 0.1"
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.random_seed "This is a seed to pseudorandomize the selection of centroids for a given centroid count."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.use_custom_timestamp "This is the timestamp attributed to the Cluster vertices. If you wish to use a custom timestamp, set this to TRUE. Defaults to FALSE."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.custom_timestamp "If 'use_custom_timestamp' is set to TRUE, then this value will be used as the timestamp for the Cluster vertices. Defaults to 'to_datetime(\"1970-01-01\")'"
+
+
 CREATE QUERY combine_features(
   SET<STRING> hub_v_type,
   SET<STRING> e_type,
-  STRING target_v_type,
+  STRING target_v_type="Customer",
   SET<STRING> feature_v_type,
   INT hub_threshold,
   INT split_threshold) SYNTAX V1
@@ -228,10 +245,12 @@ CREATE QUERY combine_features(
 
   // This section of the code cannot be made schema-free
   hub_verts =
-    SELECT s FROM hub_verts:s -(e_type)- target_v_type:v -(e_type)- feature_v_type:t
+    SELECT s FROM hub_verts:s -(e_type:e1)- target_v_type:v -(e_type:e2)- feature_v_type:t
     WHERE (t.@hub == FALSE OR getvid(s) > getvid(t)) AND s.@intersection_size_map.get(t) BETWEEN 2 AND split_threshold
     ACCUM
-      INSERT INTO Has_Attribute VALUES (v, to_string(getvid(s)) + "_" + to_string(getvid(t)) Combined_Feature, timestamp, 1);
+      INSERT INTO Has_Attribute VALUES (v, to_string(getvid(s)) + "_" + to_string(getvid(t)) Combined_Feature, timestamp, 1, _),
+      e1.ignore_edge = TRUE,
+      e2.ignore_edge = TRUE;
 
   hub_verts =
     SELECT s FROM hub_verts:s -(e_type)- target_v_type -(e_type)- feature_v_type:t
@@ -242,26 +261,35 @@ CREATE QUERY combine_features(
       INSERT INTO Linked VALUES (t, to_string(getvid(s)) + "_" + to_string(getvid(t)) Combined_Feature, timestamp);
 }
 
+UPDATE DESCRIPTION OF QUERY combine_features "This query concatenates feature vertices with a degree above a certain threshold. Feature vertex types in this case refer to Cluster, Customer_Attribute, Product_Attribute, and Product_Variant. If two feature vertices are merged, a Combined_Feature vertex gets created and the constituent features get linked to the Combined_Feature via the Linked edge type."
+
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.hub_v_type "These are the feature vertex types which can be considered for the purposes of combination."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.e_type "These are the edge types which should be traversed in the query for the purposes of edge counting and combination."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.target_v_type "This is the vertex type which adjoins two different feature vertices for the purpose of combination. Defaults to 'Customer'."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.feature_v_type "These are the feature vertex types which the 'hub_v_types' should traverse to via the 'target_v_type' vertex type."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.hub_threshold "If a feature vertex has more than this number of edges, it is considered a hub vertex and is eligible to be combined into a Combined_Feature vertex."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.split_threshold "This number is the upper limit of neighbors that the source and target feature vertices may share in order to be combined into a Combined_Feature vertex."
+
 
 CREATE DISTRIBUTED QUERY recommend_products(
+  SET<VERTEX<Customer>> src_customer_input,
   INT batch_index,
   INT num_batches,
-  INT target_batch=5,
+  INT target_batch=1,
   FLOAT ignore_threshold = 0.001,
-  INT recommendation_count,
+  INT recommendation_count=10,
   STRING data_types = "[[\"Customer\",\"Feature\",\"Edge\",[\"Interacted\"]], [\"Customer\",\"Feature\",\"Vertex\",[\"Product_Variant\"]], [\"Customer\",\"Target\",\"Edge\",[\"Interacted\"]], [\"Customer\",\"Target\",\"Vertex\",[\"Customer\"]], [\"Item\",\"Feature\",\"Edge\",[\"Interacted\"]], [\"Item\",\"Feature\",\"Vertex\",[\"Customer\"]], [\"Item\",\"Target\",\"Edge\",[\"Interacted\"]], [\"Item\",\"Target\",\"Vertex\",[\"Product_Variant\"]]]",
-  STRING edge_importance_factors = "[\"Customer\", \"Interacted\", 1], [\"Item\", \"Interacted\", 1]",
-  SET<STRING> edge_degree_scales,
+  STRING edge_importance_factors = "[[\"Customer\", \"Interacted\", 1.0], [\"Item\", \"Interacted\", 1.0]]",
+  SET<STRING> vertex_degree_scales,
   FLOAT customer_popularity_scale = 1,
-  FLOAT item_popularity_scale = 1,
-  BOOL print_results = TRUE) SYNTAX V1
+  FLOAT item_popularity_scale = 1) SYNTAX V1
 {
   TYPEDEF TUPLE<FLOAT score, VERTEX item> Item_Tuple;
   HeapAccum<Item_Tuple> (recommendation_count, score DESC, item DESC) @recommended_items;
   MapAccum<VERTEX, SumAccum<INT>> @sum_intersection_size, @@sum_set_size;
   MapAccum<VERTEX, MapAccum<VERTEX, SumAccum<FLOAT>>> @item_intersect_map;
   MapAccum<VERTEX, SumAccum<FLOAT>> @sum_similarity, @popularity, @item_popularity;
-  MaxAccum<FLOAT> @category_importance;
+  MaxAccum<FLOAT> @category_importance = 0;
   SetAccum<VERTEX> @ignore, @visited, @temp_set;
   OrAccum @source_vert;
 
@@ -271,7 +299,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
 
   GroupByAccum<STRING similarity_type, STRING overlap_type, STRING data_type, SetAccum<STRING> types> @@data_types;
   GroupByAccum<STRING similarity_type, STRING edge_type, MaxAccum<FLOAT> scale_factor> @@importance_factors;
-  SetAccum<STRING> @@edge_degree_scales;
+  SetAccum<STRING> @@vertex_degree_scales;
 
   JSONARRAY arr = parse_json_array(data_types);
   JSONARRAY inner_arr;
@@ -282,8 +310,8 @@ CREATE DISTRIBUTED QUERY recommend_products(
     inner_arr = entry.getJSONArray(3);
     FOREACH j IN RANGE[0, inner_arr.size()-1] DO
       @@data_types += (entry.getString(0), entry.getString(1), entry.getString(2) -> inner_arr.getString(j));
-      IF @@edge_degree_scales.size() == 0 AND entry.getString(2) == "Edge" THEN
-        @@edge_degree_scales += entry.getString(3);
+      IF @@vertex_degree_scales.size() == 0 AND entry.getString(2) == "Vertex" THEN
+        @@vertex_degree_scales += inner_arr.getString(j);
       END;
     END;
   END;
@@ -295,14 +323,19 @@ CREATE DISTRIBUTED QUERY recommend_products(
     @@importance_factors += (entry.getString(0), entry.getString(1) -> entry.getDouble(2));
   END;
 
-  all_customers (ANY) = {Customer.*};
+  src_customers = {src_customer_input};
 
+  IF src_customers.size() == 0 THEN
+    all_customers (ANY) = {Customer.*};
+
+    src_customers =
+      SELECT s FROM all_customers:s
+      WHERE getvid(s) % num_batches == batch_index;
+  END;
   src_customers =
-    SELECT s FROM all_customers:s
-    WHERE getvid(s) % num_batches == batch_index
+    SELECT s FROM src_customers:s
     POST-ACCUM
       s.@source_vert += TRUE;
-
 
   // customer similarity based on purchase history and cluster
   previous_items =
@@ -346,7 +379,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
   @@v_types = @@data_types.get("Customer", "Feature", "Vertex").types;
   inluded_customers =
     SELECT s FROM included_customers:s -(@@e_types:e)- @@v_types:t
-    WHERE @@edge_degree_scales.contains(e.type)
+    WHERE @@vertex_degree_scales.contains(t.type)
     ACCUM
       @@max_value += (t.type -> t.outdegree(@@data_types.get("Customer", "Target", "Edge").types)),
       @@min_value += (t.type -> t.outdegree(@@data_types.get("Customer", "Target", "Edge").types));
@@ -364,7 +397,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
       IF @@importance_factors.containsKey("Customer", e.type) THEN
         sim_score = sim_score * @@importance_factors.get("Customer", e.type).scale_factor
       END,
-      IF @@edge_degree_scales.contains(e.type) THEN
+      IF @@vertex_degree_scales.contains(t.type) THEN
         sim_score = sim_score * max([1-((deg - @@min_value.get(t.type)) / (@@max_value.get(t.type) - @@min_value.get(t.type))), 0.1])
       END,
       @@sum_set_size += (s -> sim_score),
@@ -462,7 +495,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
   @@v_types = @@data_types.get("Item", "Feature", "Vertex").types;
   inluded_items =
     SELECT s FROM included_items:s -(@@e_types:e)- @@v_types:t
-    WHERE @@edge_degree_scales.contains(e.type)
+    WHERE @@vertex_degree_scales.contains(t.type)
     ACCUM
       @@max_value += (t.type -> t.outdegree(@@data_types.get("Item", "Target", "Edge").types)),
       @@min_value += (t.type -> t.outdegree(@@data_types.get("Item", "Target", "Edge").types));
@@ -483,7 +516,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
         IF @@importance_factors.containsKey("Item", e.type) THEN
           sim_score = sim_score * @@importance_factors.get("Item", e.type).scale_factor
         END,
-        IF @@edge_degree_scales.contains(e.type) THEN
+        IF @@vertex_degree_scales.contains(t.type) THEN
           sim_score = sim_score * max([1-((deg - @@min_value.get(t.type)) / (@@max_value.get(t.type) - @@min_value.get(t.type))), 0.1])
         END,
         // calculate set size of source item
@@ -497,7 +530,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
             t.@item_intersect_map += (src_customer -> (s -> sim_score * score))
           END
         END;
-    // traverse to other items...
+    // traverse to other items
     @@e_types = @@data_types.get("Item", "Target", "Edge").types;
     @@v_types = @@data_types.get("Item", "Target", "Vertex").types;
     similar_items =
@@ -546,6 +579,10 @@ CREATE DISTRIBUTED QUERY recommend_products(
   // final filter + normalization
   items =
     SELECT s FROM items:s
+    ACCUM
+      IF s.@category_importance == 0 THEN
+        s.@category_importance = 1
+      END
     POST-ACCUM
       FLOAT popularity = 0,
       FOREACH (src_customer, score) IN s.@popularity DO
@@ -572,7 +609,31 @@ CREATE DISTRIBUTED QUERY recommend_products(
         src_customer.@recommended_items += Item_Tuple(popularity / @@popularity_max_value.get("item_popularity", src_customer).max_value, s)
       END;
 
-  IF print_results THEN
-    PRINT src_customers[src_customers.@recommended_items];
-  END;
+  PRINT src_customers[src_customers.@recommended_items];
 }
+
+UPDATE DESCRIPTION OF QUERY recommend_products "This generates a list of recommendations, sorted by recommendation score, for each customer. Customers can either be provided a set of vertex ids, or a non-indexed batch of customers can be specified via the 'batch_index' and 'num_batches' parameters. Recommendations can be calculated via customer-customer similarity (and popularity of items among those similar customers) and/or co-purchasing frequency of the source customer's purchase history with other products."
+
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.src_customer_input "This contains a set of customer ids for whom recommendations will be generated. If left empty, 'batch_index' and 'num_batches' will be used instead to produce the set of source customers."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.batch_index "If used, this represents which indexed fraction of num_batches to use. e.g. if num_batches is 3, then 0 represents the first third of customers, 1, represents the second third, and 2 represents the final third of customers."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.num_batches "If used, this represents the total number of batches into which the customer vertices which will split."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.target_batch "This represents the number of batches into which target vertices will be split during the item-item collaborative filtering stage of the query. If the query is running out of memory when executing, consider increasing the value of this parameter. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.ignore_threshold "This represents the minimum threshold which an item's popularity must exceed during the recommendation calculation in order to be included for further processing. Defaults to 0.001."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.recommendation_count "This is the number of recommendations which are to be provided for the source customer(s). Defaults to 10."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.data_types "This is JSON-formatted string containing the vertex and edge types to be included at each stage of the recommendation algorithm. The structure is an array of arrays, each of which contains the following elements in the following order: 1) A string value which is either 'Customer' or 'Item', which indicates whether the vertex/edge type will be used in the customer-customer similarity portion of the algorithm or the item-item co-purchasing portion of the algorithm. 2) A string value of either 'Feature' or 'Target', which specifies whether the vertex/edge type corresponds to the 'feature'/first traversal of the recommendation calculation or the 'target'/second traversal. Feature corresponds to calculating initial similarity, and target corresponds to traversing to target items to calculate popularity or recommendation score. 3) A string value of either 'Vertex' or Edge, which specifies whether the specified data type is a vertex or edge type. 4) An array of string names of the vertex or edge types matching this specification. The default value of this parameter includes Customers, Items, and all relevant edge types."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.edge_importance_factors "This is a JSON-formatted string containing edge types mapped to a scalar multiplier on that edge type's importance to the recommendation calculation. The structure of the string is an outer array of arrays. The internal arrays contain 1) A string value which is either 'Customer' or 'Item', which indicates whether this scalar multiplier will be applied in the customer-customer similarity portion of the algorithm or the item-item co-purchasing portion of the algorithm. 2) A string value representing the edge type. 3) A floating-point value representing the importance multiplier. The default value includes all edge types which are relevant for the base version of the recommendation algorithm."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.vertex_degree_scales "This is a set of strings containing the vertex types whose importance may be inversely scaled relative to their degree. e.g. If 'Item' is specified, then the importance of each item (in the context of the customer-customer similarity calculation) will be inversely dependent on how popular that item is. The intuition for this is that globally popular items may be less statistically significant than locally popular items for the purposes of recommendation. If left empty, all vertex types will be considered. If no vertex types should be considered, simply populate this parameter with a string that does not match any vertex type (such as 'null')."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.customer_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via customer-customer similarity. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.item_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via item-item co-purchasing frequency. Defaults to 1."
+
+SET<VERTEX<Customer>> src_customer_input,
+INT batch_index,
+INT num_batches,
+INT target_batch=5,
+FLOAT ignore_threshold = 0.001,
+INT recommendation_count=10,
+STRING data_types = "[[\"Customer\",\"Feature\",\"Edge\",[\"Interacted\"]], [\"Customer\",\"Feature\",\"Vertex\",[\"Product_Variant\"]], [\"Customer\",\"Target\",\"Edge\",[\"Interacted\"]], [\"Customer\",\"Target\",\"Vertex\",[\"Customer\"]], [\"Item\",\"Feature\",\"Edge\",[\"Interacted\"]], [\"Item\",\"Feature\",\"Vertex\",[\"Customer\"]], [\"Item\",\"Target\",\"Edge\",[\"Interacted\"]], [\"Item\",\"Target\",\"Vertex\",[\"Product_Variant\"]]]",
+STRING edge_importance_factors = "[[\"Customer\", \"Interacted\", 1.0], [\"Item\", \"Interacted\", 1.0]]",
+SET<STRING> vertex_degree_scales,
+FLOAT customer_popularity_scale = 1,
+FLOAT item_popularity_scale = 1
