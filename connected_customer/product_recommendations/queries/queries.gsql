@@ -625,15 +625,3 @@ UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.edge_importance_factors "Th
 UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.vertex_degree_scales "This is a set of strings containing the vertex types whose importance may be inversely scaled relative to their degree. e.g. If 'Item' is specified, then the importance of each item (in the context of the customer-customer similarity calculation) will be inversely dependent on how popular that item is. The intuition for this is that globally popular items may be less statistically significant than locally popular items for the purposes of recommendation. If left empty, all vertex types will be considered. If no vertex types should be considered, simply populate this parameter with a string that does not match any vertex type (such as 'null')."
 UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.customer_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via customer-customer similarity. Defaults to 1."
 UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.item_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via item-item co-purchasing frequency. Defaults to 1."
-
-SET<VERTEX<Customer>> src_customer_input,
-INT batch_index,
-INT num_batches,
-INT target_batch=5,
-FLOAT ignore_threshold = 0.001,
-INT recommendation_count=10,
-STRING data_types = "[[\"Customer\",\"Feature\",\"Edge\",[\"Interacted\"]], [\"Customer\",\"Feature\",\"Vertex\",[\"Product_Variant\"]], [\"Customer\",\"Target\",\"Edge\",[\"Interacted\"]], [\"Customer\",\"Target\",\"Vertex\",[\"Customer\"]], [\"Item\",\"Feature\",\"Edge\",[\"Interacted\"]], [\"Item\",\"Feature\",\"Vertex\",[\"Customer\"]], [\"Item\",\"Target\",\"Edge\",[\"Interacted\"]], [\"Item\",\"Target\",\"Vertex\",[\"Product_Variant\"]]]",
-STRING edge_importance_factors = "[[\"Customer\", \"Interacted\", 1.0], [\"Item\", \"Interacted\", 1.0]]",
-SET<STRING> vertex_degree_scales,
-FLOAT customer_popularity_scale = 1,
-FLOAT item_popularity_scale = 1
