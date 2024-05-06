@@ -1,0 +1,43 @@
+CREATE OR REPLACE DISTRIBUTED QUERY get_top_k_connected_components_by_num_applications (
+    INT top_k = 10
+) {
+    TYPEDEF TUPLE <VERTEX<Connected_Component> cc_vertex, INT cc_id, INT num_applications> Connected_Component_Info;
+    HeapAccum<Connected_Component_Info>(top_k, num_applications DESC, cc_id ASC) @@top_cc_heap;
+    SetAccum<VERTEX<Connected_Component>> @@top_k_connected_components_set;
+    ListAccum<EDGE<Application_In_Ring>> @@edges_to_display;
+    
+    SumAccum<INT> @num_applications_in_cc;
+
+    all_connected_components = {Connected_Component.*};
+
+    all_connected_components = SELECT s
+        FROM all_connected_components:s -(Application_In_Ring:e)- :t
+        ACCUM s.@num_applications_in_cc += 1
+        POST-ACCUM @@top_cc_heap += Connected_Component_Info(s, s.id, s.@num_applications_in_cc)
+    ;
+
+    WHILE @@top_cc_heap.size() > 0 DO
+        @@top_k_connected_components_set += @@top_cc_heap.pop().cc_vertex;
+    END;
+
+    top_k_connected_components = {@@top_k_connected_components_set};
+
+    connected_applications = SELECT t
+        FROM top_k_connected_components:s -(Application_In_Ring:e)- :t
+        ACCUM @@edges_to_display += e
+    ;
+
+    // rank the top_k_connected_components by number of connected applications
+    top_k_connected_components = SELECT s
+        FROM top_k_connected_components:s
+        ORDER BY s.@num_applications_in_cc DESC
+    ;
+
+    PRINT top_k;
+    PRINT top_k_connected_components, connected_applications;
+    PRINT @@edges_to_display AS edges_to_display;
+}
+
+UPDATE DESCRIPTION OF QUERY get_top_k_connected_components_by_num_applications "This query returns the top top_k connected components and their applications, ranked by the number of applications it connects to."
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_connected_components_by_num_applications.top_k "The number of top connected components we want to return for this query."
