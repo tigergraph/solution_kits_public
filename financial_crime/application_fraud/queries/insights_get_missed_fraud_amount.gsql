@@ -1,0 +1,15 @@
+CREATE OR REPLACE QUERY insights_get_missed_fraud_amount (
+    INT no_tg_false_negative,
+    INT tg_false_negative,
+    DOUBLE avg_loss_per_app_fraud
+) {
+    TYPEDEF TUPLE <STRING Category, FLOAT Amount_Dollar, STRING Legend> Table_Entry;
+    ListAccum<Table_Entry> @@missed_fraud_stats;
+
+    DOUBLE tg_missed_fraud_amount = tg_false_negative * avg_loss_per_app_fraud;
+    DOUBLE no_tg_missed_fraud_amount = no_tg_false_negative * avg_loss_per_app_fraud;
+
+    @@missed_fraud_stats += Table_Entry("Total Missed Fraud (with TG)", tg_missed_fraud_amount, "Missed Fraud");
+    @@missed_fraud_stats += Table_Entry("Total Missed Fraud (w/o TG)", no_tg_missed_fraud_amount, "Missed Fraud");
+    PRINT @@missed_fraud_stats;
+}

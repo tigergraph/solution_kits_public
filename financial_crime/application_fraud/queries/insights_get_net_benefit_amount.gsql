@@ -1,0 +1,19 @@
+CREATE OR REPLACE QUERY insights_get_net_benefit_amount (
+    INT no_tg_false_negative,
+    INT no_tg_true_positive,
+    INT tg_false_negative,
+    INT tg_true_positive,
+    DOUBLE avg_loss_per_app_fraud
+) {
+    TYPEDEF TUPLE <STRING Category, FLOAT Amount_Dollar, STRING Legend> Table_Entry;
+    ListAccum<Table_Entry> @@net_benefit_stats;
+
+    DOUBLE net_fraud_detected_amount = (tg_true_positive - no_tg_true_positive) * avg_loss_per_app_fraud;
+    DOUBLE net_deduction_missed_fraud_amount = (no_tg_false_negative - tg_false_negative) * avg_loss_per_app_fraud;
+    DOUBLE net_gain_amount = net_fraud_detected_amount + net_deduction_missed_fraud_amount;
+
+    @@net_benefit_stats += Table_Entry("Net Fraud Detected", net_fraud_detected_amount, "Net Benefit");
+    @@net_benefit_stats += Table_Entry("Net Deduction in Missed Fraud", net_deduction_missed_fraud_amount, "Net Benefit");
+    @@net_benefit_stats += Table_Entry("Total Net Gain", net_gain_amount, "Net Benefit");
+    PRINT @@net_benefit_stats;
+}
