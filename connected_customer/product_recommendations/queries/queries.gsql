@@ -1,4 +1,4 @@
-CREATE QUERY kmeans(
+CREATE QUERY k_means(
   STRING v_type="Customer",
   SET<STRING> attr_set,
   INT min_cluster_count,
@@ -62,7 +62,7 @@ CREATE QUERY kmeans(
     verts =
       SELECT s FROM verts:s
       ACCUM
-        FLOAT value = 0
+        FLOAT value = 0,
         IF s.attr_map.containsKey(attr_name) THEN
           value = s.attr_map.get(attr_name)
         END,
@@ -70,7 +70,7 @@ CREATE QUERY kmeans(
         @@min_attr_value += s.attr_map.get(attr_name)
       POST-ACCUM
         FLOAT denominator = @@max_attr_value - @@min_attr_value,
-        IF denominator == 0 THEN
+        IF denominator <= 0 THEN
           denominator = 1
         END,
         s.@attr_values += (s.attr_map.get(attr_name)-@@min_attr_value) / denominator,
