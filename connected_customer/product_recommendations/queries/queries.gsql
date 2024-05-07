@@ -224,11 +224,14 @@ CREATE QUERY combine_features(
   STRING target_v_type="Customer",
   SET<STRING> feature_v_type,
   INT hub_threshold,
-  INT split_threshold) SYNTAX V1
+  INT split_threshold) SYNTAX V2
 {
+  TYPEDEF TUPLE<VERTEX v1, VERTEX v2> Vertex_Tuple;
   MapAccum<VERTEX, SumAccum<FLOAT>> @intersection_size_map;
   OrAccum @hub;
   DATETIME timestamp = now();
+  SetAccum<STRING> @combined_feature_ids;
+  SetAccum<VERTEX> @combined_verts;
 
   hub_verts = {hub_v_type};
   hub_verts =
@@ -236,29 +239,44 @@ CREATE QUERY combine_features(
     WHERE s.outdegree(e_type) > hub_threshold
     POST-ACCUM s.@hub += TRUE;
 
-  hub_verts =
-    SELECT s FROM hub_verts:s -(e_type)- target_v_type -(e_type)- feature_v_type:t
+  other_verts =
+    SELECT t FROM hub_verts:s -(e_type)- target_v_type -(e_type)- feature_v_type:t
     WHERE t.@hub == FALSE OR getvid(s) > getvid(t)
     ACCUM
       s.@intersection_size_map += (t -> 1);
-
 
   // This section of the code cannot be made schema-free
   hub_verts =
     SELECT s FROM hub_verts:s -(e_type:e1)- target_v_type:v -(e_type:e2)- feature_v_type:t
     WHERE (t.@hub == FALSE OR getvid(s) > getvid(t)) AND s.@intersection_size_map.get(t) BETWEEN 2 AND split_threshold
     ACCUM
-      INSERT INTO Has_Attribute VALUES (v, to_string(getvid(s)) + "_" + to_string(getvid(t)) Combined_Feature, timestamp, 1, _),
-      e1.ignore_edge = TRUE,
-      e2.ignore_edge = TRUE;
+      v.@combined_feature_ids += to_string(getvid(s)) + "_" + to_string(getvid(t)),
+      v.@combined_verts += s,
+      v.@combined_verts += t;
+
+  all_verts = hub_verts UNION other_verts;
 
   hub_verts =
     SELECT s FROM hub_verts:s -(e_type)- target_v_type -(e_type)- feature_v_type:t
     WHERE (t.@hub == FALSE OR getvid(s) > getvid(t)) AND s.@intersection_size_map.get(t) BETWEEN 2 AND split_threshold
     PER (s, t)
     ACCUM
-      INSERT INTO Linked VALUES (s, to_string(getvid(s)) + "_" + to_string(getvid(t)) Combined_Feature, timestamp),
-      INSERT INTO Linked VALUES (t, to_string(getvid(s)) + "_" + to_string(getvid(t)) Combined_Feature, timestamp);
+      s.@combined_feature_ids += to_string(getvid(s)) + "_" + to_string(getvid(t)),
+      t.@combined_feature_ids += to_string(getvid(s)) + "_" + to_string(getvid(t));
+
+  all_verts =
+    SELECT s FROM all_verts:s -(e_type:e)- target_v_type:t
+    WHERE t.@combined_verts.contains(s)
+    ACCUM
+      e.ignore_edge = TRUE
+    POST-ACCUM (t)
+      FOREACH combined_feature_id IN t.@combined_verts DO
+        INSERT INTO Has_Attribute VALUES (t, combined_feature_id Combined_Feature, timestamp, 1, _)
+      END
+    POST-ACCUM (s)
+      FOREACH combined_feature_id IN s.@combined_feature_ids DO
+        INSERT INTO Linked VALUES (s, combined_feature_id Combined_Feature, timestamp)
+      END;
 }
 
 UPDATE DESCRIPTION OF QUERY combine_features "This query concatenates feature vertices with a degree above a certain threshold. Feature vertex types in this case refer to Cluster, Customer_Attribute, Product_Attribute, and Product_Variant. If two feature vertices are merged, a Combined_Feature vertex gets created and the constituent features get linked to the Combined_Feature via the Linked edge type."
