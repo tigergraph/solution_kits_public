@@ -1,3 +1,4 @@
+USE GRAPH Transaction_Fraud
 CREATE DISTRIBUTED QUERY card_card_with_weights(
     INT min_edge_weight = 1
     ) 
@@ -31,5 +32,5 @@ CREATE DISTRIBUTED QUERY card_card_with_weights(
                     INSERT INTO Card_Card VALUES (c, cd, w)
                 END
               END;
-    PRINT "Inserted " AS Status;
+    PRINT "Card_Card Edges Inserted " AS Status;
     }

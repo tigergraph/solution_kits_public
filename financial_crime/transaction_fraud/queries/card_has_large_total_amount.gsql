@@ -1,3 +1,4 @@
+USE GRAPH Transaction_Fraud
 CREATE DISTRIBUTED QUERY card_has_large_total_amount(
   DATETIME min_createTime = to_datetime("2000-01-01"),
   DATETIME max_createTime = to_datetime("2024-01-01"),
@@ -27,3 +28,9 @@ SetAccum<EDGE> @@edges;
    ACCUM @@edges +=e;
    PRINT @@edges;
 }
+
+UPDATE DESCRIPTION OF QUERY card_has_large_total_amount "This query identifies and retrieves all card numbers whose total transaction amount exceeds m dollars within a specified time period. It is used for identifying cards that may be involved in fraudulent activities by tracking the aggregate spending pattern, which, if unusually high, could indicate misuse or unauthorized transactions."
+
+UPDATE DESCRIPTION OF QUERY_PARAM card_has_large_total_amount.min_createTime "The earliest time to look back in history. Defaults to 2020-01-01"
+UPDATE DESCRIPTION OF QUERY_PARAM card_has_large_total_amount.max_createTime "The latest time to look back in history. Defaults to 2024-01-01"
+UPDATE DESCRIPTION OF QUERY_PARAM card_has_large_total_amount.m "The threshold amount for total transaction values. Defaults to 200000"

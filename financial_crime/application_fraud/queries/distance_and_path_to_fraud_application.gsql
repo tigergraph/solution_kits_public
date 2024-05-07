@@ -1,0 +1,58 @@
+CREATE OR REPLACE QUERY distance_and_path_to_fraud_application(VERTEX<Application> input, INT depth=5) {
+
+  MapAccum<STRING, VERTEX<Connected_Component>> @@cc_map;
+  MinAccum<INT> @dis;
+  OrAccum @visited;
+  SetAccum<VERTEX<Application>> @@fraud_app;
+  ListAccum<STRING> @path_of_connection;
+  SetAccum<STRING> @@edge_type_set = (
+    "Application_Has_Full_Name",
+    "Application_Has_DOB",
+    "Application_Has_Email",
+    "Application_Has_Phone",
+    "Application_Has_Address",
+    "Application_Has_IP",
+    "Application_Has_ID",
+    "Application_Has_Device",
+    "Application_Has_Party",
+    "Application_Has_Account",
+    "Application_Has_Card"
+  );
+
+  Start={input};
+
+  cc = select t from Start:s -(Application_In_Ring)- Connected_Component:t
+       accum @@cc_map += (s.id -> t);
+
+   ##### Initialization
+  Start (ANY) = SELECT s FROM Start:s
+                POST-ACCUM s.@visited += True, s.@dis = 0;
+
+   ##### Calculate  distance
+
+  WHILE Start.size() > 0 limit depth DO
+
+    Start = SELECT t FROM Start:s - (@@edge_type_set) - :t
+            where t.@visited == FALSE
+            ACCUM t.@dis += s.@dis + 1, t.@path_of_connection += s.type
+            post-accum
+              t.@visited += TRUE,
+              if t.type == "Application" and t.is_fraud then @@fraud_app += t end;
+
+  END;
+
+  ##### print fraud account
+  result={@@fraud_app};
+
+  result_cc = select s from result:s -(Application_In_Ring)- Connected_Component:t
+              accum @@cc_map += (s.id -> t);
+
+  //print L2[L2.application_id];
+  print result[input as input_application_id, @@cc_map.get(input.id) as input_application_id_cc, result.@dis as degree_of_connection, result.is_fraud as is_fraud, result.id as application_id, @@cc_map.get(result.id) as application_id_cc, result.@path_of_connection as path_of_connection];
+}
+
+UPDATE DESCRIPTION OF QUERY distance_and_path_to_fraud_application "This query returns the distance and path of connection to any Fraud Application vertices up to depth hops deep from any given input Application in near real time."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application.input "Source Application vertex from which to begin traversal searching for closely connected Fraud Application vertices."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application.depth "Maximum number of hops from source Application vertex to traverse in the graph.  Defaults to 5."

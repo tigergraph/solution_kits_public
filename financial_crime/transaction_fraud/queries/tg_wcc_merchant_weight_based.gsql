@@ -1,8 +1,9 @@
+USE GRAPH Transaction_Fraud
 CREATE QUERY tg_wcc_merchant_weight_based (
   //STRING v_type_set = "Merchant", 
   //STRING e_type_set = "Merchant_Merchant", 
   INT print_limit = 100,
-  BOOL print_results = TRUE, 
+  BOOL print_results = FALSE, 
   STRING result_attribute = "c_id")  {
 
     /*
@@ -74,7 +75,7 @@ INT community_factor = 10;
 FLOAT rng = @@max_weight - @@min_weight;
 FLOAT seg = rng / community_factor ;   
 INT i= 1; 
-    PRINT rng, seg,@@max_weight;
+    //PRINT rng, seg,@@max_weight;
 remaining = {Merchant.*};
 # Propagate smaller internal IDs until no more ID changes can be Done
 WHILE (i<= community_factor) DO
@@ -88,10 +89,10 @@ WHILE (i<= community_factor) DO
     S = SELECT t
         FROM remaining:s -(Merchant_Merchant:e)- remaining:t
         WHERE e.weight >= (@@max_weight - i*seg);
-    PRINT S.size();
+    //PRINT S.size();
     remaining = remaining MINUS S; 
     i=i+1;
-    PRINT remaining.size();
+   // PRINT remaining.size();
 END;
 S = SELECT t
         FROM remaining:s -(Merchant_Merchant:e)- remaining:t

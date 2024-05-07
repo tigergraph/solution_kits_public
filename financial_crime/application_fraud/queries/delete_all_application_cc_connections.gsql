@@ -1,0 +1,21 @@
+CREATE OR REPLACE DISTRIBUTED QUERY delete_all_application_cc_connections(INT num_of_batches = 1, INT batch_id = 0) { 
+
+  SumAccum<INT> @@count;
+  
+  temp = SELECT t
+      FROM Application:s-(Application_In_Ring:e)->Connected_Component:t
+      WHERE getvid(s)%num_of_batches == batch_id
+      ACCUM @@count+=1,
+      DELETE(e);
+  
+  STRING result = "Deleting " + to_string(@@count) + " Application_In_Ring edges (batch " + to_string(batch_id) + "/" + to_string(num_of_batches-1) + ")";
+  
+  PRINT result;
+
+}
+
+UPDATE DESCRIPTION OF QUERY delete_all_application_cc_connections "This query deletes all Application_In_Ring edges associating Application vertices to Connected_Component community vertices."
+
+UPDATE DESCRIPTION OF QUERY_PARAM delete_all_application_cc_connections.num_of_batches "Number of batches to partition the deletions for all Application vertices in the graph.  This query must be called the same number of times as batch_num with incrementing batch_id 0 through batch_num - 1 to process all Application vertices in the graph.  Defaults to 1."
+
+UPDATE DESCRIPTION OF QUERY_PARAM delete_all_application_cc_connections.batch_id "Current batch partition of Application vertices to process and must be called with batch_id 0 through batch_num - 1.  Defaults to 0."

@@ -1,3 +1,4 @@
+USE GRAPH Transaction_Fraud
 CREATE QUERY tg_pagerank_wt_merchant (
   STRING v_type = "Merchant", 
   STRING e_type = "Merchant_Merchant", 
@@ -6,7 +7,7 @@ CREATE QUERY tg_pagerank_wt_merchant (
   INT maximum_iteration=25, 
   FLOAT damping=0.85, 
   INT top_k = 100,
-  BOOL print_results = TRUE, 
+  BOOL print_results = FALSE, 
   STRING result_attribute =  "pagerank", 
   STRING file_path = "",
   BOOL display_edges = FALSE) SYNTAX V1 {
