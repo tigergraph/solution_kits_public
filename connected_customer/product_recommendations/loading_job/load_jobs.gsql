@@ -1,14 +1,21 @@
 USE GRAPH Product_Recommendation
 
+CREATE DATA_SOURCE s1 = """{
+    "type": "s3",
+    "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+    "access.key": "none",
+    "secret.key": "none"
+}""" FOR GRAPH Product_Recommendation
+
 # load all data
 
 # load vertices
-CREATE LOADING JOB load_all FOR GRAPH Recommendation_Demo {
-  DEFINE FILENAME product_categories = "/home/tigergraph/tigergraph/data/gui/loading_data/product_categories.csv";
-  DEFINE FILENAME products = "/home/tigergraph/tigergraph/data/gui/loading_data/products.csv";
-  DEFINE FILENAME customers = "/home/tigergraph/tigergraph/data/gui/loading_data/customers.csv";
-  DEFINE FILENAME customer_styles = "/home/tigergraph/tigergraph/data/gui/loading_data/customer_styles.csv";
-  DEFINE FILENAME transactions = "/home/tigergraph/tigergraph/data/gui/loading_data/customer_purchases.csv";
+CREATE LOADING JOB load_all FOR GRAPH Product_Recommendation {
+  DEFINE FILENAME product_categories = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/product_categories.csv";
+  DEFINE FILENAME products = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/products.csv";
+  DEFINE FILENAME customers = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/customers.csv";
+  DEFINE FILENAME customer_styles = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/customer_styles.csv";
+  DEFINE FILENAME transactions = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/customer_purchases.csv";
 
   LOAD product_categories
     TO VERTEX Product_Category VALUES ($"product_category_parent"),
@@ -40,3 +47,5 @@ CREATE LOADING JOB load_all FOR GRAPH Recommendation_Demo {
     TO EDGE Interacted VALUES ($"customer_id" Customer, $"product_id" Product_Variant, $"timestamp", "purchase", 1, _)
     USING SEPARATOR=",", HEADER="true", EOL="\n";
 }
+
+RUN LOADING JOB load_all
