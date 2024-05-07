@@ -341,7 +341,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
     @@importance_factors += (entry.getString(0), entry.getString(1) -> entry.getDouble(2));
   END;
 
-  src_customers = {src_customer_input};
+  src_customers (ANY) = {src_customer_input};
 
   IF src_customers.size() == 0 THEN
     all_customers (ANY) = {Customer.*};
