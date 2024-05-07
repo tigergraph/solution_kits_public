@@ -1,0 +1,12 @@
+CREATE OR REPLACE QUERY insights_get_relative_precision_gain (
+    INT no_tg_true_positive,
+    INT no_tg_false_positive,
+    INT tg_true_positive,
+    INT tg_false_positive
+) { 
+    DOUBLE no_tg_precision = utils_get_precision(no_tg_true_positive, no_tg_false_positive);
+    DOUBLE tg_precision = utils_get_precision(tg_true_positive, tg_false_positive);
+    
+    DOUBLE relative_precision_gain = (tg_precision - no_tg_precision) / no_tg_precision * 100.0;
+    PRINT relative_precision_gain;
+}
