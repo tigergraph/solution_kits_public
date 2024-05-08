@@ -49,6 +49,13 @@ These personas would utilize a chatbot to interact with the system efficiently, 
 
 ### Fraud Analyis Questions
 
+```
+For the Fraud Analyst persona, generate a list of most frequent questions
+that this persona might ask through a chatbot interface.  Including specific
+parameters they might need to specify to get relevant information and
+enclose the parameters in square brackets: "[" and "]".
+```
+
 For the Fraud Analyst persona, here are some of the most frequent questions they might ask through a chatbot interface, including specific parameters they might need to specify to get relevant information:
 
 1.  **"Can you show me the recent transactions flagged as fraudulent for \[account number\]?"**
