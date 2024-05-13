@@ -1,0 +1,6 @@
+run query merchant_merchant_with_weights()
+run query card_card_with_weights()
+run query tg_wcc_card_weight_based()
+run query tg_wcc_merchant_weight_based()
+run query tg_pagerank_wt_merchant()
+run query tg_pagerank_wt_card()

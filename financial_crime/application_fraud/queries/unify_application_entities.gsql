@@ -3,7 +3,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_application_entities() {
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 
   DATETIME start_time = now();
-  log(true, "UDF:: unify_entities start time: " + datetime_format(start_time));
+  log(true, "UDF:: unify_application_entities start time: " + datetime_format(start_time));
 
   start = {Application.*};
 
@@ -30,8 +30,8 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_application_entities() {
 
   DATETIME end_time = now();
   STRING execution_time = to_string(datetime_diff(end_time, start_time));
-  log(true, "UDF:: unify_entities end time: " + datetime_format(end_time));
-  log(true, "UDF:: unify_entities execution time (seconds): " + execution_time);
+  log(true, "UDF:: unify_application_entities end time: " + datetime_format(end_time));
+  log(true, "UDF:: unify_application_entities execution time (seconds): " + execution_time);
   
   PRINT execution_time AS execution_time_in_seconds,
       end_time AS timestamp

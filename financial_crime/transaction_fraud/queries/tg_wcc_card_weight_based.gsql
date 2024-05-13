@@ -2,7 +2,7 @@ USE GRAPH Transaction_Fraud
 CREATE QUERY tg_wcc_card_weight_based (
   
   INT print_limit = 100,
-  BOOL print_results = TRUE, 
+  BOOL print_results = FALSE, 
   STRING result_attribute = "c_id")  {
 
     /*
@@ -74,7 +74,7 @@ INT community_factor = 10;
 FLOAT rng = @@max_weight - @@min_weight;
 FLOAT seg = rng / community_factor ;   
 INT i= 1; 
-    PRINT rng, seg,@@max_weight;
+    //PRINT rng, seg,@@max_weight;
 remaining = {Card.*};
 # Propagate smaller internal IDs until no more ID changes can be Done
 WHILE (i<= community_factor) DO
@@ -88,10 +88,10 @@ WHILE (i<= community_factor) DO
     S = SELECT t
         FROM remaining:s -(Card_Card:e)- remaining:t
         WHERE e.weight >= (@@max_weight - i*seg);
-    PRINT S.size();
+    //PRINT S.size();
     remaining = remaining MINUS S; 
     i=i+1;
-    PRINT remaining.size();
+    //PRINT remaining.size();
 END;
 S = SELECT t
         FROM remaining:s -(Card_Card:e)- remaining:t

@@ -59,7 +59,7 @@ async function syncFile(file, cacheControl = disableCacheControl) {
       CacheControl: cacheControl,
       Metadata: {
         mtimeMs: String(fileStat.mtimeMs),
-      }
+      },
     };
 
     try {
@@ -75,20 +75,24 @@ async function syncFile(file, cacheControl = disableCacheControl) {
 }
 
 async function syncFolder(folder, cacheControl = disableCacheControl) {
-  const result = await s3.listObjectsV2({
-    Bucket: getBucketName(),
-    Prefix: folder,
-  }).promise();
+  const result = await s3
+    .listObjectsV2({
+      Bucket: getBucketName(),
+      Prefix: folder,
+    })
+    .promise();
   const conents = result.Contents;
 
   // delete all remote file not existed on local
   for (let content of conents) {
     if (!fs.existsSync(content.Key)) {
-      console.log(`${content.Key} not existed on local, delete it.`)
-      await s3.deleteObject({
-        Bucket: getBucketName(),
-        Key: content.Key
-      }).promise();
+      console.log(`${content.Key} not existed on local, delete it.`);
+      await s3
+        .deleteObject({
+          Bucket: getBucketName(),
+          Key: content.Key,
+        })
+        .promise();
     }
   }
 
@@ -138,6 +142,9 @@ async function getSolution(dir) {
   // We assume the model and doc folders contains markdown files
   await syncFolder(`${dir}/model`);
   await syncFolder(`${dir}/doc`);
+
+  const insightsFiles = await globSync(`${dir}/meta/Insights*.json`);
+  content.metadata.hasInsights = insightsFiles.length > 0;
 
   const markdownFiles = globSync([`${dir}/model/**/*.md`, `${dir}/doc/**/*.md`]);
   const htmlFiles = [];
@@ -229,11 +236,11 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
   let schemaJSON = "";
   try {
     schemaJSON = fs.readFileSync(`${dir}/meta/schema.json`, "utf8");
-  } catch (error) { }
+  } catch (error) {}
   let styleJSON = "";
   try {
     styleJSON = fs.readFileSync(`${dir}/meta/style.json`, "utf8");
-  } catch (error) { }
+  } catch (error) {}
 
   const queryFiles = globSync([`${dir}/queries/*.gsql`, `${dir}/queries/*/*.gsql`]);
 
@@ -268,13 +275,6 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
   const resetFiles = globSync(`${dir}/reset/*.gsql`);
   const reset = concatFiles(resetFiles);
 
-  let queriesDocs = "";
-  try {
-    queriesDocs = JSON.parse(
-      fs.readFileSync(`${dir}/meta/metadata_descriptor.json`, "utf8")
-    ).queries;
-  } catch (error) { }
-
   const insightsFiles = await globSync(`${dir}/meta/Insights*.json`);
   const insightsApplications = [];
   for (let insightsFile of insightsFiles) {
@@ -286,9 +286,6 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
     schema,
     schemaJSON: schemaJSON ? JSON.parse(schemaJSON) : undefined,
     styleJSON: styleJSON ? JSON.parse(styleJSON) : undefined,
-    // disable copilot integration for now
-    queriesDocs: queriesDocs ? queriesDocs : [],
-
     query,
     sampleLoadingJob,
     reset,

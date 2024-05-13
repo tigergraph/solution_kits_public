@@ -1,5 +1,5 @@
 USE GRAPH Entity_Resolution
-DROP QUERY unify_entities
+
 CREATE OR REPLACE DISTRIBUTED QUERY unify_entities() FOR GRAPH Entity_Resolution { 
 
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
@@ -40,3 +40,5 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_entities() FOR GRAPH Entity_Resolution
   ;
   
 }
+
+UPDATE DESCRIPTION OF QUERY unify_entities "This query associates all Entity vertices in the graph to a Connected_Component vertex using Same_As edge previously inserted by match_entities query."

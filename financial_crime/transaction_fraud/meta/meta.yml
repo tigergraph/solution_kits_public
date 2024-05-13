@@ -13,9 +13,5 @@ metadata:
 queries:
   first:
     - mer_shortest_path_length.gsql
-    - merchant_merchant_with_weights.gsql
-    - card_card_with_weights.gsql
-    - tg_wcc_card_weight_based.gsql
-    - tg_wcc_merchant_weight_based.gsql
-    - tg_pagerank_wt_merchant.gsql
-    - tg_pagerank_wt_card.gsql
+  last:
+    - process-data.gsql
