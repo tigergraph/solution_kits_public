@@ -1,0 +1,31 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE OR REPLACE QUERY insights_get_net_gain_numbers_and_percentages (
+    INT no_tg_true_positive,
+    INT no_tg_false_positive,
+    INT no_tg_false_negative,
+    INT tg_true_positive,
+    INT tg_false_positive,
+    INT tg_false_negative
+) {
+    INT additional_fraud_blocked = tg_true_positive - no_tg_true_positive;
+    DOUBLE additional_fraud_blocked_pct = (100.0 * additional_fraud_blocked) / no_tg_true_positive;
+    STRING additional_fraud_blocked_pct_str = to_string(round(additional_fraud_blocked_pct, 3)) + " %";
+
+    INT net_deduction_missed_fraud = no_tg_false_negative - tg_false_negative;
+    DOUBLE net_deduction_missed_fraud_pct = (100.0 * net_deduction_missed_fraud) / no_tg_false_negative;
+    STRING net_deduction_missed_fraud_pct_str = to_string(round(net_deduction_missed_fraud_pct, 3)) + " %";
+
+    INT net_deduction_false_positive = no_tg_false_positive - tg_false_positive;
+    DOUBLE net_deduction_false_positive_pct = (100.0 * net_deduction_false_positive) / no_tg_false_positive;
+    STRING net_deduction_false_positive_pct_str = to_string(round(net_deduction_false_positive_pct, 3)) + " %";
+
+    PRINT
+        additional_fraud_blocked,
+        additional_fraud_blocked_pct_str,
+        net_deduction_missed_fraud,
+        net_deduction_missed_fraud_pct_str,
+        net_deduction_false_positive,
+        net_deduction_false_positive_pct_str
+    ;
+}

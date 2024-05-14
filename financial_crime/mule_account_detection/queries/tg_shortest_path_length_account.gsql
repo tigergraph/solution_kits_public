@@ -1,0 +1,38 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE DISTRIBUTED QUERY tg_shortest_path_length_account(
+INT max_hops=5) FOR GRAPH Mule_Account_Detection { 
+ 
+/*
+ This query determines the shortest path length from each account to a mule account
+ */  
+  
+  OrAccum @or_visited;
+  MinAccum<INT> @min_dis;
+ 
+  
+  start = SELECT a 
+          FROM Account:a 
+          WHERE a.is_fraud == 1
+          POST-ACCUM a.@or_visited += TRUE, a.@min_dis = 0;
+                
+  accounts = start;
+
+  WHILE start.size() > 0 LIMIT max_hops DO
+      start = SELECT a2
+              FROM start:a1 -(Account_Account:e)- Account:a2
+              WHERE a2.@or_visited == FALSE
+              ACCUM
+                  a2.@min_dis += a1.@min_dis + 1
+              POST-ACCUM
+                  a2.@or_visited += TRUE;
+      accounts = accounts UNION start;
+  END;
+    
+  rlt = SELECT a 
+        FROM accounts:a 
+        POST-ACCUM 
+        a.setAttr("shortest_path_length", a.@min_dis);
+    PRINT "Finished successfully" AS status;  
+  
+}

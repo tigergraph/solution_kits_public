@@ -1,0 +1,33 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE DISTRIBUTED QUERY number_of_mule_accounts_on_same_device(
+ ) FOR GRAPH Mule_Account_Detection {
+
+  /*
+  * Feature:
+   number of distinct mule_accounts using the same device.
+  */
+  
+ SetAccum<VERTEX> @frauds;
+
+  
+  fraud = SELECT s 
+          FROM Account:s WHERE s.is_fraud ==1; 
+  
+  rlt = SELECT a2 
+        FROM fraud:a1 -(Party_Has_Account:e)- Party:pa 
+             -(Has_Device:e1)- Device:d-(Has_Device)- Party:pt 
+             -(Party_Has_Account:e2)- Account:a2
+        WHERE a1 != a2
+        ACCUM a2.@frauds += a1
+        HAVING a2.@frauds.size() >0 ;
+  
+  PRINT rlt.size();
+   
+  rlt = SELECT a 
+        FROM rlt:a 
+        POST-ACCUM 
+        a.setAttr("device_collision", a.@frauds.size());
+    PRINT "Finished successfully" AS status;  
+  
+}

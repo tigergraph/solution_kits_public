@@ -1,0 +1,34 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE DISTRIBUTED QUERY ratio_of_mule_account_transfer(
+) FOR GRAPH Mule_Account_Detection {
+
+  /*
+  * Feature:
+    ratio of mule account transfers over all transfers
+  */
+  
+SumAccum<FLOAT> @mule_out_amount, @total_out_amount,@mule_in_amount, @total_in_amount;
+  
+
+  mule = SELECT s 
+        FROM Account:s -(Send_Transfer>)- Transfer_Transaction:ta -(Receive_Transfer>)- Account:d 
+           // -(<Receive_Transfer)- Transfer_Transaction:td
+        ACCUM s.@total_out_amount += ta.amount,
+              d.@total_in_amount += ta.amount,
+          IF d.is_fraud == 1 THEN s.@mule_out_amount += ta.amount END,
+          IF s.is_fraud == 1 THEN d.@mule_in_amount += ta.amount END
+          HAVING s.@mule_in_amount+s.@mule_out_amount >0 ;
+  
+  PRINT mule.size();
+  
+  rlt = SELECT s 
+        FROM Account:s 
+        POST-ACCUM 
+          s.setAttr("trans_in_mule_ratio",s.@mule_in_amount/(s.@total_in_amount+0.01)),
+          s.setAttr("trans_out_mule_ratio",s.@mule_out_amount/(s.@total_out_amount+0.01));
+            
+  PRINT "Finished successfully" AS status;  
+ 
+   
+}

@@ -1,0 +1,556 @@
+{
+  "error": false,
+  "message": "",
+  "results": {
+    "EdgeTypes": [
+      {
+        "Attributes": [],
+        "Config": {
+          "REVERSE_EDGE": "reverse_Send_Transfer"
+        },
+        "FromVertexTypeName": "Account",
+        "IsDirected": true,
+        "Name": "Send_Transfer",
+        "ToVertexTypeName": "Transfer_Transaction"
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "REVERSE_EDGE": "reverse_Receive_Transfer"
+        },
+        "FromVertexTypeName": "Transfer_Transaction",
+        "IsDirected": true,
+        "Name": "Receive_Transfer",
+        "ToVertexTypeName": "Account"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Address",
+        "IsDirected": false,
+        "Name": "Has_Address",
+        "ToVertexTypeName": "Party"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Party_Has_Account",
+        "ToVertexTypeName": "Account"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Has_ID",
+        "ToVertexTypeName": "ID"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Has_IP",
+        "ToVertexTypeName": "IP"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Has_Device",
+        "ToVertexTypeName": "Device"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Has_Email",
+        "ToVertexTypeName": "Email"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Has_DOB",
+        "ToVertexTypeName": "DOB"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Has_Full_Name",
+        "ToVertexTypeName": "Full_Name"
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "weight",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          }
+        ],
+        "Config": {},
+        "FromVertexTypeName": "Account",
+        "IsDirected": false,
+        "Name": "Account_Account",
+        "ToVertexTypeName": "Account"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "EdgePairs": [
+          {
+            "From": "Address",
+            "To": "Zipcode"
+          },
+          {
+            "From": "Zipcode",
+            "To": "City"
+          }
+        ],
+        "FromVertexTypeName": "*",
+        "IsDirected": false,
+        "Name": "Assigned_To",
+        "ToVertexTypeName": "*"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "EdgePairs": [
+          {
+            "From": "Address",
+            "To": "City"
+          },
+          {
+            "From": "City",
+            "To": "State"
+          }
+        ],
+        "FromVertexTypeName": "*",
+        "IsDirected": false,
+        "Name": "Located_In",
+        "ToVertexTypeName": "*"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Party",
+        "IsDirected": false,
+        "Name": "Has_Phone",
+        "ToVertexTypeName": "Phone"
+      },
+      {
+        "Attributes": [],
+        "Config": {},
+        "FromVertexTypeName": "Account",
+        "IsDirected": false,
+        "Name": "Account_In_Ring",
+        "ToVertexTypeName": "Connected_Component"
+      }
+    ],
+    "GraphName": "Mule_Account_Detection",
+    "VertexTypes": [
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Email",
+        "PrimaryId": {
+          "AttributeName": "email",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Address",
+        "PrimaryId": {
+          "AttributeName": "address",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "is_blocked",
+            "AttributeType": {
+              "Name": "BOOL"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "IP",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "is_blocked",
+            "AttributeType": {
+              "Name": "BOOL"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Device",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Full_Name",
+        "PrimaryId": {
+          "AttributeName": "name",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "create_Time",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          },
+          {
+            "AttributeName": "is_fraud",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "account_type",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          },
+          {
+            "AttributeName": "account_level",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          },
+          {
+            "AttributeName": "com_size",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "pagerank",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          },
+          {
+            "AttributeName": "shortest_path_length",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "ip_collision",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "fraud_ip",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "device_collision",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "fraud_device",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "trans_in_mule_ratio",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          },
+          {
+            "AttributeName": "trans_out_mule_ratio",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          },
+          {
+            "AttributeName": "mule_cnt",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "com_id",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Account",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "amount",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          },
+          {
+            "AttributeName": "transfer_time",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Transfer_Transaction",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "id_type",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "ID",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "is_fraud",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          },
+          {
+            "AttributeName": "gender",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          },
+          {
+            "AttributeName": "dob",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          },
+          {
+            "AttributeName": "party_type",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          },
+          {
+            "AttributeName": "name",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          },
+          {
+            "AttributeName": "created_at",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Party",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "DOB",
+        "PrimaryId": {
+          "AttributeName": "dob",
+          "AttributeType": {
+            "Name": "DATETIME"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "population",
+            "AttributeType": {
+              "Name": "INT"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "City",
+        "PrimaryId": {
+          "AttributeName": "city",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "State",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Zipcode",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Phone",
+        "PrimaryId": {
+          "AttributeName": "phone_number",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "Name": "Connected_Component",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "INT"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      }
+    ]
+  }
+}

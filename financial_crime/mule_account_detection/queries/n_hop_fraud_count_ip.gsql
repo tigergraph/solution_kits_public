@@ -1,0 +1,52 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE DISTRIBUTED QUERY n_hop_fraud_count_ip(
+INT max_hops=3) FOR GRAPH Mule_Account_Detection { 
+ 
+/*
+ This query determines number of fraudulent accounts that can be reached in max_hops of ip sharing
+ */  
+  
+ SetAccum<STRING> @sources;
+ SumAccum<INT> @last_iter_source_size;
+ MinAccum<INT> @cnt;
+ 
+  mule = SELECT a 
+          FROM Account:a 
+          WHERE a.is_fraud == 1;
+  
+  fraudster = SELECT p 
+          FROM mule:a -(Party_Has_Account:e)- Party:p
+          WHERE a.is_fraud == 1
+          ACCUM p.@sources += p.id
+          POST-ACCUM p.@last_iter_source_size = p.@sources.size();
+                
+  start = fraudster;
+ 
+  WHILE start.size() > 0 LIMIT max_hops DO
+  
+  dest =  SELECT t
+                  FROM start:s -(Has_IP:h1)- IP:ip -(Has_IP:h2)- Party:t
+                  WHERE t.id != s.id
+                  ACCUM t.@sources += s.@sources; 
+  
+  start = SELECT t 
+          FROM dest:t 
+          WHERE t.@sources.size() > t.@last_iter_source_size
+          POST-ACCUM t.@last_iter_source_size = t.@sources.size(); 
+                       
+  END;
+  
+  mule = SELECT a 
+          FROM Account:a -(Party_Has_Account:e)- Party:p
+          ACCUM a.@cnt = p.@sources.size() 
+          HAVING a.@cnt >0;
+  
+  PRINT mule.size();
+  rlt = SELECT a 
+        FROM mule:a 
+        POST-ACCUM 
+        a.setAttr("fraud_ip", a.@cnt);
+    PRINT "Finished successfully" AS status;  
+  
+}
