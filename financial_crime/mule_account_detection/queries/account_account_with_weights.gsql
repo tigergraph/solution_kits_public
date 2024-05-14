@@ -1,0 +1,34 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE DISTRIBUTED QUERY account_account_with_weights(
+ INT min_edge_weight=1) FOR GRAPH Mule_Account_Detection { 
+  
+    /* 
+      This query creates a Account_Account edges for every pair of accounts that share the same transfer_transaction. 
+      It then assigns weights to these connections based on the frequency of transactions involving the common merchant 
+      pair across all cards. Weighted Personalized PageRank algorithm will be applied to this account_account network.
+    */
+    SetAccum<VERTEX<Account>> @accounts;
+    MapAccum<VERTEX<Account>, INT> @edge_weight;
+    
+   
+    //clear previous Account_Account edges
+   tmp = SELECT s 
+         FROM Account:s -(Account_Account:e)- Account:t 
+         ACCUM delete(e);
+    // Collect all accouts that have interactions with each account
+    accounts = SELECT c 
+               FROM Account:c- (Send_Transfer>:e1)- Transfer_Transaction:t 
+                      -(Receive_Transfer>:e2)- Account:r
+               ACCUM c.@edge_weight += (r -> 1);
+   
+    temp = SELECT m 
+           FROM accounts:m
+           POST-ACCUM
+              FOREACH (acct, w) IN m.@edge_weight DO
+                IF w >= min_edge_weight THEN                 // Insert edge only if the weight is >= min_edge_weight
+                    INSERT INTO Account_Account VALUES (m, acct, w)
+                END
+              END;
+    PRINT "Account_Account Edges Inserted " AS Status;
+    }

@@ -1,0 +1,107 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE QUERY tg_wcc_account_with_weights (
+  INT print_limit = 100,
+  BOOL print_results = FALSE, 
+  STRING file_path = "")  SYNTAX V1 {
+
+    /*
+   
+    Maturity:
+        Production
+
+    Description: 
+        This query identifies the Connected Components (undirected edges). When finished, each
+        vertex is assigned an INT label = its component ID number.
+
+  
+
+    TigerGraph Documentation:
+        https://docs.tigergraph.com/graph-ml/current/community-algorithms/connected-components
+
+    Parameters:
+        print_results:
+            If True, print JSON output
+       
+        file_path:
+            file to write CSV output to
+        print_limit:
+            maximum number of vertices to output (-1 = all)
+    */
+
+/*
+ This query identifies the Connected Components (undirected edges). When finished, each
+ vertex is assigned an INT label = its component ID number and 
+ reset the community size attribute com_size for Account vertex and 
+ reset the community id attribute com_id for Account vertex.
+ Account: vertex types to traverse          print_results: print JSON output
+ Account_Account: edge types to traverse           
+  file_path: file to write CSV output to    display_edges: output edges for visualization
+  print_limit: max #vertices to output (-1 = all)  
+*/
+
+MinAccum<INT> @min_cc_id = 0;       //each vertex's tentative component id
+MapAccum<INT, INT> @@comp_sizes_map;
+MapAccum<INT, ListAccum<INT>> @@comp_group_by_size_map;
+FILE f(file_path); 
+
+Start = {Account.*};
+
+# Initialize: Label each vertex with its own internal ID
+S = SELECT x 
+    FROM Start:x
+    POST-ACCUM x.@min_cc_id = getvid(x);
+
+# Propagate smaller internal IDs until no more ID changes can be Done
+WHILE (S.size()>0) DO
+    S = SELECT t
+        FROM S:s -(Account_Account:e)- Account:t
+        WHERE e.weight >= 2.0
+	      ACCUM t.@min_cc_id += s.@min_cc_id // If s has smaller id than t, copy the id to t
+	      HAVING t.@min_cc_id != t.@min_cc_id';
+END;
+
+Start = SELECT s 
+        FROM Account:s 
+        POST-ACCUM
+          @@comp_sizes_map += (s.@min_cc_id -> 1) ;
+tmp = SELECT s
+      FROM Account:s 
+      POST-ACCUM 
+      s.setAttr("com_id", s.@min_cc_id),
+      s.setAttr("com_size", @@comp_sizes_map.get(s.@min_cc_id));
+
+//insert connected_component and edges
+tmp = SELECT s 
+      FROM Account:s 
+      POST-ACCUM 
+        INSERT INTO Connected_Component VALUES (s.@min_cc_id),
+        INSERT INTO Account_In_Ring VALUES (s, s.@min_cc_id);
+       
+    
+   
+IF file_path != "" THEN
+    f.println("Vertex_ID","Component_ID");
+END;
+
+
+Start = SELECT s 
+        FROM Start:s
+	POST-ACCUM 	    
+	    IF file_path != "" THEN 
+	        f.println(s, s.@min_cc_id) 
+	    END;
+IF print_results THEN
+    IF print_limit >= 0 THEN
+        Start = SELECT s 
+                FROM Start:s 
+                LIMIT print_limit;
+    END;
+    FOREACH (compId,size) IN @@comp_sizes_map DO
+        @@comp_group_by_size_map += (size -> compId);
+    END;
+    PRINT @@comp_group_by_size_map;
+    PRINT @@comp_sizes_map as sizes;
+    PRINT Start[Start.@min_cc_id];
+END;
+}

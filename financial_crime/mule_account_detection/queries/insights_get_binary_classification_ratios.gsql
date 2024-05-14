@@ -1,0 +1,35 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE OR REPLACE QUERY insights_get_binary_classification_ratios (
+    INT no_tg_true_negative,
+    INT no_tg_true_positive,
+    INT no_tg_false_negative,
+    INT no_tg_false_positive,
+    INT tg_true_negative,
+    INT tg_true_positive,
+    INT tg_false_negative,
+    INT tg_false_positive
+) {
+    TYPEDEF TUPLE <STRING Performance_Metrics, DOUBLE Percentage_Without_TG, DOUBLE Percentage_With_TG> Table_Entry;
+    ListAccum<Table_Entry> @@performance_metrics_stats;
+    
+    DOUBLE no_tg_precision = no_tg_true_positive * 1.0 / (no_tg_true_positive + no_tg_false_positive);
+    DOUBLE no_tg_recall = no_tg_true_positive* 1.0 /(no_tg_true_positive + no_tg_false_negative);
+    DOUBLE no_tg_specificity = no_tg_true_negative* 1.0 /(no_tg_true_negative + no_tg_false_positive);
+    DOUBLE no_tg_npv = no_tg_true_negative* 1.0 /(no_tg_true_negative + no_tg_false_negative);
+
+
+   
+    DOUBLE tg_precision = tg_true_positive * 1.0 / (tg_true_positive + tg_false_positive);
+    DOUBLE tg_recall = tg_true_positive* 1.0 /(tg_true_positive + tg_false_negative);
+    DOUBLE tg_specificity = tg_true_negative* 1.0 /(tg_true_negative + tg_false_positive);
+    DOUBLE tg_npv = tg_true_negative* 1.0 /(tg_true_negative + tg_false_negative);
+
+   
+
+    @@performance_metrics_stats += Table_Entry("Positive Predictive Value (Precision)", no_tg_precision * 100, tg_precision * 100);
+    @@performance_metrics_stats += Table_Entry("True Positive Rate (Recall)", no_tg_recall * 100, tg_recall * 100);
+    @@performance_metrics_stats += Table_Entry("Negative Predictive Value", no_tg_npv * 100, tg_npv * 100);
+    @@performance_metrics_stats += Table_Entry("True Negative Rate (Specificity)", no_tg_specificity * 100, tg_specificity * 100);
+    PRINT @@performance_metrics_stats;
+}

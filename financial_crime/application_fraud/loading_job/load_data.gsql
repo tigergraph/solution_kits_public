@@ -46,7 +46,7 @@ CREATE LOADING JOB loading_application_data FOR GRAPH Application_Fraud {
     LOAD application TO VERTEX Phone VALUES($14) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Phone VALUES($0, $14) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
-    LOAD application TO VERTEX Account VALUES($22, _, _, _, _) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD application TO VERTEX Account VALUES($22, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD application TO EDGE Application_Has_Account VALUES($0, $22) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
     LOAD application TO VERTEX Address VALUES(gsql_concat($7, " ", $9, " ", $10, " ", $11, " ", $12, " ", $13)) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";

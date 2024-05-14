@@ -297,7 +297,7 @@ async function main() {
   const solutions = getAllSolutions();
   const metadataList = [];
   for (let solution of solutions) {
-    const { metadata, queries: { first = [], last = [] } = {} } = await getSolution(solution);
+    const { metadata, queries: { first, last } = {} } = await getSolution(solution);
 
     metadataList.push({
       ...metadata,
@@ -306,8 +306,8 @@ async function main() {
 
     const solutionDetails = await getSolutionDetail(
       solution,
-      first,
-      last,
+      first || [],
+      last || [],
       metadata.graph,
       metadata.is_library
     );

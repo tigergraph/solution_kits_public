@@ -1,0 +1,11 @@
+USE GRAPH Mule_Account_Detection
+
+# data loading job && data source
+DROP JOB loading_data
+DROP DATA_SOURCE s1
+
+# clear query
+DROP QUERY ALL
+
+# clear schema
+DROP GRAPH Mule_Account_Detection
