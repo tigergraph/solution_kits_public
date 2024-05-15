@@ -12,145 +12,24 @@
                         "values": [
                             {
                                 "fontColor": "#000000",
-                                "fontSize": 48,
+                                "fontSize": 30,
                                 "iconColor": "#000000",
                                 "iconPostion": "",
-                                "iconSize": 24,
+                                "iconSize": 50,
                                 "id": "oK8aPLpjU3V5L5eejdAa2v",
-                                "key": "relative_precision_gain_str",
+                                "key": "relative_recall_gain",
                                 "label": "",
                                 "labelColor": "#000000",
-                                "labelPostion": "",
-                                "labelSize": 0,
+                                "labelPostion": "bottom",
+                                "labelSize": 50,
                                 "styleRule": []
                             }
                         ],
-                        "verticalAlign": "middle"
-                    },
-                    "graphName": "Application_Fraud",
-                    "hideWidgetName": false,
-                    "id": "4zHDhw3gzFJaBvj8foruQ5",
-                    "patternLimit": 300,
-                    "query": "",
-                    "queryType": "pattern",
-                    "refreshRate": 0,
-                    "searchPattern": [
-                        {
-                            "data": "insights_get_relative_precision_recall_gain",
-                            "id": "insights_get_relative_precision_recall_gain",
-                            "type": "QUERY"
-                        },
-                        {
-                            "data": "no_tg_true_positive",
-                            "id": "f4d00e81-3856-44ea-b945-d15783f722b4",
-                            "paramGlobalInput": "no_tg_true_positive",
-                            "paramName": "no_tg_true_positive",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
-                        },
-                        {
-                            "data": "no_tg_false_positive",
-                            "id": "ca47c787-ee8a-499a-96d9-47c68001e0f4",
-                            "paramGlobalInput": "no_tg_false_positive",
-                            "paramName": "no_tg_false_positive",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
-                        },
-                        {
-                            "data": "no_tg_false_negative",
-                            "id": "d21d0651-062a-44c5-a055-af63a72e3838",
-                            "paramGlobalInput": "no_tg_false_negative",
-                            "paramName": "no_tg_false_negative",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
-                        },
-                        {
-                            "data": "tg_true_positive",
-                            "id": "683f4608-4ccd-430c-a554-84df407fb0cc",
-                            "paramGlobalInput": "tg_true_positive",
-                            "paramName": "tg_true_positive",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
-                        },
-                        {
-                            "data": "tg_false_positive",
-                            "id": "5ce2a1f1-6591-42eb-9374-9dbbee13a7db",
-                            "paramGlobalInput": "tg_false_positive",
-                            "paramName": "tg_false_positive",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
-                        },
-                        {
-                            "data": "tg_false_negative",
-                            "id": "dc3d2a1c-d7be-4ae5-a856-bd74b7e3aad0",
-                            "paramGlobalInput": "tg_false_negative",
-                            "paramName": "tg_false_negative",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
-                        }
-                    ],
-                    "staticData": "{}",
-                    "title": "Relative Precision Gain",
-                    "type": "value",
-                    "version": "1715587335698886935"
-                },
-                "9ZrbTTVG8PjXYqc1Jq2E5s": {
-                    "chartSettings": {
-                        "showColumns": [
-                            {
-                                "isChecked": true,
-                                "name": "Percentage_With_TG"
-                            },
-                            {
-                                "isChecked": true,
-                                "name": "Percentage_Without_TG"
-                            },
-                            {
-                                "isChecked": true,
-                                "name": "Performance_Metrics"
-                            }
-                        ],
-                        "sortedColumns": [
-                            "Performance_Metrics",
-                            "Percentage_Without_TG",
-                            "Percentage_With_TG"
-                        ],
-                        "tableColumns": [
-                            {
-                                "id": "Matched pattern",
-                                "isChecked": "true",
-                                "label": ""
-                            },
-                            {
-                                "children": [],
-                                "id": "Vertices",
-                                "isChecked": "true",
-                                "isExpanded": true,
-                                "label": "Vertices"
-                            },
-                            {
-                                "children": [],
-                                "id": "Edges",
-                                "isChecked": "true",
-                                "isExpanded": false,
-                                "label": "Edges"
-                            }
-                        ],
-                        "tableHeaders": [
-                            "Percentage_With_TG",
-                            "Percentage_Without_TG",
-                            "Performance_Metrics"
-                        ]
+                        "verticalAlign": "top"
                     },
                     "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
-                    "id": "9ZrbTTVG8PjXYqc1Jq2E5s",
+                    "id": "4zHDhw3gzFJaBvj8foruQ5",
                     "patternLimit": 300,
                     "query": "",
                     "queryType": "pattern",
@@ -163,7 +42,7 @@
                         },
                         {
                             "data": "no_tg_true_negative",
-                            "id": "d3e604fe-25b4-4f63-abd0-61497f83777e",
+                            "id": "1b075925-97e2-45ec-8728-d439602c7287",
                             "paramGlobalInput": "no_tg_true_negative",
                             "paramName": "no_tg_true_negative",
                             "paramType": "INT",
@@ -172,7 +51,7 @@
                         },
                         {
                             "data": "no_tg_true_positive",
-                            "id": "dd49d8ec-f13a-4581-8f8d-fc8ed9a35dfc",
+                            "id": "3e70f4d9-463d-4823-aa46-c1163ba31f44",
                             "paramGlobalInput": "no_tg_true_positive",
                             "paramName": "no_tg_true_positive",
                             "paramType": "INT",
@@ -181,7 +60,7 @@
                         },
                         {
                             "data": "no_tg_false_negative",
-                            "id": "66359b95-9469-4f36-8bcc-844065cede2b",
+                            "id": "01d04da1-8949-4d31-8293-0f3747bcbfc3",
                             "paramGlobalInput": "no_tg_false_negative",
                             "paramName": "no_tg_false_negative",
                             "paramType": "INT",
@@ -190,7 +69,7 @@
                         },
                         {
                             "data": "no_tg_false_positive",
-                            "id": "9700ea36-d802-474c-820a-9f4a420a4198",
+                            "id": "a11bdc95-f1ed-458b-9940-acc1c9bc1f10",
                             "paramGlobalInput": "no_tg_false_positive",
                             "paramName": "no_tg_false_positive",
                             "paramType": "INT",
@@ -199,7 +78,7 @@
                         },
                         {
                             "data": "tg_true_negative",
-                            "id": "542d7e75-44ce-4e1e-b8c1-b5287c0b9d36",
+                            "id": "39418d1a-4d5e-4e31-8398-6f85f52e543c",
                             "paramGlobalInput": "tg_true_negative",
                             "paramName": "tg_true_negative",
                             "paramType": "INT",
@@ -208,7 +87,7 @@
                         },
                         {
                             "data": "tg_true_positive",
-                            "id": "72e69d38-c8b4-41fe-8755-cd6257e8f956",
+                            "id": "77503e1d-b11f-4a57-b2c6-4b00f79b49fa",
                             "paramGlobalInput": "tg_true_positive",
                             "paramName": "tg_true_positive",
                             "paramType": "INT",
@@ -217,7 +96,7 @@
                         },
                         {
                             "data": "tg_false_negative",
-                            "id": "ed16ca16-7e9c-4f8d-97cd-6bd8f58dc84e",
+                            "id": "1accf908-6820-483c-8948-26faf2fcbbec",
                             "paramGlobalInput": "tg_false_negative",
                             "paramName": "tg_false_negative",
                             "paramType": "INT",
@@ -226,7 +105,7 @@
                         },
                         {
                             "data": "tg_false_positive",
-                            "id": "4ce421c0-021a-4a75-b0c4-57417ef8edeb",
+                            "id": "f557444c-dff4-4eb8-9341-e3d8b68e7d97",
                             "paramGlobalInput": "tg_false_positive",
                             "paramName": "tg_false_positive",
                             "paramType": "INT",
@@ -235,15 +114,15 @@
                         }
                     ],
                     "staticData": "{}",
-                    "title": "[duplicate] Mule Account Detection ML Model Binary Classification Ratios",
-                    "type": "table",
-                    "version": "1715631937542272647"
+                    "title": "Relative Recall Gain (%)",
+                    "type": "value",
+                    "version": "1715670633608366305"
                 },
                 "anX43Mu6ZRP7pFyZ7ykH5M": {
                     "chartSettings": {
                         "markdown": "## Economic Impact"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Mule_Account_Detection",
                     "hideWidgetName": true,
                     "id": "anX43Mu6ZRP7pFyZ7ykH5M",
                     "patternLimit": 300,
@@ -254,7 +133,7 @@
                     "staticData": "{}",
                     "title": "Economic Impact Title",
                     "type": "markdown",
-                    "version": "1715587335701087622"
+                    "version": "1715669080627515446"
                 },
                 "gV6adJZRLaGgCER8KFepNQ": {
                     "chartSettings": {
@@ -377,7 +256,7 @@
                             }
                         ]
                     },
-                    "graphName": "Application_Fraud",
+                    "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
                     "id": "hJ4DPkFazR7uuMS4YBLbBC",
                     "patternLimit": 300,
@@ -448,13 +327,13 @@
                     "staticData": "{}",
                     "title": "Net Deduction in False Detection",
                     "type": "value",
-                    "version": "1715631443449320161"
+                    "version": "1715667146582913908"
                 },
                 "iGMDgpKWbxGvGB7wgM2g3e": {
                     "chartSettings": {
                         "markdown": "**Precision** = TP / (TP + FP)\n\n**Recall** = TP / (TP + FN)\n\n\n- **TP** (True Positive) = Detected Fraud\n- **FP** (False Positive) = Blocked Legitimate\n- **TN** (True Negative) = Allowed Legitimate\n- **FN** (False Negative) = Missed Fraud\n"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Mule_Account_Detection",
                     "hideWidgetName": true,
                     "id": "iGMDgpKWbxGvGB7wgM2g3e",
                     "patternLimit": 300,
@@ -472,12 +351,12 @@
                         "values": [
                             {
                                 "fontColor": "#000000",
-                                "fontSize": 48,
+                                "fontSize": 30,
                                 "iconColor": "#000000",
                                 "iconPostion": "",
                                 "iconSize": 24,
                                 "id": "oK8aPLpjU3V5L5eejdAa2v",
-                                "key": "relative_recall_gain_str",
+                                "key": "relative_precision_gain",
                                 "label": "",
                                 "labelColor": "#000000",
                                 "labelPostion": "",
@@ -485,9 +364,9 @@
                                 "styleRule": []
                             }
                         ],
-                        "verticalAlign": "middle"
+                        "verticalAlign": "top"
                     },
-                    "graphName": "Application_Fraud",
+                    "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
                     "id": "oR4ZjLeHXbCTFDMGnGxvz1",
                     "patternLimit": 300,
@@ -496,13 +375,22 @@
                     "refreshRate": 0,
                     "searchPattern": [
                         {
-                            "data": "insights_get_relative_precision_recall_gain",
-                            "id": "insights_get_relative_precision_recall_gain",
+                            "data": "insights_get_binary_classification_ratios",
+                            "id": "insights_get_binary_classification_ratios",
                             "type": "QUERY"
                         },
                         {
+                            "data": "no_tg_true_negative",
+                            "id": "628be158-07e9-4b01-a9a6-8d7d56420716",
+                            "paramGlobalInput": "no_tg_true_negative",
+                            "paramName": "no_tg_true_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
                             "data": "no_tg_true_positive",
-                            "id": "f4d00e81-3856-44ea-b945-d15783f722b4",
+                            "id": "700b6a86-f990-4d9e-ba16-d4b7d1ddf67b",
                             "paramGlobalInput": "no_tg_true_positive",
                             "paramName": "no_tg_true_positive",
                             "paramType": "INT",
@@ -510,17 +398,8 @@
                             "type": "PARAM"
                         },
                         {
-                            "data": "no_tg_false_positive",
-                            "id": "ca47c787-ee8a-499a-96d9-47c68001e0f4",
-                            "paramGlobalInput": "no_tg_false_positive",
-                            "paramName": "no_tg_false_positive",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
-                        },
-                        {
                             "data": "no_tg_false_negative",
-                            "id": "d21d0651-062a-44c5-a055-af63a72e3838",
+                            "id": "37ea98b4-e70e-437b-aa79-de8cd3a382d2",
                             "paramGlobalInput": "no_tg_false_negative",
                             "paramName": "no_tg_false_negative",
                             "paramType": "INT",
@@ -528,8 +407,26 @@
                             "type": "PARAM"
                         },
                         {
+                            "data": "no_tg_false_positive",
+                            "id": "0ca24918-6ccd-468e-90a8-4a69fb8fa03f",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_true_negative",
+                            "id": "383aede0-9ea5-439c-a15f-8e7ea1663ad4",
+                            "paramGlobalInput": "no_tg_true_negative",
+                            "paramName": "tg_true_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
                             "data": "tg_true_positive",
-                            "id": "683f4608-4ccd-430c-a554-84df407fb0cc",
+                            "id": "ad615aa0-e1b4-4a74-bfe9-05ba607b8ef9",
                             "paramGlobalInput": "tg_true_positive",
                             "paramName": "tg_true_positive",
                             "paramType": "INT",
@@ -537,28 +434,28 @@
                             "type": "PARAM"
                         },
                         {
-                            "data": "tg_false_positive",
-                            "id": "5ce2a1f1-6591-42eb-9374-9dbbee13a7db",
-                            "paramGlobalInput": "tg_false_positive",
-                            "paramName": "tg_false_positive",
+                            "data": "tg_false_negative",
+                            "id": "70d167bf-cf7e-48f8-8a7e-1e08ddaae21e",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
                             "paramType": "INT",
                             "paramTypeReadonly": true,
                             "type": "PARAM"
                         },
                         {
-                            "data": "tg_false_negative",
-                            "id": "dc3d2a1c-d7be-4ae5-a856-bd74b7e3aad0",
-                            "paramGlobalInput": "tg_false_negative",
-                            "paramName": "tg_false_negative",
+                            "data": "tg_false_positive",
+                            "id": "a94c239a-2815-4ff4-9edd-b00b4d043149",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
                             "paramType": "INT",
                             "paramTypeReadonly": true,
                             "type": "PARAM"
                         }
                     ],
                     "staticData": "{}",
-                    "title": "Relative Recall Gain",
+                    "title": "Relative Precision Gain (%)",
                     "type": "value",
-                    "version": "1715587335707360141"
+                    "version": "1715670666294008951"
                 },
                 "pZJbB4UQM2Srp8mkpedTFq": {
                     "chartSettings": {
@@ -810,7 +707,7 @@
                     "chartSettings": {
                         "markdown": "## Mule Account Detection Performance"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Mule_Account_Detection",
                     "hideWidgetName": true,
                     "id": "sF1TdaN6V8jjNMiQMRaw1A",
                     "patternLimit": 300,
@@ -821,7 +718,7 @@
                     "staticData": "{}",
                     "title": "Application Fraud Detection Performance Title",
                     "type": "markdown",
-                    "version": "1715629973102745319"
+                    "version": "1715669065944704660"
                 },
                 "ss5RmkWCxr6Gwo2QKevczR": {
                     "chartSettings": {
@@ -946,7 +843,7 @@
                         ],
                         "invisibleInPreviewMode": false
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
                     "id": "ss5RmkWCxr6Gwo2QKevczR",
                     "patternLimit": 300,
@@ -957,13 +854,13 @@
                     "staticData": "{}",
                     "title": "ML Model Data for ROI Calculations",
                     "type": "Inputs",
-                    "version": "1715587335714828603"
+                    "version": "1715669095977647948"
                 },
                 "tCXF2g8QH8tru3dgmuwW9W": {
                     "chartSettings": {
-                        "markdown": "## Input Data\n\n"
+                        "markdown": "## Input Data  \n\n"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Mule_Account_Detection",
                     "hideWidgetName": true,
                     "id": "tCXF2g8QH8tru3dgmuwW9W",
                     "patternLimit": 300,
@@ -974,7 +871,7 @@
                     "staticData": "{}",
                     "title": "Input Data Title",
                     "type": "markdown",
-                    "version": "1715587335717067660"
+                    "version": "1715669043903502983"
                 },
                 "tZt8E9EYPpx9BGC8HU1tF1": {
                     "chartSettings": {
@@ -1416,15 +1313,6 @@
                         "y": 4
                     },
                     {
-                        "h": 13,
-                        "i": "9ZrbTTVG8PjXYqc1Jq2E5s",
-                        "moved": false,
-                        "static": false,
-                        "w": 5,
-                        "x": 3,
-                        "y": 46
-                    },
-                    {
                         "h": 4,
                         "i": "anX43Mu6ZRP7pFyZ7ykH5M",
                         "moved": false,
@@ -1688,11 +1576,20 @@
                         "w": 4,
                         "x": 0,
                         "y": 177
+                    },
+                    {
+                        "h": 13,
+                        "i": "qcU7NC4uFToRoKq6CMqKbR",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 190
                     }
                 ]
             },
             "title": "Mule Account Detection ROI",
-            "version": "1715635776414822552",
+            "version": "1715670305479315800",
             "weight": 20
         }
     ],

@@ -1,0 +1,7 @@
+metadata:
+  name: Product Recommendation
+  graph: Product_Recommendation
+  description: >
+    The product recommendation solution is a powerful system that leverages advanced algorithms and machine learning techniques to provide personalized product recommendations to users. It analyzes user behavior, preferences, and historical data to understand their interests and generate relevant recommendations. By considering factors such as purchase history, browsing patterns, and demographic information, the solution delivers tailored suggestions that enhance the user experience and drive engagement. This helps businesses increase customer satisfaction, boost sales, and improve overall conversion rates.
+  categories:
+    - Recommendation

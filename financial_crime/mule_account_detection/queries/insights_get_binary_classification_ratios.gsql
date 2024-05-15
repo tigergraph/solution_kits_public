@@ -32,4 +32,10 @@ CREATE OR REPLACE QUERY insights_get_binary_classification_ratios (
     @@performance_metrics_stats += Table_Entry("Negative Predictive Value", no_tg_npv * 100, tg_npv * 100);
     @@performance_metrics_stats += Table_Entry("True Negative Rate (Specificity)", no_tg_specificity * 100, tg_specificity * 100);
     PRINT @@performance_metrics_stats;
+
+    DOUBLE relative_precision_gain = (tg_precision - no_tg_precision) / no_tg_precision * 100.0;
+    DOUBLE relative_recall_gain = (tg_recall - no_tg_recall) / no_tg_recall *100 ;
+  
+    PRINT relative_precision_gain;
+    PRINT relative_recall_gain;
 }
