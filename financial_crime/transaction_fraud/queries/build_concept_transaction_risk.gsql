@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY build_concept_risky_transactions(SET<VERTEX<Payment_Transaction>> transactions, STRING concept_name, STRING description) FOR GRAPH Transaction_Fraud { 
+CREATE DISTRIBUTED QUERY build_concept_transaction_risk(SET<VERTEX<Payment_Transaction>> transactions, STRING concept_name, STRING description) FOR GRAPH Transaction_Fraud { 
   start = {transactions};
   
   res = SELECT s FROM start:s
