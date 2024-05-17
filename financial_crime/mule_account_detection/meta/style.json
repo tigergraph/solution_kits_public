@@ -1,0 +1,160 @@
+{
+  "error": false,
+  "message": "",
+  "results": {
+    "vertexStyles": {
+      "Account": {
+        "fillColor": "#c7c7c7",
+        "other": {},
+        "x": 821.4823151143486,
+        "y": 665.0295596276206
+      },
+      "Address": {
+        "fillColor": "#e377c2",
+        "other": {},
+        "x": 132.3780198178168,
+        "y": 281.94705897913286
+      },
+      "City": {
+        "fillColor": "#17becf",
+        "other": {},
+        "x": 485.03603713196145,
+        "y": 128.95836903315458
+      },
+      "Connected_Component": {
+        "fillColor": "#7f7f7f",
+        "other": {},
+        "x": 639.9677955285807,
+        "y": 939.6240960576681
+      },
+      "DOB": {
+        "fillColor": "#2ca02c",
+        "other": {},
+        "x": -2.033227971393348,
+        "y": 682.667015821162
+      },
+      "Device": {
+        "fillColor": "#bcbd22",
+        "other": {},
+        "x": -0.8074204128979596,
+        "y": 941.8386917331369
+      },
+      "Email": {
+        "fillColor": "#9467bd",
+        "other": {},
+        "x": -2.033227971393325,
+        "y": 557.7508753901087
+      },
+      "Full_Name": {
+        "fillColor": "#ff9896",
+        "other": {},
+        "x": 43.46451909259507,
+        "y": 393.8885617529473
+      },
+      "ID": {
+        "fillColor": "#8ca252",
+        "other": {},
+        "x": -6.3463581980605275,
+        "y": 830.3030860548447
+      },
+      "IP": {
+        "fillColor": "#7f7f7f",
+        "other": {},
+        "x": -0.11654193678977354,
+        "y": 1092.0724338800776
+      },
+      "Party": {
+        "fillColor": "#b5cf6b",
+        "other": {},
+        "x": 511.3591130170133,
+        "y": 666.4924996450491
+      },
+      "Phone": {
+        "fillColor": "#d62728",
+        "other": {},
+        "x": 64.04481381541618,
+        "y": 1201.2483990568367
+      },
+      "State": {
+        "fillColor": "#98df8a",
+        "other": {},
+        "x": 170.54538091995082,
+        "y": -126.75532809851676
+      },
+      "Transfer_Transaction": {
+        "fillColor": "#dbdb8d",
+        "other": {},
+        "x": 1186.3677080219297,
+        "y": 662.1541524160303
+      },
+      "Zipcode": {
+        "fillColor": "#c5b0d5",
+        "other": {},
+        "x": 165.16876656194495,
+        "y": 36.788824846110955
+      }
+    },
+    "edgeStyles": {
+      "Account_Account": {
+        "fillColor": "#98df8a",
+        "other": {}
+      },
+      "Account_In_Ring": {
+        "fillColor": "#e7cb94",
+        "other": {}
+      },
+      "Assigned_To": {
+        "fillColor": "#8c6d31",
+        "other": {}
+      },
+      "Has_Address": {
+        "fillColor": "#6baed6",
+        "other": {}
+      },
+      "Has_DOB": {
+        "fillColor": "#756bb1",
+        "other": {}
+      },
+      "Has_Device": {
+        "fillColor": "#a1d99b",
+        "other": {}
+      },
+      "Has_Email": {
+        "fillColor": "#bcbddc",
+        "other": {}
+      },
+      "Has_Full_Name": {
+        "fillColor": "#dadaeb",
+        "other": {}
+      },
+      "Has_ID": {
+        "fillColor": "#31a354",
+        "other": {}
+      },
+      "Has_IP": {
+        "fillColor": "#74c476",
+        "other": {}
+      },
+      "Has_Phone": {
+        "fillColor": "#9e9ac8",
+        "other": {}
+      },
+      "Located_In": {
+        "fillColor": "#bd9e39",
+        "other": {}
+      },
+      "Party_Has_Account": {
+        "fillColor": "#c6dbef",
+        "other": {}
+      },
+      "Receive_Transfer": {
+        "fillColor": "#843c39",
+        "other": {}
+      },
+      "Send_Transfer": {
+        "fillColor": "#e7cb94",
+        "other": {}
+      }
+    }
+  }
+}

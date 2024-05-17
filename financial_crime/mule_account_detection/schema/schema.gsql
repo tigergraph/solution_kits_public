@@ -1,1 +1,2 @@
-
+CREATE Graph Mule_Account_Detection (Email, Address, IP, Device, Full_Name, Account, Transfer_Transaction, ID, Party, DOB, City, State, Zipcode, Phone, Connected_Component, Send_Transfer, reverse_Send_Transfer, Receive_Transfer, reverse_Receive_Transfer, Has_Address, Party_Has_Account, Has_ID, Has_IP, Has_Device, Has_Email, Has_DOB, Has_Full_Name, Account_Account, Assigned_To, Located_In, Has_Phone, Account_In_Ring)
+set exit_on_error = "false"

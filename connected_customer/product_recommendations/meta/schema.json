@@ -1,0 +1,391 @@
+{
+  "error": false,
+  "message": "",
+  "results": {
+    "EdgeTypes": [
+      {
+        "Attributes": [],
+        "Config": {
+          "REVERSE_EDGE": "reverse_Belongs_To"
+        },
+        "EdgePairs": [
+          {
+            "From": "Product_Category",
+            "To": "Product_Category"
+          },
+          {
+            "From": "Product_Variant",
+            "To": "Product"
+          },
+          {
+            "From": "Product",
+            "To": "Product_Category"
+          }
+        ],
+        "FromVertexTypeName": "*",
+        "IsDirected": true,
+        "IsLocal": true,
+        "Name": "Belongs_To",
+        "ToVertexTypeName": "*"
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "timestamp",
+            "AttributeType": {
+              "Name": "DATETIME"
+            },
+            "IsDiscriminator": true
+          },
+          {
+            "AttributeName": "interaction_type",
+            "AttributeType": {
+              "Name": "STRING"
+            },
+            "IsDiscriminator": true
+          },
+          {
+            "AttributeName": "score",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          },
+          {
+            "AttributeName": "ignore_edge",
+            "AttributeType": {
+              "Name": "BOOL"
+            },
+            "DefaultValue": "FALSE"
+          }
+        ],
+        "CompositeDiscriminator": ["timestamp", "interaction_type"],
+        "Config": {},
+        "DiscriminatorCount": 2,
+        "FromVertexTypeName": "Customer",
+        "IsDirected": false,
+        "IsLocal": true,
+        "Name": "Interacted",
+        "ToVertexTypeName": "Product_Variant"
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "timestamp",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          },
+          {
+            "AttributeName": "ignore_edge",
+            "AttributeType": {
+              "Name": "BOOL"
+            },
+            "DefaultValue": "FALSE"
+          }
+        ],
+        "Config": {},
+        "FromVertexTypeName": "Customer",
+        "IsDirected": false,
+        "IsLocal": true,
+        "Name": "In_Cluster",
+        "ToVertexTypeName": "Cluster"
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "timestamp",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          },
+          {
+            "AttributeName": "score",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          },
+          {
+            "AttributeName": "ignore_edge",
+            "AttributeType": {
+              "Name": "BOOL"
+            },
+            "DefaultValue": "FALSE"
+          }
+        ],
+        "Config": {},
+        "EdgePairs": [
+          {
+            "From": "Customer",
+            "To": "Combined_Feature"
+          },
+          {
+            "From": "Customer",
+            "To": "Customer_Attribute"
+          },
+          {
+            "From": "Product_Variant",
+            "To": "Combined_Feature"
+          },
+          {
+            "From": "Product_Variant",
+            "To": "Product_Attribute"
+          }
+        ],
+        "FromVertexTypeName": "*",
+        "IsDirected": false,
+        "IsLocal": true,
+        "Name": "Has_Attribute",
+        "ToVertexTypeName": "*"
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "score",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          }
+        ],
+        "Config": {},
+        "FromVertexTypeName": "Customer_Attribute",
+        "IsDirected": false,
+        "IsLocal": true,
+        "Name": "Compatible",
+        "ToVertexTypeName": "Product_Attribute"
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "timestamp",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          }
+        ],
+        "Config": {
+          "REVERSE_EDGE": "reverse_Linked"
+        },
+        "EdgePairs": [
+          {
+            "From": "Combined_Feature",
+            "To": "Combined_Feature"
+          },
+          {
+            "From": "Customer",
+            "To": "Combined_Feature"
+          },
+          {
+            "From": "Product_Variant",
+            "To": "Combined_Feature"
+          },
+          {
+            "From": "Cluster",
+            "To": "Combined_Feature"
+          },
+          {
+            "From": "Customer_Attribute",
+            "To": "Combined_Feature"
+          },
+          {
+            "From": "Product_Attribute",
+            "To": "Combined_Feature"
+          }
+        ],
+        "FromVertexTypeName": "*",
+        "IsDirected": true,
+        "IsLocal": true,
+        "Name": "Linked",
+        "ToVertexTypeName": "Combined_Feature"
+      }
+    ],
+    "GraphName": "Product_Recommendation",
+    "VertexTypes": [
+      {
+        "Attributes": [
+          {
+            "AttributeName": "attr_map",
+            "AttributeType": {
+              "KeyTypeName": "STRING",
+              "Name": "MAP",
+              "ValueTypeName": "DOUBLE"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Customer",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Product_Category",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "attr_type",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Product_Attribute",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "attr_type",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Customer_Attribute",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "timestamp",
+            "AttributeType": {
+              "Name": "DATETIME"
+            }
+          },
+          {
+            "AttributeName": "price",
+            "AttributeType": {
+              "Name": "FLOAT"
+            }
+          },
+          {
+            "AttributeName": "in_stock",
+            "AttributeType": {
+              "Name": "BOOL"
+            },
+            "DefaultValue": "TRUE"
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Product_Variant",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "product_category",
+            "AttributeType": {
+              "Name": "STRING"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Product",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [
+          {
+            "AttributeName": "cluster_values",
+            "AttributeType": {
+              "Name": "LIST",
+              "ValueTypeName": "DOUBLE"
+            }
+          }
+        ],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Cluster",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "INT"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      },
+      {
+        "Attributes": [],
+        "Config": {
+          "PRIMARY_ID_AS_ATTRIBUTE": true,
+          "STATS": "OUTDEGREE_BY_EDGETYPE"
+        },
+        "IsLocal": true,
+        "Name": "Combined_Feature",
+        "PrimaryId": {
+          "AttributeName": "id",
+          "AttributeType": {
+            "Name": "STRING"
+          },
+          "PrimaryIdAsAttribute": true
+        }
+      }
+    ]
+  }
+}

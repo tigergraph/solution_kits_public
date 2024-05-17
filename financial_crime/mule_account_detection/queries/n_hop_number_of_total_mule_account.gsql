@@ -1,0 +1,45 @@
+USE GRAPH Mule_Account_Detection
+
+CREATE DISTRIBUTED QUERY n_hop_number_of_total_mule_account(
+INT max_hops=1) FOR GRAPH Mule_Account_Detection { 
+  /*
+  * Feature:
+   for each account, count the number of distinct mule accounts within max_hops hops
+ 
+  */
+ SetAccum<STRING> @sources;
+ SumAccum<INT> @last_iter_source_size;
+ //MinAccum<INT> @cnt;
+  
+  mule = SELECT a 
+          FROM Account:a 
+          WHERE a.is_fraud == 1
+          ACCUM a.@sources += a.id
+          POST-ACCUM a.@last_iter_source_size = a.@sources.size();
+  
+  start = mule;
+  
+  WHILE start.size() > 0 LIMIT max_hops DO
+  
+      dest = SELECT a2
+             FROM start:s -(Account_Account:e)- Account:a2         
+             ACCUM a2.@sources += s.@sources; 
+  
+      start = select d FROM dest:d 
+                      WHERE d.@sources.size() > d.@last_iter_source_size
+                      POST-ACCUM d.@last_iter_source_size = d.@sources.size(); 
+                       
+  END;
+  
+   mule = SELECT a 
+          FROM Account:a 
+          HAVING a.@sources.size() >0;
+  
+  PRINT mule.size();
+  rlt = SELECT a 
+        FROM mule:a 
+        POST-ACCUM 
+        a.setAttr("mule_cnt", a.@sources.size());
+    PRINT "Finished successfully" AS status;  
+  
+}
