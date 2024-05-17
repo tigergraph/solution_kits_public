@@ -1,6 +1,0 @@
-CREATE OR REPLACE QUERY utils_get_specificity (
-    INT true_negative,
-    INT false_positive
-) RETURNS (DOUBLE) {
-    RETURN (true_negative * 1.0) / (true_negative + false_positive);
-}
