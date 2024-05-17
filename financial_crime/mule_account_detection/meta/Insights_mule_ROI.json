@@ -17,7 +17,7 @@
                                 "iconPostion": "",
                                 "iconSize": 50,
                                 "id": "oK8aPLpjU3V5L5eejdAa2v",
-                                "key": "relative_recall_gain",
+                                "key": "relative_recall_gain_str",
                                 "label": "",
                                 "labelColor": "#000000",
                                 "labelPostion": "bottom",
@@ -25,7 +25,7 @@
                                 "styleRule": []
                             }
                         ],
-                        "verticalAlign": "top"
+                        "verticalAlign": "middle"
                     },
                     "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
@@ -116,7 +116,7 @@
                     "staticData": "{}",
                     "title": "Relative Recall Gain (%)",
                     "type": "value",
-                    "version": "1715670633608366305"
+                    "version": "1715722131759501464"
                 },
                 "anX43Mu6ZRP7pFyZ7ykH5M": {
                     "chartSettings": {
@@ -143,7 +143,7 @@
                                 "type": "string"
                             }
                         ],
-                        "direction": "Vertical",
+                        "direction": "Horizontal",
                         "groupMode": [
                             {
                                 "id": "Grouped"
@@ -173,7 +173,7 @@
                         ],
                         "xNameGap": 50,
                         "xRotate": 0,
-                        "yRotate": 90
+                        "yRotate": 53
                     },
                     "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
@@ -219,7 +219,7 @@
                     "staticData": "{}",
                     "title": "Fraud Related Losses",
                     "type": "bar",
-                    "version": "1715635769511947043"
+                    "version": "1715815084461576389"
                 },
                 "hJ4DPkFazR7uuMS4YBLbBC": {
                     "chartSettings": {
@@ -344,7 +344,7 @@
                     "staticData": "{}",
                     "title": "[duplicate] Notes",
                     "type": "markdown",
-                    "version": "1715587335706069327"
+                    "version": "1715671918027947640"
                 },
                 "oR4ZjLeHXbCTFDMGnGxvz1": {
                     "chartSettings": {
@@ -356,7 +356,7 @@
                                 "iconPostion": "",
                                 "iconSize": 24,
                                 "id": "oK8aPLpjU3V5L5eejdAa2v",
-                                "key": "relative_precision_gain",
+                                "key": "relative_precision_gain_str",
                                 "label": "",
                                 "labelColor": "#000000",
                                 "labelPostion": "",
@@ -364,7 +364,7 @@
                                 "styleRule": []
                             }
                         ],
-                        "verticalAlign": "top"
+                        "verticalAlign": "middle"
                     },
                     "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
@@ -455,7 +455,7 @@
                     "staticData": "{}",
                     "title": "Relative Precision Gain (%)",
                     "type": "value",
-                    "version": "1715670666294008951"
+                    "version": "1715722144588505499"
                 },
                 "pZJbB4UQM2Srp8mkpedTFq": {
                     "chartSettings": {
@@ -620,6 +620,7 @@
                                 "iconColor": "#000000",
                                 "iconPostion": "",
                                 "iconSize": 24,
+                                "iconURL": "/studio/assets/gvis/icons/builtin/64/101-alarm.png",
                                 "id": "sa6yzZcfAASup4PyW8exMb",
                                 "key": "additional_fraud_blocked_pct_str",
                                 "label": "Percentage",
@@ -701,7 +702,7 @@
                     "staticData": "{}",
                     "title": "Additional Mule Account Blocked",
                     "type": "value",
-                    "version": "1715635437825768956"
+                    "version": "1715815008961445333"
                 },
                 "sF1TdaN6V8jjNMiQMRaw1A": {
                     "chartSettings": {
@@ -826,19 +827,6 @@
                                 },
                                 "value": "",
                                 "widgetType": "Input"
-                            },
-                            {
-                                "dataType": "Number",
-                                "id": "input_f4FMASH5G9UjeT8nKP345W",
-                                "label": "Average Money Loss Per Application Fraud (in USD)",
-                                "name": "avg_loss_per_app_fraud",
-                                "settings": {
-                                    "max": "100000",
-                                    "min": "1",
-                                    "step": "0.1"
-                                },
-                                "value": "",
-                                "widgetType": "Input"
                             }
                         ],
                         "invisibleInPreviewMode": false
@@ -854,11 +842,11 @@
                     "staticData": "{}",
                     "title": "ML Model Data for ROI Calculations",
                     "type": "Inputs",
-                    "version": "1715669095977647948"
+                    "version": "1715815196460435322"
                 },
                 "tCXF2g8QH8tru3dgmuwW9W": {
                     "chartSettings": {
-                        "markdown": "## Input Data  \n\n"
+                        "markdown": "## Data Characteristics\n"
                     },
                     "graphName": "Mule_Account_Detection",
                     "hideWidgetName": true,
@@ -871,7 +859,7 @@
                     "staticData": "{}",
                     "title": "Input Data Title",
                     "type": "markdown",
-                    "version": "1715669043903502983"
+                    "version": "1715985031868273828"
                 },
                 "tZt8E9EYPpx9BGC8HU1tF1": {
                     "chartSettings": {
@@ -973,6 +961,77 @@
                     "title": "Estimated Net Benefit From Using TigerGraph",
                     "type": "bar",
                     "version": "1715634573432580569"
+                },
+                "tv7HPoaht6v7ncC3DEzT4u": {
+                    "chartSettings": {
+                        "borderRadius": 0,
+                        "borderWidth": 0,
+                        "category": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            80
+                        ],
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "Number"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Transaction"
+                            }
+                        ],
+                        "showLegend": false,
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "Category",
+                            "Percentage"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Percentage",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "tv7HPoaht6v7ncC3DEzT4u",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Mule_Account_Detection {\n  TYPEDEF TUPLE <STRING Category, FLOAT Percentage> entry;\n  ListAccum<entry> @@Stats;\n  SumAccum<INT> @@normal, @@fraudulent;\n  tmp = SELECT s \n        FROM Account:s \n        POST-ACCUM IF s.is_fraud ==0 THEN @@normal+=1\n                   ELSE @@fraudulent += 1 END;\n  @@Stats += entry(\"Legitimate\", @@normal);\n  @@Stats += entry(\"Fraudulent\", @@fraudulent);\n  \n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Live Fraud Rate",
+                    "type": "pie",
+                    "version": "1715985324121836020"
                 },
                 "w8WnWsS3jwZDMaPDDWxFR2": {
                     "chartSettings": {
@@ -1132,6 +1191,57 @@
                     "type": "table",
                     "version": "1715633661887744713"
                 },
+                "x6FC6eCdxtyMixh6s6Z1tv": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "Number"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Transaction"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "Number",
+                            "Transaction"
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "x6FC6eCdxtyMixh6s6Z1tv",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY() FOR GRAPH Mule_Account_Detection {\n  TYPEDEF TUPLE <STRING Transaction, INT Number> entry;\n  ListAccum<entry> @@Stats;\n  SumAccum<INT> @@normal, @@fraudulent;\n  tmp = SELECT s \n        FROM Account:s \n        POST-ACCUM IF s.is_fraud ==0 THEN @@normal+=1\n                   ELSE @@fraudulent += 1 END;\n  @@Stats += entry(\"Legitimate\", @@normal);\n  @@Stats += entry(\"Fraudulent\", @@fraudulent);\n  @@Stats += entry(\"Total\", @@normal + @@fraudulent);\n  \n    PRINT @@Stats;\n   \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Account",
+                    "type": "table",
+                    "version": "1715985006472805938"
+                },
                 "xxL9Mxoq5hFYXYTQhEr8js": {
                     "chartSettings": {
                         "values": [
@@ -1242,12 +1352,6 @@
                 }
             },
             "globalParameters": {
-                "avg_loss_per_app_fraud": {
-                    "id": "input_f4FMASH5G9UjeT8nKP345W",
-                    "name": "avg_loss_per_app_fraud",
-                    "type": "NUMBER",
-                    "value": 521.5
-                },
                 "no_tg_false_negative": {
                     "id": "input_oq7jLQCwe43SV8xBjdYauv",
                     "name": "no_tg_false_negative",
@@ -1322,13 +1426,13 @@
                         "y": 0
                     },
                     {
-                        "h": 13,
+                        "h": 16,
                         "i": "gV6adJZRLaGgCER8KFepNQ",
                         "moved": false,
                         "static": false,
                         "w": 4,
                         "x": 8,
-                        "y": 40
+                        "y": 39
                     },
                     {
                         "h": 7,
@@ -1337,7 +1441,7 @@
                         "static": false,
                         "w": 4,
                         "x": 8,
-                        "y": 33
+                        "y": 32
                     },
                     {
                         "h": 14,
@@ -1373,7 +1477,7 @@
                         "static": false,
                         "w": 4,
                         "x": 8,
-                        "y": 19
+                        "y": 18
                     },
                     {
                         "h": 4,
@@ -1385,7 +1489,7 @@
                         "y": 0
                     },
                     {
-                        "h": 47,
+                        "h": 19,
                         "i": "ss5RmkWCxr6Gwo2QKevczR",
                         "isResizable": true,
                         "moved": false,
@@ -1404,7 +1508,7 @@
                         "y": 0
                     },
                     {
-                        "h": 15,
+                        "h": 14,
                         "i": "tZt8E9EYPpx9BGC8HU1tF1",
                         "moved": false,
                         "static": false,
@@ -1413,7 +1517,7 @@
                         "y": 4
                     },
                     {
-                        "h": 15,
+                        "h": 24,
                         "i": "w8WnWsS3jwZDMaPDDWxFR2",
                         "moved": false,
                         "static": false,
@@ -1428,7 +1532,25 @@
                         "static": false,
                         "w": 4,
                         "x": 8,
-                        "y": 26
+                        "y": 25
+                    },
+                    {
+                        "h": 10,
+                        "i": "x6FC6eCdxtyMixh6s6Z1tv",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 23
+                    },
+                    {
+                        "h": 22,
+                        "i": "tv7HPoaht6v7ncC3DEzT4u",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 33
                     }
                 ],
                 "xs": [
@@ -1589,7 +1711,7 @@
                 ]
             },
             "title": "Mule Account Detection ROI",
-            "version": "1715670305479315800",
+            "version": "1715985315692097824",
             "weight": 20
         }
     ],
