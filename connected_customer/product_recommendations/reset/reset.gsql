@@ -1,0 +1,11 @@
+USE GRAPH Product_Recommendation
+
+# data loading job && data source
+DROP JOB load_all
+DROP DATA_SOURCE s1
+
+# clear query
+DROP QUERY ALL
+
+# clear schema
+DROP GRAPH Product_Recommendation

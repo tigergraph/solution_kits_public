@@ -93,4 +93,4 @@ tigergraph-solution-kits
 
 1. `main` branch is for production environment, when code merge into `main` branch, it will generate metadata an push it to `tigergraph-solution-kits-pro` bucket
 
-1. non `main` branch is for development environment, any push to the development branch, it will generate metadata and push it to `tigergraph-solution-kits` bucket
+1. non `dev` branch is for development environment, any push to the `dev` branch, it will generate metadata and push it to `tigergraph-solution-kits` bucket

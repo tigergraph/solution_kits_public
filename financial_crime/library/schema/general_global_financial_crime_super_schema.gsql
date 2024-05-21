@@ -13,8 +13,7 @@
   CREATE VERTEX Zipcode(PRIMARY_ID id STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
   CREATE VERTEX County(PRIMARY_ID id STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
   CREATE VERTEX Payment_Transaction(PRIMARY_ID id STRING, transaction_time DATETIME, amount DOUBLE, is_fraud INT, unix_time UINT, shortest_path_length INT, max_txn_amt_interval FLOAT, max_txn_cnt_interval INT, cnt_repeated_card INT, com_mer_txn_cnt INT, com_mer_txn_total_amt FLOAT, com_mer_txn_avg_amt FLOAT, com_mer_txn_max_amt FLOAT, com_mer_txn_min_amt FLOAT, com_cd_txn_cnt INT, com_cd_txn_total_amt FLOAT, com_cd_txn_avg_amt FLOAT, com_cd_txn_max_amt FLOAT, com_cd_txn_min_amt FLOAT, indegree INT, outdegree INT, mer_cat STRING, mer_cat_cnt INT, mer_cat_total_amt FLOAT, mer_cat_avg_amt FLOAT, mer_cat_max_amt FLOAT, mer_cat_min_amt FLOAT, mer_pagerank FLOAT, cd_pagerank FLOAT, mer_com_size INT, cd_com_size INT, age INT, city_pop INT, occupation STRING, gender STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
-
-  CREATE VERTEX Account(PRIMARY_ID id STRING, create_Time DATETIME, is_fraud INT, account_type STRING, account_level STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
+  CREATE VERTEX Account(PRIMARY_ID id STRING, create_Time DATETIME, is_fraud INT, account_type STRING, account_level STRING, com_size INT, pagerank FLOAT, shortest_path_length INT, ip_collision INT, fraud_ip INT, device_collision INT, fraud_device INT, trans_in_mule_ratio FLOAT, trans_out_mule_ratio FLOAT, mule_cnt INT, com_id INT) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
   CREATE VERTEX Transfer_Transaction(PRIMARY_ID id STRING, amount FLOAT, transfer_time DATETIME) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
   CREATE VERTEX Note(PRIMARY_ID id STRING, note_text STRING, investigator STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
   CREATE VERTEX SAR(PRIMARY_ID id STRING, account_number STRING, reason STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
@@ -81,6 +80,8 @@
   CREATE UNDIRECTED EDGE Same_Application(FROM Application, TO Application, score DOUBLE)
   CREATE UNDIRECTED EDGE Application_Has_Address(FROM Application, TO Address)
   CREATE UNDIRECTED EDGE Application_In_Ring(FROM Application, TO Connected_Component)
+  CREATE UNDIRECTED EDGE Account_In_Ring(FROM Account, TO Connected_Component)
+  CREATE UNDIRECTED EDGE Account_Account(FROM Account, TO Account, weight FLOAT)
   CREATE UNDIRECTED EDGE Application_Has_Product(FROM Application, TO Product)
   CREATE UNDIRECTED EDGE Account_Has_Product(FROM Account, TO Product)
   CREATE UNDIRECTED EDGE Transfer_Transaction_Has_Product(FROM Transfer_Transaction, TO Product)

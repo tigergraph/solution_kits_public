@@ -2,8 +2,10 @@ name: Upload Solution Kits
 
 on:
   push:
-    branches: "*"
-
+    branches:
+      - main
+      - dev
+      
 env:
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
   AWS_REGION: us-west-1
