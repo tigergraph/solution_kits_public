@@ -47,10 +47,10 @@ CREATE LOADING JOB loading_kyc_data FOR GRAPH Entity_Resolution_KYC {
 
     LOAD party TO VERTEX Address VALUES(gsql_concat($7, " ", $9, " ", $10, " ", $11, " ", $12, " ", $13)) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD party TO EDGE Has_Address VALUES(gsql_concat($7, " ", $9, " ", $10, " ", $11, " ", $12, " ", $13), $0) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
-    LOAD party TO EDGE Located_In VALUES(gsql_concat($7, " ", $9, " ", $10, " ", $11, " ", $12, " ", $13) Address, $9 City) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
-    LOAD party TO EDGE Located_In VALUES($9 City, $10 State) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD party TO EDGE Located_In VALUES(gsql_concat($7, " ", $9, " ", $10, " ", $11, " ", $12, " ", $13) Address, gsql_concat($9, $10) City) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD party TO EDGE Located_In VALUES(gsql_concat($9, $10) City, $10 State) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD party TO EDGE Assigned_To VALUES(gsql_concat($7, " ", $9, " ", $10, " ", $11, " ", $12, " ", $13) Address, $11 Zipcode) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
-    LOAD party TO EDGE Assigned_To VALUES($11 Zipcode, $9 City) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+    LOAD party TO EDGE Assigned_To VALUES($11 Zipcode, gsql_concat($9, $10) City) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD party TO EDGE Assigned_To_County VALUES($11, $12) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD party TO EDGE Located_In_State VALUES($12, $10) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
     LOAD party TO EDGE Located_In_Country VALUES($10, $13) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
