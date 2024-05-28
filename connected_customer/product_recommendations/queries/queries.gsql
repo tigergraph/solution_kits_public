@@ -300,7 +300,9 @@ CREATE DISTRIBUTED QUERY recommend_products(
   STRING edge_importance_factors = "[[\"Customer\", \"Interacted\", 1.0], [\"Item\", \"Interacted\", 1.0]]",
   SET<STRING> vertex_degree_scales,
   FLOAT customer_popularity_scale = 1,
-  FLOAT item_popularity_scale = 1) SYNTAX V1
+  FLOAT item_popularity_scale = 1,
+  BOOL print_results = TRUE,
+  BOOL write_to_edge = FALSE) SYNTAX V1
 {
   TYPEDEF TUPLE<FLOAT score, VERTEX item> Item_Tuple;
   HeapAccum<Item_Tuple> (recommendation_count, score DESC, item DESC) @recommended_items;
@@ -359,7 +361,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
   previous_items =
     SELECT t
     FROM src_customers:s-(Interacted:e)-Product_Variant:t
-    WHERE e.interaction_type == "Purchased"
+    WHERE e.interaction_type == "purchase"
     ACCUM t.@temp_set += s;
 
   previous_items =
@@ -450,7 +452,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
     SELECT t FROM item_links:s -(Has_Attribute|Interacted)- Product_Variant:t
     ACCUM
       FOREACH (src, score) IN s.@sum_similarity DO
-        IF s.@ignore.contains(src) == FALSE THEN
+        IF t.@ignore.contains(src) == FALSE THEN
           t.@popularity += (src -> score)
         END
       END
@@ -627,7 +629,19 @@ CREATE DISTRIBUTED QUERY recommend_products(
         src_customer.@recommended_items += Item_Tuple(popularity / @@popularity_max_value.get("item_popularity", src_customer).max_value, s)
       END;
 
-  PRINT src_customers[src_customers.@recommended_items];
+    IF print_results THEN
+      PRINT src_customers[src_customers.@recommended_items];
+    END;
+
+    IF write_to_edge THEN
+      DATETIME timestamp = now();
+      src_customers =
+        SELECT s FROM src_customers:s
+        POST-ACCUM
+          FOREACH item_tuple IN s.@recommended_items DO
+            INSERT INTO Recommended VALUES (s, item_tuple.item, item_tuple.score, timestamp)
+          END;
+    END;
 }
 
 UPDATE DESCRIPTION OF QUERY recommend_products "This generates a list of recommendations, sorted by recommendation score, for each customer. Customers can either be provided a set of vertex ids, or a non-indexed batch of customers can be specified via the 'batch_index' and 'num_batches' parameters. Recommendations can be calculated via customer-customer similarity (and popularity of items among those similar customers) and/or co-purchasing frequency of the source customer's purchase history with other products."
@@ -643,3 +657,5 @@ UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.edge_importance_factors "Th
 UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.vertex_degree_scales "This is a set of strings containing the vertex types whose importance may be inversely scaled relative to their degree. e.g. If 'Item' is specified, then the importance of each item (in the context of the customer-customer similarity calculation) will be inversely dependent on how popular that item is. The intuition for this is that globally popular items may be less statistically significant than locally popular items for the purposes of recommendation. If left empty, all vertex types will be considered. If no vertex types should be considered, simply populate this parameter with a string that does not match any vertex type (such as 'null')."
 UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.customer_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via customer-customer similarity. Defaults to 1."
 UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.item_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via item-item co-purchasing frequency. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.print_results "This boolean parameter determines whether the results are printed as JSON output. Defaults to TRUE."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.write_to_edge "This boolean parameter determines whether the results are written to the graph under the 'Recommended' edge type. Defaults to FALSE."
