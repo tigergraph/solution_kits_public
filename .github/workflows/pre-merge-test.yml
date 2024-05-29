@@ -2,7 +2,6 @@ name: Pre Merge Test
 
 on:
   pull_request:
-    types: ["opened", "synchronize", "reopened", "ready_for_review", "edited"]
     branches:
       - dev
 
@@ -17,7 +16,6 @@ permissions:
 jobs:
   cloud-api-test:
     name: Run Cloud API tests
-    if: github.event.pull_request.base.ref == 'main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +26,7 @@ jobs:
           repository: 'tigergraph/cloud-universe'
           token: ${{ secrets.CICD_GITHUB_TOKEN }}
           path: cloud-universe
-          ref: main
+          ref: cloud_qe
 
       - name: Run API test
         run: |
@@ -46,8 +44,9 @@ jobs:
       - name: Generate API Allure report and upload it to S3
         if: always()
         run: |
+          cd cloud-universe
           wget --no-verbose -O /tmp/allure-commandline.zip https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/2.19.0/allure-commandline-2.19.0.zip && unzip /tmp/allure-commandline.zip
-          mkdir -p tests/allure-report
+          mkdir tests/allure-report
           allure-2.19.0/bin/allure generate tests/alluredir/cloud_api -o tests/allure-report
           aws s3 sync tests/allure-report s3://${{ env.AWS_S3_BUCKET }}/allure-report/${{ github.run_id }}-${{ github.run_attempt }}/api --follow-symlinks --delete
           echo "### API Test Report URL:" >> $GITHUB_STEP_SUMMARY
@@ -69,10 +68,10 @@ jobs:
         with:
           name: cloud-test-api
           path: |
-            tests/environment.properties
-            tests/prepare_env_log*
-            tests/junit/test-results*.xml
-            tests/latest_logs/
-            tests/alluredir/
-            tests/data/log/*.log
-            tests/log/
+            cloud-universe/tests/environment.properties
+            cloud-universe/tests/prepare_env_log*
+            cloud-universe/tests/junit/test-results*.xml
+            cloud-universe/tests/latest_logs/
+            cloud-universe/tests/alluredir/
+            cloud-universe/tests/data/log/*.log
+            cloud-universe/tests/log/
