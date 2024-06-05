@@ -1,0 +1,97 @@
+name: TG solution kit test
+
+on:
+  pull_request:
+    branches: [dev]
+
+concurrency:
+  group: ${{ github.event.pull_request.head.ref }}
+  cancel-in-progress: false
+
+jobs:
+
+    run-tests-on-changed-files:
+      runs-on: ubuntu-latest
+      outputs:
+        dirs: ${{ steps.changed-files.dirs }}
+      steps:
+        - uses: actions/checkout@v4
+          with:
+            fetch-depth: 0
+
+        - name: Get changed files
+          id: changed-files
+          uses: tj-actions/changed-files@v35
+          with:
+            dir_names: true
+
+        - name: List all changed files
+          id: getfiles
+          env:
+              ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+              
+          run: |
+            file_list=()
+            echo ${ALL_CHANGED_FILES}
+            for file in ${ALL_CHANGED_FILES}; do
+              echo "$file was changed"
+              echo "top_folder=$(echo "$file" | awk -F'/' '{print $2}')" >> $GITHUB_ENV
+              curr_top_folder=$(echo "$file" | awk -F'/' '{print $1 "/" $2}')
+              echo "curr_top_folder is $curr_top_folder"
+              if [[ ! "${file_list[@]}" =~ "$curr_top_folder" ]]; then
+                file_list+=("$curr_top_folder")
+              fi
+            done
+            echo "Number of files in the list: ${#file_list[@]}"
+            echo "Files in the list are: "
+            for file in "${file_list[@]}"; do
+              echo "$file"
+            done
+            echo "new_file_list=${file_list[@]}" >> $GITHUB_ENV
+
+        - name: List all folders
+          id: display_files
+          run: |
+               IFS=' ' read -r -a new_file_list <<< "${new_file_list}"
+               echo "The new file_list is ${{ env.new_file_list }}"
+               echo "Number of files in the list: ${#new_file_list[@]}"
+               for file in "${new_file_list[@]}"; do
+                 echo "The file is $file"
+               done
+
+        - name: Set up Python
+          uses: actions/setup-python@v4
+          with:
+           python-version: '3.x'
+           cache: 'pip' # caching pip dependencies
+
+        - name: Install dependencies
+          run: pip3 install -r requirements.txt
+          working-directory: ./scripts
+
+        - name: Run Python Script
+          env:
+            hostName: ${{vars.TG_CLOUD_URL}}
+            password: ${{vars.TG_CLOUD_PWD}}
+            userName: ${{vars.TG_CLOUD_UNAME}}
+            
+          run: |
+            working_directory=${{github.workspace}}
+     
+            IFS=' ' read -r -a new_file_list <<< "${new_file_list}"
+            for file in "${new_file_list[@]}"; do
+              full_path="${working_directory}/${file}"
+              echo "Working directory: $full_path"
+              # Change the working directory to the full path
+              cd "$full_path" || exit 1
+              # Run the Python script in each directory
+              python3 -m pytest -s -vv --drop=True
+              # Store the process ID of the last background command
+              PID=$!
+              # Wait for the background process to finish
+              wait $PID
+              # Change back to the original directory
+              cd - || exit 1
+            done
+                                
+        
