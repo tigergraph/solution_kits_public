@@ -1,8 +1,0 @@
-CREATE DISTRIBUTED QUERY build_concept_transaction_category(STRING concept_name, STRING description) FOR GRAPH Transaction_Fraud { 
-  start = {Payment_Transaction.*};
-  
-  res = SELECT s FROM start:s
-        POST-ACCUM
-          INSERT INTO Concept VALUES (concept_name, "Leaf", description);
-          INSERT INTO DESCRIBES VALUES (concept_name, s),
-}
