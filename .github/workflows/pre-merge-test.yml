@@ -3,7 +3,7 @@ name: Pre Merge Test
 on:
   pull_request:
     branches:
-      - dev
+      - main
 
 env:
   AWS_REGION: us-west-1
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   cloud-api-test:
-    name: Run Cloud API tests
+    name: Run Cloud API tests when merge to main
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
           repository: 'tigergraph/cloud-universe'
           token: ${{ secrets.CICD_GITHUB_TOKEN }}
           path: cloud-universe
-          ref: cloud_qe
+          ref: main
 
       - name: Run API test
         run: |
