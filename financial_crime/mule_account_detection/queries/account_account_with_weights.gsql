@@ -3,7 +3,7 @@ USE GRAPH Mule_Account_Detection
 CREATE DISTRIBUTED QUERY account_account_with_weights(
  INT min_edge_weight=1) FOR GRAPH Mule_Account_Detection { 
 
-  //soltest3 soltest6
+  //soltest3 soltest6 soltest7
   
     /* 
       This query creates a Account_Account edges for every pair of accounts that share the same transfer_transaction. 
