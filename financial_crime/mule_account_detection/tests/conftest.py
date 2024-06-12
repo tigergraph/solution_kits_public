@@ -45,7 +45,7 @@ def set_graphname():
     # graph_name, _, _ = graph_name.partition("(")
     # graph_name = graph_name[1:]
     graph_name = gsql_cmd.split(" ")[2]
-    print(graphname)
+    print(graph_name)
     os.environ["graphname"] = graph_name.strip()
 
 
