@@ -1,12 +1,12 @@
 name: TG solution kit test
 
 on:
-  pull_request:
+  push:
     branches: 
-      - dev
+      - SOLKIT-5-Financial-Crime-Entity-Resolution-KYC-Kit
 
 concurrency:
-  group: ${{ github.event.pull_request.head.ref }}
+  group: push-${{github.ref}}
   cancel-in-progress: false
 
 jobs:
