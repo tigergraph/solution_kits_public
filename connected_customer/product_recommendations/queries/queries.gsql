@@ -11,6 +11,8 @@ CREATE QUERY k_means(
   BOOL use_custom_timestamp=FALSE,
   DATETIME custom_timestamp=to_datetime("1970-01-01")) SYNTAX V1
 {
+
+  //soltest1
   TYPEDEF TUPLE<FLOAT distance, VERTEX centroid> Centroid_Distance;
   TYPEDEF TUPLE<FLOAT sse_delta, INT cluster_count, INT iter> Cluster_Count_Tuple;
   HeapAccum<Centroid_Distance> (1, distance ASC) @centroid_distance_heap;
