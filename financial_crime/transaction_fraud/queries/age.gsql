@@ -1,6 +1,6 @@
 USE GRAPH Transaction_Fraud
 CREATE DISTRIBUTED QUERY age(/* Parameters here */) FOR GRAPH Transaction_Fraud { 
- //soltest1
+ //soltest1 soltest3
 
 // Feature: This query propagate the age information of the card owner to Payment_Transaction vertex.
 
