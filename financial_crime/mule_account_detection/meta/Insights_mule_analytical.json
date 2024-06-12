@@ -7,6 +7,222 @@
     "pages": [
         {
             "chartMap": {
+                "bRkhvjVhY1TWQcogdN5qWX": {
+                    "chartSettings": {
+                        "rulesByType": {
+                            "Account": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 1,
+                                    "conditionStartValue": 1,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        },
+                        "showColumns": [
+                            {
+                                "isChecked": false,
+                                "name": "directed"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "e_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_type"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "directed",
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type"
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "bRkhvjVhY1TWQcogdN5qWX",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(VERTEX<Account> variable) FOR GRAPH Mule_Account_Detection {\n SetAccum<VERTEX> @frauds;\n SetAccum<Edge> @@display;\n  start = {variable};\n \n  rlt = SELECT a2 \n        FROM start:a1 -(Party_Has_Account:e1)- Party:pa \n             -(Has_Device:e2)- Device:d-(Has_Device:e3)- Party:pt \n             -(Party_Has_Account:e4)- Account:a2\n        WHERE a1 != a2 \n        \n        ACCUM \n              @@display += e1, @@display +=e2, @@display +=e3, @@display += e4;\n  \n  PRINT @@display;\n  PRINT rlt;\n \n  \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Device Sharing Table",
+                    "type": "table",
+                    "version": "1718174216180039047"
+                },
+                "bsGHYaUbye71mmcqUw73hu": {
+                    "chartSettings": {
+                        "rulesByType": {
+                            "Account": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "bsGHYaUbye71mmcqUw73hu",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(VERTEX<Account> variable) FOR GRAPH Mule_Account_Detection {\n SetAccum<VERTEX> @frauds;\n SetAccum<Edge> @@display;\n  start = {variable};\n \n  rlt = SELECT a2 \n        FROM start:a1 -(Party_Has_Account:e1)- Party:pa \n             -(Has_Device:e2)- Device:d-(Has_Device:e3)- Party:pt \n             -(Party_Has_Account:e4)- Account:a2\n        WHERE a1 != a2 \n        \n        ACCUM \n              @@display += e1, @@display +=e2, @@display +=e3, @@display += e4;\n  \n  PRINT @@display;\n  PRINT rlt;\n \n  \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Device Sharing Graph",
+                    "type": "internal-graph",
+                    "version": "1718172153399487320"
+                },
+                "eQZKGCXHQALSLsewAjs1ea": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
+                                "label": "Input Account Vertex",
+                                "name": "variable",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": true,
+                    "id": "eQZKGCXHQALSLsewAjs1ea",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Account",
+                    "type": "Inputs",
+                    "version": "1718174079728702744"
+                }
+            },
+            "globalParameters": {
+                "variable": {
+                    "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
+                    "name": "variable",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "7505310534",
+                        "vertexType": "Account"
+                    }
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/103-secure-smartphone.png",
+            "id": "7X5Xjd25o1JTr4HGmH5xJZ",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 32,
+                        "i": "bRkhvjVhY1TWQcogdN5qWX",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 6
+                    },
+                    {
+                        "h": 38,
+                        "i": "bsGHYaUbye71mmcqUw73hu",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 6,
+                        "i": "eQZKGCXHQALSLsewAjs1ea",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "Device Conflicts",
+            "version": "1718174079726954636",
+            "weight": 65
+        },
+        {
+            "chartMap": {
                 "4QYhdJVbfoeUnGjAzhi5sG": {
                     "chartSettings": {
                         "pageSize": 20,
@@ -63,9 +279,9 @@
                     "refreshRate": 0,
                     "searchPattern": [],
                     "staticData": "{}",
-                    "title": "Top_Pagerank_Score_Account",
+                    "title": "Top Pagerank Score Account",
                     "type": "table",
-                    "version": "1715671282432285398"
+                    "version": "1718174175620025782"
                 },
                 "d3UvsqzXpUWp8BroNYLgqM": {
                     "chartSettings": {
@@ -73,7 +289,7 @@
                             {
                                 "dataType": "Number",
                                 "id": "input_eUaVkSxSn53b5uTg8UNqhx",
-                                "label": "Top K Merchants",
+                                "label": "Top K Accounts",
                                 "name": "top_k",
                                 "settings": {
                                     "max": 100,
@@ -107,9 +323,9 @@
                     "refreshRate": 0,
                     "searchPattern": [],
                     "staticData": "{}",
-                    "title": "Account_Network_Pagerank",
+                    "title": "Account Network Pagerank",
                     "type": "internal-graph",
-                    "version": "1715671251540841418"
+                    "version": "1718174192583763938"
                 }
             },
             "globalParameters": {
@@ -262,9 +478,9 @@
                     "refreshRate": 0,
                     "searchPattern": [],
                     "staticData": "{}",
-                    "title": "New Widget",
+                    "title": "WCC Table",
                     "type": "table",
-                    "version": "1715671348439512456"
+                    "version": "1718137355485800559"
                 },
                 "rVesAEnUrQfHxr86YV2rfy": {
                     "chartSettings": {},
@@ -357,6 +573,468 @@
             "title": "WCC Community",
             "version": "1715671365547383167",
             "weight": 35
+        },
+        {
+            "chartMap": {
+                "eGUYb6o4Lf5YaTokas5xi8": {
+                    "chartSettings": {},
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "eGUYb6o4Lf5YaTokas5xi8",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_shortest_path",
+                            "id": "insights_shortest_path",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "account",
+                            "id": "87a48d71-cdd3-4317-91e9-512550c26af6",
+                            "paramGlobalInput": "account",
+                            "paramName": "ver",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Account"
+                        },
+                        {
+                            "data": "number_paths",
+                            "id": "f4ee8d07-3306-4f4c-8e03-ce502c62e0e4",
+                            "paramGlobalInput": "number_paths",
+                            "paramName": "print_number",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "shortest path",
+                    "type": "internal-graph",
+                    "version": "1718138896811416791"
+                },
+                "m4XfGCnug9rZ6zMXUX8eth": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": false,
+                                "name": "directed"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "e_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_type"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "weight"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "directed",
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type",
+                            "weight"
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "m4XfGCnug9rZ6zMXUX8eth",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_shortest_path",
+                            "id": "insights_shortest_path",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "account",
+                            "id": "a8d8e336-d857-41b0-ab62-f87252703050",
+                            "paramGlobalInput": "account",
+                            "paramName": "ver",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Account"
+                        },
+                        {
+                            "data": "number_paths",
+                            "id": "18491db9-f7a0-4546-a30f-45dbcc86e868",
+                            "paramGlobalInput": "number_paths",
+                            "paramName": "print_number",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Shortest Path Table",
+                    "type": "table",
+                    "version": "1718138905650965552"
+                },
+                "umcMFXKpivgT6ftHb3sf2R": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_4bVYZSdcBZcMkXxvqLiAfC",
+                                "name": "account",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_tAzuj8fhZMTbStXYnpeMCe",
+                                "label": "number of displayed paths",
+                                "name": "number_paths",
+                                "settings": {
+                                    "max": "999999",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "umcMFXKpivgT6ftHb3sf2R",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input",
+                    "type": "Inputs",
+                    "version": "1718138882557992632"
+                }
+            },
+            "globalParameters": {
+                "account": {
+                    "id": "input_4bVYZSdcBZcMkXxvqLiAfC",
+                    "name": "account",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "0448743965",
+                        "vertexType": "Account"
+                    }
+                },
+                "number_paths": {
+                    "id": "input_tAzuj8fhZMTbStXYnpeMCe",
+                    "name": "number_paths",
+                    "type": "NUMBER",
+                    "value": 3
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/052-cells.png",
+            "id": "sXcEF1LsFkipMZXidn8WoX",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 45,
+                        "i": "eGUYb6o4Lf5YaTokas5xi8",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 35,
+                        "i": "m4XfGCnug9rZ6zMXUX8eth",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 10
+                    },
+                    {
+                        "h": 10,
+                        "i": "umcMFXKpivgT6ftHb3sf2R",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "Shortest Path",
+            "version": "1718148920332065847",
+            "weight": 45
+        },
+        {
+            "chartMap": {
+                "1dQRNR2aD7aFypgUHjQHRn": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
+                                "label": "Input Account Vertex",
+                                "name": "variable",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": true,
+                    "id": "1dQRNR2aD7aFypgUHjQHRn",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Account",
+                    "type": "Inputs",
+                    "version": "1718171407381711243"
+                },
+                "2JscpDG7RsknwWoxrytfGT": {
+                    "chartSettings": {
+                        "rulesByType": {
+                            "Account": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 1,
+                                    "conditionStartValue": 1,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "2JscpDG7RsknwWoxrytfGT",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(VERTEX<Account> variable) FOR GRAPH Mule_Account_Detection {\n SetAccum<VERTEX> @frauds;\n SetAccum<Edge> @@display;\n  start = {variable};\n \n  rlt = SELECT a2 \n        FROM start:a1 -(Party_Has_Account:e1)- Party:pa \n             -(Has_IP:e2)- IP:ip-(Has_IP:e3)- Party:pt \n             -(Party_Has_Account:e4)- Account:a2\n        WHERE a1 != a2 \n        \n        ACCUM \n              @@display += e1, @@display +=e2, @@display +=e3, @@display += e4;\n  \n  PRINT @@display;\n  PRINT rlt;\n \n  \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "IP Sharing Graph",
+                    "type": "internal-graph",
+                    "version": "1718171375939729823"
+                },
+                "gFu8x13AQTuCwQdnTTn18k": {
+                    "chartSettings": {
+                        "rulesByType": {
+                            "Account": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 1,
+                                    "conditionStartValue": 1,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        },
+                        "showColumns": [
+                            {
+                                "isChecked": false,
+                                "name": "directed"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "e_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_type"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "directed",
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type"
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "hideWidgetName": false,
+                    "id": "gFu8x13AQTuCwQdnTTn18k",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(VERTEX<Account> variable) FOR GRAPH Mule_Account_Detection {\n SetAccum<VERTEX> @frauds;\n SetAccum<Edge> @@display;\n  start = {variable};\n \n  rlt = SELECT a2 \n        FROM start:a1 -(Party_Has_Account:e1)- Party:pa \n             -(Has_IP:e2)- IP:ip-(Has_IP:e3)- Party:pt \n             -(Party_Has_Account:e4)- Account:a2\n        WHERE a1 != a2 \n        \n        ACCUM \n              @@display += e1, @@display +=e2, @@display +=e3, @@display += e4;\n  \n  PRINT @@display;\n  PRINT rlt;\n \n  \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "IP Sharing Table",
+                    "type": "table",
+                    "version": "1718171469952781104"
+                }
+            },
+            "globalParameters": {
+                "variable": {
+                    "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
+                    "name": "",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "6028013005",
+                        "vertexType": "Account"
+                    }
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/273-ip-2.png",
+            "id": "xwNuAF1hK1CTVxjUHZzUQL",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 5,
+                        "i": "1dQRNR2aD7aFypgUHjQHRn",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 0
+                    },
+                    {
+                        "h": 38,
+                        "i": "2JscpDG7RsknwWoxrytfGT",
+                        "moved": false,
+                        "static": false,
+                        "w": 7,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 33,
+                        "i": "gFu8x13AQTuCwQdnTTn18k",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 5
+                    }
+                ]
+            },
+            "title": "IP Conflicts",
+            "version": "1718171422569093864",
+            "weight": 55
         }
     ],
     "title": "Mule Account Detection",

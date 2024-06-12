@@ -217,9 +217,9 @@
                         }
                     ],
                     "staticData": "{}",
-                    "title": "Fraud Related Losses",
+                    "title": "Fraud Related Losses ($)",
                     "type": "bar",
-                    "version": "1715815084461576389"
+                    "version": "1715986065430465037"
                 },
                 "hJ4DPkFazR7uuMS4YBLbBC": {
                     "chartSettings": {
@@ -331,7 +331,7 @@
                 },
                 "iGMDgpKWbxGvGB7wgM2g3e": {
                     "chartSettings": {
-                        "markdown": "**Precision** = TP / (TP + FP)\n\n**Recall** = TP / (TP + FN)\n\n\n- **TP** (True Positive) = Detected Fraud\n- **FP** (False Positive) = Blocked Legitimate\n- **TN** (True Negative) = Allowed Legitimate\n- **FN** (False Negative) = Missed Fraud\n"
+                        "markdown": "**Precision** = TP / (TP + FP)\n\n**Recall** = TP / (TP + FN)\n\n\n**TP** (True Positive) = Detected Fraud\n\n**FP** (False Positive) = Blocked Legitimate\n\n**TN** (True Negative) = Allowed Legitimate\n\n**FN** (False Negative) = Missed Fraud\n"
                     },
                     "graphName": "Mule_Account_Detection",
                     "hideWidgetName": true,
@@ -344,7 +344,7 @@
                     "staticData": "{}",
                     "title": "[duplicate] Notes",
                     "type": "markdown",
-                    "version": "1715671918027947640"
+                    "version": "1718174571647474354"
                 },
                 "oR4ZjLeHXbCTFDMGnGxvz1": {
                     "chartSettings": {
@@ -958,9 +958,9 @@
                         }
                     ],
                     "staticData": "{}",
-                    "title": "Estimated Net Benefit From Using TigerGraph",
+                    "title": "Estimated Net Benefit ($)",
                     "type": "bar",
-                    "version": "1715634573432580569"
+                    "version": "1715986052466764723"
                 },
                 "tv7HPoaht6v7ncC3DEzT4u": {
                     "chartSettings": {
@@ -1191,57 +1191,6 @@
                     "type": "table",
                     "version": "1715633661887744713"
                 },
-                "x6FC6eCdxtyMixh6s6Z1tv": {
-                    "chartSettings": {
-                        "showColumns": [
-                            {
-                                "isChecked": true,
-                                "name": "Number"
-                            },
-                            {
-                                "isChecked": true,
-                                "name": "Transaction"
-                            }
-                        ],
-                        "tableColumns": [
-                            {
-                                "id": "Matched pattern",
-                                "isChecked": "true",
-                                "label": ""
-                            },
-                            {
-                                "children": [],
-                                "id": "Vertices",
-                                "isChecked": "true",
-                                "isExpanded": true,
-                                "label": "Vertices"
-                            },
-                            {
-                                "children": [],
-                                "id": "Edges",
-                                "isChecked": "true",
-                                "isExpanded": false,
-                                "label": "Edges"
-                            }
-                        ],
-                        "tableHeaders": [
-                            "Number",
-                            "Transaction"
-                        ]
-                    },
-                    "graphName": "Mule_Account_Detection",
-                    "hideWidgetName": false,
-                    "id": "x6FC6eCdxtyMixh6s6Z1tv",
-                    "patternLimit": 300,
-                    "query": "INTERPRET QUERY() FOR GRAPH Mule_Account_Detection {\n  TYPEDEF TUPLE <STRING Transaction, INT Number> entry;\n  ListAccum<entry> @@Stats;\n  SumAccum<INT> @@normal, @@fraudulent;\n  tmp = SELECT s \n        FROM Account:s \n        POST-ACCUM IF s.is_fraud ==0 THEN @@normal+=1\n                   ELSE @@fraudulent += 1 END;\n  @@Stats += entry(\"Legitimate\", @@normal);\n  @@Stats += entry(\"Fraudulent\", @@fraudulent);\n  @@Stats += entry(\"Total\", @@normal + @@fraudulent);\n  \n    PRINT @@Stats;\n   \n}",
-                    "queryType": "interactive",
-                    "refreshRate": 0,
-                    "searchPattern": [],
-                    "staticData": "{}",
-                    "title": "Account",
-                    "type": "table",
-                    "version": "1715985006472805938"
-                },
                 "xxL9Mxoq5hFYXYTQhEr8js": {
                     "chartSettings": {
                         "values": [
@@ -1408,7 +1357,7 @@
             "layouts": {
                 "md": [
                     {
-                        "h": 7,
+                        "h": 8,
                         "i": "4zHDhw3gzFJaBvj8foruQ5",
                         "moved": false,
                         "static": false,
@@ -1444,7 +1393,7 @@
                         "y": 32
                     },
                     {
-                        "h": 14,
+                        "h": 15,
                         "i": "iGMDgpKWbxGvGB7wgM2g3e",
                         "moved": false,
                         "static": false,
@@ -1459,16 +1408,16 @@
                         "static": false,
                         "w": 2,
                         "x": 3,
-                        "y": 11
+                        "y": 12
                     },
                     {
-                        "h": 13,
+                        "h": 12,
                         "i": "pZJbB4UQM2Srp8mkpedTFq",
                         "moved": false,
                         "static": false,
                         "w": 5,
                         "x": 3,
-                        "y": 18
+                        "y": 19
                     },
                     {
                         "h": 7,
@@ -1489,7 +1438,7 @@
                         "y": 0
                     },
                     {
-                        "h": 19,
+                        "h": 22,
                         "i": "ss5RmkWCxr6Gwo2QKevczR",
                         "isResizable": true,
                         "moved": false,
@@ -1517,6 +1466,15 @@
                         "y": 4
                     },
                     {
+                        "h": 29,
+                        "i": "tv7HPoaht6v7ncC3DEzT4u",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 26
+                    },
+                    {
                         "h": 24,
                         "i": "w8WnWsS3jwZDMaPDDWxFR2",
                         "moved": false,
@@ -1533,24 +1491,6 @@
                         "w": 4,
                         "x": 8,
                         "y": 25
-                    },
-                    {
-                        "h": 10,
-                        "i": "x6FC6eCdxtyMixh6s6Z1tv",
-                        "moved": false,
-                        "static": false,
-                        "w": 3,
-                        "x": 0,
-                        "y": 23
-                    },
-                    {
-                        "h": 22,
-                        "i": "tv7HPoaht6v7ncC3DEzT4u",
-                        "moved": false,
-                        "static": false,
-                        "w": 3,
-                        "x": 0,
-                        "y": 33
                     }
                 ],
                 "xs": [
@@ -1711,7 +1651,7 @@
                 ]
             },
             "title": "Mule Account Detection ROI",
-            "version": "1715985315692097824",
+            "version": "1718174680360999844",
             "weight": 20
         }
     ],
