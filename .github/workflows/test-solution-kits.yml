@@ -71,9 +71,9 @@ jobs:
 
         - name: Run Python Script
           env:
-            hostName: ${{vars.TG_CLOUD_URL}}
-            password: ${{vars.TG_CLOUD_PWD}}
-            userName: ${{vars.TG_CLOUD_UNAME}}
+            hostName: ${{vars.URL_TG}}
+            password: ${{vars.PWD_TG}}
+            userName: ${{vars.UNAME_TG}}
             
           run: |
             working_directory=${{github.workspace}}
