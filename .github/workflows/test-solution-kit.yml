@@ -3,7 +3,7 @@ name: TG solution kit test
 on:
   pull_request:
     branches: 
-      - solution-kit-unit-test-workflow
+      - dev
 
 concurrency:
   group: ${{ github.event.pull_request.head.ref }}
