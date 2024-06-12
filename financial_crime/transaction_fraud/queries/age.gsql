@@ -2,7 +2,7 @@ CREATE DISTRIBUTED QUERY age(/* Parameters here */) FOR GRAPH Transaction_Fraud 
  
 
 // Feature: This query propagate the age information of the card owner to Payment_Transaction vertex.
-//soltest2 soltest3 soltest4 soltest5 soltest6
+//soltest2 soltest3 soltest4 soltest5 soltest6 soltest7
 
   MinAccum<INT> @age;
   SetAccum<INT> @@DOB;
