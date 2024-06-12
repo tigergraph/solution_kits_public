@@ -22,17 +22,30 @@ def drop_graph(conn = None, graphname = None):
         connection:
             TigerGraph Connection 
     """
-    # Drop everything
+    # Drop Graph
+    gsql_cmd = ("""USE GLOBAL DROP {}""".format(graphname))
+
     print("\n Dropping Graph {}".format(graphname))
-    conn.gsql(""" USE GLOBAL
-        DROP ALL """)
+    conn.gsql(gsql_cmd)
     print("\n Graph {} Dropped".format(graphname))
 
-# Loads graphname from env and returns it
+# Loads graphname returns it
 @pytest.fixture(scope="session")
 def graphname():
+    set_graphname()
     graphname = os.getenv("graphname")
     return graphname
+
+def set_graphname():
+    f = os.path.join("schema/", os.listdir("schema/")[0])
+    with open(f, 'r') as file:
+        gsql_cmd = file.read()
+        
+    _, _, graph_name = gsql_cmd.partition("GRAPH")
+    graph_name, _, _ = graph_name.partition("(")
+    graph_name = graph_name[1:]
+    print(graphname)
+    os.environ["graphname"] = graph_name.strip()
 
 
 @pytest.fixture(scope="session")
@@ -60,6 +73,7 @@ def tg_conn(pytestconfig, graphname):
     for f in [global_schema_file, local_schema_file]:
         with open(f, 'r') as file:
             gsql_cmd = file.read()
+    
         
         # In case Graph already exists this will fail silently 
         try:
@@ -76,26 +90,7 @@ def tg_conn(pytestconfig, graphname):
     yield conn
     # print("Drop option is ", pytestconfig.getoption("--drop"))
     if pytestconfig.getoption("--drop")=="True":
-        drop_graph(conn)
-
-# SCHEMA FIXTURES
-##############################
-
-@pytest.fixture(scope="function")
-def all_vertices():
-    vertices = {'Community': 0 , 'Address': 999, 'City': 735, 'Merchant': 693, 'State': 50, 'Zipcode': 962, 'Payment_Transaction': 860141, 
-                'Card': 999, 'Merchant_Category': 14, 'Party': 1692, 
-                'Phone': 999, 'Email': 997, 'IP': 999, 'Device': 999, 'ID': 999, 'Full_Name': 997, 'DOB': 989, 'Concept': 0}
-    return vertices
-
-@pytest.fixture(scope="function")
-def all_edges():
-    edges = {'Merchant_Merchant': 0, 'Merchant_Receive_Transaction': 860141, 'Card_Send_Transaction': 860141, 'Card_Card':0, 
-            'Merchant_Assigned':700, 'Is_SubCategory':0, 'Has_Interaction_With_Merchant':406019, 'Has_Address':999, 'Is_Merchant':693, 
-            'Party_Has_Card':999, 'Has_Phone':999, 'Has_Email':999, 'Has_Community':0, 
-            'Has_ID':999, 'Has_IP':999, 'Has_Device':999, 'Assigned_To':1966, 'Located_In':1794, 
-            'Has_DOB':1003, 'Has_Full_Name':1001, 'DESCRIBES': 0, 'IS_CHILD_OF': 0}
-    return edges
+        drop_graph(conn, graphname)
 
 # LOAD DATA FIXTURES
 ####################
@@ -133,4 +128,3 @@ def pytest_collection_modifyitems(items):
             it for it in sorted_items if class_mapping[it] == class_
         ]
     items[:] = sorted_items
-
