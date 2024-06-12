@@ -1,12 +1,12 @@
 name: TG solution kit test
 
 on:
-  push:
+  pull_request:
     branches: 
       - solution-kit-unit-test-workflow
 
 concurrency:
-  group: push-${{github.ref}}
+  group: ${{ github.event.pull_request.head.ref }}
   cancel-in-progress: false
 
 jobs:
