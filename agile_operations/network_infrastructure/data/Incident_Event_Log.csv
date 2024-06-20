@@ -1,0 +1,8 @@
+Incident_ID,Incident_Type,Incident_Timestamp,Impacted_Device,From_Device,To_Device,Severity
+b5296d59-99aa-4cfa-8dad-70832844f631,Switch Failure,2024-02-29 22:55:00,SWITCH_00006,,,2
+e468e0c4-75ee-4e7c-99d0-b7105315686e,Switch Failure,2024-04-13 09:06:10,SWITCH_00006,,,2
+f9f7f588-6a2c-4180-8fc7-a4dc1b22d10c,Router Failure,2024-01-25 15:57:00,ROUTER_00001,,,2
+70bfc3d1-a4e5-4efc-ab3d-b9edf41ef348,Router Failure,2024-01-25 14:28:03,ROUTER_00002,,,4
+2e220cd6-b6ab-49bd-be02-b66411041e2f,Firewall Failure,2024-02-08 05:27:58,FIREWALL_00005,,,4
+31678bc6-9ee7-4579-b8e2-5c0273e85934,Firewall Failure,2024-02-08 05:49:04,FIREWALL_00006,,,2
+3c65534d-16e3-4857-91b0-c92adec4e972,Switch Failure,2024-02-15 08:01:02,SWITCH_00015,,,2
