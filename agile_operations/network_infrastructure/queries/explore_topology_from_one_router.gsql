@@ -1,0 +1,87 @@
+CREATE OR REPLACE DISTRIBUTED QUERY explore_topology_from_one_router (VERTEX<Router> starter_router) {
+    MaxAccum<STRING> @device_type;
+    OrAccum<BOOL> @visited;
+
+    SetAccum<EDGE> @@edges_to_display;
+    
+    starter_router_vertex_set = {starter_router};
+
+    all_devices = {Device.*};
+    all_devices = SELECT s
+        FROM all_devices:s -(Device_Has_Type:e)- :t
+        ACCUM s.@device_type += t.type
+    ;
+
+    all_visited_router_devices = SELECT t
+        FROM starter_router_vertex_set:s -(Device_Has_Type:e)- Device:t
+        POST-ACCUM t.@visited += TRUE
+    ;
+
+    // We first traverse towards firewalls and switches
+    all_visited_firewalls = SELECT t
+        FROM all_visited_router_devices:s -(Connect_To:e)- Device:t
+        WHERE t.@visited == FALSE AND t.@device_type == "Firewall"
+        ACCUM
+            @@edges_to_display += e,
+            t.@visited += TRUE
+    ;
+
+    switches_from_firewalls = SELECT t
+        FROM all_visited_firewalls:s -(Connect_To:e)- Device:t
+        WHERE t.@visited == FALSE AND t.@device_type == "Switch"
+        ACCUM
+            @@edges_to_display += e,
+            t.@visited += TRUE
+    ;
+
+    switches_bypassed_firewalls = SELECT t
+        FROM all_visited_router_devices:s -(Connect_To:e)- Device:t
+        WHERE t.@visited == FALSE AND t.@device_type == "Switch"
+        ACCUM
+            @@edges_to_display += e,
+            t.@visited += TRUE
+    ;
+
+    starter_switches = switches_from_firewalls UNION switches_bypassed_firewalls;
+
+    // Do a BFS search to find all the connected switches
+    // Utilize HAVING clause instead of the standard WHERE clause so we can collect more edges.
+    curr_exploration_switches = starter_switches;
+
+    WHILE curr_exploration_switches.size() > 0 DO
+        curr_exploration_switches = SELECT t
+            FROM curr_exploration_switches:s -(Connect_To:e)- Device:t
+            WHERE t.@device_type == "Switch"
+            ACCUM @@edges_to_display += e
+            HAVING t.@visited == FALSE
+        ;
+
+        curr_exploration_switches = SELECT s
+            FROM curr_exploration_switches:s
+            POST-ACCUM s.@visited = TRUE
+        ;
+    END;
+
+    all_visited_switches = SELECT s
+        FROM Device:s
+        WHERE s.@device_type == "Switch" AND s.@visited
+    ;
+
+    // Go from the switches to the servers
+    all_visited_servers = SELECT t
+        FROM all_visited_switches:s -(Connect_To:e)- Device:t
+        WHERE t.@device_type == "Server"
+        ACCUM
+            @@edges_to_display += e,
+            s.@visited += TRUE
+    ;
+
+    
+    PRINT @@edges_to_display AS edges_to_display;
+    PRINT
+        all_visited_router_devices,
+        all_visited_firewalls,
+        all_visited_switches,
+        all_visited_servers
+    ;
+}
