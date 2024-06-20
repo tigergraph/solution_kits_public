@@ -1,7 +1,7 @@
 CREATE DISTRIBUTED QUERY insights_shortest_path(
-Vertex<Account> ver,
+Vertex<Account> ver
   // 0448743965
-INT print_number =3) FOR GRAPH Mule_Account_Detection { 
+) FOR GRAPH Mule_Account_Detection { 
   
   SetAccum<EDGE> @@fraud;
   OrAccum @or_visted;
@@ -33,11 +33,13 @@ INT print_number =3) FOR GRAPH Mule_Account_Detection {
   
   
   
-  tmp = SELECT s 
-        FROM Source:s
-  LIMIT print_number ;
+
   Display = SELECT s
-            FROM tmp:s 
+            FROM Source:s 
+            WHERE s.is_fraud ==1;
+  PRINT Display; 
+  Display = SELECT s
+            FROM Display:s 
             POST-ACCUM 
               FOREACH v in s.@path_list DO 
                 @@display += v END;
@@ -53,7 +55,7 @@ INT print_number =3) FOR GRAPH Mule_Account_Detection {
           @@fraud += e1,
           @@fraud += e2  ;
     */   
-   
+
   PRINT @@fraud;
   PRINT tmp[tmp.@path_list];
 }

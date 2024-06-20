@@ -1,11 +1,63 @@
 {
     "defaultGraph": "Mule_Account_Detection",
     "iconURL": "/studio/assets/gvis/icons/builtin/64/285-asset.png",
-    "id": "iNedo28vkxujc8XArmkZiV",
+    "id": "fHvaU5uuocyNTvLK1hvnhZ",
     "owner": "tigergraph",
     "pageConfigSeparated": true,
+    "title": "Mule Account Detection",
+    "userRoleForApp": "owner",
+    "version": "1718182992759391308",
     "pages": [
         {
+            "globalParameters": {
+                "variable": {
+                    "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
+                    "name": "variable",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "7505310534",
+                        "vertexType": "Account"
+                    }
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/103-secure-smartphone.png",
+            "id": "7X5Xjd25o1JTr4HGmH5xJZ",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 32,
+                        "i": "bRkhvjVhY1TWQcogdN5qWX",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 6
+                    },
+                    {
+                        "h": 38,
+                        "i": "bsGHYaUbye71mmcqUw73hu",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 6,
+                        "i": "eQZKGCXHQALSLsewAjs1ea",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "Device Conflicts",
+            "version": "1718182992772794626",
+            "weight": 65,
             "chartMap": {
                 "bRkhvjVhY1TWQcogdN5qWX": {
                     "chartSettings": {
@@ -104,7 +156,7 @@
                     "staticData": "{}",
                     "title": "Device Sharing Table",
                     "type": "table",
-                    "version": "1718174216180039047"
+                    "version": "1718182992806038828"
                 },
                 "bsGHYaUbye71mmcqUw73hu": {
                     "chartSettings": {
@@ -141,7 +193,7 @@
                     "staticData": "{}",
                     "title": "Device Sharing Graph",
                     "type": "internal-graph",
-                    "version": "1718172153399487320"
+                    "version": "1718182992813412007"
                 },
                 "eQZKGCXHQALSLsewAjs1ea": {
                     "chartSettings": {
@@ -168,166 +220,11 @@
                     "staticData": "{}",
                     "title": "Input Account",
                     "type": "Inputs",
-                    "version": "1718174079728702744"
+                    "version": "1718182992819392426"
                 }
-            },
-            "globalParameters": {
-                "variable": {
-                    "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
-                    "name": "variable",
-                    "type": "VERTEX",
-                    "value": {
-                        "vertexID": "7505310534",
-                        "vertexType": "Account"
-                    }
-                }
-            },
-            "iconURL": "/studio/assets/gvis/icons/builtin/64/103-secure-smartphone.png",
-            "id": "7X5Xjd25o1JTr4HGmH5xJZ",
-            "isDetail": true,
-            "isNew": false,
-            "layouts": {
-                "md": [
-                    {
-                        "h": 32,
-                        "i": "bRkhvjVhY1TWQcogdN5qWX",
-                        "moved": false,
-                        "static": false,
-                        "w": 6,
-                        "x": 6,
-                        "y": 6
-                    },
-                    {
-                        "h": 38,
-                        "i": "bsGHYaUbye71mmcqUw73hu",
-                        "moved": false,
-                        "static": false,
-                        "w": 6,
-                        "x": 0,
-                        "y": 0
-                    },
-                    {
-                        "h": 6,
-                        "i": "eQZKGCXHQALSLsewAjs1ea",
-                        "moved": false,
-                        "static": false,
-                        "w": 6,
-                        "x": 6,
-                        "y": 0
-                    }
-                ]
-            },
-            "title": "Device Conflicts",
-            "version": "1718174079726954636",
-            "weight": 65
+            }
         },
         {
-            "chartMap": {
-                "4QYhdJVbfoeUnGjAzhi5sG": {
-                    "chartSettings": {
-                        "pageSize": 20,
-                        "showColumns": [
-                            {
-                                "isChecked": true,
-                                "name": "v_id"
-                            },
-                            {
-                                "isChecked": false,
-                                "name": "v_type"
-                            },
-                            {
-                                "isChecked": true,
-                                "name": "rlt.pagerank"
-                            }
-                        ],
-                        "sortedColumns": [
-                            "v_id",
-                            "rlt.pagerank"
-                        ],
-                        "tableColumns": [
-                            {
-                                "id": "Matched pattern",
-                                "isChecked": "true",
-                                "label": ""
-                            },
-                            {
-                                "children": [],
-                                "id": "Vertices",
-                                "isChecked": "true",
-                                "isExpanded": true,
-                                "label": "Vertices"
-                            },
-                            {
-                                "children": [],
-                                "id": "Edges",
-                                "isChecked": "true",
-                                "isExpanded": false,
-                                "label": "Edges"
-                            }
-                        ],
-                        "tableHeaders": [
-                            "v_id",
-                            "v_type",
-                            "rlt.pagerank"
-                        ]
-                    },
-                    "graphName": "Mule_Account_Detection",
-                    "id": "4QYhdJVbfoeUnGjAzhi5sG",
-                    "patternLimit": 300,
-                    "query": "INTERPRET QUERY(\n) FOR GRAPH Mule_Account_Detection {\nSetAccum<EDGE> @@edge_set; \n  \n  rlt = SELECT s   \n        FROM Account:s\n        ORDER BY s.pagerank DESC\n     ;\n   PRINT rlt[rlt.pagerank];\n   rlt = SELECT s \n         FROM rlt:s -(:e)- Transfer_Transaction:t \n         ACCUM @@edge_set += e;\n\n  \n}",
-                    "queryType": "interactive",
-                    "refreshRate": 0,
-                    "searchPattern": [],
-                    "staticData": "{}",
-                    "title": "Top Pagerank Score Account",
-                    "type": "table",
-                    "version": "1718174175620025782"
-                },
-                "d3UvsqzXpUWp8BroNYLgqM": {
-                    "chartSettings": {
-                        "inputStates": [
-                            {
-                                "dataType": "Number",
-                                "id": "input_eUaVkSxSn53b5uTg8UNqhx",
-                                "label": "Top K Accounts",
-                                "name": "top_k",
-                                "settings": {
-                                    "max": 100,
-                                    "min": 0,
-                                    "step": 1
-                                },
-                                "value": "",
-                                "widgetType": "Input"
-                            }
-                        ]
-                    },
-                    "graphName": "Mule_Account_Detection",
-                    "id": "d3UvsqzXpUWp8BroNYLgqM",
-                    "patternLimit": 300,
-                    "query": "",
-                    "queryType": "pattern",
-                    "refreshRate": 0,
-                    "searchPattern": [],
-                    "staticData": "{}",
-                    "title": "Input",
-                    "type": "Inputs",
-                    "version": "1715671297991533884"
-                },
-                "nLdSm9KfPcJrmCcdi8Y1gW": {
-                    "chartSettings": {},
-                    "graphName": "Mule_Account_Detection",
-                    "id": "nLdSm9KfPcJrmCcdi8Y1gW",
-                    "patternLimit": 300,
-                    "query": "INTERPRET QUERY(\nINT top_k) FOR GRAPH Mule_Account_Detection {\nSetAccum<EDGE> @@edge_set; \n  \n  rlt = SELECT s   \n        FROM Account:s\n        ORDER BY s.pagerank DESC\n        LIMIT top_k;\n   PRINT rlt;\n   rlt = SELECT s \n         FROM rlt:s -(:e)- Transfer_Transaction:t \n         ACCUM @@edge_set += e;\n  PRINT @@edge_set;\n  \n}",
-                    "queryType": "interactive",
-                    "refreshRate": 0,
-                    "searchPattern": [],
-                    "staticData": "{}",
-                    "title": "Account Network Pagerank",
-                    "type": "internal-graph",
-                    "version": "1718174192583763938"
-                }
-            },
             "globalParameters": {
                 "top_k": {
                     "id": "input_eUaVkSxSn53b5uTg8UNqhx",
@@ -401,10 +298,162 @@
                 ]
             },
             "title": "Account_Network_Pagerank",
-            "version": "1715671223807149423",
-            "weight": 20
+            "version": "1718182992778659189",
+            "weight": 20,
+            "chartMap": {
+                "4QYhdJVbfoeUnGjAzhi5sG": {
+                    "chartSettings": {
+                        "pageSize": 20,
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "rlt.pagerank"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "v_id",
+                            "rlt.pagerank"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "rlt.pagerank"
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "id": "4QYhdJVbfoeUnGjAzhi5sG",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\n) FOR GRAPH Mule_Account_Detection {\nSetAccum<EDGE> @@edge_set; \n  \n  rlt = SELECT s   \n        FROM Account:s\n        ORDER BY s.pagerank DESC\n     ;\n   PRINT rlt[rlt.pagerank];\n   rlt = SELECT s \n         FROM rlt:s -(:e)- Transfer_Transaction:t \n         ACCUM @@edge_set += e;\n\n  \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Top Pagerank Score Account",
+                    "type": "table",
+                    "version": "1718182992825778629"
+                },
+                "d3UvsqzXpUWp8BroNYLgqM": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Number",
+                                "id": "input_eUaVkSxSn53b5uTg8UNqhx",
+                                "label": "Top K Accounts",
+                                "name": "top_k",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Mule_Account_Detection",
+                    "id": "d3UvsqzXpUWp8BroNYLgqM",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input",
+                    "type": "Inputs",
+                    "version": "1718182992833516058"
+                },
+                "nLdSm9KfPcJrmCcdi8Y1gW": {
+                    "chartSettings": {},
+                    "graphName": "Mule_Account_Detection",
+                    "id": "nLdSm9KfPcJrmCcdi8Y1gW",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\nINT top_k) FOR GRAPH Mule_Account_Detection {\nSetAccum<EDGE> @@edge_set; \n  \n  rlt = SELECT s   \n        FROM Account:s\n        ORDER BY s.pagerank DESC\n        LIMIT top_k;\n   PRINT rlt;\n   rlt = SELECT s \n         FROM rlt:s -(:e)- Transfer_Transaction:t \n         ACCUM @@edge_set += e;\n  PRINT @@edge_set;\n  \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Account Network Pagerank",
+                    "type": "internal-graph",
+                    "version": "1718182992840084316"
+                }
+            }
         },
         {
+            "globalParameters": {
+                "variable": {
+                    "id": "input_uYs1SHw7zCwAhqayWnpcF5",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 7
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/243-collaboration-1.png",
+            "id": "nMSdVzzD97FLgxTxwRb81i",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 29,
+                        "i": "jkio2L3Um2ufCJ7gkybBWw",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 8
+                    },
+                    {
+                        "h": 37,
+                        "i": "rVesAEnUrQfHxr86YV2rfy",
+                        "moved": false,
+                        "static": false,
+                        "w": 8,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 8,
+                        "i": "xsBfPK3EJ6n4J9gZMoxdhs",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "WCC Community",
+            "version": "1718182992784492285",
+            "weight": 35,
             "chartMap": {
                 "jkio2L3Um2ufCJ7gkybBWw": {
                     "chartSettings": {
@@ -480,7 +529,7 @@
                     "staticData": "{}",
                     "title": "WCC Table",
                     "type": "table",
-                    "version": "1718137355485800559"
+                    "version": "1718182992846644161"
                 },
                 "rVesAEnUrQfHxr86YV2rfy": {
                     "chartSettings": {},
@@ -494,7 +543,7 @@
                     "staticData": "{}",
                     "title": "Communities",
                     "type": "internal-graph",
-                    "version": "1715671321891512333"
+                    "version": "1718182992853827816"
                 },
                 "xsBfPK3EJ6n4J9gZMoxdhs": {
                     "chartSettings": {
@@ -524,60 +573,36 @@
                     "staticData": "{}",
                     "title": "Input",
                     "type": "Inputs",
-                    "version": "1715671336543406191"
+                    "version": "1718182992859656801"
                 }
-            },
-            "globalParameters": {
-                "variable": {
-                    "id": "input_uYs1SHw7zCwAhqayWnpcF5",
-                    "name": "",
-                    "type": "NUMBER",
-                    "value": 7
-                }
-            },
-            "iconURL": "/studio/assets/gvis/icons/builtin/64/243-collaboration-1.png",
-            "id": "nMSdVzzD97FLgxTxwRb81i",
-            "isDetail": true,
-            "isNew": false,
-            "layouts": {
-                "md": [
-                    {
-                        "h": 29,
-                        "i": "jkio2L3Um2ufCJ7gkybBWw",
-                        "moved": false,
-                        "static": false,
-                        "w": 4,
-                        "x": 8,
-                        "y": 8
-                    },
-                    {
-                        "h": 37,
-                        "i": "rVesAEnUrQfHxr86YV2rfy",
-                        "moved": false,
-                        "static": false,
-                        "w": 8,
-                        "x": 0,
-                        "y": 0
-                    },
-                    {
-                        "h": 8,
-                        "i": "xsBfPK3EJ6n4J9gZMoxdhs",
-                        "moved": false,
-                        "static": false,
-                        "w": 4,
-                        "x": 8,
-                        "y": 0
-                    }
-                ]
-            },
-            "title": "WCC Community",
-            "version": "1715671365547383167",
-            "weight": 35
+            }
         },
         {
             "chartMap": {
                 "eGUYb6o4Lf5YaTokas5xi8": {
-                    "chartSettings": {},
+                    "chartSettings": {
+                        "rulesByType": {
+                            "Account": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
                     "graphName": "Mule_Account_Detection",
                     "hideWidgetName": false,
                     "id": "eGUYb6o4Lf5YaTokas5xi8",
@@ -614,38 +639,90 @@
                     "staticData": "{}",
                     "title": "shortest path",
                     "type": "internal-graph",
-                    "version": "1718138896811416791"
+                    "version": "1718226734254095335"
                 },
                 "m4XfGCnug9rZ6zMXUX8eth": {
                     "chartSettings": {
                         "showColumns": [
                             {
-                                "isChecked": false,
-                                "name": "directed"
+                                "isChecked": true,
+                                "name": "v_id"
                             },
                             {
                                 "isChecked": true,
-                                "name": "e_type"
+                                "name": "v_type"
                             },
                             {
                                 "isChecked": true,
-                                "name": "from_id"
+                                "name": "@or_visted"
                             },
                             {
                                 "isChecked": true,
-                                "name": "from_type"
+                                "name": "@path_list"
                             },
                             {
                                 "isChecked": true,
-                                "name": "to_id"
+                                "name": "account_level"
                             },
                             {
                                 "isChecked": true,
-                                "name": "to_type"
+                                "name": "account_type"
                             },
                             {
-                                "isChecked": false,
-                                "name": "weight"
+                                "isChecked": true,
+                                "name": "com_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "com_size"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "create_Time"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "device_collision"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "fraud_device"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "fraud_ip"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "ip_collision"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "is_fraud"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "mule_cnt"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "pagerank"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "shortest_path_length"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "trans_in_mule_ratio"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "trans_out_mule_ratio"
                             }
                         ],
                         "sortedColumns": [
@@ -677,13 +754,26 @@
                             }
                         ],
                         "tableHeaders": [
-                            "directed",
-                            "e_type",
-                            "from_id",
-                            "from_type",
-                            "to_id",
-                            "to_type",
-                            "weight"
+                            "v_id",
+                            "v_type",
+                            "@or_visted",
+                            "@path_list",
+                            "account_level",
+                            "account_type",
+                            "com_id",
+                            "com_size",
+                            "create_Time",
+                            "device_collision",
+                            "fraud_device",
+                            "fraud_ip",
+                            "id",
+                            "ip_collision",
+                            "is_fraud",
+                            "mule_cnt",
+                            "pagerank",
+                            "shortest_path_length",
+                            "trans_in_mule_ratio",
+                            "trans_out_mule_ratio"
                         ]
                     },
                     "graphName": "Mule_Account_Detection",
@@ -722,7 +812,7 @@
                     "staticData": "{}",
                     "title": "Shortest Path Table",
                     "type": "table",
-                    "version": "1718138905650965552"
+                    "version": "1718227114441036065"
                 },
                 "umcMFXKpivgT6ftHb3sf2R": {
                     "chartSettings": {
@@ -732,19 +822,6 @@
                                 "id": "input_4bVYZSdcBZcMkXxvqLiAfC",
                                 "name": "account",
                                 "settings": {},
-                                "value": "",
-                                "widgetType": "Input"
-                            },
-                            {
-                                "dataType": "Number",
-                                "id": "input_tAzuj8fhZMTbStXYnpeMCe",
-                                "label": "number of displayed paths",
-                                "name": "number_paths",
-                                "settings": {
-                                    "max": "999999",
-                                    "min": "1",
-                                    "step": 1
-                                },
                                 "value": "",
                                 "widgetType": "Input"
                             }
@@ -761,7 +838,7 @@
                     "staticData": "{}",
                     "title": "Input",
                     "type": "Inputs",
-                    "version": "1718138882557992632"
+                    "version": "1718227489486288049"
                 }
             },
             "globalParameters": {
@@ -773,12 +850,6 @@
                         "vertexID": "0448743965",
                         "vertexType": "Account"
                     }
-                },
-                "number_paths": {
-                    "id": "input_tAzuj8fhZMTbStXYnpeMCe",
-                    "name": "number_paths",
-                    "type": "NUMBER",
-                    "value": 3
                 }
             },
             "iconURL": "/studio/assets/gvis/icons/builtin/64/052-cells.png",
@@ -817,10 +888,59 @@
                 ]
             },
             "title": "Shortest Path",
-            "version": "1718148920332065847",
+            "version": "1718227489476782113",
             "weight": 45
         },
         {
+            "globalParameters": {
+                "variable": {
+                    "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
+                    "name": "",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "6028013005",
+                        "vertexType": "Account"
+                    }
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/273-ip-2.png",
+            "id": "xwNuAF1hK1CTVxjUHZzUQL",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 5,
+                        "i": "1dQRNR2aD7aFypgUHjQHRn",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 0
+                    },
+                    {
+                        "h": 38,
+                        "i": "2JscpDG7RsknwWoxrytfGT",
+                        "moved": false,
+                        "static": false,
+                        "w": 7,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 33,
+                        "i": "gFu8x13AQTuCwQdnTTn18k",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 5
+                    }
+                ]
+            },
+            "title": "IP Conflicts",
+            "version": "1718182992797652966",
+            "weight": 55,
             "chartMap": {
                 "1dQRNR2aD7aFypgUHjQHRn": {
                     "chartSettings": {
@@ -847,7 +967,7 @@
                     "staticData": "{}",
                     "title": "Input Account",
                     "type": "Inputs",
-                    "version": "1718171407381711243"
+                    "version": "1718182992883991368"
                 },
                 "2JscpDG7RsknwWoxrytfGT": {
                     "chartSettings": {
@@ -884,7 +1004,7 @@
                     "staticData": "{}",
                     "title": "IP Sharing Graph",
                     "type": "internal-graph",
-                    "version": "1718171375939729823"
+                    "version": "1718182992890948957"
                 },
                 "gFu8x13AQTuCwQdnTTn18k": {
                     "chartSettings": {
@@ -983,61 +1103,9 @@
                     "staticData": "{}",
                     "title": "IP Sharing Table",
                     "type": "table",
-                    "version": "1718171469952781104"
+                    "version": "1718182992897871800"
                 }
-            },
-            "globalParameters": {
-                "variable": {
-                    "id": "input_eQTxwZLxrcTg4QfkAFDSDx",
-                    "name": "",
-                    "type": "VERTEX",
-                    "value": {
-                        "vertexID": "6028013005",
-                        "vertexType": "Account"
-                    }
-                }
-            },
-            "iconURL": "/studio/assets/gvis/icons/builtin/64/273-ip-2.png",
-            "id": "xwNuAF1hK1CTVxjUHZzUQL",
-            "isDetail": true,
-            "isNew": false,
-            "layouts": {
-                "md": [
-                    {
-                        "h": 5,
-                        "i": "1dQRNR2aD7aFypgUHjQHRn",
-                        "moved": false,
-                        "static": false,
-                        "w": 5,
-                        "x": 7,
-                        "y": 0
-                    },
-                    {
-                        "h": 38,
-                        "i": "2JscpDG7RsknwWoxrytfGT",
-                        "moved": false,
-                        "static": false,
-                        "w": 7,
-                        "x": 0,
-                        "y": 0
-                    },
-                    {
-                        "h": 33,
-                        "i": "gFu8x13AQTuCwQdnTTn18k",
-                        "moved": false,
-                        "static": false,
-                        "w": 5,
-                        "x": 7,
-                        "y": 5
-                    }
-                ]
-            },
-            "title": "IP Conflicts",
-            "version": "1718171422569093864",
-            "weight": 55
+            }
         }
-    ],
-    "title": "Mule Account Detection",
-    "userRoleForApp": "owner",
-    "version": "1715651223529402963"
+    ]
 }
