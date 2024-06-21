@@ -1,0 +1,61 @@
+CREATE OR REPLACE DISTRIBUTED QUERY incident_impact_by_max_radius (
+    VERTEX<Incident> input_incident,
+    INT max_radius = 4
+) {
+    SetAccum<VERTEX> @@impacted_devices_set;
+    SetAccum<EDGE> @@edges_to_display;
+    OrAccum<BOOL> @visited;
+    MaxAccum<INT> @incident_radius;
+    MaxAccum<STRING> @device_type;
+    SumAccum<INT> @@curr_iteration_radius;
+
+    input_incident_set = {input_incident};
+
+    linked_event = SELECT t
+        FROM input_incident_set:s -(Linked_With_Incident:e)- Event:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    // This is at incident radius 0
+    impacted_device_radius_00 = SELECT t
+        FROM linked_event:s -(Impacts:e)- Device:t
+        ACCUM
+            @@edges_to_display += e
+        POST-ACCUM
+            t.@incident_radius += 0,
+            t.@visited += TRUE,
+            @@impacted_devices_set += t
+    ;
+
+    curr_impacted_devices = impacted_device_radius_00;
+
+    @@curr_iteration_radius = 0;
+
+    WHILE curr_impacted_devices.size() > 0 AND @@curr_iteration_radius < max_radius DO
+        @@curr_iteration_radius += 1;
+        curr_impacted_devices = SELECT t
+            FROM curr_impacted_devices:s -(Connect_To:e)- Device:t
+            WHERE t.@visited != TRUE
+            ACCUM
+                @@edges_to_display += e
+            POST-ACCUM
+                t.@visited += TRUE,
+                t.@incident_radius += @@curr_iteration_radius,
+                @@impacted_devices_set += t
+        ;
+    END;
+
+    impacted_devices_within_radius = {@@impacted_devices_set};
+
+    impacted_devices_within_radius = SELECT s
+        FROM impacted_devices_within_radius:s -(Device_Has_Type:e)- :t
+        ACCUM s.@device_type += t.type
+    ;
+
+    PRINT
+        input_incident_set,
+        linked_event,
+        impacted_devices_within_radius
+    ;
+    PRINT @@edges_to_display;
+}
