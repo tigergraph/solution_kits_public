@@ -7,28 +7,28 @@ CREATE LOADING JOB loading_devices_data FOR GRAPH Network_Infrastructure {
     DEFINE FILENAME server_load_file;
 
     LOAD router_load_file
-        TO VERTEX Device VALUES ($0, $0),
+        TO VERTEX Device VALUES ($0, $0, "Router"),
         TO VERTEX Router VALUES ($0),
         TO EDGE Device_Has_Type VALUES ($0, $0 Router) 
         USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
     ;
 
     LOAD firewall_load_file
-        TO VERTEX Device VALUES ($0, $0),
+        TO VERTEX Device VALUES ($0, $0, "Firewall"),
         TO VERTEX Firewall VALUES ($0),
         TO EDGE Device_Has_Type VALUES ($0, $0 Firewall) 
         USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
     ;
 
     LOAD switch_load_file
-        TO VERTEX Device VALUES ($0, $0),
+        TO VERTEX Device VALUES ($0, $0, "Switch"),
         TO VERTEX Switch VALUES ($0),
         TO EDGE Device_Has_Type VALUES ($0, $0 Switch) 
         USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
     ;
 
     LOAD server_load_file
-        TO VERTEX Device VALUES ($0, $0),
+        TO VERTEX Device VALUES ($0, $0, "Server"),
         TO VERTEX Server VALUES ($0, $1),
         TO EDGE Device_Has_Type VALUES ($0, $0 Server)
         USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
