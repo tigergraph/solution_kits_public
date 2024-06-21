@@ -6,7 +6,6 @@ CREATE OR REPLACE DISTRIBUTED QUERY incident_impact_by_max_radius (
     SetAccum<EDGE> @@edges_to_display;
     OrAccum<BOOL> @visited;
     MaxAccum<INT> @incident_radius;
-    MaxAccum<STRING> @device_type;
     SumAccum<INT> @@curr_iteration_radius;
 
     input_incident_set = {input_incident};
@@ -46,11 +45,6 @@ CREATE OR REPLACE DISTRIBUTED QUERY incident_impact_by_max_radius (
     END;
 
     impacted_devices_within_radius = {@@impacted_devices_set};
-
-    impacted_devices_within_radius = SELECT s
-        FROM impacted_devices_within_radius:s -(Device_Has_Type:e)- :t
-        ACCUM s.@device_type += t.type
-    ;
 
     PRINT
         input_incident_set,
