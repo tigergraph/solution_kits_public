@@ -1,0 +1,23 @@
+CREATE OR REPLACE DISTRIBUTED QUERY top_k_devices_with_most_alerts (INT k) {
+  
+    SumAccum<INT> @alert_count;
+  
+    events = SELECT t
+        FROM Alert:s-(:e)-Event:t
+        Accum t.@alert_count += 1
+    ;
+  
+    devices = SELECT t
+        FROM events:s-(:e)-Device:t
+        Accum t.@alert_count += s.@alert_count
+    ;
+  
+    devices = SELECT t
+        FROM devices:t
+        ORDER BY t.@alert_count DESC
+        LIMIT k
+    ;
+  
+    PRINT devices;
+  
+}
