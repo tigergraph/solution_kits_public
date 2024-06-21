@@ -1,0 +1,94 @@
+CREATE OR REPLACE DISTRIBUTED QUERY find_events_by_impacted_device_and_time_range (
+    VERTEX<Device> input_device,
+    DATETIME start_time,
+    DATETIME end_time,
+    BOOL show_event_types_vis = FALSE
+) {
+    SetAccum<EDGE> @@edges_to_display;
+    input_device_set = {input_device};
+
+    linked_events_within_time = SELECT t
+        FROM input_device_set:s -(Impacts:e)- Event:t
+        WHERE t.time BETWEEN start_time AND end_time
+        ACCUM @@edges_to_display += e
+    ;
+
+    // Get the time vertices
+    linked_time_date_minute = SELECT t
+        FROM linked_events_within_time:s -(Has_Minute:e)- Time_Date_Minute:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    linked_time_date_hour = SELECT t
+        FROM linked_time_date_minute:s -(Has_Hour:e)- Time_Date_Hour:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    linked_time_date = SELECT t
+        FROM linked_time_date_hour:s -(Has_Date:e)- Time_Date:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    linked_time_date_month = SELECT t
+        FROM linked_time_date:s -(Has_Month:e)- Time_Date_Month:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    linked_time_year = SELECT t
+        FROM linked_time_date_month -(Has_Year:e)- Time_Year:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    PRINT
+        input_device_set,
+        linked_events_within_time
+    ;
+
+    IF show_event_types_vis THEN
+        // Get the type of the events, as well as linked alerts and incidents.
+        linked_event_types = SELECT t
+            FROM linked_events_within_time:s -(Event_Has_Type:e)- :t
+            WHERE t.id != "Alert" AND t.id != "Incident"
+            ACCUM @@edges_to_display += e
+        ;
+
+        linked_alerts_within_time = SELECT t
+            FROM linked_events_within_time:s -(Linked_With_Alert:e)- :t
+            ACCUM @@edges_to_display += e
+        ;
+
+        linked_alert_types = SELECT t
+            FROM linked_alerts_within_time:s -(Alert_Has_Type:e)- :t
+            ACCUM @@edges_to_display += e
+        ;
+
+        linked_incidents_within_time = SELECT t
+            FROM linked_events_within_time:s -(Linked_With_Incident:e)- :t
+            ACCUM @@edges_to_display += e
+        ;
+
+        linked_incident_types = SELECT t
+            FROM linked_incidents_within_time:s -(Incident_Has_Type:e)- :t
+            ACCUM @@edges_to_display += e
+        ;
+
+        PRINT
+            show_event_types_vis,
+            linked_event_types,
+            linked_alerts_within_time,
+            linked_alert_types,
+            linked_incidents_within_time,
+            linked_incident_types
+        ;
+    END;
+
+    PRINT
+        linked_time_date_minute,
+        linked_time_date_hour,
+        linked_time_date,
+        linked_time_date_month,
+        linked_time_year
+    ;
+
+    PRINT @@edges_to_display;
+}
