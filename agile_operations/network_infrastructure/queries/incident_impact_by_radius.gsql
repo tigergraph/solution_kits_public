@@ -34,13 +34,17 @@ CREATE OR REPLACE DISTRIBUTED QUERY incident_impact_by_max_radius (
         @@curr_iteration_radius += 1;
         curr_impacted_devices = SELECT t
             FROM curr_impacted_devices:s -(Connect_To:e)- Device:t
-            WHERE t.@visited != TRUE
             ACCUM
                 @@edges_to_display += e
+            HAVING t.@visited != TRUE
+        ;
+
+        curr_impacted_devices = SELECT s
+            FROM curr_impacted_devices:s
             POST-ACCUM
-                t.@visited += TRUE,
-                t.@incident_radius += @@curr_iteration_radius,
-                @@impacted_devices_set += t
+                s.@visited += TRUE,
+                s.@incident_radius += @@curr_iteration_radius,
+                @@impacted_devices_set += s
         ;
     END;
 
