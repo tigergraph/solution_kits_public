@@ -1,0 +1,59 @@
+CREATE OR REPLACE DISTRIBUTED QUERY find_unsecured_servers_visualization (UINT k_hop_switch_limit = 3) { 
+    
+    SumAccum<STRING> @device_type;
+    SetAccum<VERTEX> @@vertices;
+    SetAccum<EDGE> @@edges;
+  
+    routers = SELECT t
+        FROM Router:s-(:e)-Device:t
+    ;
+  
+    switches = SELECT t
+        FROM Switch:s-(:e)-Device:t
+    ;
+  
+    servers = SELECT t
+        FROM Server:s-(:e)-Device:t
+    ;
+  
+    unsecured_switches = SELECT t
+        FROM routers:s-(Connect_To:e)-switches:t
+        ACCUM
+            @@vertices += s,
+            @@vertices += t,
+            @@edges += e
+    ;
+  
+    unsecured_servers = SELECT t
+        FROM unsecured_switches:s-(Connect_To:e)-servers:t
+        ACCUM
+            @@vertices += t,
+            @@edges += e
+    ;
+    
+    UINT current_hop = k_hop_switch_limit;
+  
+    WHILE current_hop > 0 DO
+  
+        unsecured_switches = SELECT t
+            FROM unsecured_switches:s-(Connect_To:e)-switches:t
+            ACCUM
+                @@vertices += t,
+                @@edges += e
+        ;
+  
+        unsecured_servers = SELECT t
+            FROM unsecured_switches:s-(Connect_To:e)-servers:t
+            ACCUM
+                @@vertices += t,
+                @@edges += e
+        ;
+  
+        current_hop = current_hop-1;
+  
+    END;
+  
+    vertices = {@@vertices};
+    PRINT vertices, @@edges;
+    
+}
