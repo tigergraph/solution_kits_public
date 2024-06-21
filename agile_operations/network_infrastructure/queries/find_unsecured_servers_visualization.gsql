@@ -1,8 +1,10 @@
 CREATE OR REPLACE DISTRIBUTED QUERY find_unsecured_servers_visualization (UINT k_hop_switch_limit = 3) { 
     
-    SumAccum<STRING> @device_type;
-    SetAccum<VERTEX> @@vertices;
-    SetAccum<EDGE> @@edges;
+    SetAccum<VERTEX> @@routers_to_display;
+    SetAccum<VERTEX> @@switches_to_display;
+    SetAccum<VERTEX> @@servers_to_display;
+    SetAccum<EDGE> @@edges_to_display;
+    OrAccum<BOOL> @visited;
   
     routers = SELECT t
         FROM Router:s-(:e)-Device:t
@@ -19,41 +21,51 @@ CREATE OR REPLACE DISTRIBUTED QUERY find_unsecured_servers_visualization (UINT k
     unsecured_switches = SELECT t
         FROM routers:s-(Connect_To:e)-switches:t
         ACCUM
-            @@vertices += s,
-            @@vertices += t,
-            @@edges += e
+            @@routers_to_display += s,
+            @@switches_to_display += t,
+            @@edges_to_display += e
     ;
   
     unsecured_servers = SELECT t
         FROM unsecured_switches:s-(Connect_To:e)-servers:t
         ACCUM
-            @@vertices += t,
-            @@edges += e
+            @@servers_to_display += t,
+            @@edges_to_display += e
     ;
     
     UINT current_hop = k_hop_switch_limit;
   
-    WHILE current_hop > 0 DO
+    WHILE current_hop > 0 AND unsecured_switches.size() > 0 DO
   
         unsecured_switches = SELECT t
             FROM unsecured_switches:s-(Connect_To:e)-switches:t
             ACCUM
-                @@vertices += t,
-                @@edges += e
+                @@switches_to_display += t,
+                @@edges_to_display += e,
+                s.@visited += TRUE
+            HAVING t.@visited == FALSE
         ;
   
         unsecured_servers = SELECT t
             FROM unsecured_switches:s-(Connect_To:e)-servers:t
             ACCUM
-                @@vertices += t,
-                @@edges += e
+                @@servers_to_display += t,
+                @@edges_to_display += e
         ;
   
         current_hop = current_hop-1;
   
     END;
   
-    vertices = {@@vertices};
-    PRINT vertices, @@edges;
+    routers_to_display = {@@routers_to_display};
+    switches_to_display = {@@switches_to_display};
+    servers_to_display = {@@servers_to_display};
+  
+    PRINT
+        routers_to_display,
+        switches_to_display,
+        servers_to_display,
+        @@edges_to_display
+    ;
     
 }
