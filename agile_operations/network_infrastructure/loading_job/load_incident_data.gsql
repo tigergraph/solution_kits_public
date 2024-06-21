@@ -1,0 +1,69 @@
+USE GRAPH Network_Infrastructure
+
+CREATE DATA_SOURCE s1 = """{
+    "type": "s3",
+    "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+    "access.key": "none",
+    "secret.key": "none"
+}""" FOR GRAPH Network_Infrastructure
+
+CREATE LOADING JOB load_incident_data FOR GRAPH Network_Infrastructure {
+    DEFINE FILENAME incident_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Incident_Event_Log.csv";
+
+    LOAD incident_file TO TEMP_TABLE incident_data_temp (
+        incident_id,
+        incident_type,
+        incident_timestamp,
+        incident_year,
+        incident_date_month,
+        incident_date,
+        incident_date_hour,
+        incident_date_minute,
+        impacted_device,
+        device_from,
+        device_to,
+        severity
+    ) VALUES (
+        $0,
+        $1,
+        $2,
+        gsql_substring($2, 0, 4),
+        gsql_substring($2, 0, 7),
+        gsql_substring($2, 0, 10),
+        gsql_concat(gsql_substring($2, 0, 13), ":00:00"),
+        gsql_concat(gsql_substring($2, 0, 16), ":00"),
+        $3,
+        $4,
+        $5,
+        $6
+    ) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+    LOAD TEMP_TABLE incident_data_temp
+        TO VERTEX Event VALUES ($"incident_id", $"incident_timestamp"),
+        TO VERTEX Incident VALUES ($"incident_id", $"severity"),
+        TO VERTEX Event_Type VALUES ("Incident"),
+        TO VERTEX Incident_Type VALUES ($"incident_type"),
+        TO VERTEX Time_Year VALUES ($"incident_year"),
+        TO VERTEX Time_Date_Month VALUES ($"incident_date_month"),
+        TO VERTEX Time_Date VALUES ($"incident_date"),
+        TO VERTEX Time_Date_Hour VALUES ($"incident_date_hour"),
+        TO VERTEX Time_Date_Minute VALUES ($"incident_date_minute"),
+        TO EDGE Event_Has_Type VALUES ($"incident_id", "Incident"),
+        TO EDGE Incident_Has_Type VALUES ($"incident_id", $"incident_type"),
+        TO EDGE Linked_With_Incident VALUES ($"incident_id", $"incident_id"),
+        TO EDGE Has_Minute VALUES ($"incident_id", $"incident_date_minute"),
+        TO EDGE Has_Hour VALUES ($"incident_date_minute", $"incident_date_hour"),
+        TO EDGE Has_Date VALUES ($"incident_date_hour", $"incident_date"),
+        TO EDGE Has_Month VALUES ($"incident_date", $"incident_date_month"),
+        TO EDGE Has_Year VALUES ($"incident_date_month", $"incident_year"),
+        TO EDGE Impacts VALUES ($"incident_id", $"impacted_device") WHERE gsql_is_not_empty_string($"impacted_device"),
+        TO EDGE From_Device VALUES ($"incident_id", $"device_from") WHERE gsql_is_not_empty_string($"device_from"),
+        TO EDGE To_Device VALUES ($"incident_id", $"device_to") WHERE gsql_is_not_empty_string($"device_to")
+    ;
+}
+
+RUN LOADING JOB load_incident_data
+
+DROP JOB load_incident_data
+
+DROP DATA_SOURCE s1
