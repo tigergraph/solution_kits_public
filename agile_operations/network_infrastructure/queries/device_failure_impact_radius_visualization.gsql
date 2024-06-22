@@ -1,0 +1,107 @@
+CREATE OR REPLACE DISTRIBUTED QUERY device_failure_impact_radius_visualization (
+    VERTEX<Device> device,
+    UINT k_hop_switch_limit = 3
+) {
+
+    SetAccum<VERTEX> @@impacted_devices;
+    SetAccum<EDGE> @@edges_to_display;
+    OrAccum<BOOL> @visited;
+  
+    @@impacted_devices += device;
+    impacted_devices = {@@impacted_devices};
+    impacted_switches = {};
+  
+    STRING iteration_phase = device.device_type;
+    
+    /* Router iteration phase */
+  
+    IF iteration_phase == "Router" THEN
+  
+        impacted_devices = SELECT t
+            FROM impacted_devices:s-(:e)-Device:t
+            WHERE t.device_type == "Firewall"
+            ACCUM
+                @@impacted_devices += t,
+                @@edges_to_display += e
+        ;
+  
+        impacted_devices = {@@impacted_devices};
+  
+        iteration_phase = "Firewall";
+  
+    END;
+  
+    /* Firewall iteration phase */
+  
+    IF iteration_phase == "Firewall" THEN
+  
+        impacted_switches = SELECT t
+            FROM impacted_devices:s-(:e)-Device:t
+            WHERE t.device_type == "Switch"
+            ACCUM
+                @@impacted_devices += t,
+                @@edges_to_display += e
+        ;
+  
+        impacted_devices = {@@impacted_devices};
+  
+        iteration_phase = "Switch";
+  
+    END;
+  
+    /* Switch iteration phase */
+  
+    IF iteration_phase == "Switch" THEN
+  
+        IF impacted_switches.size() == 0 THEN
+            impacted_switches = {device};
+        END;
+  
+        impacted_servers = SELECT t
+            FROM impacted_switches:s-(Connect_To:e)-Device:t
+            WHERE t.device_type == "Server"
+            ACCUM
+                @@impacted_devices += t,
+                @@edges_to_display += e
+        ;
+  
+        UINT current_hop = k_hop_switch_limit;
+  
+        WHILE current_hop > 0 AND impacted_switches.size() > 0 DO
+  
+            impacted_switches = SELECT t
+                FROM impacted_switches:s-(Connect_To:e)-Device:t
+                WHERE t.device_type == "Switch"
+                ACCUM
+                    @@impacted_devices += t,
+                    @@edges_to_display += e,
+                    s.@visited += TRUE
+                HAVING t.@visited == FALSE
+            ;
+  
+            impacted_servers = SELECT t
+                FROM impacted_switches:s-(Connect_To:e)-Device:t
+                WHERE t.device_type == "Server"
+                ACCUM
+                    @@impacted_devices += t,
+                    @@edges_to_display += e
+            ;
+  
+            current_hop = current_hop-1;
+  
+        END;
+  
+        impacted_devices = {@@impacted_devices};
+  
+        iteration_phase == "Server";
+  
+    END;
+  
+    /* Server iteration phase (nothing left to iterate on) */
+
+    PRINT
+        impacted_devices,
+        @@edges_to_display
+    ;
+    
+}
