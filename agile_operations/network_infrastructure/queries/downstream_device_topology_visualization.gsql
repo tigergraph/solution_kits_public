@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY device_failure_impact_radius_visualization (
+CREATE OR REPLACE DISTRIBUTED QUERY downstream_device_topology_visualization (
     VERTEX<Device> device,
     UINT k_hop_switch_limit = 3
 ) {
