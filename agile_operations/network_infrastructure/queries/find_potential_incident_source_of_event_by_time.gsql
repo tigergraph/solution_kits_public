@@ -1,7 +1,7 @@
-CREATE OR REPLACE DISTRIBUTED QUERY find_potential_incident_source_of_alert_by_time (
-    VERTEX<Alert> input_alert,
+CREATE OR REPLACE DISTRIBUTED QUERY find_potential_incident_source_of_event_by_time (
+    VERTEX<Event> input_event,
     INT max_radius = 3,
-    INT num_seconds_before_alert_start = 3600
+    INT num_seconds_before_event_start = 3600
 ) {
     SetAccum<VERTEX> @@related_devices_set;
     SetAccum<EDGE> @@edges_to_display;
@@ -9,38 +9,45 @@ CREATE OR REPLACE DISTRIBUTED QUERY find_potential_incident_source_of_alert_by_t
     OrAccum<BOOL> @visited;
     OrAccum<BOOL> @has_event_in_time_range;
     MaxAccum<STRING> @event_type;
-    MaxAccum<INT> @alert_radius;
+    MaxAccum<INT> @event_radius;
     DATETIME start_time, end_time;
 
     SumAccum<INT> @@curr_iteration_radius;
 
     // Part 1 - getting the related devices within radius (a bit similar to incident_impact_by_radius)
-    input_alert_set = {input_alert};
+    input_event_set = {input_event};
 
-    input_alert_type = SELECT t
-        FROM input_alert_set:s -(Alert_Has_Type:e)- :t
+    input_event_type = SELECT t
+        FROM input_event_set:s -(Event_Has_Type:e)- :t
+        ACCUM
+            @@edges_to_display += e,
+            s.@event_type += t.id,
+            @@end_time_accum += s.time
+    ;
+
+    // Try to gather the Alert or Incident type of input event
+    input_event_alert_or_incident = SELECT t
+        FROM input_event_set:s -((Linked_With_Alert|Linked_With_Incident):e)- :t
         ACCUM @@edges_to_display += e
     ;
 
-    linked_event = SELECT t
-        FROM input_alert_set:s -(Linked_With_Alert:e)- Event:t
+    input_event_alert_or_incident_type = SELECT t
+        FROM input_event_alert_or_incident:s -((Alert_Has_Type|Incident_Has_Type):e)- :t
         ACCUM @@edges_to_display += e
-        POST-ACCUM
-            @@end_time_accum += t.time,
-            t.@event_type += "Alert"
     ;
+
 
     end_time = @@end_time_accum;
-    start_time = datetime_sub(end_time, INTERVAL num_seconds_before_alert_start SECOND);
+    start_time = datetime_sub(end_time, INTERVAL num_seconds_before_event_start SECOND);
 
 
-    // This is at alert radius 0
+    // This is at event radius 0
     related_device_radius_00 = SELECT t
-        FROM linked_event:s -(Impacts:e)- Device:t
+        FROM input_event_set:s -(Impacts:e)- Device:t
         ACCUM
             @@edges_to_display += e
         POST-ACCUM
-            t.@alert_radius += 0,
+            t.@event_radius += 0,
             t.@visited += TRUE,
             @@related_devices_set += t
     ;
@@ -62,7 +69,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY find_potential_incident_source_of_alert_by_t
             FROM curr_related_devices:s
             POST-ACCUM
                 s.@visited += TRUE,
-                s.@alert_radius += @@curr_iteration_radius,
+                s.@event_radius += @@curr_iteration_radius,
                 @@related_devices_set += s
         ;
     END;
@@ -101,10 +108,11 @@ CREATE OR REPLACE DISTRIBUTED QUERY find_potential_incident_source_of_alert_by_t
     ;
 
     PRINT
-        input_alert_set,
-        input_alert_type,
+        input_event_set,
+        input_event_type,
+        input_event_alert_or_incident,
+        input_event_alert_or_incident_type,
         related_device_radius_00,
-        linked_event,
         related_devices_within_radius
     ;
 
@@ -113,5 +121,6 @@ CREATE OR REPLACE DISTRIBUTED QUERY find_potential_incident_source_of_alert_by_t
         incidents_from_related_devices,
         incident_types_of_related_devices
     ;
+
     PRINT @@edges_to_display;
 }
