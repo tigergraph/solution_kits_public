@@ -1,0 +1,501 @@
+{
+    "GraphName": "Network_Infrastructure",
+    "VertexTypes": [
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [
+                {
+                    "AttributeType": {
+                        "Name": "DATETIME"
+                    },
+                    "AttributeName": "time"
+                }
+            ],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Event"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "ip_address"
+            },
+            "Name": "IP"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [
+                {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "name"
+                },
+                {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "device_type"
+                }
+            ],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Device"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [
+                {
+                    "AttributeType": {
+                        "Name": "INT"
+                    },
+                    "AttributeName": "severity"
+                }
+            ],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Alert"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Alert_Type"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "DATETIME"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Time_Date"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "INT"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Time_Year"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [
+                {
+                    "AttributeType": {
+                        "Name": "INT"
+                    },
+                    "AttributeName": "severity"
+                }
+            ],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Incident"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Incident_Type"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Event_Type"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "DATETIME"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Time_Date_Hour"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Time_Date_Month"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "DATETIME"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Time_Date_Minute"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Router"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Firewall"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Switch"
+        },
+        {
+            "Config": {
+                "STATS": "OUTDEGREE_BY_EDGETYPE",
+                "PRIMARY_ID_AS_ATTRIBUTE": true
+            },
+            "IsLocal": true,
+            "Attributes": [
+                {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "mac_address"
+                }
+            ],
+            "PrimaryId": {
+                "AttributeType": {
+                    "Name": "STRING"
+                },
+                "PrimaryIdAsAttribute": true,
+                "AttributeName": "id"
+            },
+            "Name": "Server"
+        }
+    ],
+    "EdgeTypes": [
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "IP",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "Has_Source_IP"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "IP",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "Has_Target_IP"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Device",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "To_Device"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Device",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "From_Device"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Alert_Type",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Alert",
+            "Name": "Alert_Has_Type"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Device",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Device",
+            "Name": "Connect_To"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "IP",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Device",
+            "Name": "Device_Has_IP"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Alert",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "Linked_With_Alert"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Incident_Type",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Incident",
+            "Name": "Incident_Has_Type"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Incident",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "Linked_With_Incident"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Event_Type",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "Event_Has_Type"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Device",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "Impacts"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Time_Date",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Time_Date_Hour",
+            "Name": "Has_Date"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Time_Date_Month",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Time_Date",
+            "Name": "Has_Month"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Time_Year",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Time_Date_Month",
+            "Name": "Has_Year"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Time_Date_Hour",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Time_Date_Minute",
+            "Name": "Has_Hour"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "Time_Date_Minute",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Event",
+            "Name": "Has_Minute"
+        },
+        {
+            "IsDirected": false,
+            "ToVertexTypeName": "*",
+            "Config": {},
+            "IsLocal": true,
+            "Attributes": [],
+            "FromVertexTypeName": "Device",
+            "EdgePairs": [
+                {
+                    "From": "Device",
+                    "To": "Switch"
+                },
+                {
+                    "From": "Device",
+                    "To": "Server"
+                },
+                {
+                    "From": "Device",
+                    "To": "Router"
+                },
+                {
+                    "From": "Device",
+                    "To": "Firewall"
+                }
+            ],
+            "Name": "Device_Has_Type"
+        }
+    ],
+    "UDTs": []
+}
