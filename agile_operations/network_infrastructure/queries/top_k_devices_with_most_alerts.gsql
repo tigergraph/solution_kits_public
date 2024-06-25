@@ -21,3 +21,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY top_k_devices_with_most_alerts (INT k) {
     PRINT devices;
   
 }
+
+UPDATE DESCRIPTION OF QUERY top_k_devices_with_most_alerts "This query finds the top k devices with the most alerts in the system."
+
+UPDATE DESCRIPTION OF QUERY_PARAM top_k_devices_with_most_alerts.k "Determines the amount of top devices to find."

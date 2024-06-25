@@ -69,3 +69,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY find_unsecured_servers_visualization (UINT k
     ;
     
 }
+
+UPDATE DESCRIPTION OF QUERY find_unsecured_servers_visualization "This query visualizes the unsecured paths from Router devices to Server devices that do not go through firewalls."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_unsecured_servers_visualization.k_hop_switch_limit "The amount of additional hops to branching Switch devices. It dtermines the maximum depth when iterating from one Switch to another."
