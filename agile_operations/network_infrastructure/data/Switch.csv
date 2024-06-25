@@ -16,3 +16,8 @@ SWITCH_00014,ring topology
 SWITCH_00015,connect directly to some server
 SWITCH_00016,there's path to this switch with no firewall
 SWITCH_00017,there's path to this switch with no firewall
+SWITCH_00018,potential single point of failure
+SWITCH_00019,potential single point of failure
+SWITCH_00020,
+SWITCH_00021,
+SWITCH_00022,
