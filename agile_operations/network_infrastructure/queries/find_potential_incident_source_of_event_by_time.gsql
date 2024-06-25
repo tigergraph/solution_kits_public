@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY find_potential_incident_source_of_event_by_time (
+CREATE OR REPLACE QUERY find_potential_incident_source_of_event_by_time (
     VERTEX<Event> input_event,
     INT max_radius = 3,
     INT num_seconds_before_event_start = 3600

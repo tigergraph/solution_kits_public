@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY find_events_by_impacted_device_and_time_range (
+CREATE OR REPLACE QUERY find_events_by_impacted_device_and_time_range (
     VERTEX<Device> input_device,
     DATETIME start_time,
     DATETIME end_time,

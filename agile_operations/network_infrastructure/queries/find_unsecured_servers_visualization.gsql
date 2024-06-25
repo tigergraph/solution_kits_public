@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY find_unsecured_servers_visualization (UINT k_hop_switch_limit = 3) { 
+CREATE OR REPLACE QUERY find_unsecured_servers_visualization (UINT k_hop_switch_limit = 3) { 
     
     SetAccum<VERTEX> @@routers_to_display;
     SetAccum<VERTEX> @@switches_to_display;

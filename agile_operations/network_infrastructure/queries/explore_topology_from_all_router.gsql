@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY explore_topology_from_all_router () {
+CREATE OR REPLACE QUERY explore_topology_from_all_router () {
     OrAccum<BOOL> @visited;
     SetAccum<EDGE> @@edges_to_display;
     

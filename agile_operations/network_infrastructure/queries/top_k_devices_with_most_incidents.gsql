@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY top_k_devices_with_most_incidents (INT k) {
+CREATE OR REPLACE QUERY top_k_devices_with_most_incidents (INT k) {
   
     SumAccum<INT> @incident_count;
   

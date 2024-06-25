@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY explore_topology_from_router (SET<VERTEX<Router>> starter_router_set) {
+CREATE OR REPLACE QUERY explore_topology_from_router (SET<VERTEX<Router>> starter_router_set) {
     OrAccum<BOOL> @visited;
     SetAccum<EDGE> @@edges_to_display;
     

@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY device_failure_impact_radius_visualization (
+CREATE OR REPLACE QUERY device_failure_impact_radius_visualization (
     VERTEX<Device> device
 ) {
 

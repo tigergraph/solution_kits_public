@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY downstream_device_topology_visualization (
+CREATE OR REPLACE QUERY downstream_device_topology_visualization (
     VERTEX<Device> device,
     UINT k_hop_switch_limit = 3
 ) {

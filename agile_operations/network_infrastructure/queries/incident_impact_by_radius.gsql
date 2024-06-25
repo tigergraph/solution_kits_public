@@ -1,4 +1,4 @@
-CREATE OR REPLACE DISTRIBUTED QUERY incident_impact_by_max_radius (
+CREATE OR REPLACE QUERY incident_impact_by_max_radius (
     VERTEX<Incident> input_incident,
     INT max_radius = 4
 ) {
