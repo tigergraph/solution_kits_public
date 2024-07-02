@@ -1,5 +1,7 @@
 {
-    "graph-style/Network_Infrastructure": {
+    "error": false,
+    "message": "",
+    "results": {
         "vertexStyles": {
             "Alert": {
                 "fillColor": "#8c564b",
