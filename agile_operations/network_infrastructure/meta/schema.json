@@ -2,6 +2,7 @@
     "error": false,
     "message": "",
     "results": {
+        "GraphName": "Network_Infrastructure",
         "VertexTypes": [
             {
                 "Config": {
