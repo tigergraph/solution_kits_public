@@ -1,0 +1,119 @@
+CREATE OR REPLACE QUERY find_events_by_time_range_and_event_type (
+    DATETIME start_time,
+    DATETIME end_time,
+    STRING input_event_type_filter = ""
+) {
+    MaxAccum<STRING> @event_type;
+    MaxAccum<STRING> @incident_type;
+    MaxAccum<STRING> @alert_type;
+    ListAccum<STRING> @event_impacted_device_list;
+
+    INT start_year = year(start_time);
+    STRING start_time_date_month = datetime_format(start_time, "%Y-%m");
+    DATETIME start_time_date = to_datetime(datetime_format(start_time, "%Y-%m-%d"));
+    DATETIME start_time_date_hour = to_datetime(datetime_format(start_time, "%Y-%m-%d %H:00:00"));
+    DATETIME start_time_date_minute = to_datetime(datetime_format(start_time, "%Y-%m-%d %H:%M:00"));
+
+    INT end_year = year(end_time);
+    STRING end_time_date_month = datetime_format(end_time, "%Y-%m");
+    DATETIME end_time_date = to_datetime(datetime_format(end_time, "%Y-%m-%d"));
+    DATETIME end_time_date_hour = to_datetime(datetime_format(end_time, "%Y-%m-%d %H:00:00"));
+    DATETIME end_time_date_minute = to_datetime(datetime_format(end_time, "%Y-%m-%d %H:%M:00"));
+    
+
+    all_time_years = {Time_Year.*};
+
+    time_year_in_range = SELECT s
+        FROM all_time_years:s
+        WHERE s.id BETWEEN start_year AND end_year
+    ;
+
+    time_date_month_in_range = SELECT t
+        FROM time_year_in_range:s -(Has_Year:e)- Time_Date_Month:t
+        WHERE t.id BETWEEN start_time_date_month AND end_time_date_month
+    ;
+
+    time_date_in_range = SELECT t
+        FROM time_date_month_in_range:s -(Has_Month:e)- Time_Date:t
+        WHERE t.id BETWEEN start_time_date AND end_time_date
+    ;
+
+    time_date_hour_in_range = SELECT t
+        FROM time_date_in_range:s -(Has_Date:e)- Time_Date_Hour:t
+        WHERE t.id BETWEEN start_time_date_hour AND end_time_date_hour
+    ;
+
+    time_date_minute_in_range = SELECT t
+        FROM time_date_hour_in_range:s -(Has_Hour:e)- Time_Date_Minute:t
+        WHERE t.id BETWEEN start_time_date_minute AND end_time_date_minute
+    ;
+
+    events_in_time_range = SELECT t
+        FROM time_date_minute_in_range:s -(Has_Minute:e)- Event:t
+        WHERE t.time BETWEEN start_time AND end_time
+    ;
+
+
+    // Collect the event type (+ filter) and collect the impacted device with the event
+    selected_events_with_info = SELECT s
+        FROM events_in_time_range:s -(Event_Has_Type:e)- Event_Type:t
+        ACCUM s.@event_type += t.id
+    ;
+
+    IF input_event_type_filter != "" THEN
+        selected_events_with_info = SELECT s
+            FROM selected_events_with_info:s
+            WHERE s.@event_type == input_event_type_filter
+        ;
+    END;
+
+    selected_events_with_info = SELECT s
+        FROM selected_events_with_info:s -(Impacts:e)- Device:t
+        ACCUM s.@event_impacted_device_list += t.id
+    ;
+
+    
+    // Collect the Incident and Alert types into Event vertices.
+    linked_alerts = SELECT t
+        FROM selected_events_with_info:s -(Linked_With_Alert:e)- Alert:t
+    ;
+
+    linked_alerts = SELECT t
+        FROM linked_alerts:s -(Alert_Has_Type:e)- Alert_Type:t
+        ACCUM s.@alert_type += t.id
+    ;
+
+    linked_alert_events = SELECT s
+        FROM selected_events_with_info:s -(Linked_With_Alert:e)- Alert:t
+        ACCUM s.@alert_type += t.@alert_type
+    ;
+
+    linked_incidents = SELECT t
+        FROM selected_events_with_info:s -(Linked_With_Incident:e)- Incident:t
+    ;
+
+    linked_incidents = SELECT t
+        FROM linked_incidents:s -(Incident_Has_Type:e)- Incident_Type:t
+        ACCUM s.@incident_type += t.id
+    ;
+
+    linked_incident_events = SELECT s
+        FROM selected_events_with_info:s -(Linked_With_Incident:e)- Incident:t
+        ACCUM s.@incident_type += t.@incident_type
+    ;
+
+    PRINT selected_events_with_info[
+        selected_events_with_info.id AS event_id,
+        selected_events_with_info.time AS event_time,
+        selected_events_with_info.@event_type AS event_type,
+        selected_events_with_info.@alert_type AS event_alert_type,
+        selected_events_with_info.@incident_type AS event_incident_type,
+        selected_events_with_info.@event_impacted_device_list AS impacted_devices_list
+    ];
+}
+
+UPDATE DESCRIPTION OF QUERY find_events_by_time_range_and_event_type "This query finds the events based on a time range and optionally on event type."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_time_range_and_event_type.start_time "The start time filter to search for events - min time an event can have."
+UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_time_range_and_event_type.end_time "The end time to search for events - max time an event can have."
+UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_time_range_and_event_type.input_event_type_filter "The event type that can be used to search for events. Defaults to an empty string for no filter on event type."

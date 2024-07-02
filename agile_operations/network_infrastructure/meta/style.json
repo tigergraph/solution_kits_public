@@ -1,0 +1,187 @@
+{
+    "graph-style/Network_Infrastructure": {
+        "vertexStyles": {
+            "Alert": {
+                "fillColor": "#8c564b",
+                "other": {},
+                "x": 575.4439431121987,
+                "y": 409.78987721815344
+            },
+            "Alert_Type": {
+                "fillColor": "#e377c2",
+                "other": {},
+                "x": 805.9167470656048,
+                "y": 409.54117590232903
+            },
+            "Device": {
+                "fillColor": "#9467bd",
+                "other": {},
+                "x": 193.48402011133655,
+                "y": 641.9215376907896
+            },
+            "Event": {
+                "fillColor": "#2ca02c",
+                "other": {},
+                "x": 363.4111306023198,
+                "y": 410.7190884322075
+            },
+            "Event_Type": {
+                "fillColor": "#ffbb78",
+                "other": {},
+                "x": 162.90377090832715,
+                "y": 410.61464561967693
+            },
+            "Firewall": {
+                "fillColor": "#f7b6d2",
+                "other": {},
+                "x": 90.1951489113576,
+                "y": 835.5952803880552
+            },
+            "IP": {
+                "fillColor": "#d62728",
+                "other": {},
+                "x": 527.6010792613387,
+                "y": 633.7799617800096
+            },
+            "Incident": {
+                "fillColor": "#17becf",
+                "other": {},
+                "x": 574.3474836423078,
+                "y": 266.29595327692255
+            },
+            "Incident_Type": {
+                "fillColor": "#aec7e8",
+                "other": {},
+                "x": 800.9305514000001,
+                "y": 264.04335280128225
+            },
+            "Router": {
+                "fillColor": "#c49c94",
+                "other": {},
+                "x": -66.40918736097001,
+                "y": 829.1566401179075
+            },
+            "Server": {
+                "fillColor": "#dbdb8d",
+                "other": {},
+                "x": 412.2958795078367,
+                "y": 839.0601032064711
+            },
+            "Switch": {
+                "fillColor": "#c7c7c7",
+                "other": {},
+                "x": 273.46682861493946,
+                "y": 842.8851518471403
+            },
+            "Time_Date": {
+                "fillColor": "#9bff87",
+                "icon": "icon_220",
+                "other": {},
+                "x": 47.397594449312656,
+                "y": 204.00877776177327
+            },
+            "Time_Date_Hour": {
+                "fillColor": "#9bff87",
+                "icon": "icon_220",
+                "other": {},
+                "x": 205.12164188986057,
+                "y": 205.31118904843575
+            },
+            "Time_Date_Minute": {
+                "fillColor": "#9bff87",
+                "icon": "icon_220",
+                "other": {},
+                "x": 364.5734136809228,
+                "y": 205.36089240075086
+            },
+            "Time_Date_Month": {
+                "fillColor": "#9bff87",
+                "icon": "icon_220",
+                "other": {},
+                "x": -118.92699805525115,
+                "y": 204.05704909922628
+            },
+            "Time_Year": {
+                "fillColor": "#9bff87",
+                "icon": "icon_220",
+                "other": {},
+                "x": -287.70979970888163,
+                "y": 202.99309334255867
+            }
+        },
+        "edgeStyles": {
+            "Alert_Has_Type": {
+                "fillColor": "#9c9ede",
+                "other": {}
+            },
+            "Connect_To": {
+                "fillColor": "#637939",
+                "other": {}
+            },
+            "Device_Has_IP": {
+                "fillColor": "#8ca252",
+                "other": {}
+            },
+            "Device_Has_Type": {
+                "fillColor": "#7b4173",
+                "other": {}
+            },
+            "Event_Has_Type": {
+                "fillColor": "#bd9e39",
+                "other": {}
+            },
+            "From_Device": {
+                "fillColor": "#6b6ecf",
+                "other": {}
+            },
+            "Has_Date": {
+                "fillColor": "#e7cb94",
+                "other": {}
+            },
+            "Has_Hour": {
+                "fillColor": "#d6616b",
+                "other": {}
+            },
+            "Has_Minute": {
+                "fillColor": "#e7969c",
+                "other": {}
+            },
+            "Has_Month": {
+                "fillColor": "#843c39",
+                "other": {}
+            },
+            "Has_Source_IP": {
+                "fillColor": "#9edae5",
+                "other": {}
+            },
+            "Has_Target_IP": {
+                "fillColor": "#393b79",
+                "other": {}
+            },
+            "Has_Year": {
+                "fillColor": "#ad494a",
+                "other": {}
+            },
+            "Impacts": {
+                "fillColor": "#e7ba52",
+                "other": {}
+            },
+            "Incident_Has_Type": {
+                "fillColor": "#cedb9c",
+                "other": {}
+            },
+            "Linked_With_Alert": {
+                "fillColor": "#b5cf6b",
+                "other": {}
+            },
+            "Linked_With_Incident": {
+                "fillColor": "#8c6d31",
+                "other": {}
+            },
+            "To_Device": {
+                "fillColor": "#5254a3",
+                "other": {}
+            }
+        }
+    }
+}

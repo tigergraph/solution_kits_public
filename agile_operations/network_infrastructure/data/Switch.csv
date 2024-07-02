@@ -1,0 +1,23 @@
+switch_id,remarks
+SWITCH_00001,connection with backup
+SWITCH_00002,connection with backup
+SWITCH_00003,connection with backup
+SWITCH_00004,connection with backup
+SWITCH_00005,connection with backup
+SWITCH_00006,connection with no backup
+SWITCH_00007,connection with no backup
+SWITCH_00008,connection with no backup
+SWITCH_00009,connection with no backup
+SWITCH_00010,connection with no backup
+SWITCH_00011,ring topology
+SWITCH_00012,ring topology
+SWITCH_00013,ring topology
+SWITCH_00014,ring topology
+SWITCH_00015,connect directly to some server
+SWITCH_00016,there's path to this switch with no firewall
+SWITCH_00017,there's path to this switch with no firewall
+SWITCH_00018,potential single point of failure
+SWITCH_00019,potential single point of failure
+SWITCH_00020,
+SWITCH_00021,
+SWITCH_00022,

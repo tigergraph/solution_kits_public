@@ -1,0 +1,9 @@
+firewall_id,remarks
+FIREWALL_00001,like a core firewall
+FIREWALL_00002,redundancy for FIREWALL_00001
+FIREWALL_00003,another firewall
+FIREWALL_00004,redundancy for FIREWALL_00003
+FIREWALL_00005,redundancy for FIREWALL_00003
+FIREWALL_00006,
+FIREWALL_00007,potential single point of failure
+FIREWALL_00008,potential single point of failure
