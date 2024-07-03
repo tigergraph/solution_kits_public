@@ -1,0 +1,13 @@
+CREATE DISTRIBUTED QUERY delete_all(/* Parameters here */) FOR GRAPH C360_Financial{ 
+  all = {ANY};
+
+  results = SELECT a FROM all:a - (:e) - ANY
+  ACCUM
+    DELETE(e)
+  POST-ACCUM
+    DELETE(a);
+  
+  res = select a from all:a
+            POST-ACCUM DELETE(a);
+  
+}

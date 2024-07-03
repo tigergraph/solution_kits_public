@@ -1,0 +1,13 @@
+CREATE DISTRIBUTED QUERY Individuals_K_Most_Engagement(INT k = 10) FOR GRAPH C360_Financial { 
+  MaxAccum<INT> @engagements;
+  sessions = {SessionID.*};
+  
+  first_hop = SELECT s FROM sessions:s 
+              ACCUM s.@engagements += s.outdegree("action")
+              ORDER BY s.@engagements DESC LIMIT k;
+  
+  individuals = SELECT n FROM first_hop:s - (created_by:e) - Individual:n
+                ACCUM n.@engagements += s.@engagements;
+  
+  PRINT individuals;
+}

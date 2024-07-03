@@ -1,0 +1,8 @@
+CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH C360_Financial { 
+  start = {SessionID.*};
+  
+  web_sessions = SELECT s FROM start:s - (action:e) - WebSearch:t;
+  individuals = SELECT t FROM web_sessions:s - (created_by:e) - Individual:t;
+  
+  PRINT individuals;
+}

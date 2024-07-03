@@ -1,0 +1,14 @@
+CREATE DISTRIBUTED QUERY Product_No_Application(/* Parameters here */) FOR GRAPH C360_Financial { 
+  /* Find individuals who looked at a product but never started an application */ 
+  
+  sessions = {SessionID.*};
+  
+  # Sessions with ProductBrowse or Websearch
+  
+  interest = SELECT s FROM sessions:s - (action:e) - (WebSearch | ProductBrowse | EmailEngagement | DeviceEngagement):t; 
+  
+  individuals = SELECT t FROM interest:s - (created_by:e) - Individual:t;
+  
+  PRINT individuals;
+  
+  }

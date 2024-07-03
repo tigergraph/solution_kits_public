@@ -1,0 +1,20 @@
+CREATE DISTRIBUTED QUERY Application_Starts(/* Parameters here */) FOR GRAPH C360_Financial { 
+  start = {SessionID.*};
+  SetAccum<VERTEX> @@app_starts, @@app_submits, @@unfinished;
+  
+  app_starts = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t
+                WHERE e.action_detail == "start_application"
+                ACCUM @@app_starts += s;
+  
+  app_submits = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t
+                WHERE e.action_detail == "submit_application"
+                ACCUM @@app_submits += s;
+  
+  @@unfinished = @@app_starts MINUS @@app_submits; 
+  
+  unfinished = {@@unfinished};
+  
+  unfinished_individuals = SELECT s FROM unfinished:a - (created_by:e) - Individual:s;
+  
+  PRINT unfinished_individuals;
+}
