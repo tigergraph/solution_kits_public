@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - dev
+      - TCE-4782
       
 env:
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
@@ -19,7 +20,7 @@ jobs:
     name: Upload Solution Kits
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: 🏗 Setup Node
         uses: actions/setup-node@v3
@@ -50,3 +51,54 @@ jobs:
         run: |
           npm install --prefix scripts    
           node scripts/script.js
+
+  export-solutions:
+    needs: upload-solutions-kits
+    name: Export & Upload Solutions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone the cloud-universe repo
+        uses: actions/checkout@v4
+        with:
+          repository: 'tigergraph/cloud-universe'
+          token: ${{ secrets.CICD_GITHUB_TOKEN }}
+          path: cloud-universe
+          ref: TCE-4782
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Check Branch
+        run: |
+          if [[ "${{ env.BRANCH_NAME }}" == "main" ]];then
+            echo "BUCKET_NAME=${{ vars.SOLUTION_BUCKET_PROD }}" >> $GITHUB_ENV
+            echo "ROLE=${{ secrets.S3_ROLE_PROD }}" >> $GITHUB_ENV
+            echo "KUBE_CONFIG=${{ secrets.KUBE_CONFIG_PROD }}" >> $GITHUB_ENV
+          else
+            echo "BUCKET_NAME=${{ vars.SOLUTION_BUCKET_DEV }}" >> $GITHUB_ENV
+            echo "ROLE=${{ secrets.S3_ROLE_DEV  }}" >> $GITHUB_ENV
+            echo "KUBE_CONFIG=${{ secrets.KUBE_CONFIG_DEV }}" >> $GITHUB_ENV
+          fi
+
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.ROLE }}
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to k8s
+        uses: tale/kubectl-action@v1
+        with:
+          base64-kube-config: ${{ env.KUBE_CONFIG }}
+
+      - name: Export and Upload S3
+        env:
+          BUCKET_NAME: ${{ env.BUCKET_NAME }}
+        run: |
+          env
+          cd cloud-universe/tests
+          sudo -E bash run.sh -E https://test-portal.tgcloud-dev.com -M solution_export
