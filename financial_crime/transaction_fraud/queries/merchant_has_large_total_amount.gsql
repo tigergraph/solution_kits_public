@@ -14,7 +14,7 @@ CREATE DISTRIBUTED QUERY merchant_has_large_total_amount(
  
   rlt = 
     SELECT s 
-     FROM Merchant:s -(Merchant_Receive_Transaction)- Payment_Transaction:t
+     FROM Card:s -(Card_Send_Transaction)- Payment_Transaction:t 
     WHERE t.transaction_time >= min_createTime
            AND t.transaction_time < max_createTime
     ACCUM s.@totalAmount += t.amount
@@ -23,9 +23,9 @@ CREATE DISTRIBUTED QUERY merchant_has_large_total_amount(
    
 SetAccum<EDGE> @@edges; 
     rlt = SELECT t 
-          FROM rlt:s -(Merchant_Receive_Transaction:e)- Payment_Transaction:t
-          WHERE t.is_fraud ==1     
-          ACCUM @@edges +=e;
+       FROM rlt:s -(Card_Send_Transaction:e)- Payment_Transaction:t
+   WHERE t.is_fraud ==1     
+   ACCUM @@edges +=e;
    PRINT @@edges;
 }
 

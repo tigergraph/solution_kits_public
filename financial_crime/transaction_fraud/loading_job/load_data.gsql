@@ -16,7 +16,7 @@ CREATE LOADING JOB loading_data FOR GRAPH Transaction_Fraud {
       LOAD MyDataSource TO VERTEX Card VALUES($1, _, _, _, _, $12) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO VERTEX Party VALUES($1, _, $4, $13, _, gsql_concat($2,$3), gsql_current_time_epoch(_)) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO VERTEX Party VALUES($25, _, _, _, _, _, gsql_current_time_epoch(_)) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
-      LOAD MyDataSource TO VERTEX City VALUES(gsql_concat($6, $7), $6, $11) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
+      LOAD MyDataSource TO VERTEX City VALUES($6, $11) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO EDGE Merchant_Assigned VALUES($25, $22) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO EDGE Merchant_Receive_Transaction VALUES($20, $25) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO EDGE Card_Send_Transaction VALUES($20, $1) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
@@ -31,10 +31,10 @@ CREATE LOADING JOB loading_data FOR GRAPH Transaction_Fraud {
       LOAD MyDataSource TO EDGE Has_Phone VALUES($1, $14) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO EDGE Has_Address VALUES($5, $1) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO EDGE Assigned_To VALUES($5 Address, $8 Zipcode) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
-      LOAD MyDataSource TO EDGE Located_In VALUES($5 Address, gsql_concat($6, $7) City) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
-      LOAD MyDataSource TO EDGE Located_In VALUES(gsql_concat($6, $7) City, $7 State) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
-      LOAD MyDataSource TO EDGE Assigned_To VALUES($8 Zipcode, gsql_concat($6, $7) City) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
+      LOAD MyDataSource TO EDGE Located_In VALUES($5 Address, $6 City) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
+      LOAD MyDataSource TO EDGE Located_In VALUES($6 City, $7 State) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
+      LOAD MyDataSource TO EDGE Assigned_To VALUES($8 Zipcode, $6 City) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO EDGE Has_Interaction_With_Merchant VALUES($1, $25) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
-}
- # 3. Run loading job
-  RUN LOADING JOB loading_data
+    }
+     # 3. Run loading job
+      RUN LOADING JOB loading_data

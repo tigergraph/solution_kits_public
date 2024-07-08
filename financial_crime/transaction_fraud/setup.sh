@@ -1,6 +1,6 @@
-pass="graphtiger"
-gsql -p $pass /home/tigergraph/solution_kits/financial_crime/library/schema/general_global_financial_crime_super_schema.gsql
-gsql -p $pass /home/tigergraph/solution_kits/financial_crime/transaction_fraud/schema/create_schema_bottomup.gsql
+gsql -p "graphtiger" /home/tigergraph/solution_kits/financial_crime/library/schema/general_global_financial_crime_super_schema.gsql
+gsql -p "graphtiger" /home/tigergraph/solution_kits/financial_crime/transaction_fraud/schema/create_schema_bottomup.gsql
 
-gsql -p $pass loading_job/load_data.gsql
-source 3_install_queries.sh
+gsql -p "graphtiger"  /home/tigergraph/solution_kits/financial_crime/transaction_fraud/2_load_local_data.gsql
+. 3_install_queries.sh
+gsql -p "graphtiger" -g Transaction_Fraud /home/tigergraph/solution_kits/financial_crime/transaction_fraud/queries/process-data.gsql 
