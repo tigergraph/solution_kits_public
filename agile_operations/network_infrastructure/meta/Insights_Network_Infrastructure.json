@@ -1,0 +1,2015 @@
+{
+    "defaultGraph": "Network_Infrastructure",
+    "iconURL": "/studio/assets/gvis/icons/builtin/64/277-graph.png",
+    "id": "gQ5zN5WMUzhJRo7kyZpDbg",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "39XFZVffjPcPy4Miif2pDg": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_rsCGGdWeRSZV8gJdXVakMu",
+                                "name": "input_router",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_tdG9J2K6aBEedsreWs2EPu",
+                                "name": "k_hop_switch_limit",
+                                "settings": {
+                                    "max": "10",
+                                    "min": "0",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_54W7vWiqX67S1DFmxkyYb5",
+                                "name": "input_device",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "39XFZVffjPcPy4Miif2pDg",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Widget",
+                    "type": "Inputs",
+                    "version": "1719269116077059817"
+                },
+                "8SrHVuFjiri3N7BajPdjkM": {
+                    "chartSettings": {
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "8SrHVuFjiri3N7BajPdjkM",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "explore_topology_from_all_router",
+                            "id": "explore_topology_from_all_router",
+                            "type": "QUERY"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Topology Exploration from all Routers",
+                    "type": "internal-graph",
+                    "version": "1718998748927273773"
+                },
+                "uhDyKaM451CyGb75JgqYCu": {
+                    "chartSettings": {
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "uhDyKaM451CyGb75JgqYCu",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "downstream_device_topology_visualization",
+                            "id": "downstream_device_topology_visualization",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_device",
+                            "id": "360569d8-cb5c-4f15-97e2-0d9c7230d9d2",
+                            "paramGlobalInput": "input_device",
+                            "paramName": "device",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Device"
+                        },
+                        {
+                            "data": "k_hop_switch_limit",
+                            "id": "ca9464dc-6191-4d4b-9ef8-0b3b52d61f6d",
+                            "paramGlobalInput": "k_hop_switch_limit",
+                            "paramName": "k_hop_switch_limit",
+                            "paramType": "UINT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Topology Exploration from Device '${variables.input_device.vertexID}' within ${variables.k_hop_switch_limit} hop switches limit",
+                    "type": "internal-graph",
+                    "version": "1719269283321453543"
+                },
+                "vx8duweGMtGAroiEfctDUy": {
+                    "chartSettings": {
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "vx8duweGMtGAroiEfctDUy",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "explore_topology_from_one_router",
+                            "id": "explore_topology_from_one_router",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_router",
+                            "id": "bc68a822-f28e-4dd2-81cc-aab82961b79c",
+                            "paramGlobalInput": "input_router",
+                            "paramName": "starter_router",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Router"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Topology Exploration from Router '${variables.input_router.vertexID}'",
+                    "type": "internal-graph",
+                    "version": "1718998721481454753"
+                }
+            },
+            "globalParameters": {
+                "input_device": {
+                    "id": "input_54W7vWiqX67S1DFmxkyYb5",
+                    "name": "input_device",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "FIREWALL_00003",
+                        "vertexType": "Device"
+                    }
+                },
+                "input_router": {
+                    "id": "input_rsCGGdWeRSZV8gJdXVakMu",
+                    "name": "input_router",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "ROUTER_00001",
+                        "vertexType": "Router"
+                    }
+                },
+                "k_hop_switch_limit": {
+                    "id": "input_tdG9J2K6aBEedsreWs2EPu",
+                    "name": "k_hop_switch_limit",
+                    "type": "NUMBER",
+                    "value": 2
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/052-cells.png",
+            "id": "bnHStjS47SD9u2Zg43FrjM",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 8,
+                        "i": "39XFZVffjPcPy4Miif2pDg",
+                        "moved": false,
+                        "static": false,
+                        "w": 12,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 48,
+                        "i": "8SrHVuFjiri3N7BajPdjkM",
+                        "moved": false,
+                        "static": false,
+                        "w": 12,
+                        "x": 0,
+                        "y": 54
+                    },
+                    {
+                        "h": 46,
+                        "i": "uhDyKaM451CyGb75JgqYCu",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 8
+                    },
+                    {
+                        "h": 46,
+                        "i": "vx8duweGMtGAroiEfctDUy",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 8
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 7,
+                        "i": "39XFZVffjPcPy4Miif2pDg",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "vx8duweGMtGAroiEfctDUy",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 7
+                    },
+                    {
+                        "h": 12,
+                        "i": "8SrHVuFjiri3N7BajPdjkM",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 19
+                    },
+                    {
+                        "h": 12,
+                        "i": "qfGVxvX3USkNt7JkAdAmZw",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 31
+                    },
+                    {
+                        "h": 12,
+                        "i": "uhDyKaM451CyGb75JgqYCu",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 43
+                    }
+                ]
+            },
+            "title": "Network Infrastructure Topology Exploration",
+            "version": "1719356829002621599",
+            "weight": 10
+        },
+        {
+            "chartMap": {
+                "ituTcrcVjNfvUG2YHXtcrc": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_rsCGGdWeRSZV8gJdXVakMu",
+                                "name": "input_router",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_tdG9J2K6aBEedsreWs2EPu",
+                                "name": "k_hop_switch_limit",
+                                "settings": {
+                                    "max": "10",
+                                    "min": "0",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_54W7vWiqX67S1DFmxkyYb5",
+                                "name": "input_device",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "ituTcrcVjNfvUG2YHXtcrc",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Widget",
+                    "type": "Inputs",
+                    "version": "1719357430627567526"
+                },
+                "jtLuiThUkhtBgQgYPbEGuW": {
+                    "chartSettings": {
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "jtLuiThUkhtBgQgYPbEGuW",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "find_unsecured_servers_visualization",
+                            "id": "find_unsecured_servers_visualization",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "k_hop_switch_limit",
+                            "id": "50d4193f-b2be-46a5-bbc7-b22f31806965",
+                            "paramGlobalInput": "k_hop_switch_limit",
+                            "paramName": "k_hop_switch_limit",
+                            "paramType": "UINT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Unsecured Servers Visualization within ${variables.k_hop_switch_limit}-hop switches limit",
+                    "type": "internal-graph",
+                    "version": "1719357436321188436"
+                },
+                "ou6CcfmPw74BS2JhEpXmN3": {
+                    "chartSettings": {
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "ou6CcfmPw74BS2JhEpXmN3",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "device_failure_impact_radius_visualization",
+                            "id": "device_failure_impact_radius_visualization",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_device",
+                            "id": "85e15e3d-bd76-4753-a6de-795e117f0c8e",
+                            "paramGlobalInput": "input_device",
+                            "paramName": "device",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Device"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Device '${variables.input_device.vertexID}' Failure Impact Radius Visualization",
+                    "type": "internal-graph",
+                    "version": "1719359034604155372"
+                },
+                "qPQvXfFf8gPQsbrxF3GrGu": {
+                    "chartSettings": {
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": false,
+                                    "fieldName": "@has_alternative_path",
+                                    "fieldType": "boolean",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "qPQvXfFf8gPQsbrxF3GrGu",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "device_failure_impact_radius_visualization_with_subgraph_topology",
+                            "id": "device_failure_impact_radius_visualization_with_subgraph_topology",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_device",
+                            "id": "2c079abf-a8d5-4ab6-a240-e9138b46dad2",
+                            "paramGlobalInput": "input_device",
+                            "paramName": "device",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Device"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Device '${variables.input_device.vertexID}' Failure Impact Radius Visualization - Subgraph Topology",
+                    "type": "internal-graph",
+                    "version": "1719413789342109298"
+                }
+            },
+            "globalParameters": {
+                "input_device": {
+                    "id": "input_54W7vWiqX67S1DFmxkyYb5",
+                    "name": "input_device",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "FIREWALL_00007",
+                        "vertexType": "Device"
+                    }
+                },
+                "input_router": {
+                    "id": "input_rsCGGdWeRSZV8gJdXVakMu",
+                    "name": "input_router",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "ROUTER_00001",
+                        "vertexType": "Router"
+                    }
+                },
+                "k_hop_switch_limit": {
+                    "id": "input_tdG9J2K6aBEedsreWs2EPu",
+                    "name": "k_hop_switch_limit",
+                    "type": "NUMBER",
+                    "value": 2
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/099-magnifying-glass.png",
+            "id": "oeo5RdcEp2Mq89mHK7Qu1F",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 7,
+                        "i": "ituTcrcVjNfvUG2YHXtcrc",
+                        "moved": false,
+                        "static": false,
+                        "w": 12,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 36,
+                        "i": "jtLuiThUkhtBgQgYPbEGuW",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 3,
+                        "y": 43
+                    },
+                    {
+                        "h": 36,
+                        "i": "ou6CcfmPw74BS2JhEpXmN3",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 7
+                    },
+                    {
+                        "h": 36,
+                        "i": "qPQvXfFf8gPQsbrxF3GrGu",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 7
+                    }
+                ]
+            },
+            "title": "Network Infrastructure Topology Analysis",
+            "version": "1719359064517526353",
+            "weight": 15
+        },
+        {
+            "chartMap": {
+                "3Bm4jdvmuoMbc8dR3EdGag": {
+                    "chartSettings": {
+                        "pageSize": 20,
+                        "showColumns": [
+                            {
+                                "isChecked": false,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "event_alert_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "event_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "event_incident_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "event_time"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "event_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "impacted_devices_list"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "event_id",
+                            "event_type",
+                            "event_alert_type",
+                            "event_incident_type",
+                            "event_time",
+                            "impacted_devices_list"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "event_alert_type",
+                            "event_id",
+                            "event_incident_type",
+                            "event_time",
+                            "event_type",
+                            "impacted_devices_list"
+                        ]
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "3Bm4jdvmuoMbc8dR3EdGag",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "find_events_by_time_range_and_event_type",
+                            "id": "find_events_by_time_range_and_event_type",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "start_time",
+                            "id": "5f5fb242-e8bc-48f2-b667-8172c4dfeb88",
+                            "paramGlobalInput": "start_time",
+                            "paramName": "start_time",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "end_time",
+                            "id": "77b586ed-9c4e-402a-a6c6-142fe9da342f",
+                            "paramGlobalInput": "end_time",
+                            "paramName": "end_time",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "91d7cfe3-d791-493b-bebc-5a05bf9e8606",
+                            "paramGlobalInput": "",
+                            "paramName": "input_event_type_filter",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Events within Time Range",
+                    "type": "table",
+                    "version": "1719540161722631156"
+                },
+                "8MjRoD22ZCUR3M7VW79GmP": {
+                    "chartSettings": {
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "0",
+                                    "fieldName": "@incident_radius",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "8MjRoD22ZCUR3M7VW79GmP",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "incident_impact_by_max_radius",
+                            "id": "incident_impact_by_max_radius",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_incident",
+                            "id": "cbd2df28-fff3-4ced-ba07-f7eebde88461",
+                            "paramGlobalInput": "input_incident",
+                            "paramName": "input_incident",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Incident"
+                        },
+                        {
+                            "data": "max_radius",
+                            "id": "c7d37f5c-2c57-47b9-9461-323ab9e8f56d",
+                            "paramGlobalInput": "max_radius",
+                            "paramName": "max_radius",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Impact of Incident '${variables.input_incident.vertexID}' by device within a max radius of ${variables.max_radius}",
+                    "type": "internal-graph",
+                    "version": "1719863318437710486"
+                },
+                "dTh3jHN65HCnnwi1F1jJKH": {
+                    "chartSettings": {
+                        "edgeSep": 10,
+                        "layout": "Tree",
+                        "nodeSep": 10,
+                        "rankDir": "BT",
+                        "rankSep": 50
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "dTh3jHN65HCnnwi1F1jJKH",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "find_events_by_impacted_device_and_time_range",
+                            "id": "find_events_by_impacted_device_and_time_range",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_device",
+                            "id": "bd339c77-154b-4d08-97e2-6bd95fba7182",
+                            "paramGlobalInput": "input_device",
+                            "paramName": "input_device",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Device"
+                        },
+                        {
+                            "data": "start_time",
+                            "id": "5a3e4b7f-d69c-4c65-a5f1-5e47cdc7015d",
+                            "paramGlobalInput": "start_time",
+                            "paramName": "start_time",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "end_time",
+                            "id": "7d1056ae-88e3-49c4-80f7-3d3862c89010",
+                            "paramGlobalInput": "end_time",
+                            "paramName": "end_time",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "show_event_types_visualization",
+                            "id": "962c5d54-5573-4b20-95c0-a2310a857615",
+                            "paramGlobalInput": "show_event_types_visualization",
+                            "paramName": "show_event_types_vis",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Events with impacted device '${variables.input_device.vertexID}' occurring from '${variables.start_time}' to '${variables.end_time}'",
+                    "type": "internal-graph",
+                    "version": "1718991754841512178"
+                },
+                "fHm6efPoV8AYDpedK14HFK": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_rsCGGdWeRSZV8gJdXVakMu",
+                                "name": "input_device",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Datetime",
+                                "id": "input_3dA1XehrdcauqiU8pNN6NT",
+                                "name": "start_time",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Datetime",
+                                "id": "input_nqEPNgWAmwV9WpvUNd2RQ1",
+                                "name": "end_time",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "String",
+                                "id": "input_ffQuqMyqxkkNRUiNTWUoLi",
+                                "name": "show_event_types_visualization",
+                                "settings": {
+                                    "options": [
+                                        {
+                                            "isCreatable": true,
+                                            "label": "TRUE",
+                                            "value": "TRUE"
+                                        },
+                                        {
+                                            "isCreatable": true,
+                                            "label": "FALSE",
+                                            "value": "FALSE"
+                                        }
+                                    ]
+                                },
+                                "widgetType": "Dropdown"
+                            },
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_v6myLt2qHR5e5V9XMFuteZ",
+                                "name": "input_incident",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_txMCifrnXZopWoKwjejciC",
+                                "name": "max_radius",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "fHm6efPoV8AYDpedK14HFK",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Widget",
+                    "type": "Inputs",
+                    "version": "1719004486206777158"
+                }
+            },
+            "globalParameters": {
+                "end_time": {
+                    "id": "input_nqEPNgWAmwV9WpvUNd2RQ1",
+                    "name": "end_time",
+                    "type": "DATETIME",
+                    "value": "2024-03-02 00:00:00"
+                },
+                "input_device": {
+                    "id": "input_rsCGGdWeRSZV8gJdXVakMu",
+                    "name": "input_device",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "SWITCH_00006",
+                        "vertexType": "Device"
+                    }
+                },
+                "input_incident": {
+                    "id": "input_v6myLt2qHR5e5V9XMFuteZ",
+                    "name": "input_incident",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "b5296d59-99aa-4cfa-8dad-70832844f631",
+                        "vertexType": "Incident"
+                    }
+                },
+                "max_radius": {
+                    "id": "input_txMCifrnXZopWoKwjejciC",
+                    "name": "max_radius",
+                    "type": "NUMBER",
+                    "value": 2
+                },
+                "show_event_types_visualization": {
+                    "id": "input_ffQuqMyqxkkNRUiNTWUoLi",
+                    "name": "show_event_types_visualization",
+                    "type": "STRING",
+                    "value": "FALSE"
+                },
+                "start_time": {
+                    "id": "input_3dA1XehrdcauqiU8pNN6NT",
+                    "name": "start_time",
+                    "type": "DATETIME",
+                    "value": "2024-02-29 20:00:00"
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/063-books.png",
+            "id": "p6CTgdg315NozMuVLJj7CH",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 42,
+                        "i": "3Bm4jdvmuoMbc8dR3EdGag",
+                        "moved": false,
+                        "static": false,
+                        "w": 12,
+                        "x": 0,
+                        "y": 8
+                    },
+                    {
+                        "h": 44,
+                        "i": "8MjRoD22ZCUR3M7VW79GmP",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 50
+                    },
+                    {
+                        "h": 44,
+                        "i": "dTh3jHN65HCnnwi1F1jJKH",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 50
+                    },
+                    {
+                        "h": 8,
+                        "i": "fHm6efPoV8AYDpedK14HFK",
+                        "moved": false,
+                        "static": false,
+                        "w": 12,
+                        "x": 0,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "Event Visualizations",
+            "version": "1719615446614201706",
+            "weight": 20
+        },
+        {
+            "chartMap": {
+                "deAzpKrgUZZBS2KwuKWwLz": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_v6myLt2qHR5e5V9XMFuteZ",
+                                "name": "input_incident",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_txMCifrnXZopWoKwjejciC",
+                                "name": "max_radius_incident",
+                                "settings": {
+                                    "max": "20",
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_oZtVoYibY23X9UiQn2vhsA",
+                                "name": "num_seconds_from_incident_start",
+                                "settings": {
+                                    "max": "86400",
+                                    "min": "0",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_eCf8uP1y7XPAMaA6H9ckrp",
+                                "name": "input_event",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_aKLVB6ZJvnDkuaMkQ5BGku",
+                                "name": "max_radius_event",
+                                "settings": {
+                                    "max": "20",
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_8Rf66tnszbeXgzL9Wkrb1A",
+                                "name": "num_seconds_before_event_start",
+                                "settings": {
+                                    "max": "86400",
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "deAzpKrgUZZBS2KwuKWwLz",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Widget",
+                    "type": "Inputs",
+                    "version": "1719323122268221013"
+                },
+                "ipQ8reKrnL7cjBUgBs9dVe": {
+                    "chartSettings": {
+                        "attrMapGraphLabel": {
+                            "Event": null
+                        },
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "0",
+                                    "fieldName": "@incident_radius",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ],
+                            "Event": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Alert",
+                                    "fieldName": "@event_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff8a00"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Incident",
+                                    "fieldName": "@event_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "ipQ8reKrnL7cjBUgBs9dVe",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "find_potential_incident_source_of_event_by_time",
+                            "id": "find_potential_incident_source_of_event_by_time",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_event",
+                            "id": "0a2f94a7-47d0-420d-9b86-d162a241c336",
+                            "paramGlobalInput": "input_event",
+                            "paramName": "input_event",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Event"
+                        },
+                        {
+                            "data": "max_radius_event",
+                            "id": "722266f6-5f90-4cde-a9be-b14181b3a548",
+                            "paramGlobalInput": "max_radius_event",
+                            "paramName": "max_radius",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "num_seconds_before_event_start",
+                            "id": "db5ebb45-ee7c-40b8-9099-c18e348c61cd",
+                            "paramGlobalInput": "num_seconds_before_event_start",
+                            "paramName": "num_seconds_before_event_start",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Incidents that are related to Alert '${variables.input_event.vertexID}' within a radius of ${variables.max_radius_event} and a timeframe of ${variables.num_seconds_before_event_start} seconds",
+                    "type": "internal-graph",
+                    "version": "1719323585211214924"
+                },
+                "w7reedRAWqZejWnBBPiUDq": {
+                    "chartSettings": {
+                        "attrMapGraphLabel": {
+                            "Event": null
+                        },
+                        "edgeLength": 150,
+                        "edgeSep": 10,
+                        "layout": "Force",
+                        "nodeSep": 10,
+                        "rankDir": "TB",
+                        "rankSep": 10,
+                        "rulesByType": {
+                            "Device": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Router",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#c18686"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Firewall",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ffb3e5"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Server",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#d3cc84"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Switch",
+                                    "fieldName": "device_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#bcbcbc"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "0",
+                                    "fieldName": "@incident_radius",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ],
+                            "Event": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Alert",
+                                    "fieldName": "@event_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff8a00"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "Incident",
+                                    "fieldName": "@event_type",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Network_Infrastructure",
+                    "hideWidgetName": false,
+                    "id": "w7reedRAWqZejWnBBPiUDq",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "find_potential_related_events_from_incident_by_time",
+                            "id": "find_potential_related_events_from_incident_by_time",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "input_incident",
+                            "id": "cc717425-0505-40aa-9db8-07270ca26623",
+                            "paramGlobalInput": "input_incident",
+                            "paramName": "input_incident",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Incident"
+                        },
+                        {
+                            "data": "max_radius_incident",
+                            "id": "d889882c-3d13-4630-82ee-27c7e98e1fd2",
+                            "paramGlobalInput": "max_radius_incident",
+                            "paramName": "max_radius",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "num_seconds_from_incident_start",
+                            "id": "a8ef6791-9839-42a6-8994-7172398d5cdc",
+                            "paramGlobalInput": "num_seconds_from_incident_start",
+                            "paramName": "num_seconds_from_incident_start",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Events that are related to Incident '${variables.input_incident.vertexID}' within a radius of ${variables.max_radius_incident} and a timeframe of ${variables.num_seconds_from_incident_start} seconds",
+                    "type": "internal-graph",
+                    "version": "1719356657077180369"
+                }
+            },
+            "globalParameters": {
+                "input_event": {
+                    "id": "input_eCf8uP1y7XPAMaA6H9ckrp",
+                    "name": "input_event",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "83bfc0f2-7183-4f39-8f06-67a347c749c1",
+                        "vertexType": "Event"
+                    }
+                },
+                "input_incident": {
+                    "id": "input_v6myLt2qHR5e5V9XMFuteZ",
+                    "name": "input_incident",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "b5296d59-99aa-4cfa-8dad-70832844f631",
+                        "vertexType": "Incident"
+                    }
+                },
+                "max_radius_event": {
+                    "id": "input_aKLVB6ZJvnDkuaMkQ5BGku",
+                    "name": "max_radius_event",
+                    "type": "NUMBER",
+                    "value": 2
+                },
+                "max_radius_incident": {
+                    "id": "input_txMCifrnXZopWoKwjejciC",
+                    "name": "max_radius_incident",
+                    "type": "NUMBER",
+                    "value": 2
+                },
+                "num_seconds_before_event_start": {
+                    "id": "input_8Rf66tnszbeXgzL9Wkrb1A",
+                    "name": "num_seconds_before_event_start",
+                    "type": "NUMBER",
+                    "value": 3600
+                },
+                "num_seconds_from_incident_start": {
+                    "id": "input_oZtVoYibY23X9UiQn2vhsA",
+                    "name": "num_seconds_from_incident_start",
+                    "type": "NUMBER",
+                    "value": 3600
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/055-brain-1.png",
+            "id": "qVAZ43tH4gMjpbVVBXJBSK",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 10,
+                        "i": "deAzpKrgUZZBS2KwuKWwLz",
+                        "moved": false,
+                        "static": false,
+                        "w": 12,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 49,
+                        "i": "ipQ8reKrnL7cjBUgBs9dVe",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 10
+                    },
+                    {
+                        "h": 49,
+                        "i": "w7reedRAWqZejWnBBPiUDq",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 10
+                    }
+                ]
+            },
+            "title": "Event Causes Visualizations",
+            "version": "1719323122255225958",
+            "weight": 30
+        }
+    ],
+    "title": "Network Infrastructure Insights",
+    "userRoleForApp": "owner",
+    "version": "1718986287018686937"
+}

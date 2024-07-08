@@ -1,0 +1,138 @@
+CREATE OR REPLACE QUERY find_potential_related_events_from_incident_by_time (
+    VERTEX<Incident> input_incident,
+    INT max_radius = 3,
+    INT num_seconds_from_incident_start = 3600
+) {
+    SetAccum<VERTEX> @@impacted_devices_set;
+    SetAccum<EDGE> @@edges_to_display;
+    MinAccum<DATETIME> @@start_time_accum;
+    OrAccum<BOOL> @visited;
+    OrAccum<BOOL> @has_event_in_time_range;
+    MaxAccum<STRING> @event_type;
+    MaxAccum<INT> @incident_radius;
+    DATETIME start_time, end_time;
+
+    SumAccum<INT> @@curr_iteration_radius;
+
+    // Part 1 - getting the impacted devices within radius (similar to incident_impact_by_radius)
+    input_incident_set = {input_incident};
+
+    input_incident_type = SELECT t
+        FROM input_incident_set:s -(Incident_Has_Type:e)- :t
+        ACCUM @@edges_to_display += e
+    ;
+
+    linked_event = SELECT t
+        FROM input_incident_set:s -(Linked_With_Incident:e)- Event:t
+        ACCUM @@edges_to_display += e
+        POST-ACCUM
+            @@start_time_accum += t.time,
+            t.@event_type += "Incident"
+    ;
+
+    start_time = @@start_time_accum;
+    end_time = datetime_add(@@start_time_accum, INTERVAL num_seconds_from_incident_start SECOND);
+
+
+    // This is at incident radius 0
+    impacted_device_radius_00 = SELECT t
+        FROM linked_event:s -(Impacts:e)- Device:t
+        ACCUM
+            @@edges_to_display += e
+        POST-ACCUM
+            t.@incident_radius += 0,
+            t.@visited += TRUE,
+            @@impacted_devices_set += t
+    ;
+
+    curr_impacted_devices = impacted_device_radius_00;
+
+    @@curr_iteration_radius = 0;
+
+    WHILE curr_impacted_devices.size() > 0 AND @@curr_iteration_radius < max_radius DO
+        @@curr_iteration_radius += 1;
+        curr_impacted_devices = SELECT t
+            FROM curr_impacted_devices:s -(Connect_To:e)- Device:t
+            ACCUM
+                @@edges_to_display += e
+            HAVING t.@visited != TRUE
+        ;
+
+        curr_impacted_devices = SELECT s
+            FROM curr_impacted_devices:s
+            POST-ACCUM
+                s.@visited += TRUE,
+                s.@incident_radius += @@curr_iteration_radius,
+                @@impacted_devices_set += s
+        ;
+    END;
+
+    impacted_devices_within_radius = {@@impacted_devices_set};
+
+    // We don't want to get the events from the same device.
+    selected_impacted_devices = SELECT s
+        FROM impacted_devices_within_radius:s
+        WHERE s.@incident_radius > 0
+    ;
+
+    
+    // Part 2 - Getting the events from those potential impacted devices
+    events_from_impacted_devices = SELECT t
+        FROM selected_impacted_devices:s -(Impacts:e)- :t
+        WHERE t.time BETWEEN start_time AND end_time
+        ACCUM
+            s.@has_event_in_time_range += TRUE,
+            @@edges_to_display += e
+    ;
+
+    events_from_impacted_devices = SELECT s
+        FROM events_from_impacted_devices:s -(Event_Has_Type:e)- :t
+        ACCUM s.@event_type += t.id
+    ;
+
+    // Gather the related alerts and their type
+    alerts_from_impacted_devices = SELECT t
+        FROM events_from_impacted_devices:s -(Linked_With_Alert:e)- :t
+        ACCUM @@edges_to_display += e
+    ;
+
+    alert_types_of_impacted_devices = SELECT t
+        FROM alerts_from_impacted_devices:s -(Alert_Has_Type:e)- :t
+        ACCUM @@edges_to_display += e
+    ;
+
+
+    // Gather the related incidents and their type
+    incidents_from_impacted_devices = SELECT t
+        FROM events_from_impacted_devices:s -(Linked_With_Incident:e)- :t
+        ACCUM @@edges_to_display += e
+    ;
+
+    incident_types_of_impacted_devices = SELECT t
+        FROM incidents_from_impacted_devices:s -(Incident_Has_Type:e)- :t
+        ACCUM @@edges_to_display += e
+    ;
+
+    PRINT
+        input_incident_set,
+        input_incident_type,
+        impacted_device_radius_00,
+        linked_event,
+        selected_impacted_devices
+    ;
+
+    PRINT
+        events_from_impacted_devices,
+        alerts_from_impacted_devices,
+        alert_types_of_impacted_devices,
+        incidents_from_impacted_devices,
+        incident_types_of_impacted_devices
+    ;
+    PRINT @@edges_to_display;
+}
+
+UPDATE DESCRIPTION OF QUERY find_potential_related_events_from_incident_by_time "This query finds the events that can be potentially related to the incident within 'num_seconds_from_incident_start' seconds after the input incident. It goes over devices that is up to 'max_radius' hops away from devies the incident impacts."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_potential_related_events_from_incident_by_time.input_incident "The input incident to find related events to it."
+UPDATE DESCRIPTION OF QUERY_PARAM find_potential_related_events_from_incident_by_time.max_radius "The maximum number of hops extending from the device(s) the input incident has an impact on. Defaults to 3."
+UPDATE DESCRIPTION OF QUERY_PARAM find_potential_related_events_from_incident_by_time.num_seconds_from_incident_start "The number of seconds after an incident starts to search for related events. Defaults to 3600 seconds."

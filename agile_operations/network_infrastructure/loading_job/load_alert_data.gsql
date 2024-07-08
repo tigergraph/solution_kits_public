@@ -1,0 +1,69 @@
+USE GRAPH Network_Infrastructure
+
+CREATE DATA_SOURCE s1 = """{
+    "type": "s3",
+    "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+    "access.key": "none",
+    "secret.key": "none"
+}""" FOR GRAPH Network_Infrastructure
+
+CREATE LOADING JOB load_alert_data FOR GRAPH Network_Infrastructure {
+    DEFINE FILENAME alert_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Alert_Event_Log.csv";
+
+    LOAD alert_file TO TEMP_TABLE alert_data_temp (
+        alert_id,
+        alert_type,
+        alert_timestamp,
+        alert_year,
+        alert_date_month,
+        alert_date,
+        alert_date_hour,
+        alert_date_minute,
+        impacted_device,
+        device_from,
+        device_to,
+        severity
+    ) VALUES (
+        $0,
+        $1,
+        $2,
+        gsql_substring($2, 0, 4),
+        gsql_substring($2, 0, 7),
+        gsql_substring($2, 0, 10),
+        gsql_concat(gsql_substring($2, 0, 13), ":00:00"),
+        gsql_concat(gsql_substring($2, 0, 16), ":00"),
+        $3,
+        $4,
+        $5,
+        $6
+    ) USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+    LOAD TEMP_TABLE alert_data_temp
+        TO VERTEX Event VALUES ($"alert_id", $"alert_timestamp"),
+        TO VERTEX Alert VALUES ($"alert_id", $"severity"),
+        TO VERTEX Event_Type VALUES ("Alert"),
+        TO VERTEX Alert_Type VALUES ($"alert_type"),
+        TO VERTEX Time_Year VALUES ($"alert_year"),
+        TO VERTEX Time_Date_Month VALUES ($"alert_date_month"),
+        TO VERTEX Time_Date VALUES ($"alert_date"),
+        TO VERTEX Time_Date_Hour VALUES ($"alert_date_hour"),
+        TO VERTEX Time_Date_Minute VALUES ($"alert_date_minute"),
+        TO EDGE Event_Has_Type VALUES ($"alert_id", "Alert"),
+        TO EDGE Alert_Has_Type VALUES ($"alert_id", $"alert_type"),
+        TO EDGE Linked_With_Alert VALUES ($"alert_id", $"alert_id"),
+        TO EDGE Has_Minute VALUES ($"alert_id", $"alert_date_minute"),
+        TO EDGE Has_Hour VALUES ($"alert_date_minute", $"alert_date_hour"),
+        TO EDGE Has_Date VALUES ($"alert_date_hour", $"alert_date"),
+        TO EDGE Has_Month VALUES ($"alert_date", $"alert_date_month"),
+        TO EDGE Has_Year VALUES ($"alert_date_month", $"alert_year"),
+        TO EDGE Impacts VALUES ($"alert_id", $"impacted_device") WHERE gsql_is_not_empty_string($"impacted_device"),
+        TO EDGE From_Device VALUES ($"alert_id", $"device_from") WHERE gsql_is_not_empty_string($"device_from"),
+        TO EDGE To_Device VALUES ($"alert_id", $"device_to") WHERE gsql_is_not_empty_string($"device_to")
+    ;
+}
+
+RUN LOADING JOB load_alert_data
+
+DROP JOB load_alert_data
+
+DROP DATA_SOURCE s1
