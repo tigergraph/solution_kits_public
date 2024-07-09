@@ -42,6 +42,7 @@ solution name/
 metadata:
   name: Anti-Fraud
   graph: AntiFraud
+  production: false
   description: This is a description
   provider: TigerGraph
   is_library: true
@@ -71,6 +72,7 @@ queries:
    USE GRAPH <your_graph_name>
    INSTALL QUERY ALL
    ```
+6. `production` is default to true, if you want to hide the solution from production environment(`tgcloud.io`), set this to `false`
 
 ## S3 bucket layout
 

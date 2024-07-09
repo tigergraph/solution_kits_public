@@ -16,6 +16,10 @@ function getBucketName() {
   return process.env.BUCKET_NAME || defaultBucketName;
 }
 
+function isProductionEnv() {
+  return getBucketName() !== defaultBucketName;
+}
+
 const s3 = new AWS.S3();
 const commonBucketConfig = {
   Bucket: getBucketName(),
@@ -236,11 +240,11 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
   let schemaJSON = "";
   try {
     schemaJSON = fs.readFileSync(`${dir}/meta/schema.json`, "utf8");
-  } catch (error) {}
+  } catch (error) { }
   let styleJSON = "";
   try {
     styleJSON = fs.readFileSync(`${dir}/meta/style.json`, "utf8");
-  } catch (error) {}
+  } catch (error) { }
 
   const queryFiles = globSync([`${dir}/queries/*.gsql`, `${dir}/queries/*/*.gsql`]);
 
@@ -298,6 +302,11 @@ async function main() {
   const metadataList = [];
   for (let solution of solutions) {
     const { metadata, queries: { first, last } = {} } = await getSolution(solution);
+
+    if (metadata.production === false && isProductionEnv()) {
+      console.log('hide solution', metadata.name)
+      continue;
+    }
 
     metadataList.push({
       ...metadata,
