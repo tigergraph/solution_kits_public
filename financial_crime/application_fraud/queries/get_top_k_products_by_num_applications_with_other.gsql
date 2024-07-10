@@ -1,0 +1,115 @@
+CREATE OR REPLACE DISTRIBUTED QUERY get_top_k_products_by_num_applications_with_other (
+    INT top_k = 10,
+    STRING input_application_fraud_status = "",
+    STRING input_application_status = ""
+) {
+    TYPEDEF TUPLE <
+        VERTEX<Product> product_vertex,
+        STRING product_id,
+        STRING product_name,
+        STRING product_type,
+        INT num_applications
+    > Product_App_Info;
+
+    // Workaround to avoid having a non-existent Product vertex.
+    TYPEDEF TUPLE <
+        STRING product_id,
+        STRING product_name,
+        STRING product_type,
+        INT num_applications
+    > Product_App_Info_2;
+
+    HeapAccum<Product_App_Info>(
+        top_k,
+        num_applications DESC,
+        product_name ASC,
+        product_id ASC
+    ) @@product_app_info_heap;
+    SetAccum<VERTEX<Product>> @@top_k_products_set;
+    ListAccum<Product_App_Info_2> @@top_k_products_tuple_list;
+
+    SumAccum<INT> @num_applications_with_product;
+    SumAccum<INT> @@total_num_applications;
+    SumAccum<INT> @@top_k_num_applications;
+
+    filtered_applications = {Application.*};
+
+    STRING input_application_fraud_status_lower = lower(input_application_fraud_status);
+
+    IF input_application_status != "" THEN
+        filtered_applications = SELECT s
+            FROM filtered_applications:s
+            WHERE s.status == input_application_status
+        ;
+    END;
+
+    // input_application_fraud_status == "fraudulent" -> only select fraud applications
+    // input_application_fraud_status == "legitimate" -> only select legitimate applications
+    IF input_application_fraud_status_lower == "fraudulent" THEN
+        filtered_applications = SELECT s
+            FROM filtered_applications:s
+            WHERE s.is_fraud
+        ;
+    ELSE IF input_application_fraud_status_lower == "legitimate" THEN
+        filtered_applications = SELECT s
+            FROM filtered_applications:s
+            WHERE NOT s.is_fraud
+        ;
+    END;
+
+    linked_products = SELECT t
+        FROM filtered_applications:s -(Application_Has_Product:e)- Product:t
+        ACCUM t.@num_applications_with_product += 1
+        POST-ACCUM
+            @@product_app_info_heap += Product_App_Info(
+                t,
+                t.id,
+                t.name,
+                t.type,
+                t.@num_applications_with_product
+            ),
+            @@total_num_applications += t.@num_applications_with_product
+    ;
+
+    WHILE @@product_app_info_heap.size() > 0 DO
+        @@top_k_products_set += @@product_app_info_heap.top().product_vertex;
+        @@top_k_products_tuple_list += Product_App_Info_2(
+            @@product_app_info_heap.top().product_id,
+            @@product_app_info_heap.top().product_name,
+            @@product_app_info_heap.top().product_type,
+            @@product_app_info_heap.top().num_applications
+        );
+        @@product_app_info_heap.pop();
+    END;
+
+    top_k_products = {@@top_k_products_set};
+    top_k_products = SELECT s
+        FROM top_k_products:s
+        POST-ACCUM @@top_k_num_applications += s.@num_applications_with_product
+    ;
+
+    INT num_other_applications = @@total_num_applications - @@top_k_num_applications;
+
+    IF num_other_applications > 0 THEN
+        @@top_k_products_tuple_list += Product_App_Info_2(
+            "Other",
+            "Other",
+            "Other Products",
+            @@total_num_applications - @@top_k_num_applications
+        );
+    END;
+
+    PRINT
+        top_k,
+        input_application_fraud_status,
+        input_application_status
+    ;
+    
+    PRINT @@top_k_products_tuple_list AS top_k_product_list;
+}
+
+UPDATE DESCRIPTION OF QUERY get_top_k_products_by_num_applications_with_other "This query returns the top top_k products, ranked by the number of applications each product connects to. Also displays how many 'other' non top_k products as well - suitable for visualization."
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications_with_other.top_k "The number of top products we want to return for this query."
+UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications_with_other.input_application_fraud_status "(Optional) Filter for fraud status of an application. Defaults to '' (no filter)."
+UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications_with_other.input_application_status "(Optional) Filter for the status of an application (case-sensitive). Defaults to '' (no filter)."

@@ -1,0 +1,25 @@
+CREATE OR REPLACE DISTRIBUTED QUERY get_num_applications_by_fraud_status () {
+    TYPEDEF TUPLE <STRING fraud_status, INT num_applications> Fraud_Status_Info;
+    ListAccum<Fraud_Status_Info> @@fraud_status_info_list;
+    SumAccum<INT> @@num_fraud_applications;
+    SumAccum<INT> @@num_legitimate_applications;
+
+    start = {Application.*};
+
+    start = SELECT s
+        FROM start:s
+        POST-ACCUM
+            IF s.is_fraud THEN
+                @@num_fraud_applications += 1
+            ELSE
+                @@num_legitimate_applications += 1
+            END
+    ;
+
+    @@fraud_status_info_list += Fraud_Status_Info("Fraudulent", @@num_fraud_applications);
+    @@fraud_status_info_list += Fraud_Status_Info("Legitimate", @@num_legitimate_applications);
+
+    PRINT @@fraud_status_info_list as fraud_status_info_list;
+}
+
+UPDATE DESCRIPTION OF QUERY get_num_applications_by_fraud_status "This query returns the count of fraudulent and legitimate applications for all applications."

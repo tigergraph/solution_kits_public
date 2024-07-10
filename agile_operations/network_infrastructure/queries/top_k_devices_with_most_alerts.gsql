@@ -1,0 +1,28 @@
+CREATE OR REPLACE QUERY top_k_devices_with_most_alerts (INT k) {
+  
+    SumAccum<INT> @alert_count;
+  
+    events = SELECT t
+        FROM Alert:s-(:e)-Event:t
+        Accum t.@alert_count += 1
+    ;
+  
+    devices = SELECT t
+        FROM events:s-(:e)-Device:t
+        Accum t.@alert_count += s.@alert_count
+    ;
+  
+    devices = SELECT t
+        FROM devices:t
+        ORDER BY t.@alert_count DESC
+        LIMIT k
+    ;
+  
+    #test2
+    PRINT devices;
+  
+}
+
+UPDATE DESCRIPTION OF QUERY top_k_devices_with_most_alerts "This query finds the top k devices with the most alerts in the system."
+
+UPDATE DESCRIPTION OF QUERY_PARAM top_k_devices_with_most_alerts.k "Determines the amount of top devices to find."

@@ -1,0 +1,75 @@
+CREATE OR REPLACE QUERY device_failure_impact_radius_visualization_with_subgraph_topology (
+    VERTEX<Device> device
+) {
+    SetAccum<EDGE> @@edges_to_display;
+    SetAccum<EDGE> @@edges_to_display_in_subgraph;
+    OrAccum<BOOL> @has_alternative_path;
+    OrAccum<BOOL> @visited_in_sub_graph;
+
+    sub_graph_explore_set = {device};
+
+    WHILE sub_graph_explore_set.size() > 0 DO
+        sub_graph_explore_set = SELECT t
+            FROM sub_graph_explore_set:s-(Connect_To:e)-Device:t
+            ACCUM @@edges_to_display_in_subgraph += e
+            HAVING t.@visited_in_sub_graph == FALSE
+        ;
+
+        sub_graph_explore_set = SELECT s
+            FROM sub_graph_explore_set:s
+            POST-ACCUM s.@visited_in_sub_graph += TRUE
+        ;
+    END;
+
+    all_vertices_in_subgraph = SELECT s
+        FROM Device:s
+        WHERE s.@visited_in_sub_graph == TRUE
+    ;
+  
+    alternative_path_search = SELECT t
+        FROM Device:s-(Connect_To:e)-Device:t
+        WHERE
+            s.device_type == "Router" AND
+            (t.device_type == "Firewall" OR t.device_type == "Switch") AND
+            s.id != device.id AND
+            t.id != device.id
+        ACCUM
+            s.@has_alternative_path += TRUE,
+            t.@has_alternative_path += TRUE
+    ;
+    
+    WHILE alternative_path_search.size() > 0 DO
+
+        alternative_path_search = SELECT t
+            FROM alternative_path_search:s-(Connect_To:e)-Device:t
+            WHERE
+                (t.device_type == "Switch" OR t.device_type == "Server") AND
+                t.id != device.id AND
+                t.@has_alternative_path == FALSE
+            ACCUM t.@has_alternative_path += TRUE
+        ;
+
+    END;
+  
+    impacted_devices = SELECT t
+        FROM Device:t
+        WHERE t.@has_alternative_path == FALSE
+    ;
+    
+    impacted_devices = SELECT t
+        FROM impacted_devices:s-(Connect_To:e)-impacted_devices:t
+        ACCUM @@edges_to_display += e
+    ;
+  
+    PRINT
+        all_vertices_in_subgraph,
+        @@edges_to_display_in_subgraph,
+        impacted_devices,
+        @@edges_to_display
+    ;
+    
+}
+
+UPDATE DESCRIPTION OF QUERY device_failure_impact_radius_visualization_with_subgraph_topology "This query finds and visualizes the devices that will fail if the provided input device fails along with the subgraph that the input device was in. Use only for visualization purposes."
+
+UPDATE DESCRIPTION OF QUERY_PARAM device_failure_impact_radius_visualization_with_subgraph_topology.device "The input device (accepts devices of all types)."

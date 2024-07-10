@@ -1,0 +1,49 @@
+USE GRAPH Network_Infrastructure
+
+CREATE DATA_SOURCE s1 = """{
+    "type": "s3",
+    "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+    "access.key": "none",
+    "secret.key": "none"
+}""" FOR GRAPH Network_Infrastructure
+
+CREATE LOADING JOB loading_devices_data FOR GRAPH Network_Infrastructure {
+    DEFINE FILENAME router_load_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Router.csv";
+    DEFINE FILENAME firewall_load_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Firewall.csv";
+    DEFINE FILENAME switch_load_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Switch.csv";
+    DEFINE FILENAME server_load_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Server.csv";
+
+    LOAD router_load_file
+        TO VERTEX Device VALUES ($0, $0, "Router"),
+        TO VERTEX Router VALUES ($0),
+        TO EDGE Device_Has_Type VALUES ($0, $0 Router) 
+        USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
+    ;
+
+    LOAD firewall_load_file
+        TO VERTEX Device VALUES ($0, $0, "Firewall"),
+        TO VERTEX Firewall VALUES ($0),
+        TO EDGE Device_Has_Type VALUES ($0, $0 Firewall) 
+        USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
+    ;
+
+    LOAD switch_load_file
+        TO VERTEX Device VALUES ($0, $0, "Switch"),
+        TO VERTEX Switch VALUES ($0),
+        TO EDGE Device_Has_Type VALUES ($0, $0 Switch) 
+        USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
+    ;
+
+    LOAD server_load_file
+        TO VERTEX Device VALUES ($0, $0, "Server"),
+        TO VERTEX Server VALUES ($0, $1),
+        TO EDGE Device_Has_Type VALUES ($0, $0 Server)
+        USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
+    ;
+}
+
+RUN LOADING JOB loading_devices_data
+
+DROP JOB loading_devices_data
+
+DROP DATA_SOURCE s1
