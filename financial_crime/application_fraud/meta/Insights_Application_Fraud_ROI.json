@@ -104,7 +104,7 @@
                     "chartSettings": {
                         "markdown": "## Economic Impact"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Application_Fraud",
                     "hideWidgetName": true,
                     "id": "anX43Mu6ZRP7pFyZ7ykH5M",
                     "patternLimit": 300,
@@ -315,7 +315,7 @@
                     "chartSettings": {
                         "markdown": "**Precision** = TP / (TP + FP)\n\n**Recall** = TP / (TP + FN)\n\n\n- **TP** (True Positive) = Detected Fraud\n- **FP** (False Positive) = Blocked Legitimate\n- **TN** (True Negative) = Allowed Legitimate\n- **FN** (False Negative) = Missed Fraud\n"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Application_Fraud",
                     "hideWidgetName": true,
                     "id": "iGMDgpKWbxGvGB7wgM2g3e",
                     "patternLimit": 300,
@@ -672,7 +672,7 @@
                     "chartSettings": {
                         "markdown": "## Application Fraud Detection Performance"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Application_Fraud",
                     "hideWidgetName": true,
                     "id": "sF1TdaN6V8jjNMiQMRaw1A",
                     "patternLimit": 300,
@@ -808,7 +808,7 @@
                         ],
                         "invisibleInPreviewMode": false
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Application_Fraud",
                     "hideWidgetName": false,
                     "id": "ss5RmkWCxr6Gwo2QKevczR",
                     "patternLimit": 300,
@@ -825,7 +825,7 @@
                     "chartSettings": {
                         "markdown": "## Input Data\n\n"
                     },
-                    "graphName": "Transaction_Fraud",
+                    "graphName": "Application_Fraud",
                     "hideWidgetName": true,
                     "id": "tCXF2g8QH8tru3dgmuwW9W",
                     "patternLimit": 300,

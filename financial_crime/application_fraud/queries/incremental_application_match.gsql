@@ -185,6 +185,8 @@ CREATE OR REPLACE QUERY incremental_application_match(
       STRING adrzipcode = upper(adrobj.getString("zipcode"));
       STRING adrcounty = upper(adrobj.getString("county"));
       STRING adrcountry = upper(adrobj.getString("country"));
+
+      STRING cityid = adrcity + adrstate;
   
       IF string_not_empty(adr1) AND string_not_empty(adrcity) AND string_not_empty(adrstate) AND string_not_empty(adrzipcode) AND string_not_empty(adrcounty) AND string_not_empty(adrcountry) THEN
         
@@ -202,9 +204,9 @@ CREATE OR REPLACE QUERY incremental_application_match(
         
         INSERT INTO Application_Has_Address VALUES (application, adraddress);
         INSERT INTO Assigned_To VALUES (adraddress Address, adrzipcode Zipcode);
-        INSERT INTO Assigned_To VALUES (adrzipcode Zipcode, adrcity City);
-        INSERT INTO Located_In VALUES (adraddress Address, adrcity City);
-        INSERT INTO Located_In VALUES (adrcity City, adrstate State);
+        INSERT INTO Assigned_To VALUES (adrzipcode Zipcode, cityid City);
+        INSERT INTO Located_In VALUES (adraddress Address, cityid City);
+        INSERT INTO Located_In VALUES (cityid City, adrstate State);
         INSERT INTO Located_In_Country VALUES (adrcountry, adrstate);
         INSERT INTO Located_In_State VALUES (adrstate, adrcounty);
         INSERT INTO Assigned_To_County VALUES (adrcounty, adrzipcode);

@@ -1,0 +1,53 @@
+CREATE OR REPLACE DISTRIBUTED QUERY get_parties_from_concepts(Set<Vertex<Concept>> concept_verts, Set<Vertex<Concept>> exclude_verts, BOOL p=FALSE) FOR GRAPH Transaction_Fraud SYNTAX V2{ 
+  /*
+   * Return the parties based on the inclusionary and exclusionary concepts
+   */
+
+  SumAccum<INT> @conceptCount;
+  AndAccum @include;
+  InConcepts = {concept_verts};
+
+
+  // Flag the transactions to include in the response
+  Transactions = SELECT v FROM InConcepts -(DESCRIBES>)- Payment_Transaction:v;
+
+  // Flag cities to include
+  Cities = SELECT v FROM InConcepts -(DESCRIBES>)- City:v;
+  
+  IF exclude_verts.size() > 0 THEN
+    ExcludeConcepts = {exclude_verts};
+
+    // exlude transactions
+    x = SELECT v FROM ExcludeConcepts -(DESCRIBES>)- Payment_Transaction:v
+        WHERE v.@include
+        ACCUM v.@include += FALSE;
+
+    // exclude cities
+    y = SELECT v FROM ExcludeConcepts -(DESCRIBES>)- City:v
+        WHERE v.@include
+        ACCUM v.@include += FALSE;
+
+  END;
+
+  // Get the parties that should be included
+  TransactionParties = SELECT v FROM Transactions:t -(_)- Card -(_)- Party:v
+                       WHERE t.@include;
+  
+  GeoParties = SELECT v FROM Cities:c -(_)- Address -(_)- Party:v
+               WHERE c.@include;
+
+  // filter transactions
+  IF TransactionParties.size() == 0 THEN
+    Parties = GeoParties;
+  ELSE IF GeoParties.size() == 0 THEN
+    Parties = TransactionParties;
+  ELSE
+    Parties = TransactionParties INTERSECT GeoParties;
+  END; 
+
+  IF p THEN
+    PRINT Parties;
+  END;
+
+  PRINT Parties.size();
+}
