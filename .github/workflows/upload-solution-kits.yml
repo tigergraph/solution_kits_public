@@ -54,7 +54,7 @@ jobs:
 
   export-solutions:
     needs: upload-solutions-kits
-    name: Export & Upload Solutions
+    name: Export & Upload Solutions Data
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -98,7 +98,7 @@ jobs:
       - name: Export and Upload S3
         env:
           BUCKET_NAME: ${{ env.BUCKET_NAME }}
+          TG_VERSION_DICT: ${{ vars.TG_VERSION_DICT }}
         run: |
-          env
           cd cloud-universe/tests
           sudo -E bash run.sh -E https://test-portal.tgcloud-dev.com -M solution_export
