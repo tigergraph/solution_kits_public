@@ -56,7 +56,7 @@ queries:
   first:
     - use_graph.gsql
   last:
-    - install_query.gsql
+    - process-data.gsql
 ```
 
 1. The `metadata` section contains basic information about the solution, such as its name, description, categories and graph name, the `provider` is default to tigergraph.
@@ -65,14 +65,9 @@ queries:
 
 3. The algorithms list all the graph algorithms used in the solution.
 
-4. The `first` and `last` sections are used to control the order of the queries. The queries listed under `first` will be executed first, and the queries listed under `last` will be executed last.
+4. The `first` and `last` sections are used to control the order of the queries. The queries listed under `first` will be executed first, and the queries listed under `last` will be executed last. 
 
-5. Queries are not installed automatically. If you want to install your query, you should create a separate file in the `queries` folder and add it to the `last` file list as follows:
-   ```sql
-   USE GRAPH <your_graph_name>
-   INSTALL QUERY ALL
-   ```
-6. `production` is default to true, if you want to hide the solution from production environment(`tgcloud.io`), set this to `false`
+5. `production` is default to true, if you want to hide the solution from production environment(`tgcloud.io`), set this to `false`
 
 ## S3 bucket layout
 
