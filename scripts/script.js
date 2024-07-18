@@ -216,6 +216,25 @@ function concatFilesForQuery(files, lastFiles, graphName, is_library) {
   return content;
 }
 
+function concatFilesForLastFile(lastFiles, graphName, is_library) {
+  if (is_library) {
+    return undefined;
+  }
+
+  if (lastFiles.length === 0) {
+    return undefined;
+  }
+
+  let content = `USE GRAPH ${graphName}\n`;
+  const lastFileContents = lastFiles.map((file) => fs.readFileSync(file, "utf8"));
+  for (let i = 0; i < lastFiles.length; i++) {
+    content += lastFileContents[i];
+    content += "\n";
+  }
+
+  return content;
+}
+
 // we need to concat loading job files separately
 // replace bucket name in loading job files
 function concatLoadingFiles(files) {
@@ -262,6 +281,7 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
       lastFiles.push(path);
     }
   }
+
   const middleFiles = queryFiles.filter(
     (file) => !firstFiles.includes(file) && !lastFiles.includes(file)
   );
@@ -272,6 +292,8 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
     graphName,
     is_library
   );
+
+  const lastQuery = concatFilesForLastFile(lastFiles, graphName, is_library);
 
   const sampleLoadingJobFiles = globSync(`${dir}/loading_job/*.gsql`);
   const sampleLoadingJob = concatLoadingFiles(sampleLoadingJobFiles);
@@ -291,6 +313,7 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
     schemaJSON: schemaJSON ? JSON.parse(schemaJSON) : undefined,
     styleJSON: styleJSON ? JSON.parse(styleJSON) : undefined,
     query,
+    lastQuery,
     sampleLoadingJob,
     reset,
     insightsApplications,
