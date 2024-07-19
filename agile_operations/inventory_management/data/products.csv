@@ -1,0 +1,21 @@
+product_id,product_name,category,price,reorder_level
+1,Ergonomic Ball,Shoes,58.96,19
+2,Rustic Tuna,Beauty,21.01,27
+3,Practical Shirt,Grocery,70.92,13
+4,Sleek Bike,Jewelery,75.03,16
+5,Awesome Fresh Chips,Music,35.07,19
+6,Sausages,Electronics,85.75,23
+7,Fish,Toys,53.5,28
+8,New Rubber Chips,Sports,70.19,10
+9,Granite Mouse,Books,63.73,24
+10,Handmade Steel Gloves,Computers,97.32,22
+11,Ergonomic Granite Bike,Home,73.34,32
+12,Intelligent Metal Bacon,Clothing,70.1,47
+13,Salad,Health,77.93,39
+14,Soap,Outdoors,10.55,43
+15,Generic Bacon,Automotive,14.48,12
+16,Practical Fresh Gloves,Tools,22.85,49
+17,Intelligent Chair,Games,90.34,47
+18,Concrete Pizza,Kids,58.9,47
+19,Gorgeous Plastic Bacon,Industrial,45.74,42
+20,Hat,Baby,10.36,43

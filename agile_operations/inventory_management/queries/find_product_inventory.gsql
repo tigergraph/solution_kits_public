@@ -1,0 +1,22 @@
+CREATE OR REPLACE QUERY find_product_inventory(STRING product_id) { 
+  
+  IF product_id == "" THEN
+    Start = {Product.*};
+  ELSE
+    VERTEX inv = to_vertex(product_id, "Product");
+  END;
+  
+  MapAccum<VERTEX,MapAccum<VERTEX,SumAccum<INT>>> @@product_inventories;
+  
+  res = SELECT s FROM Start:s-(Contains:c)-Inventory_Held:i
+          ACCUM
+            @@product_inventories += (s->(i->i.quantity));
+  
+  PRINT "The products are contained in the following inventories - ";
+  PRINT @@product_inventories;
+  
+  }
+
+UPDATE DESCRIPTION OF QUERY find_product_inventory "This query finds the inventories which contain a/all products."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_product_inventory.product_id "The input product."

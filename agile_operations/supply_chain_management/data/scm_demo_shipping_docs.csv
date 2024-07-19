@@ -1,0 +1,201 @@
+ShippingDocID,ShipmentID,DateIssued,Carrier,Status,ExpectedDeliveryDate
+0_Shipping,0_Shipment,2024-06-24,UPS,In Transit,2024-07-25
+1_Shipping,1_Shipment,2024-07-02,Local Carrier,Delayed,2024-08-07
+2_Shipping,2_Shipment,2024-07-05,UPS,Delayed,2024-07-29
+3_Shipping,3_Shipment,2024-07-15,Local Carrier,Delayed,2024-08-02
+4_Shipping,4_Shipment,2024-06-28,FedEx,Delivered,2024-08-06
+5_Shipping,5_Shipment,2024-07-17,Local Carrier,Delayed,2024-08-08
+6_Shipping,6_Shipment,2024-07-04,DHL,Delivered,2024-07-30
+7_Shipping,7_Shipment,2024-07-19,FedEx,Delivered,2024-08-03
+8_Shipping,8_Shipment,2024-07-12,UPS,In Transit,2024-07-27
+9_Shipping,9_Shipment,2024-07-20,FedEx,In Transit,2024-08-01
+10_Shipping,10_Shipment,2024-07-16,DHL,Delayed,2024-08-08
+11_Shipping,11_Shipment,2024-06-27,DHL,Delayed,2024-07-28
+12_Shipping,12_Shipment,2024-07-06,USPS,In Transit,2024-08-07
+13_Shipping,13_Shipment,2024-07-11,DHL,Delivered,2024-07-29
+14_Shipping,14_Shipment,2024-06-29,UPS,In Transit,2024-07-25
+15_Shipping,15_Shipment,2024-07-05,Local Carrier,Delivered,2024-08-07
+16_Shipping,16_Shipment,2024-07-14,Local Carrier,In Transit,2024-08-01
+17_Shipping,17_Shipment,2024-07-22,Local Carrier,Delayed,2024-07-25
+18_Shipping,18_Shipment,2024-06-30,USPS,In Transit,2024-07-28
+19_Shipping,19_Shipment,2024-06-27,Local Carrier,Delayed,2024-07-25
+20_Shipping,20_Shipment,2024-07-20,UPS,In Transit,2024-08-08
+21_Shipping,21_Shipment,2024-07-12,FedEx,In Transit,2024-07-25
+22_Shipping,22_Shipment,2024-07-22,DHL,In Transit,2024-07-30
+23_Shipping,23_Shipment,2024-07-05,DHL,Delayed,2024-07-26
+24_Shipping,24_Shipment,2024-07-05,UPS,Delayed,2024-07-26
+25_Shipping,25_Shipment,2024-06-26,USPS,Delivered,2024-07-30
+26_Shipping,26_Shipment,2024-07-18,USPS,Delivered,2024-07-26
+27_Shipping,27_Shipment,2024-06-28,USPS,In Transit,2024-08-01
+28_Shipping,28_Shipment,2024-06-29,USPS,Delayed,2024-07-28
+29_Shipping,29_Shipment,2024-07-17,USPS,Delayed,2024-07-30
+30_Shipping,30_Shipment,2024-07-06,UPS,In Transit,2024-08-06
+31_Shipping,31_Shipment,2024-06-24,DHL,In Transit,2024-08-06
+32_Shipping,32_Shipment,2024-06-25,Local Carrier,Delayed,2024-07-31
+33_Shipping,33_Shipment,2024-07-21,DHL,Delivered,2024-08-07
+34_Shipping,34_Shipment,2024-07-11,FedEx,Delivered,2024-08-02
+35_Shipping,35_Shipment,2024-07-15,UPS,Delivered,2024-07-29
+36_Shipping,36_Shipment,2024-07-13,Local Carrier,In Transit,2024-08-03
+37_Shipping,37_Shipment,2024-07-09,FedEx,Delivered,2024-07-26
+38_Shipping,38_Shipment,2024-07-08,FedEx,Delayed,2024-07-26
+39_Shipping,39_Shipment,2024-07-18,FedEx,Delivered,2024-08-05
+40_Shipping,40_Shipment,2024-07-09,DHL,In Transit,2024-07-25
+41_Shipping,41_Shipment,2024-07-09,UPS,Delivered,2024-08-03
+42_Shipping,42_Shipment,2024-07-15,UPS,In Transit,2024-07-31
+43_Shipping,43_Shipment,2024-06-24,DHL,Delayed,2024-07-26
+44_Shipping,44_Shipment,2024-07-21,USPS,Delivered,2024-08-01
+45_Shipping,45_Shipment,2024-06-29,USPS,Delayed,2024-07-25
+46_Shipping,46_Shipment,2024-07-04,USPS,Delayed,2024-08-03
+47_Shipping,47_Shipment,2024-06-27,Local Carrier,In Transit,2024-08-02
+48_Shipping,48_Shipment,2024-07-10,USPS,Delayed,2024-07-31
+49_Shipping,49_Shipment,2024-07-19,FedEx,In Transit,2024-08-01
+50_Shipping,50_Shipment,2024-07-20,FedEx,In Transit,2024-07-26
+51_Shipping,51_Shipment,2024-06-26,Local Carrier,In Transit,2024-08-05
+52_Shipping,52_Shipment,2024-06-25,FedEx,Delayed,2024-07-31
+53_Shipping,53_Shipment,2024-07-21,Local Carrier,Delayed,2024-08-03
+54_Shipping,54_Shipment,2024-07-04,Local Carrier,Delayed,2024-08-07
+55_Shipping,55_Shipment,2024-07-05,Local Carrier,Delivered,2024-07-26
+56_Shipping,56_Shipment,2024-07-03,USPS,In Transit,2024-08-03
+57_Shipping,57_Shipment,2024-06-27,USPS,Delayed,2024-08-05
+58_Shipping,58_Shipment,2024-06-25,FedEx,Delayed,2024-07-30
+59_Shipping,59_Shipment,2024-07-13,USPS,In Transit,2024-08-01
+60_Shipping,60_Shipment,2024-07-06,DHL,Delivered,2024-08-07
+61_Shipping,61_Shipment,2024-07-08,Local Carrier,Delayed,2024-07-26
+62_Shipping,62_Shipment,2024-06-25,Local Carrier,Delayed,2024-08-04
+63_Shipping,63_Shipment,2024-07-16,Local Carrier,Delayed,2024-07-25
+64_Shipping,64_Shipment,2024-07-04,FedEx,Delayed,2024-07-26
+65_Shipping,65_Shipment,2024-07-23,FedEx,Delayed,2024-08-05
+66_Shipping,66_Shipment,2024-07-18,Local Carrier,In Transit,2024-07-31
+67_Shipping,67_Shipment,2024-07-21,FedEx,In Transit,2024-07-25
+68_Shipping,68_Shipment,2024-07-02,Local Carrier,Delayed,2024-08-04
+69_Shipping,69_Shipment,2024-07-15,USPS,In Transit,2024-07-29
+70_Shipping,70_Shipment,2024-07-12,FedEx,Delayed,2024-07-28
+71_Shipping,71_Shipment,2024-07-13,Local Carrier,Delayed,2024-07-30
+72_Shipping,72_Shipment,2024-07-12,DHL,Delayed,2024-08-07
+73_Shipping,73_Shipment,2024-06-29,USPS,In Transit,2024-08-02
+74_Shipping,74_Shipment,2024-07-14,UPS,In Transit,2024-07-27
+75_Shipping,75_Shipment,2024-06-26,Local Carrier,Delivered,2024-07-30
+76_Shipping,76_Shipment,2024-07-10,DHL,Delayed,2024-07-28
+77_Shipping,77_Shipment,2024-07-15,Local Carrier,Delivered,2024-08-07
+78_Shipping,78_Shipment,2024-07-15,FedEx,Delayed,2024-08-07
+79_Shipping,79_Shipment,2024-06-25,DHL,Delayed,2024-07-28
+80_Shipping,80_Shipment,2024-07-03,DHL,Delivered,2024-08-08
+81_Shipping,81_Shipment,2024-07-16,FedEx,Delayed,2024-08-07
+82_Shipping,82_Shipment,2024-07-18,USPS,Delayed,2024-08-02
+83_Shipping,83_Shipment,2024-07-19,USPS,Delayed,2024-07-31
+84_Shipping,84_Shipment,2024-07-14,DHL,Delayed,2024-07-26
+85_Shipping,85_Shipment,2024-06-30,DHL,Delayed,2024-07-29
+86_Shipping,86_Shipment,2024-07-09,Local Carrier,Delayed,2024-08-04
+87_Shipping,87_Shipment,2024-07-02,USPS,In Transit,2024-07-30
+88_Shipping,88_Shipment,2024-07-20,FedEx,In Transit,2024-08-06
+89_Shipping,89_Shipment,2024-07-09,UPS,Delayed,2024-08-08
+90_Shipping,90_Shipment,2024-07-09,USPS,Delivered,2024-07-31
+91_Shipping,91_Shipment,2024-06-29,UPS,In Transit,2024-08-07
+92_Shipping,92_Shipment,2024-07-20,DHL,In Transit,2024-08-03
+93_Shipping,93_Shipment,2024-06-28,DHL,In Transit,2024-07-31
+94_Shipping,94_Shipment,2024-07-11,UPS,In Transit,2024-07-31
+95_Shipping,95_Shipment,2024-07-12,UPS,Delivered,2024-08-08
+96_Shipping,96_Shipment,2024-07-06,FedEx,Delayed,2024-07-26
+97_Shipping,97_Shipment,2024-07-22,DHL,Delayed,2024-07-29
+98_Shipping,98_Shipment,2024-07-15,FedEx,Delivered,2024-08-07
+99_Shipping,99_Shipment,2024-07-02,FedEx,Delayed,2024-08-01
+100_Shipping,100_Shipment,2024-07-18,USPS,Delayed,2024-07-31
+101_Shipping,101_Shipment,2024-07-05,Local Carrier,In Transit,2024-08-01
+102_Shipping,102_Shipment,2024-07-05,DHL,In Transit,2024-07-31
+103_Shipping,103_Shipment,2024-07-01,DHL,Delayed,2024-07-31
+104_Shipping,104_Shipment,2024-06-29,USPS,Delayed,2024-08-01
+105_Shipping,105_Shipment,2024-07-08,Local Carrier,Delivered,2024-07-27
+106_Shipping,106_Shipment,2024-06-26,USPS,Delivered,2024-07-29
+107_Shipping,107_Shipment,2024-07-15,DHL,In Transit,2024-07-27
+108_Shipping,108_Shipment,2024-07-18,DHL,Delivered,2024-08-05
+109_Shipping,109_Shipment,2024-07-04,DHL,In Transit,2024-07-30
+110_Shipping,110_Shipment,2024-07-22,Local Carrier,In Transit,2024-08-06
+111_Shipping,111_Shipment,2024-07-16,DHL,Delayed,2024-08-01
+112_Shipping,112_Shipment,2024-07-09,Local Carrier,In Transit,2024-08-04
+113_Shipping,113_Shipment,2024-07-13,Local Carrier,Delivered,2024-08-07
+114_Shipping,114_Shipment,2024-06-29,Local Carrier,Delivered,2024-08-06
+115_Shipping,115_Shipment,2024-06-29,DHL,In Transit,2024-07-27
+116_Shipping,116_Shipment,2024-07-14,UPS,Delayed,2024-07-27
+117_Shipping,117_Shipment,2024-07-19,UPS,In Transit,2024-08-07
+118_Shipping,118_Shipment,2024-06-29,UPS,Delayed,2024-08-05
+119_Shipping,119_Shipment,2024-07-11,FedEx,Delayed,2024-08-07
+120_Shipping,120_Shipment,2024-07-11,Local Carrier,In Transit,2024-08-05
+121_Shipping,121_Shipment,2024-07-18,USPS,Delivered,2024-08-01
+122_Shipping,122_Shipment,2024-07-08,DHL,Delayed,2024-08-07
+123_Shipping,123_Shipment,2024-06-30,FedEx,Delivered,2024-08-05
+124_Shipping,124_Shipment,2024-07-22,USPS,In Transit,2024-08-02
+125_Shipping,125_Shipment,2024-07-11,DHL,Delivered,2024-08-01
+126_Shipping,126_Shipment,2024-06-30,FedEx,In Transit,2024-07-29
+127_Shipping,127_Shipment,2024-07-18,DHL,In Transit,2024-07-31
+128_Shipping,128_Shipment,2024-07-15,Local Carrier,Delayed,2024-07-27
+129_Shipping,129_Shipment,2024-06-30,Local Carrier,Delayed,2024-08-06
+130_Shipping,130_Shipment,2024-06-25,Local Carrier,Delayed,2024-08-06
+131_Shipping,131_Shipment,2024-06-30,UPS,Delayed,2024-08-03
+132_Shipping,132_Shipment,2024-07-01,UPS,Delivered,2024-07-27
+133_Shipping,133_Shipment,2024-07-14,UPS,In Transit,2024-07-31
+134_Shipping,134_Shipment,2024-07-20,UPS,In Transit,2024-08-03
+135_Shipping,135_Shipment,2024-07-08,Local Carrier,Delayed,2024-07-25
+136_Shipping,136_Shipment,2024-07-02,Local Carrier,Delayed,2024-08-04
+137_Shipping,137_Shipment,2024-07-14,DHL,Delayed,2024-07-29
+138_Shipping,138_Shipment,2024-07-16,FedEx,In Transit,2024-07-26
+139_Shipping,139_Shipment,2024-07-17,USPS,Delivered,2024-08-03
+140_Shipping,140_Shipment,2024-07-17,Local Carrier,Delivered,2024-07-29
+141_Shipping,141_Shipment,2024-07-22,DHL,In Transit,2024-07-25
+142_Shipping,142_Shipment,2024-07-01,FedEx,In Transit,2024-08-04
+143_Shipping,143_Shipment,2024-07-20,DHL,In Transit,2024-08-03
+144_Shipping,144_Shipment,2024-07-06,DHL,Delayed,2024-08-08
+145_Shipping,145_Shipment,2024-06-25,UPS,Delivered,2024-07-31
+146_Shipping,146_Shipment,2024-07-10,FedEx,In Transit,2024-08-03
+147_Shipping,147_Shipment,2024-06-24,Local Carrier,Delivered,2024-08-06
+148_Shipping,148_Shipment,2024-07-21,USPS,Delivered,2024-08-02
+149_Shipping,149_Shipment,2024-07-04,Local Carrier,In Transit,2024-08-06
+150_Shipping,150_Shipment,2024-07-07,UPS,Delivered,2024-07-28
+151_Shipping,151_Shipment,2024-07-20,UPS,In Transit,2024-07-30
+152_Shipping,152_Shipment,2024-07-22,UPS,In Transit,2024-07-26
+153_Shipping,153_Shipment,2024-07-23,DHL,Delivered,2024-08-06
+154_Shipping,154_Shipment,2024-06-30,USPS,In Transit,2024-07-27
+155_Shipping,155_Shipment,2024-07-21,USPS,Delivered,2024-07-30
+156_Shipping,156_Shipment,2024-07-17,USPS,Delayed,2024-07-29
+157_Shipping,157_Shipment,2024-07-13,UPS,Delivered,2024-08-03
+158_Shipping,158_Shipment,2024-07-15,UPS,In Transit,2024-08-08
+159_Shipping,159_Shipment,2024-07-20,USPS,Delivered,2024-07-25
+160_Shipping,160_Shipment,2024-07-02,FedEx,Delayed,2024-08-08
+161_Shipping,161_Shipment,2024-07-05,FedEx,In Transit,2024-08-06
+162_Shipping,162_Shipment,2024-07-01,FedEx,Delayed,2024-08-07
+163_Shipping,163_Shipment,2024-07-11,Local Carrier,Delayed,2024-07-26
+164_Shipping,164_Shipment,2024-07-11,Local Carrier,In Transit,2024-08-08
+165_Shipping,165_Shipment,2024-06-27,UPS,In Transit,2024-07-29
+166_Shipping,166_Shipment,2024-07-09,USPS,Delayed,2024-08-07
+167_Shipping,167_Shipment,2024-07-23,USPS,Delivered,2024-08-04
+168_Shipping,168_Shipment,2024-07-18,FedEx,Delivered,2024-08-03
+169_Shipping,169_Shipment,2024-07-15,Local Carrier,Delayed,2024-08-04
+170_Shipping,170_Shipment,2024-06-25,UPS,In Transit,2024-08-04
+171_Shipping,171_Shipment,2024-07-16,USPS,In Transit,2024-08-01
+172_Shipping,172_Shipment,2024-07-03,FedEx,In Transit,2024-07-31
+173_Shipping,173_Shipment,2024-07-03,Local Carrier,Delayed,2024-07-28
+174_Shipping,174_Shipment,2024-07-16,DHL,Delivered,2024-08-03
+175_Shipping,175_Shipment,2024-07-02,Local Carrier,Delivered,2024-07-30
+176_Shipping,176_Shipment,2024-07-17,UPS,Delayed,2024-08-02
+177_Shipping,177_Shipment,2024-07-04,Local Carrier,In Transit,2024-07-31
+178_Shipping,178_Shipment,2024-07-16,Local Carrier,Delivered,2024-07-31
+179_Shipping,179_Shipment,2024-07-11,Local Carrier,Delivered,2024-07-30
+180_Shipping,180_Shipment,2024-07-03,FedEx,In Transit,2024-07-25
+181_Shipping,181_Shipment,2024-07-22,FedEx,In Transit,2024-07-27
+182_Shipping,182_Shipment,2024-07-13,UPS,Delivered,2024-07-26
+183_Shipping,183_Shipment,2024-07-03,DHL,In Transit,2024-07-30
+184_Shipping,184_Shipment,2024-07-03,USPS,In Transit,2024-07-27
+185_Shipping,185_Shipment,2024-07-14,Local Carrier,In Transit,2024-07-26
+186_Shipping,186_Shipment,2024-07-09,Local Carrier,Delivered,2024-08-06
+187_Shipping,187_Shipment,2024-06-25,UPS,Delayed,2024-08-05
+188_Shipping,188_Shipment,2024-07-11,USPS,In Transit,2024-08-03
+189_Shipping,189_Shipment,2024-07-05,UPS,In Transit,2024-08-08
+190_Shipping,190_Shipment,2024-06-25,USPS,Delivered,2024-07-28
+191_Shipping,191_Shipment,2024-07-02,UPS,In Transit,2024-07-30
+192_Shipping,192_Shipment,2024-06-24,DHL,In Transit,2024-07-28
+193_Shipping,193_Shipment,2024-07-09,USPS,In Transit,2024-08-04
+194_Shipping,194_Shipment,2024-07-16,USPS,In Transit,2024-07-26
+195_Shipping,195_Shipment,2024-06-26,Local Carrier,Delayed,2024-08-03
+196_Shipping,196_Shipment,2024-07-02,FedEx,In Transit,2024-08-05
+197_Shipping,197_Shipment,2024-06-30,DHL,Delayed,2024-08-07
+198_Shipping,198_Shipment,2024-07-08,Local Carrier,In Transit,2024-07-31
+199_Shipping,199_Shipment,2024-07-10,USPS,In Transit,2024-08-08
