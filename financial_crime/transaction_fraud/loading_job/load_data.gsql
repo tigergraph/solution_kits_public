@@ -36,5 +36,10 @@ CREATE LOADING JOB loading_data FOR GRAPH Transaction_Fraud {
       LOAD MyDataSource TO EDGE Assigned_To VALUES($8 Zipcode, gsql_concat($6, $7) City) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
       LOAD MyDataSource TO EDGE Has_Interaction_With_Merchant VALUES($1, $25) USING SEPARATOR="|", HEADER="true", EOL="\n", QUOTE="double";
 }
- # 3. Run loading job
-  RUN LOADING JOB loading_data
+
+# 3. Run loading job
+RUN LOADING JOB loading_data
+
+DROP JOB loading_data
+
+DROP DATA_SOURCE s1

@@ -326,7 +326,7 @@ async function main() {
   for (let solution of solutions) {
     const { metadata, queries: { first, last } = {} } = await getSolution(solution);
 
-    if (metadata.production === false && isProductionEnv()) {
+    if (metadata.production === false) {
       console.log('hide solution', metadata.name)
       continue;
     }
