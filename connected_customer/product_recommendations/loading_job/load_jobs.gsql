@@ -49,3 +49,7 @@ CREATE LOADING JOB load_all FOR GRAPH Product_Recommendation {
 }
 
 RUN LOADING JOB load_all
+
+DROP JOB load_all
+
+DROP DATA_SOURCE s1
