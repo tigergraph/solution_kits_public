@@ -1,0 +1,29 @@
+CREATE OR REPLACE QUERY check_shipment_capacity(VERTEX<Sales_Order> so) { 
+  /* This query checks shipment capacity and sales order quantity and to check if the order has been fulfilled */ 
+  
+  
+  MapAccum<VERTEX, INT> @@prod_fulfillment, @@prod_unfulfillment, @@prod_total_quantity;
+  MaxAccum<INT> @my_quantity;
+  
+  Start = {so};
+  
+  soi = SELECT si FROM Start:s -(Includes_SO:i)- Sales_Order_Item:si;
+  
+  prod = SELECT p FROM soi:si -(SO_Requests:s)- Product:p
+        ACCUM
+          p.@my_quantity += si.quantity;
+  
+  ship = SELECT p FROM prod:p -(Carries:c)- Shipment_Item:sh
+          ACCUM
+            IF p.@my_quantity > sh.quantity THEN
+              INT total_unfulfilled = p.@my_quantity - sh.quantity,
+              @@prod_fulfillment += (p -> sh.quantity),
+              @@prod_unfulfillment += (p -> total_unfulfilled),
+              @@prod_total_quantity += (p-> p.@my_quantity)
+            END;
+  
+  PRINT @@prod_total_quantity;
+  PRINT @@prod_fulfillment;
+  PRINT @@prod_unfulfillment;
+  
+}

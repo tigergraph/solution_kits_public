@@ -1,0 +1,61 @@
+CREATE OR REPLACE QUERY unfulfilled_orders(Set<VERTEX<Sales_Order>> sales_set) { 
+  /* This query gets multiple sales orders as parameters and checks inventory for
+  products in the sales order. It fulfills order and keeps track of inventory level. */
+
+  MapAccum<VERTEX,SumAccum<INT>> @prod_per_sales;
+  MapAccum<VERTEX, MapAccum<VERTEX,MinAccum<INT>>> @@prod_per_inv;
+  MapAccum<VERTEX,SumAccum<INT>> @@total_prod_inv;
+  ListAccum<VERTEX> @@unfulfilled_orders;
+  
+  OrAccum<BOOL> @order_fulfilled = TRUE;
+  
+  Start = {sales_set};
+  
+  res = SELECT si FROM Start:s-(Includes_SO:i)-Sales_Order_Item:si;
+  
+  res = SELECT si FROM res:si-(SO_Requests:r)-Product:p
+          ACCUM
+            si.@prod_per_sales += (p-> si.quantity);
+  
+  inv = SELECT i FROM Inventory_Held:i -(Contains:c)- Product:p
+         ACCUM
+            @@prod_per_inv += (p->(i->i.quantity)),
+            @@total_prod_inv += (p->i.quantity);
+  
+  
+  res_1 = SELECT si FROM res:si-(SO_Requests:r)-Product:p
+          ACCUM
+            FOREACH (key,value) IN @@prod_per_inv.get(p) DO
+                IF @@total_prod_inv.get(p) >= si.@prod_per_sales.get(p) THEN
+                    BREAK
+                END
+            END,
+            IF @@total_prod_inv.get(p) < si.@prod_per_sales.get(p) THEN
+               si.@order_fulfilled += FALSE
+            END;
+  
+  PRINT @@prod_per_inv AS Previous_Product_Inventory;
+  
+  res_2 = SELECT si FROM res:si-(SO_Requests:r)-Product:p
+            ACCUM 
+              IF NOT si.@order_fulfilled THEN
+                @@unfulfilled_orders += si
+              ELSE
+                FOREACH (key,value) IN @@prod_per_inv.get(p) DO
+                  IF value >= si.@prod_per_sales.get(p) THEN
+                      INT val = value - si.@prod_per_sales.get(p),
+                      @@prod_per_inv += (p->(key->val)),
+                      BREAK
+                  ELSE
+                      si.@prod_per_sales += (p->si.@prod_per_sales.get(p)-value),
+                      @@prod_per_inv += (p->(key->0))
+                  END
+                END
+              END;
+  
+  PRINT @@prod_per_inv AS Current_Product_Inventory;
+  
+  PRINT @@unfulfilled_orders AS Orders_that_cannot_be_fulfilled;
+  PRINT res_2;         
+
+}

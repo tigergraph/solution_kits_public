@@ -1,0 +1,17 @@
+CREATE OR REPLACE QUERY top_k_products_sales_order(INT k = 10) { 
+  /* Get the top purchased products from sales orders */ 
+  
+  TYPEDEF TUPLE<VERTEX p, INT quantity> prod_tuple;
+  
+  HeapAccum<prod_tuple>(k,quantity DESC, p ASC) @@prod_heap;
+  
+  Start = {Sales_Order.*};
+  
+  res = SELECT p FROM Start:s -(Includes_SO:i)- Sales_Order_Item:p;
+  
+  res = SELECT p FROM res:r -(SO_Requests:s)- Product:p
+          ACCUM
+            @@prod_heap += prod_tuple(p,r.quantity);
+  
+  PRINT @@prod_heap;
+}
