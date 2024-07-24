@@ -1,12 +1,9 @@
 CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   
   start = {Individual.*};
-  SetAccum<VERTEX> @@engaged;
-  SetAccum<VERTEX> @@all;
   
-  engaged = SELECT s FROM start:s - (created_session:e) - SessionID:t
-            ACCUM @@engaged += s;
-  all_ind = SELECT s FROM start:s ACCUM @@all += s;
+  not_engaged = SELECT s FROM start:s 
+                WHERE s.outdegree("created_session") == 0;
   
-  PRINT @@all MINUS @@engaged AS Individuals_No_Sessions;
+  PRINT not_engaged;
 }
