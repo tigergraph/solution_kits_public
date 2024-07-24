@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY Application_Submissions(/* Parameters here */) FOR GRAPH C360_Financial { 
+CREATE DISTRIBUTED QUERY Application_Submissions(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   start = {SessionID.*};
   SetAccum<VERTEX> @@app_starts, @@app_submits, @@finished;
   

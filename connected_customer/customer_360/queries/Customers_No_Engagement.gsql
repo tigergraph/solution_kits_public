@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAPH C360_Financial { 
+CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   
   start = {Individual.*};
   SetAccum<VERTEX> @@engaged;

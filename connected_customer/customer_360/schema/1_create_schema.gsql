@@ -1,7 +1,7 @@
 CREATE GRAPH Customer_360_Financial ()
 
 CREATE SCHEMA_CHANGE JOB add_c360_to_graph FOR GRAPH Customer_360_Financial {
-    ADD VERTEX Account(PRIMARY_ID id STRING, Created_On DATETIME) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true"
+    ADD VERTEX Account(PRIMARY_ID id STRING, Created_On DATETIME) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
     ADD VERTEX Individual(PRIMARY_ID id STRING, FirstName STRING, LastName STRING, Social STRING, Added_On DATETIME, CreditScore UINT) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
     ADD VERTEX Contact_Address(PRIMARY_ID id STRING, StreetName STRING, City STRING, ZipCode STRING, State STRING, Country STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
     ADD VERTEX Contact_Email(PRIMARY_ID id STRING, email STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
@@ -18,11 +18,9 @@ CREATE SCHEMA_CHANGE JOB add_c360_to_graph FOR GRAPH Customer_360_Financial {
     ADD VERTEX DeviceEngagement(PRIMARY_ID id STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
     ADD DIRECTED EDGE has_individual(FROM Account, TO Individual);
-    ADD DIRECTED EDGE represents_account(FROM Individual, TO Account)
+    ADD DIRECTED EDGE represents_account(FROM Individual, TO Account);
     ADD DIRECTED EDGE has_product(FROM Account, TO Loan|FROM Account, TO CreditCard) WITH REVERSE_EDGE="reverse_has_product";
-    ADD DIRECTED EDGE reverse_has_product(FROM Loan, TO Account|FROM CreditCard, TO Account) WITH REVERSE_EDGE="has_product";
-    ADD DIRECTED EDGE created_session(FROM Individual, TO SessionID);
-    ADD DIRECTED EDGE created_by(FROM SessionID, TO Individual);
+    ADD DIRECTED EDGE created_session(FROM Individual, TO SessionID) WITH REVERSE_EDGE="created_by";
     ADD UNDIRECTED EDGE has_address(FROM Contact_Point, TO Contact_Address);
     ADD UNDIRECTED EDGE has_email(FROM Contact_Point, TO Contact_Email);
     ADD UNDIRECTED EDGE has_phone(FROM Contact_Point, TO Contact_Phone);

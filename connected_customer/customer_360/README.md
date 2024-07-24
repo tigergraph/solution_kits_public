@@ -19,7 +19,7 @@ This repository includes multiple components:
 The `setup.sh` script is designed to streamline the initial setup process by sequentially executing the following steps:
 
 1. **Schema Creation**: Initiates the schema creation process with the `schema/1_create_schema.gsql` script.
-2. **Data Loading**: Load data into the schema by running the data loading jobs with the `loading_job/load_all.gsql` scripts.
+2. **Data Loading**: Load data into the schema by running the data loading jobs with the `loading_job/load_data.gsql` scripts.
 3. **Query Installation**: Completes the setup by installing necessary queries through the `queries/install_queries.sh` script.
 
 ## Query Explanations

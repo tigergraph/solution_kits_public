@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY Customers_With_Sessions(/* Parameters here */) FOR GRAPH C360_Financial { 
+CREATE DISTRIBUTED QUERY Customers_With_Sessions(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
     
   start = {Individual.*};
   engaged = SELECT s FROM start:s - (created_session:e) - SessionID:t;

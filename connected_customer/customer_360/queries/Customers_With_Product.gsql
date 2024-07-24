@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY Customers_With_Product(STRING product_type) FOR GRAPH C360_Financial { 
+CREATE DISTRIBUTED QUERY Customers_With_Product(STRING product_type) FOR GRAPH Customer_360_Financial { 
   SetAccum<Vertex> @@accounts;
   
   start = {Account.*};

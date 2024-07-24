@@ -8,19 +8,18 @@ CREATE DATA_SOURCE s1 = """{
 }""" FOR GRAPH Customer_360_Financial
 
 CREATE LOADING JOB load_all FOR GRAPH Customer_360_Financial {
-    DEFINE FILENAME sessions = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/Session.csv";
-    DEFINE FILENAME account = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/Account_Info.csv";
-    DEFINE FILENAME individual = "$s1:s3://tigergraph-solution-kits/connected_customer/product_recommendations/data/Individual_Info.csv";
+    DEFINE FILENAME sessions = "$s1:s3://tigergraph-solution-kits/connected_customer/customer_360/data/Session.csv";
+    DEFINE FILENAME account = "$s1:s3://tigergraph-solution-kits/connected_customer/customer_360/data/Account_Info.csv";
+    DEFINE FILENAME individual = "$s1:s3://tigergraph-solution-kits/connected_customer/customer_360/data/Individual_Info.csv";
 
     LOAD sessions 
-        TO EDGE created_by VALUES($1, $0),
         TO EDGE created_session VALUES($0, $1),
         TO VERTEX SessionID VALUES($1, $6, _),
-        TO EDGE action VALUES($1 SessionID, $2 EmailEngagement, $3, $4, _) WHERE gsql_token_equal($2, "EmailEngagement"),
-        TO EDGE action VALUES($1 SessionID, $2 ApplicationEngagement, $3, $4, _) WHERE gsql_token_equal($2, "ApplicationEngagement"),
-        TO EDGE action VALUES($1 SessionID, $2 DeviceEngagement, $3, $4, _) WHERE gsql_token_equal($2, "DeviceEngagement"),
-        TO EDGE action VALUES($1 SessionID, $2 ProductBrowse, $3, $4, _) WHERE gsql_token_equal($2, "ProductBrowse"),
-        TO EDGE action VALUES($1 SessionID, $2 WebSearch, $3, $4, _) WHERE gsql_token_equal($2, "WebSearch")
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) EmailEngagement, $3, $4, _) WHERE gsql_token_equal($2, "EmailEngagement"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) ApplicationEngagement, $3, $4, _) WHERE gsql_token_equal($2, "ApplicationEngagement"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) DeviceEngagement, $3, $4, _) WHERE gsql_token_equal($2, "DeviceEngagement"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) ProductBrowse, $3, $4, _) WHERE gsql_token_equal($2, "ProductBrowse"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) WebSearch, $3, $4, _) WHERE gsql_token_equal($2, "WebSearch")
         USING SEPARATOR=",", HEADER="true", EOL="\n";
 
     LOAD account 

@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH C360_Financial { 
+CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   start = {SessionID.*};
   
   web_sessions = SELECT s FROM start:s - (action:e) - WebSearch:t;
