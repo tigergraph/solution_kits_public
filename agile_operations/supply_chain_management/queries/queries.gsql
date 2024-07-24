@@ -1,1 +1,201 @@
+CREATE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream) FOR GRAPH supply_chain_v1 { 
+  
+  SetAccum<EDGE> @@edges;
+  OrAccum @visited;
+  
+  // get src
+  verts = {input_vert};
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Supplies|reverse_Has_Component_Material|reverse_Produced_By):e)- (Material|BOM):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Supplies|Has_Component_Material|Produced_By):e)- (Material|BOM|Supplier):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;
+  END;
+  
+  // print edges
+  PRINT @@edges; 
+}
 
+CREATE DISTRIBUTED QUERY explore_BOM_line(
+  VERTEX input_vert, 
+  INT depth, 
+  BOOL upstream, 
+  BOOL use_date_range, 
+  DATETIME start_date, 
+  DATETIME end_date) FOR GRAPH supply_chain_v1 { 
+  
+  SetAccum<EDGE> @@edges;
+  OrAccum @visited;
+  
+  // get src
+  verts = {input_vert};
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Has_Purchase_Order|Has_Line_Number|reverse_Used_For|
+          reverse_Has_Component_SFC|reverse_To_Be_Produced_By|reverse_For_Material|
+          reverse_Has_Sales_Order_Item|reverse_Has_Sales_Order):e)- 
+        (Purchase_Order|Line_Number|SFC_Material|SFC_Assembly|Sales_Order_Item|Sales_Order|Customer):t
+        WHERE t.@visited == FALSE
+        // relevant vertices in date range (SFC_Assembly,Sales_Order,Purchase_Order)
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Has_Purchase_Order|reverse_Has_Line_Number|Used_For|
+          Has_Component_SFC|To_Be_Produced_By|For_Material|
+          Has_Sales_Order_Item|Has_Sales_Order):e)- 
+        (Supplier|Purchase_Order|Line_Number|SFC_Material|SFC_Assembly|Sales_Order_Item|Sales_Order):t
+        WHERE t.@visited == FALSE
+        // relevant vertices in date range (SFC_Assembly,Sales_Order,Purchase_Order)
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;
+  END;
+  
+  // print edges
+  PRINT @@edges;
+  PRINT "explore_BOMLine works!"; 
+}
+
+CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH supply_chain_v1 { 
+  
+  SumAccum<FLOAT> @total_quantity;
+  
+  // if no nations, take all nations
+  nations = {input_nations};
+  IF nations.size() == 0 THEN
+    nations = {Nation.*};
+  END;
+  // get all customers in nations
+  customers =
+    SELECT t FROM nations:s -(reverse_Belongs_To)- Customer:t;
+  // filter their sales orders by date range
+  sales_orders =
+    SELECT t FROM customers:s -(Has_Sales_Order)- Sales_Order:t
+    WHERE t.date BETWEEN start_date AND end_date;
+  // sum up the quantities of sales order items
+  sales_orders =
+    SELECT s FROM sales_orders:s -(Has_Sales_Order_Item)- Sales_Order_Item:t
+    ACCUM s.@total_quantity += t.quantity;
+  // sum up sums on customers and sort customers
+  customers =
+    SELECT t FROM sales_orders:s -(reverse_Has_Sales_Order)- Customer:t
+    ACCUM t.@total_quantity += s.@total_quantity
+    ORDER BY t.@total_quantity DESC
+    LIMIT top_k;
+  PRINT customers[customers.@total_quantity]; 
+}
+
+CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH supply_chain_v1 { 
+  
+  SumAccum<FLOAT> @total_quantity;
+  
+  // if no nations, take all nations
+  nations = {input_nations};
+  IF nations.size() == 0 THEN
+    nations = {Nation.*};
+  END;
+  // get all suppliers in nations
+  suppliers =
+    SELECT t FROM nations:s -(reverse_Belongs_To)- Supplier:t;
+  // filter their purchase orders by date range
+  purchase_orders =
+    SELECT t FROM suppliers:s -(Has_Purchase_Order)- Purchase_Order:t
+    WHERE t.date BETWEEN start_date AND end_date;
+  // sum up the quantities of line numbers
+  purchase_orders =
+    SELECT s FROM purchase_orders:s -(Has_Line_Number)- Line_Number:t
+    ACCUM s.@total_quantity += t.quantity;
+  // sum up sums on suppliers and sort suppliers
+  suppliers =
+    SELECT t FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    ACCUM t.@total_quantity += s.@total_quantity
+    ORDER BY t.@total_quantity DESC
+    LIMIT top_k;
+  PRINT suppliers[suppliers.@total_quantity]; 
+}
+
+CREATE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) FOR GRAPH supply_chain_v1 { 
+  OrAccum @visited;
+  MaxAccum<VERTEX> @@src_nation, @rm_nation;
+  SumAccum<FLOAT> @@domestic_quantity, @@international_quantity;
+  
+  verts (ANY) = {input_fg};
+  
+  sfc_assembly =
+    SELECT t FROM verts:s -(To_Be_Produced_By)- SFC_Assembly:t;
+  bom =
+    SELECT t FROM sfc_assembly:s -(Based_On)- BOM:t;
+  plant = 
+    SELECT t FROM bom:s -(Happens_At)- Plant:t;
+  src_nation =
+    SELECT t FROM plant:s -(Belongs_To)- Nation:t
+    POST-ACCUM @@src_nation += t;
+  
+  raw_materials (ANY) = {};
+  WHILE verts.size() > 0 DO
+    // traverse until suppliers
+    // categorize raw materials as domestic or international
+    verts =
+      SELECT t FROM verts:s -((Has_Component_SFC|To_Be_Produced_By|For_Material):e)- 
+      (SFC_Material|SFC_Assembly):t
+      WHERE t.@visited == FALSE
+      POST-ACCUM
+        s.@visited = TRUE;
+  
+    // collect raw materials (sfc_materials with edge to line number)
+    temp_raw_materials =
+      SELECT s FROM verts:s WHERE s.outdegree("Used_For") > 0;
+    raw_materials = raw_materials UNION temp_raw_materials;
+  END;
+  
+  // traverse from raw materials -> line number -> purchase order -> supplier (pass in MaxAccum)
+  line_numbers =
+    SELECT t FROM raw_materials:s -(Used_For)- Line_Number:t
+    POST-ACCUM t.@visited += TRUE;
+  purchase_orders =
+    SELECT t FROM line_numbers:s -(reverse_Has_Line_Number)- Purchase_Order:t
+    ACCUM t.@visited += TRUE;
+  suppliers =
+    SELECT t FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    POST-ACCUM t.@visited += TRUE;
+  suppliers =
+    SELECT s FROM suppliers:s -(Belongs_To)- Nation:t
+    POST-ACCUM t.@rm_nation += t;
+  purchase_orders =
+    SELECT s FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    ACCUM s.@rm_nation += t.@rm_nation;
+  line_numbers =
+    SELECT s FROM line_numbers:s -(reverse_Has_Line_Number)- Purchase_Order:t
+    ACCUM s.@rm_nation += t.@rm_nation;
+  raw_materials =
+    SELECT s FROM raw_materials:s -(Used_For)- Line_Number:t
+    ACCUM
+      IF t.@rm_nation == @@src_nation THEN
+        @@domestic_quantity += s.quantity
+      ELSE
+        @@international_quantity += s.quantity
+      END;
+  
+  PRINT @@domestic_quantity, @@international_quantity; 
+}
