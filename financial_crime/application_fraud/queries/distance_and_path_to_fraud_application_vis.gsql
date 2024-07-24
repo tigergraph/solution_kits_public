@@ -1,0 +1,101 @@
+CREATE OR REPLACE DISTRIBUTED QUERY distance_and_path_to_fraud_application_vis(VERTEX<Application> input, INT min_depth = 2, INT max_depth = 5) {
+  TYPEDEF TUPLE <VERTEX from_vertex, VERTEX to_vertex, EDGE curr_edge> Edge_Info;
+  MapAccum<STRING, VERTEX<Connected_Component>> @@cc_map;
+  MinAccum<INT> @dis;
+  OrAccum @visited;
+  SetAccum<VERTEX<Application>> @@fraud_app;
+  ListAccum<Edge_Info> @local_from_edges;
+  SetAccum<STRING> @@edge_type_set = (
+    "Application_Has_Full_Name",
+    "Application_Has_DOB",
+    "Application_Has_Email",
+    "Application_Has_Phone",
+    "Application_Has_Address",
+    "Application_Has_IP",
+    "Application_Has_ID",
+    "Application_Has_Device",
+    "Application_Has_Party",
+    "Application_Has_Account",
+    "Application_Has_Card"
+  );
+  
+  SetAccum<VERTEX> @@vertices_to_display_set;
+  SetAccum<VERTEX> @@next_traverse_set;
+  SetAccum<EDGE> @@edges_to_display;
+
+  Start = {input};
+
+  cc = SELECT t FROM Start:s -(Application_In_Ring)- Connected_Component:t
+       ACCUM @@cc_map += (s.id -> t)
+  ;
+
+  // Initialization
+  Start (ANY) = SELECT s FROM Start:s
+                POST-ACCUM s.@visited += True, s.@dis = 0
+  ;
+
+  // Calculate  distance
+  WHILE Start.size() > 0 limit max_depth DO
+
+    Start = SELECT t FROM Start:s - (@@edge_type_set:e) - :t
+            WHERE t.@visited == FALSE
+            ACCUM
+              t.@dis += s.@dis + 1,
+              t.@local_from_edges += Edge_Info(s, t, e)
+            POST-ACCUM
+              t.@visited += TRUE,
+              IF t.type == "Application" AND t.is_fraud AND t.@dis >= min_depth THEN
+                @@fraud_app += t
+              END
+    ;
+  END;
+
+  // Back-tracing the edges for visualization
+  result = {@@fraud_app};
+  end_traverse_back (ANY) = result;
+
+  WHILE (end_traverse_back.size() > 0) DO
+        end_traverse_back = SELECT s
+            FROM end_traverse_back:s
+            POST-ACCUM
+                FOREACH e_info IN s.@local_from_edges DO
+                    @@next_traverse_set += e_info.from_vertex,
+                    @@edges_to_display += e_info.curr_edge
+            END
+        ;
+
+        end_traverse_back = {@@next_traverse_set};
+        @@vertices_to_display_set += @@next_traverse_set;
+        @@next_traverse_set.clear();
+    END;
+
+  result_cc = SELECT s FROM result:s -(Application_In_Ring)- Connected_Component:t
+              ACCUM @@cc_map += (s.id -> t);
+
+  PRINT result[
+    input as input_application_id,
+    @@cc_map.get(input.id) as input_application_id_cc,
+    result.@dis as degree_of_connection,
+    result.is_fraud as is_fraud,
+    result.id as application_id,
+    @@cc_map.get(result.id) as application_id_cc
+  ];
+
+  vertices_to_display = {@@vertices_to_display_set};
+
+  vertices_to_display = SELECT s
+                        FROM vertices_to_display:s
+                        POST-ACCUM
+                          s.@local_from_edges.clear()
+  ;
+
+  PRINT vertices_to_display, @@edges_to_display AS edges_to_display;
+}
+
+UPDATE DESCRIPTION OF QUERY distance_and_path_to_fraud_application_vis "This query returns the distance and path of connection to any Fraud Application vertices up to max_depth hops deep from any given input Application (minimum hops of min_depth hops). The results of this query can be used in TG visualization."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application_vis.input "Source Application vertex from which to begin traversal searching for closely connected Fraud Application vertices."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application_vis.min_depth "Minimum number of hops from source Application vertex to traverse in the graph.  Defaults to 2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application_vis.max_depth "Maximum number of hops from source Application vertex to traverse in the graph.  Defaults to 5."

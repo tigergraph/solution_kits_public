@@ -1,0 +1,15 @@
+CREATE OR REPLACE QUERY insights_get_detected_fraud_amount (
+    INT no_tg_true_positive,
+    INT tg_true_positive,
+    DOUBLE avg_loss_per_app_fraud
+) {
+    TYPEDEF TUPLE <STRING Category, FLOAT Amount_Dollar, STRING Legend> Table_Entry;
+    ListAccum<Table_Entry> @@detected_fraud_stats;
+
+    DOUBLE tg_detected_fraud_amount = tg_true_positive * avg_loss_per_app_fraud;
+    DOUBLE no_tg_detected_fraud_amount = no_tg_true_positive * avg_loss_per_app_fraud;
+
+    @@detected_fraud_stats += Table_Entry("Total Detected Fraud (with TigerGraph)", tg_detected_fraud_amount, "Detected Fraud");
+    @@detected_fraud_stats += Table_Entry("Total Detected Fraud (w/o TigerGraph)", no_tg_detected_fraud_amount, "Detected Fraud");
+    PRINT @@detected_fraud_stats;
+}

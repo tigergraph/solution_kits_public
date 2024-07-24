@@ -59,3 +59,7 @@ CREATE LOADING JOB loading_kyc_data FOR GRAPH Entity_Resolution_KYC {
 
 # 3. Run loading job
 RUN LOADING JOB loading_kyc_data
+
+DROP JOB loading_kyc_data
+
+DROP DATA_SOURCE s1

@@ -1,0 +1,7 @@
+gsql schema/create_network_infrastructure_graph.gsql
+gsql loading_job/loading_devices_data.gsql
+gsql loading_job/loading_devices_connect_to_edges.gsql
+gsql loading_job/load_event_data.gsql
+gsql loading_job/load_alert_data.gsql
+gsql loading_job/load_incident_data.gsql
+. queries/install_queries.sh

@@ -1,0 +1,75 @@
+CREATE OR REPLACE QUERY find_unsecured_servers_visualization (UINT k_hop_switch_limit = 3) { 
+    
+    SetAccum<VERTEX> @@routers_to_display;
+    SetAccum<VERTEX> @@switches_to_display;
+    SetAccum<VERTEX> @@servers_to_display;
+    SetAccum<EDGE> @@edges_to_display;
+    OrAccum<BOOL> @visited;
+  
+    routers = SELECT t
+        FROM Router:s-(:e)-Device:t
+    ;
+  
+    switches = SELECT t
+        FROM Switch:s-(:e)-Device:t
+    ;
+  
+    servers = SELECT t
+        FROM Server:s-(:e)-Device:t
+    ;
+  
+    unsecured_switches = SELECT t
+        FROM routers:s-(Connect_To:e)-switches:t
+        ACCUM
+            @@routers_to_display += s,
+            @@switches_to_display += t,
+            @@edges_to_display += e
+    ;
+  
+    unsecured_servers = SELECT t
+        FROM unsecured_switches:s-(Connect_To:e)-servers:t
+        ACCUM
+            @@servers_to_display += t,
+            @@edges_to_display += e
+    ;
+    
+    UINT current_hop = k_hop_switch_limit;
+  
+    WHILE current_hop > 0 AND unsecured_switches.size() > 0 DO
+  
+        unsecured_switches = SELECT t
+            FROM unsecured_switches:s-(Connect_To:e)-switches:t
+            ACCUM
+                @@switches_to_display += t,
+                @@edges_to_display += e,
+                s.@visited += TRUE
+            HAVING t.@visited == FALSE
+        ;
+  
+        unsecured_servers = SELECT t
+            FROM unsecured_switches:s-(Connect_To:e)-servers:t
+            ACCUM
+                @@servers_to_display += t,
+                @@edges_to_display += e
+        ;
+  
+        current_hop = current_hop-1;
+  
+    END;
+  
+    routers_to_display = {@@routers_to_display};
+    switches_to_display = {@@switches_to_display};
+    servers_to_display = {@@servers_to_display};
+  
+    PRINT
+        routers_to_display,
+        switches_to_display,
+        servers_to_display,
+        @@edges_to_display
+    ;
+    
+}
+
+UPDATE DESCRIPTION OF QUERY find_unsecured_servers_visualization "This query visualizes the unsecured paths from Router devices to Server devices that do not go through firewalls."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_unsecured_servers_visualization.k_hop_switch_limit "The amount of additional hops to branching Switch devices. It determines the maximum depth when iterating from one Switch to another. Defaults to 3."

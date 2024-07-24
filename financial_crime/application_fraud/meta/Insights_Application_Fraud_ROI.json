@@ -1,0 +1,1641 @@
+{
+    "defaultGraph": "Application_Fraud",
+    "iconURL": "/studio/assets/gvis/icons/builtin/64/060-atomic.png",
+    "id": "5wAqYXgCJpJ6WaGgavuRNg",
+    "owner": "tigergraph",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "4zHDhw3gzFJaBvj8foruQ5": {
+                    "chartSettings": {
+                        "values": [
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 48,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "id": "oK8aPLpjU3V5L5eejdAa2v",
+                                "key": "relative_precision_gain_str",
+                                "label": "",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 0,
+                                "styleRule": []
+                            }
+                        ],
+                        "verticalAlign": "middle"
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "4zHDhw3gzFJaBvj8foruQ5",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_relative_precision_recall_gain",
+                            "id": "insights_get_relative_precision_recall_gain",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "f4d00e81-3856-44ea-b945-d15783f722b4",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_positive",
+                            "id": "ca47c787-ee8a-499a-96d9-47c68001e0f4",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "d21d0651-062a-44c5-a055-af63a72e3838",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "683f4608-4ccd-430c-a554-84df407fb0cc",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_positive",
+                            "id": "5ce2a1f1-6591-42eb-9374-9dbbee13a7db",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "dc3d2a1c-d7be-4ae5-a856-bd74b7e3aad0",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Relative Precision Gain",
+                    "type": "value",
+                    "version": "1715193286274085608"
+                },
+                "anX43Mu6ZRP7pFyZ7ykH5M": {
+                    "chartSettings": {
+                        "markdown": "## Economic Impact"
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": true,
+                    "id": "anX43Mu6ZRP7pFyZ7ykH5M",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Economic Impact Title",
+                    "type": "markdown",
+                    "version": "1715193286275639877"
+                },
+                "gV6adJZRLaGgCER8KFepNQ": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "Legend",
+                                "type": "string"
+                            }
+                        ],
+                        "direction": "Horizontal",
+                        "groupMode": [
+                            {
+                                "id": "Grouped"
+                            }
+                        ],
+                        "series": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "showBrush": false,
+                        "showLabel": false,
+                        "showLegend": true,
+                        "sortBy": "category",
+                        "tableHeaders": [
+                            "Amount_Dollar",
+                            "Category",
+                            "Legend"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Amount_Dollar",
+                                "type": "number"
+                            }
+                        ],
+                        "xNameGap": 50,
+                        "xRotate": 0,
+                        "yRotate": 90
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "gV6adJZRLaGgCER8KFepNQ",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_missed_fraud_amount",
+                            "id": "insights_get_missed_fraud_amount",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "9b46c0e5-550b-48d4-9c0d-68f8e4b72401",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "77d9df4d-e6ce-41c8-9728-828cc46aa948",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "avg_loss_per_app_fraud",
+                            "id": "3c96807d-d3eb-4b9b-b576-83356adbab41",
+                            "paramGlobalInput": "avg_loss_per_app_fraud",
+                            "paramName": "avg_loss_per_app_fraud",
+                            "paramType": "DOUBLE",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Estimated Total Missed Application Fraud",
+                    "type": "bar",
+                    "version": "1715193286277057876"
+                },
+                "hJ4DPkFazR7uuMS4YBLbBC": {
+                    "chartSettings": {
+                        "values": [
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 32,
+                                "iconURL": "/studio/assets/gvis/icons/builtin/64/278-circular-pie-chart.png",
+                                "id": "qEmTsRzxHEt1kcEGUwzbhc",
+                                "key": "net_deduction_false_positive",
+                                "label": "Number",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 32,
+                                "iconURL": "/studio/assets/gvis/icons/builtin/64/278-circular-pie-chart.png",
+                                "id": "orPkJvA9S2UTLeT4dvBB6e",
+                                "key": "net_deduction_false_positive_pct_str",
+                                "label": "Percentage",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            }
+                        ]
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "hJ4DPkFazR7uuMS4YBLbBC",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_net_gain_numbers_and_percentages",
+                            "id": "insights_get_net_gain_numbers_and_percentages",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "5dde82c7-c46b-4123-837c-b9ef4cddf723",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_positive",
+                            "id": "3464129d-65af-479f-a84d-c9ba6ff8c137",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "ec1b0b02-d0d3-4f12-aa31-ccc08d1db13d",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "2f6f0450-2ec2-45b3-b2bd-f939977cd02b",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_positive",
+                            "id": "a12d2a26-a5f3-4fc5-8f41-0d96992b0994",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "db428cb1-da2f-4a9e-aee3-342cba1b3b49",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Net Deduction in False Detection of Application Fraud",
+                    "type": "value",
+                    "version": "1715193286279211349"
+                },
+                "iGMDgpKWbxGvGB7wgM2g3e": {
+                    "chartSettings": {
+                        "markdown": "**Precision** = TP / (TP + FP)\n\n**Recall** = TP / (TP + FN)\n\n\n- **TP** (True Positive) = Detected Fraud\n- **FP** (False Positive) = Blocked Legitimate\n- **TN** (True Negative) = Allowed Legitimate\n- **FN** (False Negative) = Missed Fraud\n"
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": true,
+                    "id": "iGMDgpKWbxGvGB7wgM2g3e",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "[duplicate] Notes",
+                    "type": "markdown",
+                    "version": "1715193286280559317"
+                },
+                "oR4ZjLeHXbCTFDMGnGxvz1": {
+                    "chartSettings": {
+                        "values": [
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 48,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "id": "oK8aPLpjU3V5L5eejdAa2v",
+                                "key": "relative_recall_gain_str",
+                                "label": "",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 0,
+                                "styleRule": []
+                            }
+                        ],
+                        "verticalAlign": "middle"
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "oR4ZjLeHXbCTFDMGnGxvz1",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_relative_precision_recall_gain",
+                            "id": "insights_get_relative_precision_recall_gain",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "f4d00e81-3856-44ea-b945-d15783f722b4",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_positive",
+                            "id": "ca47c787-ee8a-499a-96d9-47c68001e0f4",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "d21d0651-062a-44c5-a055-af63a72e3838",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "683f4608-4ccd-430c-a554-84df407fb0cc",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_positive",
+                            "id": "5ce2a1f1-6591-42eb-9374-9dbbee13a7db",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "dc3d2a1c-d7be-4ae5-a856-bd74b7e3aad0",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Relative Recall Gain",
+                    "type": "value",
+                    "version": "1715193286282883911"
+                },
+                "pZJbB4UQM2Srp8mkpedTFq": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "Percentage_With_TG"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Percentage_Without_TG"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Performance_Metrics"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "Performance_Metrics",
+                            "Percentage_Without_TG",
+                            "Percentage_With_TG"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "Percentage_With_TG",
+                            "Percentage_Without_TG",
+                            "Performance_Metrics"
+                        ]
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "pZJbB4UQM2Srp8mkpedTFq",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_binary_classification_ratios",
+                            "id": "insights_get_binary_classification_ratios",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_negative",
+                            "id": "d3e604fe-25b4-4f63-abd0-61497f83777e",
+                            "paramGlobalInput": "no_tg_true_negative",
+                            "paramName": "no_tg_true_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "dd49d8ec-f13a-4581-8f8d-fc8ed9a35dfc",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "66359b95-9469-4f36-8bcc-844065cede2b",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_positive",
+                            "id": "9700ea36-d802-474c-820a-9f4a420a4198",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_negative",
+                            "id": "542d7e75-44ce-4e1e-b8c1-b5287c0b9d36",
+                            "paramGlobalInput": "tg_true_negative",
+                            "paramName": "tg_true_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "72e69d38-c8b4-41fe-8755-cd6257e8f956",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "ed16ca16-7e9c-4f8d-97cd-6bd8f58dc84e",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_positive",
+                            "id": "4ce421c0-021a-4a75-b0c4-57417ef8edeb",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Application Fraud ML Model Binary Classification Ratios",
+                    "type": "table",
+                    "version": "1715193286284498360"
+                },
+                "rZQXCAYoAse2vshycjAQUH": {
+                    "chartSettings": {
+                        "values": [
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 32,
+                                "iconURL": "/studio/assets/gvis/icons/builtin/64/101-alarm.png",
+                                "id": "qEmTsRzxHEt1kcEGUwzbhc",
+                                "key": "additional_fraud_blocked",
+                                "label": "Number",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 32,
+                                "iconURL": "/studio/assets/gvis/icons/builtin/64/101-alarm.png",
+                                "id": "orPkJvA9S2UTLeT4dvBB6e",
+                                "key": "additional_fraud_blocked_pct_str",
+                                "label": "Percentage",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            }
+                        ]
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "rZQXCAYoAse2vshycjAQUH",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_net_gain_numbers_and_percentages",
+                            "id": "insights_get_net_gain_numbers_and_percentages",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "5dde82c7-c46b-4123-837c-b9ef4cddf723",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_positive",
+                            "id": "3464129d-65af-479f-a84d-c9ba6ff8c137",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "ec1b0b02-d0d3-4f12-aa31-ccc08d1db13d",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "2f6f0450-2ec2-45b3-b2bd-f939977cd02b",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_positive",
+                            "id": "a12d2a26-a5f3-4fc5-8f41-0d96992b0994",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "db428cb1-da2f-4a9e-aee3-342cba1b3b49",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Additional Application Fraud Blocked",
+                    "type": "value",
+                    "version": "1715193286286909605"
+                },
+                "sF1TdaN6V8jjNMiQMRaw1A": {
+                    "chartSettings": {
+                        "markdown": "## Application Fraud Detection Performance"
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": true,
+                    "id": "sF1TdaN6V8jjNMiQMRaw1A",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Application Fraud Detection Performance Title",
+                    "type": "markdown",
+                    "version": "1715193286288422734"
+                },
+                "ss5RmkWCxr6Gwo2QKevczR": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Number",
+                                "id": "input_q36YANKcfpTFf1NcBed5NH",
+                                "label": "True Negative (w/o TG)",
+                                "name": "no_tg_true_negative",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_9ms3oYDGbRGgqfH4WGeczr",
+                                "label": "True Positive (w/o TG)",
+                                "name": "no_tg_true_positive",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_oq7jLQCwe43SV8xBjdYauv",
+                                "label": "False Negative (w/o TG)",
+                                "name": "no_tg_false_negative",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_2mW5txBTKEhB2z1b8VJC74",
+                                "label": "False Positive (w/o TG)",
+                                "name": "no_tg_false_positive",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_6Y7N1M6FbTzujg81W6BotS",
+                                "label": "True Negative (TG)",
+                                "name": "tg_true_negative",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_c2VYmH61civJF6wWtLaRTM",
+                                "label": "True Positive (TG)",
+                                "name": "tg_true_positive",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_jtGJT3JY1Lqcnytt24hs7c",
+                                "label": "False Negative (TG)",
+                                "name": "tg_false_negative",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_pzwDy7RArRJunfQmW3Txfv",
+                                "label": "False Positive (TG)",
+                                "name": "tg_false_positive",
+                                "settings": {
+                                    "max": "100000000",
+                                    "min": "1",
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_f4FMASH5G9UjeT8nKP345W",
+                                "label": "Average Money Loss Per Application Fraud (in USD)",
+                                "name": "avg_loss_per_app_fraud",
+                                "settings": {
+                                    "max": "100000",
+                                    "min": "1",
+                                    "step": "0.1"
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ],
+                        "invisibleInPreviewMode": false
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "ss5RmkWCxr6Gwo2QKevczR",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "ML Model Data for ROI Calculations",
+                    "type": "Inputs",
+                    "version": "1715193286290829818"
+                },
+                "tCXF2g8QH8tru3dgmuwW9W": {
+                    "chartSettings": {
+                        "markdown": "## Input Data\n\n"
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": true,
+                    "id": "tCXF2g8QH8tru3dgmuwW9W",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Data Title",
+                    "type": "markdown",
+                    "version": "1715193286292109496"
+                },
+                "tZt8E9EYPpx9BGC8HU1tF1": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "Legend",
+                                "type": "string"
+                            }
+                        ],
+                        "direction": "Horizontal",
+                        "groupMode": [
+                            {
+                                "id": "Grouped"
+                            }
+                        ],
+                        "series": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "showLabel": false,
+                        "showLegend": true,
+                        "sortBy": "category",
+                        "tableHeaders": [
+                            "Amount_Dollar",
+                            "Category",
+                            "Legend"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Amount_Dollar",
+                                "type": "number"
+                            }
+                        ],
+                        "yRotate": 90
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "tZt8E9EYPpx9BGC8HU1tF1",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_net_benefit_amount",
+                            "id": "insights_get_net_benefit_amount",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "b13a1952-dc7b-4702-9b09-3263559c849b",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "b6358902-2055-4837-a484-303d960d8519",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "eb06f2e0-c7c6-4356-96a2-aebe965f1cfd",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "7f975806-e140-4b1d-942f-2165f22c072b",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "avg_loss_per_app_fraud",
+                            "id": "645230a3-07e5-469e-8736-4a0675ab29fe",
+                            "paramGlobalInput": "avg_loss_per_app_fraud",
+                            "paramName": "avg_loss_per_app_fraud",
+                            "paramType": "DOUBLE",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Estimated Net Benefit From Using TigerGraph",
+                    "type": "bar",
+                    "version": "1715193286293642495"
+                },
+                "w8WnWsS3jwZDMaPDDWxFR2": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "Classification"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Num_Applications_With_TG"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Num_Applications_Without_TG"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "Classification",
+                            "Num_Applications_Without_TG",
+                            "Num_Applications_With_TG"
+                        ],
+                        "styleRules": [
+                            {
+                                "condition": "=",
+                                "conditionEndValue": 0,
+                                "conditionStartValue": 0,
+                                "conditionValue": "TOTAL",
+                                "fieldName": "Classification",
+                                "fieldType": "string",
+                                "palateName": "",
+                                "styleEndLabel": "",
+                                "styleEndValue": "",
+                                "styleKey": "backgroundColor",
+                                "styleLabel": "Row Color",
+                                "styleStartLabel": "",
+                                "styleStartValue": "",
+                                "styleType": "color",
+                                "styleValue": "#c8bfff"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "Classification",
+                            "Num_Applications_With_TG",
+                            "Num_Applications_Without_TG"
+                        ]
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "w8WnWsS3jwZDMaPDDWxFR2",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_application_count_by_binary_classification",
+                            "id": "insights_get_application_count_by_binary_classification",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_negative",
+                            "id": "094d2bf7-d5b9-4eed-9c53-f8a4364ada8c",
+                            "paramGlobalInput": "no_tg_true_negative",
+                            "paramName": "no_tg_true_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "952e88bb-c3ec-4151-850e-b49083837820",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "0b8b6a76-d272-4c28-b0a9-33931a56a2b9",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_positive",
+                            "id": "e133ee00-6800-43fa-8ced-19c8294f9422",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_negative",
+                            "id": "58b0a0db-1647-4e92-89ad-dd2c992e09b0",
+                            "paramGlobalInput": "tg_true_negative",
+                            "paramName": "tg_true_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "621b17f0-1cfc-4e60-9991-0d38626b27d9",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "095c6c51-9ac7-467f-98e2-2cf86043939c",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_positive",
+                            "id": "a3f73c30-d369-486c-ab69-e3e9595c46b8",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Application Fraud ML Model Binary Classification",
+                    "type": "table",
+                    "version": "1715193286296167170"
+                },
+                "wBGxmrAJDGXZTKSuzAWYQs": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "Legend",
+                                "type": "string"
+                            }
+                        ],
+                        "direction": "Horizontal",
+                        "groupMode": [
+                            {
+                                "id": "Grouped"
+                            }
+                        ],
+                        "series": [
+                            {
+                                "id": "Category",
+                                "type": "string"
+                            }
+                        ],
+                        "showBrush": false,
+                        "showLabel": false,
+                        "showLegend": true,
+                        "sortBy": "category",
+                        "tableHeaders": [
+                            "Amount_Dollar",
+                            "Category",
+                            "Legend"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "Amount_Dollar",
+                                "type": "number"
+                            }
+                        ],
+                        "xNameGap": 50,
+                        "xRotate": 0,
+                        "yRotate": 90
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "wBGxmrAJDGXZTKSuzAWYQs",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_detected_fraud_amount",
+                            "id": "insights_get_detected_fraud_amount",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "8e85ff4c-a493-4ded-b70b-5ab27850cadc",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "089b0c90-aa96-4581-ba0f-dbf7d427b17e",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "avg_loss_per_app_fraud",
+                            "id": "c841780f-b0c0-44ac-b25d-ebe3a3919f11",
+                            "paramGlobalInput": "avg_loss_per_app_fraud",
+                            "paramName": "avg_loss_per_app_fraud",
+                            "paramType": "DOUBLE",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Estimated Total Detected Application Fraud",
+                    "type": "bar",
+                    "version": "1715193286298678905"
+                },
+                "xxL9Mxoq5hFYXYTQhEr8js": {
+                    "chartSettings": {
+                        "values": [
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 32,
+                                "iconURL": "/studio/assets/gvis/icons/builtin/64/135-cash.png",
+                                "id": "qEmTsRzxHEt1kcEGUwzbhc",
+                                "key": "net_deduction_missed_fraud",
+                                "label": "Number",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 32,
+                                "iconURL": "/studio/assets/gvis/icons/builtin/64/135-cash.png",
+                                "id": "orPkJvA9S2UTLeT4dvBB6e",
+                                "key": "net_deduction_missed_fraud_pct_str",
+                                "label": "Percentage",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            }
+                        ]
+                    },
+                    "graphName": "Application_Fraud",
+                    "hideWidgetName": false,
+                    "id": "xxL9Mxoq5hFYXYTQhEr8js",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_get_net_gain_numbers_and_percentages",
+                            "id": "insights_get_net_gain_numbers_and_percentages",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "no_tg_true_positive",
+                            "id": "5dde82c7-c46b-4123-837c-b9ef4cddf723",
+                            "paramGlobalInput": "no_tg_true_positive",
+                            "paramName": "no_tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_positive",
+                            "id": "3464129d-65af-479f-a84d-c9ba6ff8c137",
+                            "paramGlobalInput": "no_tg_false_positive",
+                            "paramName": "no_tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "no_tg_false_negative",
+                            "id": "ec1b0b02-d0d3-4f12-aa31-ccc08d1db13d",
+                            "paramGlobalInput": "no_tg_false_negative",
+                            "paramName": "no_tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_true_positive",
+                            "id": "2f6f0450-2ec2-45b3-b2bd-f939977cd02b",
+                            "paramGlobalInput": "tg_true_positive",
+                            "paramName": "tg_true_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_positive",
+                            "id": "a12d2a26-a5f3-4fc5-8f41-0d96992b0994",
+                            "paramGlobalInput": "tg_false_positive",
+                            "paramName": "tg_false_positive",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "tg_false_negative",
+                            "id": "db428cb1-da2f-4a9e-aee3-342cba1b3b49",
+                            "paramGlobalInput": "tg_false_negative",
+                            "paramName": "tg_false_negative",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Net Deduction in Missed Application Fraud Detection",
+                    "type": "value",
+                    "version": "1715193286300060494"
+                }
+            },
+            "globalParameters": {
+                "avg_loss_per_app_fraud": {
+                    "id": "input_f4FMASH5G9UjeT8nKP345W",
+                    "name": "avg_loss_per_app_fraud",
+                    "type": "NUMBER",
+                    "value": 521.5
+                },
+                "no_tg_false_negative": {
+                    "id": "input_oq7jLQCwe43SV8xBjdYauv",
+                    "name": "no_tg_false_negative",
+                    "type": "NUMBER",
+                    "value": 96
+                },
+                "no_tg_false_positive": {
+                    "id": "input_2mW5txBTKEhB2z1b8VJC74",
+                    "name": "no_tg_false_positive",
+                    "type": "NUMBER",
+                    "value": 789
+                },
+                "no_tg_true_negative": {
+                    "id": "input_q36YANKcfpTFf1NcBed5NH",
+                    "name": "no_tg_true_negative",
+                    "type": "NUMBER",
+                    "value": 84779
+                },
+                "no_tg_true_positive": {
+                    "id": "input_9ms3oYDGbRGgqfH4WGeczr",
+                    "name": "no_tg_true_positive",
+                    "type": "NUMBER",
+                    "value": 336
+                },
+                "tg_false_negative": {
+                    "id": "input_jtGJT3JY1Lqcnytt24hs7c",
+                    "name": "tg_false_negative",
+                    "type": "NUMBER",
+                    "value": 79
+                },
+                "tg_false_positive": {
+                    "id": "input_pzwDy7RArRJunfQmW3Txfv",
+                    "name": "tg_false_positive",
+                    "type": "NUMBER",
+                    "value": 678
+                },
+                "tg_true_negative": {
+                    "id": "input_6Y7N1M6FbTzujg81W6BotS",
+                    "name": "tg_true_negative",
+                    "type": "NUMBER",
+                    "value": 84894
+                },
+                "tg_true_positive": {
+                    "id": "input_c2VYmH61civJF6wWtLaRTM",
+                    "name": "tg_true_positive",
+                    "type": "NUMBER",
+                    "value": 349
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/285-asset.png",
+            "id": "eivpnhASiMBaYErjHGpA4G",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 7,
+                        "i": "4zHDhw3gzFJaBvj8foruQ5",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 3,
+                        "y": 4
+                    },
+                    {
+                        "h": 4,
+                        "i": "anX43Mu6ZRP7pFyZ7ykH5M",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 0
+                    },
+                    {
+                        "h": 13,
+                        "i": "gV6adJZRLaGgCER8KFepNQ",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 40
+                    },
+                    {
+                        "h": 7,
+                        "i": "hJ4DPkFazR7uuMS4YBLbBC",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 33
+                    },
+                    {
+                        "h": 14,
+                        "i": "iGMDgpKWbxGvGB7wgM2g3e",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 5,
+                        "y": 4
+                    },
+                    {
+                        "h": 7,
+                        "i": "oR4ZjLeHXbCTFDMGnGxvz1",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 3,
+                        "y": 11
+                    },
+                    {
+                        "h": 13,
+                        "i": "pZJbB4UQM2Srp8mkpedTFq",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 3,
+                        "y": 18
+                    },
+                    {
+                        "h": 7,
+                        "i": "rZQXCAYoAse2vshycjAQUH",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 19
+                    },
+                    {
+                        "h": 4,
+                        "i": "sF1TdaN6V8jjNMiQMRaw1A",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 3,
+                        "y": 0
+                    },
+                    {
+                        "h": 47,
+                        "i": "ss5RmkWCxr6Gwo2QKevczR",
+                        "isResizable": true,
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 4
+                    },
+                    {
+                        "h": 4,
+                        "i": "tCXF2g8QH8tru3dgmuwW9W",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 15,
+                        "i": "tZt8E9EYPpx9BGC8HU1tF1",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 4
+                    },
+                    {
+                        "h": 15,
+                        "i": "w8WnWsS3jwZDMaPDDWxFR2",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 3,
+                        "y": 31
+                    },
+                    {
+                        "h": 13,
+                        "i": "wBGxmrAJDGXZTKSuzAWYQs",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 53
+                    },
+                    {
+                        "h": 7,
+                        "i": "xxL9Mxoq5hFYXYTQhEr8js",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 26
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 7,
+                        "i": "4zHDhw3gzFJaBvj8foruQ5",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 2,
+                        "y": 4
+                    },
+                    {
+                        "h": 4,
+                        "i": "anX43Mu6ZRP7pFyZ7ykH5M",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 13,
+                        "i": "gV6adJZRLaGgCER8KFepNQ",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 39
+                    },
+                    {
+                        "h": 7,
+                        "i": "hJ4DPkFazR7uuMS4YBLbBC",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 32
+                    },
+                    {
+                        "h": 14,
+                        "i": "iGMDgpKWbxGvGB7wgM2g3e",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 1,
+                        "y": 11
+                    },
+                    {
+                        "h": 7,
+                        "i": "oR4ZjLeHXbCTFDMGnGxvz1",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 2,
+                        "y": 25
+                    },
+                    {
+                        "h": 13,
+                        "i": "pZJbB4UQM2Srp8mkpedTFq",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 52
+                    },
+                    {
+                        "h": 7,
+                        "i": "rZQXCAYoAse2vshycjAQUH",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 65
+                    },
+                    {
+                        "h": 4,
+                        "i": "sF1TdaN6V8jjNMiQMRaw1A",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 72
+                    },
+                    {
+                        "h": 47,
+                        "i": "ss5RmkWCxr6Gwo2QKevczR",
+                        "isResizable": true,
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 76
+                    },
+                    {
+                        "h": 4,
+                        "i": "tCXF2g8QH8tru3dgmuwW9W",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 123
+                    },
+                    {
+                        "h": 15,
+                        "i": "tZt8E9EYPpx9BGC8HU1tF1",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 127
+                    },
+                    {
+                        "h": 15,
+                        "i": "w8WnWsS3jwZDMaPDDWxFR2",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 142
+                    },
+                    {
+                        "h": 13,
+                        "i": "wBGxmrAJDGXZTKSuzAWYQs",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 157
+                    },
+                    {
+                        "h": 7,
+                        "i": "xxL9Mxoq5hFYXYTQhEr8js",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 170
+                    }
+                ]
+            },
+            "title": "Application Fraud ROI",
+            "version": "1715215153107338330",
+            "weight": 20
+        }
+    ],
+    "title": "Application Fraud ROI Dashboard",
+    "userRoleForApp": "owner",
+    "version": "1715193448241409245"
+}

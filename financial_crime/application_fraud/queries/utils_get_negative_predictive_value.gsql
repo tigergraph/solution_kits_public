@@ -1,0 +1,6 @@
+CREATE OR REPLACE QUERY utils_get_negative_predictive_value (
+    INT true_negative,
+    INT false_negative
+) RETURNS (DOUBLE) {
+    RETURN (true_negative * 1.0) / (true_negative + false_negative);
+}

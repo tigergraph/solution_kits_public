@@ -1,0 +1,35 @@
+USE GRAPH Network_Infrastructure
+
+CREATE DATA_SOURCE s1 = """{
+    "type": "s3",
+    "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+    "access.key": "none",
+    "secret.key": "none"
+}""" FOR GRAPH Network_Infrastructure
+
+CREATE LOADING JOB loading_devices_connect_to_edges FOR GRAPH Network_Infrastructure {
+    DEFINE FILENAME router_start_connect_to_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Connect_To_Router_Firewall_Switch.csv";
+    DEFINE FILENAME firewall_start_connect_to_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Connect_To_Firewall_Switch.csv";
+    DEFINE FILENAME switch_start_connect_to_file="$s1:s3://tigergraph-solution-kits/agile_operations/network_infrastructure/data/Connect_To_Switch_Server.csv";
+
+    LOAD router_start_connect_to_file
+        TO EDGE Connect_To VALUES ($0, $1)
+        USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
+    ;
+
+    LOAD firewall_start_connect_to_file
+        TO EDGE Connect_To VALUES ($0, $1)
+        USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
+    ;
+
+    LOAD switch_start_connect_to_file
+        TO EDGE Connect_To VALUES ($0, $1)
+        USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double"
+    ;
+}
+
+RUN LOADING JOB loading_devices_connect_to_edges
+
+DROP JOB loading_devices_connect_to_edges
+
+DROP DATA_SOURCE s1
