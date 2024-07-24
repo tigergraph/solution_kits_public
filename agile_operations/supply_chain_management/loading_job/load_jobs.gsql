@@ -26,6 +26,13 @@ CREATE LOADING JOB load_all FOR GRAPH Supply_Chain_Management {
   DEFINE FILENAME sfc_assembly_edges = "$s1:s3://tigergraph-solution-kits/agile_operations/supplier_chain_management/data/scm_demo_sfc_assembly_edge.csv";
   DEFINE FILENAME sales_order_verts = "$s1:s3://tigergraph-solution-kits/agile_operations/supplier_chain_management/data/scm_demo_sales_order_verts.csv";
   DEFINE FILENAME sales_order_item_verts = "$s1:s3://tigergraph-solution-kits/agile_operations/supplier_chain_management/data/scm_demo_sales_order_item_verts.csv";
+  DEFINE FILENAME delivery_doc ="$s1:s3://tigergraph-solution-kits/agile_operations/Inventory_Management/data/delivery_docs.csv";
+  DEFINE FILENAME inventory_held ="$s1:s3://tigergraph-solution-kits/agile_operations/Inventory_Management/data/inventory_data.csv";
+  DEFINE FILENAME material_document_item ="$s1:s3://tigergraph-solution-kits/agile_operations/Inventory_Management/data/material_document_items.csv";
+  DEFINE FILENAME shipment ="$s1:s3://tigergraph-solution-kits/agile_operations/Inventory_Management/data/shipments.csv";
+  DEFINE FILENAME shipping_doc ="$s1:s3://tigergraph-solution-kits/agile_operations/Inventory_Management/data/shipping_docs.csv";
+  DEFINE FILENAME shipment_item ="$s1:s3://tigergraph-solution-kits/agile_operations/Inventory_Management/data/shipment_items.csv";
+      
 
   /*
   DEFINE FILENAME material_verts = "/home/tigergraph/tigergraph/data/gui/loading_data/wyatt.joyner@tigergraph.com/scm_demo_material_verts.csv";
@@ -114,6 +121,40 @@ CREATE LOADING JOB load_all FOR GRAPH Supply_Chain_Management {
     TO EDGE Has_Sales_Order_Item VALUES ($"sales_order_id" Sales_Order, $"sales_order_item_id" Sales_Order_Item),
     TO EDGE For_Material VALUES ($"sales_order_item_id" Sales_Order_Item, $"sfc_material_id" SFC_Material)
     USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD material_document_item 
+    TO VERTEX Material_Document_Item VALUES($0, $4, $5, $6),
+    TO EDGE Affects_Inventory VALUES($0, $1) 
+    USING SEPARATOR=",", HEADER="true", EOL="\n";
+
+  LOAD inventory_held 
+    TO VERTEX Inventory_Held VALUES($0, $3, $4),
+    TO EDGE Inventory_Has_Material VALUES($2, $0),
+    TO EDGE Plant_Has_Inventory VALUES($1, $0) 
+    USING SEPARATOR=",", HEADER="true", EOL="\n";
+
+  LOAD shipment 
+    TO VERTEX Shipment_Doc VALUES($0, $1, $2, $3), 
+    TO EDGE Fulfilled_By VALUES($0, $4) 
+    USING SEPARATOR=",", HEADER="true", EOL="\n";
+    
+  LOAD shipment_item 
+    TO VERTEX Shipment_Item VALUES($0, $3),
+    TO EDGE Carries_Product VALUES($0, $2),
+    TO EDGE Shipment_Transports VALUES($0, $1) 
+    USING SEPARATOR=",", HEADER="true", EOL="\n";
+
+  LOAD delivery_doc 
+    TO VERTEX Delivery_Doc VALUES($0, $2, $3),
+    TO EDGE Has_Delivery_Doc VALUES($1, $0) 
+    USING SEPARATOR=",", HEADER="true", EOL="\n";
+
+  LOAD shipping_doc 
+    TO VERTEX Shipping_Doc VALUES($0, $2, $3, $4, $5),
+    TO EDGE Has_Document VALUES($1, $0) 
+    USING SEPARATOR=",", HEADER="true", EOL="\n";
+    
+
 }
 
 RUN LOADING JOB load_all

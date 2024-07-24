@@ -1,1 +1,26 @@
+CREATE GRAPH Supply_Chain_Management ()
 
+CREATE SCHEMA_CHANGE JOB Supply_Chain_Management_schema FOR GRAPH Supply_Chain_Management {
+      
+
+      ADD VERTEX Shipment_Doc(PRIMARY_ID id STRING, shipment_date DATETIME, carrier STRING, status STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+      ADD VERTEX Inventory_Held(PRIMARY_ID id STRING, quantity STRING, last_updated DATETIME) WITH STATS="OUTDEGREE_BY_EDGETYPE";
+      ADD VERTEX Material_Document_Item(PRIMARY_ID id STRING, transaction_type STRING, quantity INT, transaction_date DATETIME) WITH STATS="OUTDEGREE_BY_EDGETYPE";
+      ADD VERTEX Delivery_Doc(PRIMARY_ID id STRING, received_date DATETIME, status STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE";
+      ADD VERTEX Shipping_Doc(PRIMARY_ID id STRING, date_issued DATETIME, carrier STRING, status STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE";
+      ADD VERTEX Shipment_Item(PRIMARY_ID id STRING, quantity INT) WITH STATS="OUTDEGREE_BY_EDGETYPE";
+
+      ADD UNDIRECTED EDGE Shipment_Transports(FROM Shipment_Item, TO Shipment_Doc);
+      ADD UNDIRECTED EDGE Has_Document(FROM Shipment_Doc, TO Shipping_Doc);
+      ADD UNDIRECTED EDGE Fulfilled_By(FROM Shipment_Doc, TO SalesOrder);
+      ADD UNDIRECTED EDGE Has_Delivery_Doc(FROM Shipment_Doc, TO Delivery_Doc);
+      ADD UNDIRECTED EDGE Plant_Has_Inventory(FROM Plant, TO Inventory_Held);
+      ADD UNDIRECTED EDGE Inventory_Has_Material(FROM SFC_Material, TO Inventory_Held);
+      ADD UNDIRECTED EDGE Affects_Inventory(FROM Material_Document_Item, TO Inventory_Held);
+      ADD UNDIRECTED EDGE Carries_Product(FROM Shipment_Item, TO SFC_Material);
+
+    }
+
+RUN SCHEMA_CHANGE JOB Supply_Chain_Management_schema
+
+DROP JOB Supply_Chain_Management_schema
