@@ -121,6 +121,7 @@ std_dev = [5, 5]
 
 material_to_id = dict()
 
+
 # maps y coordinate to set of tuples
 all_mats = set()
 row_map = defaultdict(set)
@@ -128,17 +129,19 @@ row_map = defaultdict(set)
 ingoing_map = defaultdict(set)
 outgoing_map = defaultdict(int)
 for i in range(y_dim):
-	inner_points = np.random.choice(np.arange(x_dim), size=random.randint(*row_sample_range), replace=False)
+	inner_points = np.random.choice(np.arange(x_dim), size=random.randint(*row_sample_range), replace=False) 
 	for x_p in inner_points:
 		row_map[i].add((x_p, i))
 	for p in row_map[i]:
 		all_mats.add(p)
-		material_to_id[p] = f"mat_{len(all_mats)}"
+		if p not in material_to_id:
+			material_to_id[p] = f"mat_{len(material_to_id)}"
 		other_points = np.random.normal(loc=p, scale=std_dev, size=(random.randint(*neighbor_count_range),2)).astype(int)
 		for other_p in other_points:
 			other_p = tuple(other_p)
 			all_mats.add(other_p)
-			material_to_id[other_p] = f"mat_{len(all_mats)}"
+			if other_p not in material_to_id:
+				material_to_id[other_p] = f"mat_{len(material_to_id)}"
 			if other_p[1] > i or (other_p[1] == i and other_p[0] > p[0]):
 				ingoing_map[other_p].add(p)
 				outgoing_map[p] += 1
@@ -284,8 +287,10 @@ for nation in customer_nations:
 								bom_list = [bom for bom in material_to_bom[bom_input.material] if bom.plant.nation == output_material.bom.plant.nation]
 								if len(bom_list) == 0:
 									bom_list = list(material_to_bom[bom_input.material])
+							bom_choice = random.choice(bom_list)
 							input_sfc_material = SFCMaterial(
-								len(sfc_materials), random.choice(bom_list), output_material.sales_multiplier)
+								len(sfc_materials), bom_choice, output_material.sales_multiplier)
+							sfc_materials.append(input_sfc_material)
 							sfc_assembly.inputs.append(BOMInput(input_sfc_material, bom_input.quantity * output_material.sales_multiplier))
 							material_queue.append(input_sfc_material)
 					sfc_assemblies.append(sfc_assembly)
@@ -357,14 +362,18 @@ open(f"{data_prefix}sales_order_item_verts.csv", "w") as sales_order_item_verts
 	customer_verts_writer.writeheader()
 	sales_order_verts_writer = DictWriter(sales_order_verts, ["sales_order_id", "customer_id"])
 	sales_order_verts_writer.writeheader()
-	sales_order_item_verts_writer = DictWriter(sales_order_item_verts, ["sales_order_item_id", "sales_order_id"])
+	sales_order_item_verts_writer = DictWriter(sales_order_item_verts, ["sales_order_item_id", "sales_order_id", "sfc_material_id", "quantity"])
 	sales_order_item_verts_writer.writeheader()
 	for (customer_id, nation) in customer_to_nation.items():
 		customer_verts_writer.writerow({"customer_id":customer_id, "nation":nation.name})
 	for (sales_order_id, customer_id) in sales_order_to_customer.items():
 		sales_order_verts_writer.writerow({"sales_order_id": sales_order_id, "customer_id":customer_id})
 	for sales_order_item in sales_order_items:
-		sales_order_item_verts_writer.writerow({"sales_order_item_id":sales_order_item.item_id, "sales_order_id":sales_order_item.sales_order_id})
+		sales_order_item_verts_writer.writerow({
+            "sales_order_item_id":sales_order_item.item_id,
+            "sales_order_id":sales_order_item.sales_order_id,
+            "sfc_material_id":sales_order_item.sfc_material.material_id,
+            "quantity":sales_order_item.quantity})
 
 with open(f"{data_prefix}sfc_material_verts.csv", "w") as sfc_material_verts:
 	sfc_material_verts_writer = DictWriter(sfc_material_verts, ["sfc_material_id", "quantity", "material"])
@@ -376,18 +385,18 @@ with open(f"{data_prefix}sfc_material_verts.csv", "w") as sfc_material_verts:
 			"material": material_to_id[sfc_material.material] # str(sfc_material.material)
 		})
 
-with open(f"{data_prefix}sfc_assembly_verts.csv", "w") as sfc_assembly_verts, open("sfc_assembly_edges.csv", "w") as sfc_assembly_edges:
-	sfc_assembly_verts_writer = DictWriter(sfc_assembly_verts, ["sfc_assembly_id", "output_sfc_material_id", "BOM"])
-	sfc_assembly_verts_writer.writeheader()
-	sfc_assembly_edges_writer = DictWriter(sfc_assembly_edges, ["sfc_assembly_id", "input_sfc_material_id", "quantity"])
-	sfc_assembly_edges_writer.writeheader()
-	for sfc_assembly in sfc_assemblies:
-		sfc_assembly_verts_writer.writerow({
-			"sfc_assembly_id":sfc_assembly.output_material.material_id,
+with open(f"{data_prefix}sfc_assembly_verts.csv", "w") as sfc_assembly_verts, open(f"{data_prefix}sfc_assembly_edges.csv", "w") as sfc_assembly_edges:
+    sfc_assembly_verts_writer = DictWriter(sfc_assembly_verts, ["sfc_assembly_id", "output_sfc_material_id", "BOM"])
+    sfc_assembly_verts_writer.writeheader()
+    sfc_assembly_edges_writer = DictWriter(sfc_assembly_edges, ["sfc_assembly_id", "input_sfc_material_id", "quantity"])
+    sfc_assembly_edges_writer.writeheader()
+    for sfc_assembly in sfc_assemblies:
+        sfc_assembly_verts_writer.writerow({
+            "sfc_assembly_id":sfc_assembly.output_material.material_id,
 			"output_sfc_material_id":sfc_assembly.output_material.material_id,
 			"BOM":sfc_assembly.bom.bom_id})
-		for assembly_input in sfc_assembly.inputs:
-			sfc_assembly_edges_writer.writerow({
+        for assembly_input in sfc_assembly.inputs:
+            sfc_assembly_edges_writer.writerow({
 				"sfc_assembly_id":sfc_assembly.output_material.material_id,
 				"input_sfc_material_id":assembly_input.material.material_id,
 				"quantity":assembly_input.quantity
