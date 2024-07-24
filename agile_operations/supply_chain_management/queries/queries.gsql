@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream) FOR GRAPH supply_chain_v1 { 
+CREATE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management { 
   
   SetAccum<EDGE> @@edges;
   OrAccum @visited;
@@ -36,7 +36,7 @@ CREATE DISTRIBUTED QUERY explore_BOM_line(
   BOOL upstream, 
   BOOL use_date_range, 
   DATETIME start_date, 
-  DATETIME end_date) FOR GRAPH supply_chain_v1 { 
+  DATETIME end_date) FOR GRAPH Supply_Chain_Management { 
   
   SetAccum<EDGE> @@edges;
   OrAccum @visited;
@@ -77,7 +77,7 @@ CREATE DISTRIBUTED QUERY explore_BOM_line(
   PRINT "explore_BOMLine works!"; 
 }
 
-CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH supply_chain_v1 { 
+CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
   
   SumAccum<FLOAT> @total_quantity;
   
@@ -106,7 +106,7 @@ CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, D
   PRINT customers[customers.@total_quantity]; 
 }
 
-CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH supply_chain_v1 { 
+CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
   
   SumAccum<FLOAT> @total_quantity;
   
@@ -135,7 +135,7 @@ CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, D
   PRINT suppliers[suppliers.@total_quantity]; 
 }
 
-CREATE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) FOR GRAPH supply_chain_v1 { 
+CREATE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) FOR GRAPH Supply_Chain_Management { 
   OrAccum @visited;
   MaxAccum<VERTEX> @@src_nation, @rm_nation;
   SumAccum<FLOAT> @@domestic_quantity, @@international_quantity;
