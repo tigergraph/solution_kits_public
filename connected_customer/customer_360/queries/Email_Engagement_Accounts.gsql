@@ -1,0 +1,11 @@
+CREATE DISTRIBUTED QUERY Email_Engagement_Accounts(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  
+  start = {SessionID.*};
+  
+  email_sessions = SELECT s FROM start:s - (action:e) - EmailEngagement:t;
+  
+  individuals = SELECT t FROM email_sessions:s - (created_by:e) - Individual:t;
+  accounts = SELECT a FROM individuals:i - (represents_account:e) - Account:a;
+  
+  PRINT accounts;
+}
