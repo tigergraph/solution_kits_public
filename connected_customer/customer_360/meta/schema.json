@@ -1,0 +1,561 @@
+{
+    "error": false,
+    "message": "",
+    "results": {
+        "GraphName": "Customer_360_Financial",
+        "VertexTypes": [
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "Created_On"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Account"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "FirstName"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "LastName"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "Social"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "Added_On"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "UINT"
+                        },
+                        "AttributeName": "CreditScore"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Individual"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "StreetName"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "City"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "ZipCode"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "State"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "Country"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Contact_Address"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "email"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Contact_Email"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "PhoneNumber"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Contact_Phone"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "CardCategory"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "UINT"
+                        },
+                        "AttributeName": "CreditLimit"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "CreditCard"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "LoanType"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "UINT"
+                        },
+                        "AttributeName": "LoanTerms"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "InterestRate"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Loan"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "Created_On"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "Device"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "SessionID"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Contact_Point"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "Device"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "SoftwareApp"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Contact_App"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "WebSearch"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "ProductBrowse"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "ApplicationEngagement"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "EmailEngagement"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "DeviceEngagement"
+            }
+        ],
+        "EdgeTypes": [
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Individual",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Account",
+                "Name": "has_individual"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Account",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Individual",
+                "Name": "represents_account"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "*",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_has_product"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Account",
+                "EdgePairs": [
+                    {
+                        "From": "Account",
+                        "To": "Loan"
+                    },
+                    {
+                        "From": "Account",
+                        "To": "CreditCard"
+                    }
+                ],
+                "Name": "has_product"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "SessionID",
+                "Config": {
+                    "REVERSE_EDGE": "created_by"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Individual",
+                "Name": "created_session"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Contact_Address",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Contact_Point",
+                "Name": "has_address"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Contact_Email",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Contact_Point",
+                "Name": "has_email"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Contact_Phone",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Contact_Point",
+                "Name": "has_phone"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Contact_App",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Contact_Point",
+                "Name": "has_app"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Contact_Point",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "channel"
+                    }
+                ],
+                "FromVertexTypeName": "*",
+                "EdgePairs": [
+                    {
+                        "From": "Individual",
+                        "To": "Contact_Point"
+                    },
+                    {
+                        "From": "SessionID",
+                        "To": "Contact_Point"
+                    }
+                ],
+                "Name": "has_contact_point"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "*",
+                "Config": {},
+                "IsLocal": true,
+                "DiscriminatorCount": 2,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "IsDiscriminator": true,
+                        "AttributeName": "action_type"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "IsDiscriminator": true,
+                        "AttributeName": "action_detail"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "UINT"
+                        },
+                        "AttributeName": "secs_elapsed"
+                    }
+                ],
+                "FromVertexTypeName": "SessionID",
+                "EdgePairs": [
+                    {
+                        "From": "SessionID",
+                        "To": "DeviceEngagement"
+                    },
+                    {
+                        "From": "SessionID",
+                        "To": "EmailEngagement"
+                    },
+                    {
+                        "From": "SessionID",
+                        "To": "WebSearch"
+                    },
+                    {
+                        "From": "SessionID",
+                        "To": "ProductBrowse"
+                    },
+                    {
+                        "From": "SessionID",
+                        "To": "ApplicationEngagement"
+                    }
+                ],
+                "CompositeDiscriminator": [
+                    "action_type",
+                    "action_detail"
+                ],
+                "Name": "action"
+            }
+        ]
+    }
+}
