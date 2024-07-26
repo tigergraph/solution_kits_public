@@ -4,9 +4,7 @@ metadata:
   description: >
     This solution kit is intended to provide a comprehensive digital twin for the domains of Manufacturing Execution, Procurement, Sales, and Inventory Management.
   categories:
-    - Supply Chain Management
+    - Supply Chain
     - Inventory Management
-    - Procurement
     - Digital Twin
     - Sales
-    - Manufacuring Execution
