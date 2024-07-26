@@ -1,0 +1,22 @@
+CREATE DISTRIBUTED QUERY Application_Submissions(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  start = {SessionID.*};
+  SetAccum<VERTEX> @@app_starts, @@app_submits, @@finished;
+  
+  app_starts = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t
+                WHERE e.action_detail == "start_application"
+                ACCUM @@app_starts += s;
+  
+  app_submits = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t
+                WHERE e.action_detail == "submit_application"
+                ACCUM @@app_submits += s;
+  
+  @@finished = @@app_starts INTERSECT @@app_submits; 
+  
+  finished = {@@finished};
+  
+  PRINT @@finished;
+  
+  finished_individuals = SELECT s FROM finished:a - (created_by:e) - Individual:s;
+  
+  PRINT finished_individuals;
+}

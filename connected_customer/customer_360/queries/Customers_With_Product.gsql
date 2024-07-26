@@ -1,0 +1,17 @@
+CREATE DISTRIBUTED QUERY Customers_With_Product(STRING product_type) FOR GRAPH Customer_360_Financial { 
+  SetAccum<Vertex> @@accounts;
+  
+  start = {Account.*};
+  
+  res = SELECT t FROM start:s - (has_product:e) - :t
+        ACCUM
+        IF t.type == "CreditCard" AND t.CardCategory == product_type THEN 
+            @@accounts += s
+        ELSE IF t.type == "Loan" AND t.LoanType == product_type THEN
+            @@accounts += s
+        END;
+        
+  
+  PRINT @@accounts;
+  
+}

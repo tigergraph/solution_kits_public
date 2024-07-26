@@ -1,0 +1,8 @@
+metadata:
+  name: Customer 360 Financial
+  graph: Customer_360_Financial
+  description: >
+    The Customer 360 Solution Kit for financial institutions is designed to provide a comprehensive view of each customer by aggregating data from various touchpoints.
+  categories:
+    - Connected Customer
+    - Financial

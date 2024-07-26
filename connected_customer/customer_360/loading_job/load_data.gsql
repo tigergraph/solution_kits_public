@@ -1,0 +1,48 @@
+USE GRAPH Customer_360_Financial 
+
+CREATE DATA_SOURCE s1 = """{
+    "type": "s3",
+    "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+    "access.key": "none",
+    "secret.key": "none"
+}""" FOR GRAPH Customer_360_Financial
+
+CREATE LOADING JOB load_all FOR GRAPH Customer_360_Financial {
+    DEFINE FILENAME sessions = "$s1:s3://tigergraph-solution-kits/connected_customer/customer_360/data/Session.csv";
+    DEFINE FILENAME account = "$s1:s3://tigergraph-solution-kits/connected_customer/customer_360/data/Account_Info.csv";
+    DEFINE FILENAME individual = "$s1:s3://tigergraph-solution-kits/connected_customer/customer_360/data/Individual_Info.csv";
+
+    LOAD sessions 
+        TO EDGE created_session VALUES($0, $1),
+        TO VERTEX SessionID VALUES($1, $6, _),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) EmailEngagement, $3, $4, _) WHERE gsql_token_equal($2, "EmailEngagement"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) ApplicationEngagement, $3, $4, _) WHERE gsql_token_equal($2, "ApplicationEngagement"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) DeviceEngagement, $3, $4, _) WHERE gsql_token_equal($2, "DeviceEngagement"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) ProductBrowse, $3, $4, _) WHERE gsql_token_equal($2, "ProductBrowse"),
+        TO EDGE action VALUES($1 SessionID, gsql_concat($1, $2) WebSearch, $3, $4, _) WHERE gsql_token_equal($2, "WebSearch")
+        USING SEPARATOR=",", HEADER="true", EOL="\n";
+
+    LOAD account 
+        TO VERTEX Account VALUES($0, $1),
+        TO VERTEX Loan VALUES($5, $6, gsql_to_uint($7), $8),
+        TO VERTEX CreditCard VALUES($2, $4, gsql_to_uint($3)),
+        TO EDGE has_product VALUES($0 Account, $5 Loan),
+        TO EDGE has_product VALUES($0 Account, $2 CreditCard) 
+        USING SEPARATOR=",", HEADER="true", EOL="\n";
+    
+    LOAD individual
+        TO VERTEX Individual VALUES($1, $2, $3, _, $5, $4),
+        TO VERTEX Contact_Point VALUES($1), 
+        TO VERTEX Contact_Phone VALUES($7, $7),
+        TO VERTEX Contact_Address VALUES(gsql_concat($8,$9,$10), _, $8, $10, $11, $9),
+        TO VERTEX Contact_Email VALUES($6, $6),
+        TO EDGE has_individual VALUES($0, $1),
+        TO EDGE represents_account VALUES($1, $0),
+        TO EDGE has_contact_point VALUES($1 Individual, $1 Contact_Point, _),
+        TO EDGE has_phone VALUES($1, $7),
+        TO EDGE has_email VALUES($1, $6),
+        TO EDGE has_address VALUES($1, gsql_concat($8,$9,$10)) 
+        USING SEPARATOR=",", HEADER="true", EOL="\n";
+}
+
+RUN LOADING JOB load_all
