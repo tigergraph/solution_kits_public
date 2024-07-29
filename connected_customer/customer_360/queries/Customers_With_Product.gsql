@@ -1,4 +1,4 @@
-CREATE DISTRIBUTED QUERY Customers_With_Product(STRING product_type) FOR GRAPH Customer_360_Financial { 
+CREATE DISTRIBUTED QUERY Accounts_With_Product(STRING product_type) FOR GRAPH Customer_360_Financial { 
   SetAccum<Vertex> @@accounts;
   
   start = {Account.*};
@@ -16,5 +16,5 @@ CREATE DISTRIBUTED QUERY Customers_With_Product(STRING product_type) FOR GRAPH C
   
 }
 
-UPDATE DESCRIPTION OF QUERY Customers_With_Product "Returns Accounts that hold the specified product type"
-UPDATE DESCRIPTION OF QUERY_PARAM Customers_With_Product.product_type "The type of product held by returned accounts"
+UPDATE DESCRIPTION OF QUERY Accounts_With_Product "Returns Accounts that hold the specified product type"
+UPDATE DESCRIPTION OF QUERY_PARAM Accounts_With_Product.product_type "The type of product held by returned accounts"

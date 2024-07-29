@@ -5,4 +5,4 @@ CREATE DISTRIBUTED QUERY Customers_With_Sessions(/* Parameters here */) FOR GRAP
   PRINT engaged;
 }
 
-UPDATE DESCRIPTION OF QUERY Customers_With_Sessions "Returns all individuals who have engaged"
+UPDATE DESCRIPTION OF QUERY Customers_With_Sessions "Returns all individuals who have created a session where they have engagement"
