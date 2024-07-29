@@ -16,19 +16,6 @@
                                 "settings": {},
                                 "value": "",
                                 "widgetType": "Input"
-                            },
-                            {
-                                "dataType": "Number",
-                                "id": "input_ftW5cgSvwCtkEQsV3sTA2B",
-                                "label": "Printed Fraud Number",
-                                "name": "print_number",
-                                "settings": {
-                                    "max": 100,
-                                    "min": 0,
-                                    "step": 1
-                                },
-                                "value": "",
-                                "widgetType": "Input"
                             }
                         ]
                     },
@@ -42,10 +29,31 @@
                     "staticData": "{}",
                     "title": "Input Payment Transaction",
                     "type": "Inputs",
-                    "version": "1713251093386699804"
+                    "version": "1721199125801536331"
                 },
                 "pbCgshkDTGwbMf3uvmjiQX": {
                     "chartSettings": {
+                        "rulesByType": {
+                            "Payment_Transaction": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 1,
+                                    "conditionStartValue": 1,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        },
                         "widgetActions": [
                             {
                                 "params": [
@@ -75,43 +83,46 @@
                         },
                         {
                             "data": "id",
-                            "id": "bafd137f-e1fd-4b99-b81c-775a1bfc6f38",
+                            "id": "1fc24bf4-986c-4f3f-9e18-c80af1191eb4",
                             "paramGlobalInput": "id",
                             "paramName": "ver",
                             "paramType": "VERTEX",
                             "paramTypeReadonly": true,
                             "type": "PARAM",
                             "vertexType": "Payment_Transaction"
-                        },
-                        {
-                            "data": "print_number",
-                            "id": "5233df6c-e060-4a31-9b7f-b8c13aef7df9",
-                            "paramGlobalInput": "print_number",
-                            "paramName": "print_number",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
                         }
                     ],
                     "staticData": "{}",
                     "title": "Shortest_Path_TO_Fraudulent_Transaction",
                     "type": "internal-graph",
-                    "version": "1713251153837879098"
+                    "version": "1721199244159960797"
                 },
                 "uY8YLafrcr2ojkVpYQhvfs": {
                     "chartSettings": {
                         "showColumns": [
                             {
                                 "isChecked": true,
-                                "name": "v_id"
-                            },
-                            {
-                                "isChecked": false,
-                                "name": "v_type"
+                                "name": "directed"
                             },
                             {
                                 "isChecked": true,
-                                "name": "tmp.@path_list"
+                                "name": "e_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_type"
                             }
                         ],
                         "sortedColumns": [
@@ -140,9 +151,12 @@
                             }
                         ],
                         "tableHeaders": [
-                            "v_id",
-                            "v_type",
-                            "tmp.@path_list"
+                            "directed",
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type"
                         ],
                         "tableIndex": 1
                     },
@@ -160,28 +174,19 @@
                         },
                         {
                             "data": "id",
-                            "id": "d991d4ad-c816-4f98-aa73-a927a638fff6",
+                            "id": "8be13a0f-2148-4c6b-8ade-d3284a78b63e",
                             "paramGlobalInput": "id",
                             "paramName": "ver",
                             "paramType": "VERTEX",
                             "paramTypeReadonly": true,
                             "type": "PARAM",
                             "vertexType": "Payment_Transaction"
-                        },
-                        {
-                            "data": "print_number",
-                            "id": "83581f58-5a87-4624-98fc-3c4dacefe959",
-                            "paramGlobalInput": "print_number",
-                            "paramName": "print_number",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
                         }
                     ],
                     "staticData": "{}",
                     "title": "Path TO Fraudulent Transactions",
                     "type": "table",
-                    "version": "1713251180626061310"
+                    "version": "1721199225896793352"
                 }
             },
             "globalParameters": {
@@ -193,12 +198,6 @@
                         "vertexID": "300",
                         "vertexType": "Payment_Transaction"
                     }
-                },
-                "print_number": {
-                    "id": "input_ftW5cgSvwCtkEQsV3sTA2B",
-                    "name": "print_number",
-                    "type": "NUMBER",
-                    "value": 7
                 }
             },
             "iconURL": "/studio/assets/gvis/icons/builtin/64/052-cells.png",
@@ -208,7 +207,7 @@
             "layouts": {
                 "md": [
                     {
-                        "h": 11,
+                        "h": 8,
                         "i": "mKFUTzP4fjwmx7LCDHisYH",
                         "moved": false,
                         "static": false,
@@ -217,7 +216,7 @@
                         "y": 0
                     },
                     {
-                        "h": 39,
+                        "h": 37,
                         "i": "pbCgshkDTGwbMf3uvmjiQX",
                         "moved": false,
                         "static": false,
@@ -226,13 +225,13 @@
                         "y": 0
                     },
                     {
-                        "h": 28,
+                        "h": 29,
                         "i": "uY8YLafrcr2ojkVpYQhvfs",
                         "moved": false,
                         "static": false,
                         "w": 6,
                         "x": 6,
-                        "y": 11
+                        "y": 8
                     }
                 ],
                 "xs": [
@@ -266,7 +265,7 @@
                 ]
             },
             "title": "Shortest_Path_Fraudulent_Transaction",
-            "version": "1713252215489548439",
+            "version": "1721199316951228473",
             "weight": 30
         },
         {
@@ -1275,6 +1274,15 @@
             "layouts": {
                 "md": [
                     {
+                        "h": 28,
+                        "i": "jkio2L3Um2ufCJ7gkybBWw",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 8
+                    },
+                    {
                         "h": 37,
                         "i": "rVesAEnUrQfHxr86YV2rfy",
                         "moved": false,
@@ -1291,20 +1299,11 @@
                         "w": 4,
                         "x": 8,
                         "y": 0
-                    },
-                    {
-                        "h": 28,
-                        "i": "jkio2L3Um2ufCJ7gkybBWw",
-                        "moved": false,
-                        "static": false,
-                        "w": 4,
-                        "x": 8,
-                        "y": 8
                     }
                 ]
             },
             "title": "WCC Community",
-            "version": "1713560172939011164",
+            "version": "1714582121191829924",
             "weight": 35
         }
     ],
