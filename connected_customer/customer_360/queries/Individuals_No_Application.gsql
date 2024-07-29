@@ -11,3 +11,5 @@ CREATE DISTRIBUTED QUERY Individuals_No_Application(/* Parameters here */) FOR G
   
   PRINT individuals;
 }
+
+UPDATE DESCRIPTION OF QUERY Individuals_No_Application "Return indiviudals who have never started an application but have looked at products"
