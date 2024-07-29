@@ -1,9 +1,0 @@
-CREATE OR REPLACE QUERY get_not_sold_products() { 
-  
-  prod = {Product.*};
-  sales_products = SELECT p FROM Sales_Order:s-(Includes_SO:i)-Sales_Order_Item:so-(SO_Requests:r)-Product:p;
-  
-  vertset = prod MINUS sales_products;
-  
-  PRINT vertset;
-}
