@@ -6,3 +6,5 @@ CREATE DISTRIBUTED QUERY Individuals_Product_Browse(/* Parameters here */) FOR G
   
   PRINT individuals;
 }
+
+UPDATE DESCRIPTION OF QUERY Individuals_Product_Browse "Return individuals who have looked at products"

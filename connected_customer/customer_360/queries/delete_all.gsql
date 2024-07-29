@@ -11,3 +11,4 @@ CREATE DISTRIBUTED QUERY delete_all(/* Parameters here */) FOR GRAPH Customer_36
             POST-ACCUM DELETE(a);
   
 }
+
