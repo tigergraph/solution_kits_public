@@ -1,0 +1,43 @@
+CREATE DISTRIBUTED QUERY Email_Engagement_By_Product(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  # Get All Email Engagement Accounts
+  start = {SessionID.*};
+  
+  email_sessions = SELECT s FROM start:s - (action:e) - EmailEngagement:t;
+  
+  individuals = SELECT t FROM email_sessions:s - (created_by:e) - Individual:t;
+  accounts = SELECT a FROM individuals:i - (represents_account:e) - Account:a;
+  
+  # Get all products for accounts
+  
+  products = SELECT t FROM accounts:s - (has_product:e) - :t;
+  
+  # Get Total size of each product category
+  MapAccum<STRING, INT> @@product_total;
+  MapAccum<STRING, INT> @@account_prod_total;
+  MapAccum<STRING, DOUBLE> @@engagement_rate;
+  DOUBLE rate;
+  
+  card_cnt = SELECT p FROM CreditCard:p 
+                ACCUM @@product_total += (p.CardCategory -> 1);
+  loan_cnt = SELECT p FROM Loan:p 
+                ACCUM @@product_total += (p.LoanType -> 1);
+  
+  
+  prod_engagement_cnt = SELECT t FROM accounts:a - (has_product:e) - :t
+                        ACCUM IF t.type=="CreditCard" THEN @@account_prod_total += (t.CardCategory -> 1)
+                          ELSE IF t.type=="Loan" THEN @@account_prod_total += (t.LoanType -> 1)
+                          END;
+  
+  PRINT @@account_prod_total;
+  PRINT @@product_total;
+  
+  FOREACH (key, val) IN @@product_total DO
+    rate = @@account_prod_total.get(key);
+    rate = round(rate / val, 3);
+    @@engagement_rate += (key -> rate);
+  END;
+  
+  PRINT @@engagement_rate;  
+}
+
+UPDATE DESCRIPTION OF QUERY Email_Engagement_By_Product "Returns email engagement percentage broken down by product type"

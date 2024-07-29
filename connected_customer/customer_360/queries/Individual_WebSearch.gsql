@@ -1,0 +1,10 @@
+CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  start = {SessionID.*};
+  
+  web_sessions = SELECT s FROM start:s - (action:e) - WebSearch:t;
+  individuals = SELECT t FROM web_sessions:s - (created_by:e) - Individual:t;
+  
+  PRINT individuals;
+}
+
+UPDATE DESCRIPTION OF QUERY Individual_WebSearch "Returns individuals who engaged in searching products on the web"

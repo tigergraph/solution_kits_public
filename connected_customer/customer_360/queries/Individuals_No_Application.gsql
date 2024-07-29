@@ -1,0 +1,15 @@
+CREATE DISTRIBUTED QUERY Individuals_No_Application(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  /* Find individuals who looked at a product but never started an application */ 
+  sessions = {SessionID.*};
+  
+  # Sessions with ProductBrowse or Websearch
+  
+  interest = SELECT s FROM sessions:s - (action:e) - :t
+            WHERE t.type != "ApplicationEngagement"; 
+  
+  individuals = SELECT t FROM interest:s - (created_by:e) - Individual:t;
+  
+  PRINT individuals;
+}
+
+UPDATE DESCRIPTION OF QUERY Individuals_No_Application "Return individuals who have never started an application but have looked at products"

@@ -1,0 +1,10 @@
+CREATE DISTRIBUTED QUERY Individuals_Product_Browse(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  start = {SessionID.*};
+  
+  prod_sessions = SELECT s FROM start:s - (action:e) - ProductBrowse:t;
+  individuals = SELECT t FROM prod_sessions:s - (created_by:e) - Individual:t;
+  
+  PRINT individuals;
+}
+
+UPDATE DESCRIPTION OF QUERY Individuals_Product_Browse "Return individuals who have looked at products"

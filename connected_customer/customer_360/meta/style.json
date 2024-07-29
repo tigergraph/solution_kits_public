@@ -1,0 +1,140 @@
+{
+    "error": false,
+    "message": "",
+    "results": {
+        "vertexStyles": {
+            "Account": {
+                "fillColor": "#2ca02c",
+                "other": {},
+                "x": -220.50360516824853,
+                "y": 165.37770387618653
+            },
+            "ApplicationEngagement": {
+                "fillColor": "#c5b0d5",
+                "other": {},
+                "x": 900,
+                "y": 0
+            },
+            "Contact_Address": {
+                "fillColor": "#9467bd",
+                "other": {},
+                "x": 119.19113792878301,
+                "y": 673.0045719813796
+            },
+            "Contact_App": {
+                "fillColor": "#ffbb78",
+                "other": {},
+                "x": 424.1930715550451,
+                "y": 712.6993150784111
+            },
+            "Contact_Email": {
+                "fillColor": "#8c564b",
+                "other": {},
+                "x": 241.36205430578556,
+                "y": 725.6829607791548
+            },
+            "Contact_Phone": {
+                "fillColor": "#e377c2",
+                "other": {},
+                "x": 40.759275004897006,
+                "y": 592.9759111956955
+            },
+            "Contact_Point": {
+                "fillColor": "#aec7e8",
+                "other": {},
+                "x": 303.5120444021523,
+                "y": 362.04308145867833
+            },
+            "CreditCard": {
+                "fillColor": "#7f7f7f",
+                "other": {},
+                "x": -267.647794385829,
+                "y": -32.24529697648261
+            },
+            "DeviceEngagement": {
+                "fillColor": "#f7b6d2",
+                "other": {},
+                "x": 900,
+                "y": 600
+            },
+            "EmailEngagement": {
+                "fillColor": "#c49c94",
+                "other": {},
+                "x": 900,
+                "y": 300
+            },
+            "Individual": {
+                "fillColor": "#d62728",
+                "other": {},
+                "x": 0,
+                "y": 300
+            },
+            "Loan": {
+                "fillColor": "#bcbd22",
+                "other": {},
+                "x": -470.27272886476015,
+                "y": 108.33655604377012
+            },
+            "ProductBrowse": {
+                "fillColor": "#ff9896",
+                "other": {},
+                "x": 427.17285000326467,
+                "y": -68.42799567136188
+            },
+            "SessionID": {
+                "fillColor": "#17becf",
+                "other": {},
+                "x": 547.3216112022247,
+                "y": 192.30261854785093
+            },
+            "WebSearch": {
+                "fillColor": "#98df8a",
+                "other": {},
+                "x": 626.8180060339762,
+                "y": -141.96483360667418
+            }
+        },
+        "edgeStyles": {
+            "action": {
+                "fillColor": "#b5cf6b",
+                "other": {}
+            },
+            "created_session": {
+                "fillColor": "#393b79",
+                "other": {}
+            },
+            "has_address": {
+                "fillColor": "#5254a3",
+                "other": {}
+            },
+            "has_app": {
+                "fillColor": "#637939",
+                "other": {}
+            },
+            "has_contact_point": {
+                "fillColor": "#8ca252",
+                "other": {}
+            },
+            "has_email": {
+                "fillColor": "#6b6ecf",
+                "other": {}
+            },
+            "has_individual": {
+                "fillColor": "#c7c7c7",
+                "other": {}
+            },
+            "has_phone": {
+                "fillColor": "#9c9ede",
+                "other": {}
+            },
+            "has_product": {
+                "fillColor": "#9edae5",
+                "other": {}
+            },
+            "represents_account": {
+                "fillColor": "#dbdb8d",
+                "other": {}
+            }
+        }
+    }
+}

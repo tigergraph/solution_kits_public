@@ -30,8 +30,11 @@ CREATE LOADING JOB loading_data FOR GRAPH Mule_Account_Detection {
       LOAD MyData TO EDGE Receive_Transfer VALUES($0, $2) USING SEPARATOR=",", HEADER="true", EOL="\n";
 
     }
-     # 3. Run loading job
-      RUN LOADING JOB loading_data
 
-     # 4. Drop loading job
-      DROP JOB loading_data
+# 3. Run loading job
+RUN LOADING JOB loading_data
+
+# 4. Drop loading job
+DROP JOB loading_data
+
+DROP DATA_SOURCE s1

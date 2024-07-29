@@ -1,0 +1,11 @@
+CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  
+  start = {Individual.*};
+  
+  not_engaged = SELECT s FROM start:s 
+                WHERE s.outdegree("created_session") == 0;
+  
+  PRINT not_engaged;
+}
+
+UPDATE DESCRIPTION OF QUERY Customers_No_Engagement "Returns individuals who have never had any engagement"
