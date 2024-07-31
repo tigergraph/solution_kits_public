@@ -1,1 +1,568 @@
+CREATE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management { 
+  
+  SetAccum<EDGE> @@edges;
+  OrAccum @visited;
+  
+  // get src
+  verts = {input_vert};
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Supplies|reverse_Has_Component_Material|reverse_Produced_By):e)- (Material|BOM):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Supplies|Has_Component_Material|Produced_By):e)- (Material|BOM|Supplier):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;
+  END;
+  
+  // print edges
+  PRINT @@edges; 
+}
 
+CREATE DISTRIBUTED QUERY explore_BOM_line(
+  VERTEX input_vert, 
+  INT depth, 
+  BOOL upstream, 
+  BOOL use_date_range, 
+  DATETIME start_date, 
+  DATETIME end_date) FOR GRAPH Supply_Chain_Management { 
+  
+  SetAccum<EDGE> @@edges;
+  OrAccum @visited;
+  
+  // get src
+  verts = {input_vert};
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Has_Purchase_Order|Has_Line_Number|reverse_Used_For|
+          reverse_Has_Component_SFC|reverse_To_Be_Produced_By|reverse_For_Material|
+          reverse_Has_Sales_Order_Item|reverse_Has_Sales_Order):e)- 
+        (Purchase_Order|Line_Number|SFC_Material|SFC_Assembly|Sales_Order_Item|Sales_Order|Customer):t
+        WHERE t.@visited == FALSE
+        // relevant vertices in date range (SFC_Assembly,Sales_Order,Purchase_Order)
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Has_Purchase_Order|reverse_Has_Line_Number|Used_For|
+          Has_Component_SFC|To_Be_Produced_By|For_Material|
+          Has_Sales_Order_Item|Has_Sales_Order):e)- 
+        (Supplier|Purchase_Order|Line_Number|SFC_Material|SFC_Assembly|Sales_Order_Item|Sales_Order):t
+        WHERE t.@visited == FALSE
+        // relevant vertices in date range (SFC_Assembly,Sales_Order,Purchase_Order)
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;
+  END;
+  
+  // print edges
+  PRINT @@edges;
+  PRINT "explore_BOMLine works!"; 
+}
+
+CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
+  
+  SumAccum<FLOAT> @total_quantity;
+  
+  // if no nations, take all nations
+  nations = {input_nations};
+  IF nations.size() == 0 THEN
+    nations = {Nation.*};
+  END;
+  // get all customers in nations
+  customers =
+    SELECT t FROM nations:s -(reverse_Belongs_To)- Customer:t;
+  // filter their sales orders by date range
+  sales_orders =
+    SELECT t FROM customers:s -(Has_Sales_Order)- Sales_Order:t
+    WHERE t.date BETWEEN start_date AND end_date;
+  // sum up the quantities of sales order items
+  sales_orders =
+    SELECT s FROM sales_orders:s -(Has_Sales_Order_Item)- Sales_Order_Item:t
+    ACCUM s.@total_quantity += t.quantity;
+  // sum up sums on customers and sort customers
+  customers =
+    SELECT t FROM sales_orders:s -(reverse_Has_Sales_Order)- Customer:t
+    ACCUM t.@total_quantity += s.@total_quantity
+    ORDER BY t.@total_quantity DESC
+    LIMIT top_k;
+  PRINT customers[customers.@total_quantity]; 
+}
+
+CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
+  
+  SumAccum<FLOAT> @total_quantity;
+  
+  // if no nations, take all nations
+  nations = {input_nations};
+  IF nations.size() == 0 THEN
+    nations = {Nation.*};
+  END;
+  // get all suppliers in nations
+  suppliers =
+    SELECT t FROM nations:s -(reverse_Belongs_To)- Supplier:t;
+  // filter their purchase orders by date range
+  purchase_orders =
+    SELECT t FROM suppliers:s -(Has_Purchase_Order)- Purchase_Order:t
+    WHERE t.date BETWEEN start_date AND end_date;
+  // sum up the quantities of line numbers
+  purchase_orders =
+    SELECT s FROM purchase_orders:s -(Has_Line_Number)- Line_Number:t
+    ACCUM s.@total_quantity += t.quantity;
+  // sum up sums on suppliers and sort suppliers
+  suppliers =
+    SELECT t FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    ACCUM t.@total_quantity += s.@total_quantity
+    ORDER BY t.@total_quantity DESC
+    LIMIT top_k;
+  PRINT suppliers[suppliers.@total_quantity]; 
+}
+
+CREATE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) FOR GRAPH Supply_Chain_Management { 
+  OrAccum @visited;
+  MaxAccum<VERTEX> @@src_nation, @rm_nation;
+  SumAccum<FLOAT> @@domestic_quantity, @@international_quantity;
+  
+  verts (ANY) = {input_fg};
+  
+  sfc_assembly =
+    SELECT t FROM verts:s -(To_Be_Produced_By)- SFC_Assembly:t;
+  bom =
+    SELECT t FROM sfc_assembly:s -(Based_On)- BOM:t;
+  plant = 
+    SELECT t FROM bom:s -(Happens_At)- Plant:t;
+  src_nation =
+    SELECT t FROM plant:s -(Belongs_To)- Nation:t
+    POST-ACCUM @@src_nation += t;
+  
+  raw_materials (ANY) = {};
+  WHILE verts.size() > 0 DO
+    // traverse until suppliers
+    // categorize raw materials as domestic or international
+    verts =
+      SELECT t FROM verts:s -((Has_Component_SFC|To_Be_Produced_By|For_Material):e)- 
+      (SFC_Material|SFC_Assembly):t
+      WHERE t.@visited == FALSE
+      POST-ACCUM
+        s.@visited = TRUE;
+  
+    // collect raw materials (sfc_materials with edge to line number)
+    temp_raw_materials =
+      SELECT s FROM verts:s WHERE s.outdegree("Used_For") > 0;
+    raw_materials = raw_materials UNION temp_raw_materials;
+  END;
+  
+  // traverse from raw materials -> line number -> purchase order -> supplier (pass in MaxAccum)
+  line_numbers =
+    SELECT t FROM raw_materials:s -(Used_For)- Line_Number:t
+    POST-ACCUM t.@visited += TRUE;
+  purchase_orders =
+    SELECT t FROM line_numbers:s -(reverse_Has_Line_Number)- Purchase_Order:t
+    ACCUM t.@visited += TRUE;
+  suppliers =
+    SELECT t FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    POST-ACCUM t.@visited += TRUE;
+  suppliers =
+    SELECT s FROM suppliers:s -(Belongs_To)- Nation:t
+    POST-ACCUM t.@rm_nation += t;
+  purchase_orders =
+    SELECT s FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    ACCUM s.@rm_nation += t.@rm_nation;
+  line_numbers =
+    SELECT s FROM line_numbers:s -(reverse_Has_Line_Number)- Purchase_Order:t
+    ACCUM s.@rm_nation += t.@rm_nation;
+  raw_materials =
+    SELECT s FROM raw_materials:s -(Used_For)- Line_Number:t
+    ACCUM
+      IF t.@rm_nation == @@src_nation THEN
+        @@domestic_quantity += s.quantity
+      ELSE
+        @@international_quantity += s.quantity
+      END;
+  
+  PRINT @@domestic_quantity, @@international_quantity; 
+}
+
+CREATE OR REPLACE QUERY add_purchase_to_inventory(VERTEX<Purchase_Order> purchase_order, SET<STRING> invs){ 
+  /* This query updates the inventory for the product supplied by the supplier */
+  
+  SumAccum<INT> @quantity;
+  MinAccum<DATETIME> @date;
+  MapAccum<VERTEX,MapAccum<VERTEX,MapAccum<DATETIME,MaxAccum<INT>>>> @@prev_inv_map, @@curr_inv_map;
+  STRING err, prev, curr;
+  
+  Start = {purchase_order};
+  
+  poi = SELECT p FROM Start:s -(Has_Line_Number:i)- Line_Number:p
+          ACCUM
+            p.@date += s.date;
+  
+  prod = SELECT pr FROM poi:p -(reverse_Used_For:r)- SFC_Material:pr
+          ACCUM
+            pr.@quantity += p.quantity,
+            pr.@date += p.@date;
+  
+  inventories = to_vertex_set(invs,"Inventory_Held");
+  
+  updated_inventory_1 = SELECT i FROM inventories:i -(Inventory_Has_Material:c)- SFC_Material:p
+                  ACCUM
+                    @@prev_inv_map += (i-> (p -> (i.last_updated -> i.quantity)));
+  
+  updated_inventory = SELECT i FROM inventories:i -(Inventory_Has_Material:c)- SFC_Material:p
+                  ACCUM
+                    INT quant = i.quantity + p.@quantity,
+                    @@curr_inv_map += (i-> (p -> (p.@date -> quant)));
+  
+  
+  IF @@prev_inv_map.size()== 0 THEN
+    PRINT("There is no inventory for this product at specified inventory id.");
+  ELSE
+    PRINT( "The previous inventory for the product was- ");
+    PRINT(@@prev_inv_map);
+    PRINT("The current inventory for the product is- ");
+    PRINT(@@curr_inv_map);
+  END;
+  
+}
+
+CREATE OR REPLACE QUERY check_shipment_capacity(VERTEX<Sales_Order> so){ 
+  /* This query checks shipment capacity and sales order quantity and to check if the order has been fulfilled */ 
+  
+  
+  MapAccum<VERTEX, INT> @@prod_fulfillment, @@prod_unfulfillment, @@prod_total_quantity;
+  MaxAccum<INT> @my_quantity;
+  
+  Start = {so};
+  
+  soi = SELECT si FROM Start:s -(Has_Sales_Order_Item:i)- Sales_Order_Item:si;
+  
+  prod = SELECT p FROM soi:si -(For_Material:s)- SFC_Material:p
+        ACCUM
+          p.@my_quantity += si.quantity;
+  
+  ship = SELECT p FROM prod:p -(Carries_Product:c)- Shipment_Item:sh
+          ACCUM
+            IF p.@my_quantity > sh.quantity THEN
+              INT total_unfulfilled = p.@my_quantity - sh.quantity,
+              @@prod_fulfillment += (p -> sh.quantity),
+              @@prod_unfulfillment += (p -> total_unfulfilled),
+              @@prod_total_quantity += (p-> p.@my_quantity)
+            END;
+  
+  PRINT @@prod_total_quantity;
+  PRINT @@prod_fulfillment;
+  PRINT @@prod_unfulfillment;
+  
+}
+
+CREATE OR REPLACE QUERY datewise_product_availability(VERTEX<Sales_Order> sales, INT inventory_interval_threshold){ 
+  /* This query gets the product quantity required in a sales order and checks inventory for the product and checks the date when the 
+  inventory was last updated. If inventory was updated more than inventory_interval_threshold ago, order will not be fulfilled */ 
+  
+  TYPEDEF TUPLE <inv VERTEX, quant INT> myTuple;
+  
+  HeapAccum<myTuple>(1,quant ASC, inv ASC) @invHeap;
+  MapAccum<VERTEX,SumAccum<INT>> @product_sales_quantity;
+  MapAccum<VERTEX, MapAccum<VERTEX, MinAccum<INT>>> @@product_inventory;
+  ListAccum<STRING> @@print_message;
+  MinAccum<DATETIME> @prod_sales_date;
+    
+  Start = {sales};
+  
+  soi = SELECT s FROM Start:so-(Has_Sales_Order_Item:i)-Sales_Order_Item:s
+            ACCUM
+              s.@prod_sales_date += so.date;
+  
+  prod = SELECT p FROM soi:s-(For_Material:r)-SFC_Material:p
+          ACCUM
+            p.@product_sales_quantity += (p->s.quantity),
+            p.@prod_sales_date += soi.@prod_sales_date;
+  
+  product_result = SELECT p FROM prod:p-(Inventory_Has_Material:c)- Inventory_Held:i
+              ACCUM
+                IF i.quantity >= p.@product_sales_quantity.get(p) AND i.last_updated >= datetime_sub(p.@prod_sales_date, INTERVAL inventory_interval_threshold MONTH) THEN
+                    p.@invHeap += myTuple(i,i.quantity)
+                END
+              POST-ACCUM
+                IF p.@invHeap.size() > 0 THEN
+                  @@product_inventory += (p->(p.@invHeap.top().inv->p.@invHeap.top().quant)),
+                  p.@invHeap.pop()
+                END;
+  
+  IF @@product_inventory.size() == prod.size() THEN
+    @@print_message = "Sales Order can be satisfied for all products since they are available in inventory";
+  ELSE
+    @@print_message = "Sales Order can only be satisfied for " + to_string(@@product_inventory.size()) + " count of products.";
+  END;
+  
+  PRINT @@print_message;
+  PRINT @@product_inventory;
+  }
+
+  CREATE OR REPLACE QUERY plant_failure_impact_nodes (VERTEX<Plant> start_inv,INT max_hops = 8) {
+    // BFS Shortest Path - base version that can traverse through all these edges:
+    // Stores, Contains, SO_Requests, Includes_SO, Places
+    // Adapted from the following BFS algorithm:
+    // https://github.com/tigergraph/gsql-graph-algorithms/blob/master/algorithms/Path/bfs/tg_bfs.gsql
+
+    TYPEDEF TUPLE <VERTEX from_vertex, VERTEX to_vertex, EDGE curr_edge> Edge_Info;
+    SumAccum<INT> @@num_hops_traversed;  // current step
+    ListAccum<STRING> @@error_message_list;
+    ListAccum<Edge_Info> @local_from_edges;
+    OrAccum<BOOL> @or_visited;
+    SetAccum<EDGE> @@edges_to_display;
+
+    SetAccum<VERTEX> @@end_set;
+    SetAccum<VERTEX> @@vertices_to_display_set;
+    SetAccum<VERTEX> @@next_traverse_set;
+
+    SetAccum<STRING> @@e_type_set;
+
+    @@e_type_set += (
+        "Plant_Has_Inventory",
+        "Inventory_Has_Material",
+        "reverse_For_Material",
+        "reverse_Has_Sales_Order_Item",
+        "Has_Sales_Order"
+    );
+  
+  
+    start_vertices(ANY) = {start_inv};
+    end_vertices(ANY) = {Customer.*};
+
+    // initialize the step
+    @@num_hops_traversed = 0;
+
+    // start from the source node
+    start_vertices = SELECT s 
+        FROM start_vertices:s
+        POST-ACCUM
+            s.@or_visited += TRUE,
+            @@vertices_to_display_set += s
+    ;
+
+    // Select end vertex for visualization
+    end_vertices = SELECT s
+        FROM end_vertices:s
+        POST-ACCUM
+            @@vertices_to_display_set += s
+    ;
+
+    // Check if end is visited.
+    visited_end = SELECT s
+        FROM end_vertices:s
+        WHERE s.@or_visited
+    ;
+
+    // breadth-first search from source
+    WHILE (start_vertices.size() > 0 AND visited_end.size() == 0) LIMIT max_hops DO
+        @@num_hops_traversed += 1;
+
+        start_vertices = SELECT t 
+                FROM start_vertices:s -(@@e_type_set>:e)- :t
+                WHERE t.@or_visited == FALSE
+                ACCUM
+                    t.@local_from_edges += Edge_Info(s, t, e)
+                POST-ACCUM 
+                    t.@or_visited += TRUE
+        ;
+
+        visited_end = SELECT s
+            FROM end_vertices:s
+            WHERE s.@or_visited
+        ;
+    END;
+
+    end_traverse_back = visited_end;
+    
+    // go from target to source to collect the edges + vertices visited
+    WHILE (end_traverse_back.size() > 0) DO
+        end_traverse_back = SELECT s
+            FROM end_traverse_back:s
+            POST-ACCUM
+                FOREACH e_info IN s.@local_from_edges DO
+                    @@next_traverse_set += e_info.from_vertex,
+                    @@edges_to_display += e_info.curr_edge
+            END
+        ;
+
+        
+        end_traverse_back = {@@next_traverse_set};
+        @@vertices_to_display_set += @@next_traverse_set;
+        @@next_traverse_set.clear();
+    END;
+
+    vertices_to_display = {@@vertices_to_display_set};
+
+    IF (
+        @@end_set.size() == 1 AND
+        visited_end.size() == 0
+    ) THEN
+        STRING not_found_error_str = (
+            "Path "+ "not found within " + to_string(max_hops) + " hops. " + 
+            to_string(@@num_hops_traversed) + " hops were traversed in total."
+        );
+
+        @@error_message_list += not_found_error_str;
+    END;
+    
+    PRINT 
+        end_traverse_back,
+        @@error_message_list AS error_message_list
+    ;
+    PRINT vertices_to_display, @@edges_to_display AS edges_to_display;
+}
+
+CREATE OR REPLACE QUERY product_quantity_sales_order(VERTEX<Sales_Order> sales){ 
+  /* This query gets the product quantity required in a sales order and checks inventory for the product */ 
+  
+  TYPEDEF TUPLE <inv VERTEX, quant INT> myTuple;
+  
+  HeapAccum<myTuple>(1,quant ASC, inv ASC) @invHeap;
+  MapAccum<VERTEX,SumAccum<INT>> @product_sales_quantity;
+  MapAccum<VERTEX, MapAccum<VERTEX, MinAccum<INT>>> @@product_inventory;
+  ListAccum<STRING> @@print_message;
+    
+  Start = {sales};
+  
+  soi = SELECT s FROM Start:so-(Has_Sales_Order_Item:i)-Sales_Order_Item:s;
+  
+  prod = SELECT p FROM soi:s-(For_Material:r)-SFC_Material:p
+          ACCUM
+            p.@product_sales_quantity += (p->s.quantity);
+  
+  product_result = SELECT p FROM prod:p-(Inventory_Has_Material:c)- Inventory_Held:i
+              ACCUM
+                IF i.quantity >= p.@product_sales_quantity.get(p) THEN
+                    p.@invHeap += myTuple(i,i.quantity)
+                END
+              POST-ACCUM
+                @@product_inventory += (p->(p.@invHeap.top().inv->p.@invHeap.top().quant)),
+                p.@invHeap.pop();
+  
+  IF @@product_inventory.size() == prod.size() THEN
+    @@print_message = "Sales Order can be satisfied for all products since they are available in inventory";
+  ELSE
+    INT current = prod.size() -@@product_inventory.size();
+    @@print_message = "Sales Order can only be satisfied for " + to_string(current) + "count of products.";
+  END;
+  
+  PRINT @@print_message;
+  PRINT @@product_inventory;
+  }
+
+  CREATE OR REPLACE QUERY top_k_products_purchase_order(INT k = 10) { 
+  /* Get the top purchased products from purchase orders */ 
+  
+  TYPEDEF TUPLE<VERTEX p, INT quantity> prod_tuple;
+  
+  HeapAccum<prod_tuple>(k,quantity DESC, p ASC) @@prod_heap;
+  
+  Start = {Purchase_Order.*};
+  
+  res = SELECT p FROM Start:s -(Has_Line_Number:i)- Line_Number:p;
+  
+  res = SELECT p FROM res:r -(reverse_Used_For:s)- SFC_Material:p
+          ACCUM
+            @@prod_heap += prod_tuple(p,r.quantity);
+  
+  PRINT @@prod_heap;
+}
+
+CREATE OR REPLACE QUERY top_k_products_sales_order(INT k = 10) { 
+  /* Get the top purchased products from sales orders */ 
+  
+  TYPEDEF TUPLE<VERTEX p, INT quantity> prod_tuple;
+  
+  HeapAccum<prod_tuple>(k,quantity DESC, p ASC) @@prod_heap;
+  
+  Start = {Sales_Order.*};
+  
+  res = SELECT p FROM Start:s -(Has_Sales_Order_Item:i)- Sales_Order_Item:p;
+  
+  res = SELECT p FROM res:r -(For_Material:s)- SFC_Material:p
+          ACCUM
+            @@prod_heap += prod_tuple(p,r.quantity);
+  
+  PRINT @@prod_heap;
+}
+
+CREATE OR REPLACE QUERY unfulfilled_orders(Set<VERTEX<Sales_Order>> sales_set) { 
+  /* This query gets multiple sales orders as parameters and checks inventory for
+  products in the sales order. It fulfills order and keeps track of inventory level. */
+
+  MapAccum<VERTEX,SumAccum<INT>> @prod_per_sales;
+  MapAccum<VERTEX, MapAccum<VERTEX,MinAccum<INT>>> @@prod_per_inv;
+  MapAccum<VERTEX,SumAccum<INT>> @@total_prod_inv;
+  ListAccum<VERTEX> @@unfulfilled_orders;
+  
+  OrAccum<BOOL> @order_fulfilled = TRUE;
+  
+  Start = {sales_set};
+  
+  res = SELECT si FROM Start:s-(Has_Sales_Order_Item:i)-Sales_Order_Item:si;
+  
+  res = SELECT si FROM res:si-(For_Material:r)-SFC_Material:p
+          ACCUM
+            si.@prod_per_sales += (p-> si.quantity);
+  
+  inv = SELECT i FROM Inventory_Held:i -(Inventory_Has_Material:c)- SFC_Material:p
+         ACCUM
+            @@prod_per_inv += (p->(i->i.quantity)),
+            @@total_prod_inv += (p->i.quantity);
+  
+  
+  res_1 = SELECT si FROM res:si-(For_Material:r)-SFC_Material:p
+          ACCUM
+            FOREACH (key,value) IN @@prod_per_inv.get(p) DO
+                IF @@total_prod_inv.get(p) >= si.@prod_per_sales.get(p) THEN
+                    BREAK
+                END
+            END,
+            IF @@total_prod_inv.get(p) < si.@prod_per_sales.get(p) THEN
+               si.@order_fulfilled += FALSE
+            END;
+  
+  PRINT @@prod_per_inv AS Previous_Product_Inventory;
+  
+  res_2 = SELECT si FROM res:si-(For_Material:r)-SFC_Material:p
+            ACCUM 
+              IF NOT si.@order_fulfilled THEN
+                @@unfulfilled_orders += si
+              ELSE
+                FOREACH (key,value) IN @@prod_per_inv.get(p) DO
+                  IF value >= si.@prod_per_sales.get(p) THEN
+                      INT val = value - si.@prod_per_sales.get(p),
+                      @@prod_per_inv += (p->(key->val)),
+                      BREAK
+                  ELSE
+                      si.@prod_per_sales += (p->si.@prod_per_sales.get(p)-value),
+                      @@prod_per_inv += (p->(key->0))
+                  END
+                END
+              END;
+  
+  PRINT @@prod_per_inv AS Current_Product_Inventory;
+  
+  PRINT @@unfulfilled_orders AS Orders_that_cannot_be_fulfilled;
+  PRINT res_2;         
+
+  
+}

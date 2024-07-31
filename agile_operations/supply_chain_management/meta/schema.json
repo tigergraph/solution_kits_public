@@ -1,0 +1,902 @@
+{
+    "error": false,
+    "message": "",
+    "results": {
+        "GraphName": "Supply_Chain_Management",
+        "VertexTypes": [
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "base_quantity"
+                    },
+                    {
+                        "DefaultValue": "FALSE",
+                        "AttributeType": {
+                            "Name": "BOOL"
+                        },
+                        "AttributeName": "is_product"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Material"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "supplier_name"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "location"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Supplier"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Nation"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Region"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Feature"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Customer"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "ProductionOrder"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "DefaultValue": "0",
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "base_quantity"
+                    },
+                    {
+                        "DefaultValue": "0",
+                        "AttributeType": {
+                            "Name": "INT"
+                        },
+                        "AttributeName": "process_time"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "BOM"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "transaction_type"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "INT"
+                        },
+                        "AttributeName": "quantity"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "transaction_date"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "id"
+                },
+                "Name": "Material_Document_Item"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "INT"
+                        },
+                        "AttributeName": "quantity"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "last_updated"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "id"
+                },
+                "Name": "Inventory_Held"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "INT"
+                        },
+                        "AttributeName": "quantity"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "id"
+                },
+                "Name": "Shipment_Item"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "date_issued"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "carrier"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "status"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "expected_delivery_date"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "id"
+                },
+                "Name": "Shipping_Doc"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "received_date"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "status"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "AttributeName": "id"
+                },
+                "Name": "Delivery_Doc"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Plant"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "DefaultValue": "0",
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "quantity"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "SFC_Material"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "completion_date"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "SFC_Assembly"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "shipment_date"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "carrier"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "STRING"
+                        },
+                        "AttributeName": "status"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Shipment_Doc"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "date"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Purchase_Order"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "DefaultValue": "0",
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "quantity"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "price"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Line_Number"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "DefaultValue": "0",
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "quantity"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "price"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Sales_Order_Item"
+            },
+            {
+                "Config": {
+                    "STATS": "OUTDEGREE_BY_EDGETYPE",
+                    "PRIMARY_ID_AS_ATTRIBUTE": true
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DATETIME"
+                        },
+                        "AttributeName": "date"
+                    }
+                ],
+                "PrimaryId": {
+                    "AttributeType": {
+                        "Name": "STRING"
+                    },
+                    "PrimaryIdAsAttribute": true,
+                    "AttributeName": "id"
+                },
+                "Name": "Sales_Order"
+            }
+        ],
+        "EdgeTypes": [
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Region",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_is_located_in"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Nation",
+                "Name": "is_located_in"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Inventory_Held",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Material_Document_Item",
+                "Name": "Affects_Inventory"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Material",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Supplies"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Supplier",
+                "Name": "Supplies"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Plant",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_assign_to_plant"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "ProductionOrder",
+                "Name": "assign_to_plant"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "SFC_Material",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_has_part"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Feature",
+                "Name": "has_part"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "SFC_Material",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "ProductionOrder",
+                "Name": "produces_SFC"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "*",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_has_component"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "component_quantity"
+                    }
+                ],
+                "FromVertexTypeName": "*",
+                "EdgePairs": [
+                    {
+                        "From": "Material",
+                        "To": "Material"
+                    },
+                    {
+                        "From": "SFC_Material",
+                        "To": "SFC_Material"
+                    }
+                ],
+                "Name": "has_component"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Material",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Has_Component_Material"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "component_quantity"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "component_scrap_in_percent"
+                    },
+                    {
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "operation_scrap"
+                    }
+                ],
+                "FromVertexTypeName": "BOM",
+                "Name": "Has_Component_Material"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Inventory_Held",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Plant",
+                "Name": "Plant_Has_Inventory"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "BOM",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Produced_By"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Material",
+                "Name": "Produced_By"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Nation",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Belongs_To"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "*",
+                "EdgePairs": [
+                    {
+                        "From": "Plant",
+                        "To": "Nation"
+                    },
+                    {
+                        "From": "Customer",
+                        "To": "Nation"
+                    },
+                    {
+                        "From": "Supplier",
+                        "To": "Nation"
+                    }
+                ],
+                "Name": "Belongs_To"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Plant",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Produced_At"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "SFC_Material",
+                "Name": "Produced_At"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Material",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_SFC_To_Material"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "SFC_Material",
+                "Name": "SFC_To_Material"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "BOM",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Based_On"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "SFC_Assembly",
+                "Name": "Based_On"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "SFC_Material",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Has_Component_SFC"
+                },
+                "IsLocal": true,
+                "Attributes": [
+                    {
+                        "DefaultValue": "0",
+                        "AttributeType": {
+                            "Name": "DOUBLE"
+                        },
+                        "AttributeName": "quantity"
+                    }
+                ],
+                "FromVertexTypeName": "SFC_Assembly",
+                "Name": "Has_Component_SFC"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "SFC_Assembly",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_To_Be_Produced_By"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "SFC_Material",
+                "Name": "To_Be_Produced_By"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Plant",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Happens_At"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "BOM",
+                "Name": "Happens_At"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Shipment_Doc",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Shipment_Item",
+                "Name": "Shipment_Transports"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Shipping_Doc",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Shipment_Doc",
+                "Name": "Has_Document"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Delivery_Doc",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Shipment_Doc",
+                "Name": "Has_Delivery_Doc"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Line_Number",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Has_Line_Number"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Purchase_Order",
+                "Name": "Has_Line_Number"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Purchase_Order",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Has_Purchase_Order"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Supplier",
+                "Name": "Has_Purchase_Order"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Line_Number",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Used_For"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "SFC_Material",
+                "Name": "Used_For"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "SFC_Material",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_For_Material"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Sales_Order_Item",
+                "Name": "For_Material"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Material",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Has"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Line_Number",
+                "Name": "Has"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Sales_Order",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Has_Sales_Order"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Customer",
+                "Name": "Has_Sales_Order"
+            },
+            {
+                "IsDirected": true,
+                "ToVertexTypeName": "Sales_Order_Item",
+                "Config": {
+                    "REVERSE_EDGE": "reverse_Has_Sales_Order_Item"
+                },
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Sales_Order",
+                "Name": "Has_Sales_Order_Item"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Sales_Order",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Shipment_Doc",
+                "Name": "Fulfilled_By"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "Inventory_Held",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "SFC_Material",
+                "Name": "Inventory_Has_Material"
+            },
+            {
+                "IsDirected": false,
+                "ToVertexTypeName": "SFC_Material",
+                "Config": {},
+                "IsLocal": true,
+                "Attributes": [],
+                "FromVertexTypeName": "Shipment_Item",
+                "Name": "Carries_Product"
+            }
+        ]
+    }
+}

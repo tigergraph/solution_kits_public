@@ -37,8 +37,7 @@ CREATE DISTRIBUTED QUERY Email_Engagement_By_Product(/* Parameters here */) FOR 
     @@engagement_rate += (key -> rate);
   END;
   
-  PRINT @@engagement_rate;
-  
-  
-
+  PRINT @@engagement_rate;  
 }
+
+UPDATE DESCRIPTION OF QUERY Email_Engagement_By_Product "Returns email engagement percentage broken down by product type"

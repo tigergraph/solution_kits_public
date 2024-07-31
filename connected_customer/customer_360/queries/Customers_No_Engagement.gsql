@@ -7,3 +7,5 @@ CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAP
   
   PRINT not_engaged;
 }
+
+UPDATE DESCRIPTION OF QUERY Customers_No_Engagement "Returns individuals who have never had any engagement"
