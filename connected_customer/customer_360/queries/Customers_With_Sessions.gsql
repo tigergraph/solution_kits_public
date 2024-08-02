@@ -1,0 +1,8 @@
+CREATE DISTRIBUTED QUERY Customers_With_Sessions(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+    
+  start = {Individual.*};
+  engaged = SELECT s FROM start:s - (created_session:e) - SessionID:t;
+  PRINT engaged;
+}
+
+UPDATE DESCRIPTION OF QUERY Customers_With_Sessions "Returns all individuals who have created a session where they have engagement"

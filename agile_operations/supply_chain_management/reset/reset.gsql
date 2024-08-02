@@ -1,0 +1,11 @@
+USE GRAPH Supply_Chain_Management
+
+# clear data loading job & data source
+DROP JOB ALL
+DROP DATA_SOURCE s1
+
+# clear query
+DROP QUERY ALL
+
+# clear schema
+DROP GRAPH Supply_Chain_Management
