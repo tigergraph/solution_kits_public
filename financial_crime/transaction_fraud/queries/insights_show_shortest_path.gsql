@@ -1,7 +1,5 @@
-USE GRAPH Transaction_Fraud
 CREATE DISTRIBUTED QUERY insights_show_shortest_path(
-Vertex<Payment_Transaction> ver,
-INT print_number) FOR GRAPH Transaction_Fraud { 
+Vertex<Payment_Transaction> ver) FOR GRAPH Transaction_Fraud { 
   
   SetAccum<EDGE> @@fraud;
   OrAccum @or_visted;
@@ -34,14 +32,14 @@ INT print_number) FOR GRAPH Transaction_Fraud {
   
   
   
-  tmp = SELECT s 
-        FROM Source:s
-  LIMIT print_number ;
+  
   Display = SELECT s
-            FROM tmp:s 
+            FROM Source:s
+            WHERE s.is_fraud ==1
             POST-ACCUM 
               FOREACH v in s.@path_list DO 
                 @@display += v END;
+  PRINT Display;
   Display = {@@display};
   rlt = SELECT s 
         FROM Display:s -((Merchant_Receive_Transaction|Card_Send_Transaction):e1)- Display:t
