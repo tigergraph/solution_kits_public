@@ -5,8 +5,7 @@ on:
     branches:
       - main
       - dev
-      - TCE-4782
-      
+
 env:
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
   AWS_REGION: us-west-1
@@ -64,7 +63,7 @@ jobs:
           repository: 'tigergraph/cloud-universe'
           token: ${{ secrets.CICD_GITHUB_TOKEN }}
           path: cloud-universe
-          ref: TCE-4782
+          ref: main
 
       - name: Set up Python 3.10
         uses: actions/setup-python@v5
