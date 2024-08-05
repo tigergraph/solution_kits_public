@@ -129,6 +129,8 @@ async function getSolution(dir) {
     iconPath = `${dir}/meta/icon.png`;
   } else if (fs.existsSync(`${dir}/meta/icon.jpg`)) {
     iconPath = `${dir}/meta/icon.jpg`;
+  } else if (fs.existsSync(`${dir}/meta/icon.svg`)) {
+    iconPath = `${dir}/meta/icon.svg`;
   }
 
   if (iconPath) {
@@ -259,11 +261,11 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
   let schemaJSON = "";
   try {
     schemaJSON = fs.readFileSync(`${dir}/meta/schema.json`, "utf8");
-  } catch (error) { }
+  } catch (error) {}
   let styleJSON = "";
   try {
     styleJSON = fs.readFileSync(`${dir}/meta/style.json`, "utf8");
-  } catch (error) { }
+  } catch (error) {}
 
   const queryFiles = globSync([`${dir}/queries/*.gsql`, `${dir}/queries/*/*.gsql`]);
 
@@ -327,7 +329,7 @@ async function main() {
     const { metadata, queries: { first, last } = {} } = await getSolution(solution);
 
     if (metadata.production === false) {
-      console.log('hide solution', metadata.name)
+      console.log("hide solution", metadata.name);
       continue;
     }
 
