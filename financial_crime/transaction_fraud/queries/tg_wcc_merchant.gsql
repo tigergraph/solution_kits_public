@@ -1,11 +1,12 @@
 USE GRAPH Transaction_Fraud
-CREATE QUERY tg_wcc_merchant (
+CREATE OR REPLACE QUERY tg_wcc_merchant (
   //STRING v_type_set = "Merchant", 
   //STRING e_type_set = "Merchant_Merchant", 
   INT print_limit = 100,
   BOOL print_results = TRUE, 
   STRING result_attribute = "c_id", 
-  STRING file_path = "")  SYNTAX V1 {
+  STRING file_path = ""
+)  SYNTAX V3 {
 
     /*
        This query determines the connected components within a graph using undirected edges. Upon completion, each vertex 
@@ -53,19 +54,19 @@ FILE f(file_path);
 // reset merchant community id
 
 Start = SELECT s 
-        FROM Merchant:s
+        FROM (s:Merchant)
   POST-ACCUM 
       IF result_attribute != "" THEN 
           s.setAttr(result_attribute, s.@min_cc_id) END;
 # Initialize: Label each vertex with its own internal ID
 S = SELECT x 
-    FROM Start:x
+    FROM (x:Start)
     POST-ACCUM x.@min_cc_id = getvid(x);
 
 # Propagate smaller internal IDs until no more ID changes can be Done
 WHILE (S.size()>0) DO
     S = SELECT t
-        FROM S:s -(Merchant_Merchant:e)- Merchant:t
+        FROM (s:S) -[e:Merchant_Merchant]- (t:Merchant)
      
 	ACCUM t.@min_cc_id += s.@min_cc_id // If s has smaller id than t, copy the id to t
 	HAVING t.@min_cc_id != t.@min_cc_id';
@@ -76,7 +77,7 @@ END;
 
 
 Start = SELECT s 
-        FROM Merchant:s
+        FROM (s:Merchant)
 	POST-ACCUM 
 	    IF result_attribute != "" THEN 
 	        s.setAttr(result_attribute, s.@min_cc_id) 
@@ -92,7 +93,7 @@ Start = SELECT s
 #insert connected component edges
 
     tmp = SELECT s 
-      FROM Merchant:s 
+      FROM (s:Merchant)
       POST-ACCUM
         INSERT INTO Community VALUES (s.@min_cc_id),
         INSERT INTO Has_Community VALUES (s,s.@min_cc_id);
@@ -101,7 +102,7 @@ Start = SELECT s
   IF print_results THEN
     IF print_limit >= 0 THEN
         Start = SELECT s 
-                FROM Start:s 
+                FROM (s:Start)
                 LIMIT print_limit;
     END;
     FOREACH (compId,size) IN @@comp_sizes_map DO

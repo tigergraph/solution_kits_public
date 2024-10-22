@@ -1,19 +1,22 @@
 USE GRAPH Transaction_Fraud
-CREATE QUERY single_card_lookup(
-  Vertex<Card> ver ) FOR GRAPH Transaction_Fraud { 
-// sample card vertex: 3577157368507054
-/**
-   * Feature:
-   *   This query returns the detailed attributes of a single Card vertex. 
-   *
-   * Parameters:
-   *   - Vertex<Card> ver specifies a single input Vertex
-   
-   * Output:
-   *  the query prints the results directly to the console.
-   
-   */
-   SetAccum<STRING> @@edge_type_set;
+CREATE OR REPLACE QUERY single_card_lookup(
+  VERTEX<Card> ver // sample card vertex: 3577157368507054
+) FOR GRAPH Transaction_Fraud SYNTAX V3 { 
+
+  /**
+  
+    * Feature:
+    *   This query returns the detailed attributes of a single Card vertex. 
+    *
+    * Parameters:
+    *   - Vertex<Card> ver specifies a single input Vertex
+    
+    * Output:
+    *  the query prints the results directly to the console.
+    
+  */
+
+  SetAccum<STRING> @@edge_type_set;
     @@edge_type_set = (
     "Has_Address",
     "Has_Full_Name",
@@ -24,11 +27,12 @@ CREATE QUERY single_card_lookup(
     "Has_Device",
     "Has_IP"
   );
+
   MinAccum<Vertex> @address, @full_name, @phone,@dob,@email,@ids,@device,@ips;
     
-    start = {ver};
-    rlt = SELECT s 
-      FROM start:s-(Party_Has_Card)- Party -(@@edge_type_set:e)- :t 
+  start = {ver};
+  rlt = SELECT s 
+    FROM (s:start)-[:Party_Has_Card]- (:Party) -[e:@@edge_type_set]- (t) 
     ACCUM 
       Case e.type 
         WHEN "Has_Address" THEN
@@ -47,7 +51,9 @@ CREATE QUERY single_card_lookup(
               s.@device += t  
         WHEN "Has_IP" THEN
               s.@ips += t  
-    END;                     
+      END
+  ;   
+  
   PRINT rlt[
     rlt.card_number AS Card_Number,
     rlt.@full_name AS Full_Name,
@@ -62,8 +68,8 @@ CREATE QUERY single_card_lookup(
     rlt.pagerank AS Pagerank_Score,
     rlt.c_id AS Community_ID,
     rlt.c_size AS Comunity_Size
-    ];
- 
+  ];
+
 }
 
 UPDATE DESCRIPTION OF QUERY single_card_lookup "This query retrieves the detailed attributes associated with a single Card vertex. It is used for a thorough examination of a specific card's details, aiding in fraud investigation and risk assessment by providing in-depth insight into the card's attributes and usage patterns."

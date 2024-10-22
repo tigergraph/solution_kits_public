@@ -1,5 +1,5 @@
-CREATE DISTRIBUTED QUERY insights_show_shortest_path(
-Vertex<Payment_Transaction> ver) FOR GRAPH Transaction_Fraud { 
+CREATE OR REPLACE DISTRIBUTED QUERY insights_show_shortest_path(
+Vertex<Payment_Transaction> ver) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
   
   SetAccum<EDGE> @@fraud;
   OrAccum @or_visted;
@@ -9,49 +9,40 @@ Vertex<Payment_Transaction> ver) FOR GRAPH Transaction_Fraud {
   @@min_dist = 0;
   Source ={ver};
   // if input vertex is fraudulent, only print the input vertex
-  tmp = SELECT s FROM Source:s
+  tmp = SELECT s FROM (s:Source)
         POST-ACCUM @@is_fraud += s.is_fraud,
-                   s.@path_list =s;
+                   s.@path_list = s;
   fraud = SELECT s 
-      FROM Payment_Transaction:s 
-      WHERE s.is_fraud ==1;
+      FROM (s:Payment_Transaction)
+      WHERE s.is_fraud == 1;
   ResultSet = {ver};
   
   While (@@is_fraud == 0) DO 
    
   Source = SELECT t 
-      FROM Source:s -((Merchant_Receive_Transaction|Card_Send_Transaction):e1)- :t1 
-            -((Merchant_Receive_Transaction|Card_Send_Transaction):e2)- Payment_Transaction:t
-      WHERE t.@or_visted ==false
+      FROM (s:Source)
+            -[e1:Merchant_Receive_Transaction|Card_Send_Transaction]- (t1) 
+            -[e2:Merchant_Receive_Transaction|Card_Send_Transaction]- (t:Payment_Transaction)
+      WHERE t.@or_visted == false
       ACCUM t.@path_list = s.@path_list + [t1] + [t]
       POST-ACCUM  t.@or_visted += true,
                   @@is_fraud += t.is_fraud;
      @@min_dist += 2;
   ResultSet = ResultSet UNION Source;
   END;
-  
-  
-  
+
   
   Display = SELECT s
-            FROM Source:s
-            WHERE s.is_fraud ==1
+            FROM (s:Source)
+            WHERE s.is_fraud == 1
             POST-ACCUM 
               FOREACH v in s.@path_list DO 
                 @@display += v END;
   PRINT Display;
   Display = {@@display};
   rlt = SELECT s 
-        FROM Display:s -((Merchant_Receive_Transaction|Card_Send_Transaction):e1)- Display:t
-        ACCUM @@fraud +=e1;
-  /*
-  rlt = SELECT s 
-      FROM start:s -((Merchant_Receive_Transaction|Card_Send_Transaction):e1)- :t1 
-            -((Merchant_Receive_Transaction|Card_Send_Transaction):e2)- tmp:f 
-      ACCUM          
-          @@fraud += e1,
-          @@fraud += e2  ;
-    */   
+        FROM (s:Display) -[e1:Merchant_Receive_Transaction|Card_Send_Transaction]- (t:Display)
+        ACCUM @@fraud += e1;
    
   PRINT @@fraud;
   PRINT tmp[tmp.@path_list];
