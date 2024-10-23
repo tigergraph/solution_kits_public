@@ -1,7 +1,7 @@
 USE GRAPH Transaction_Fraud
-CREATE DISTRIBUTED QUERY attributes_to_party_traversal(
+CREATE OR REPLACE DISTRIBUTED QUERY attributes_to_party_traversal(
   STRING v_type,
-  STRING id) FOR GRAPH Transaction_Fraud { 
+  STRING id) FOR GRAPH Transaction_Fraud SYNTAX V3{ 
     
   /*
   This query navigates from any given attribute of a party's identification information to locate all other personally 
@@ -22,7 +22,7 @@ CREATE DISTRIBUTED QUERY attributes_to_party_traversal(
   start = @@set;
     
   rlt = SELECT t 
-        FROM start:s -()- Party:t;
+        FROM (s:start) -[]-> (t:Party);
         
  
     @@edge_type_set = (
@@ -39,7 +39,7 @@ CREATE DISTRIBUTED QUERY attributes_to_party_traversal(
     
     
     rlt = SELECT s 
-      FROM rlt:s -(@@edge_type_set:e)- :t 
+      FROM (s:rlt) -[e:@@edge_type_set]-> (t) 
     ACCUM 
       Case e.type 
         WHEN "Has_Address" THEN

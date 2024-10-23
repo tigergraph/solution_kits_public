@@ -1,5 +1,5 @@
 USE GRAPH Transaction_Fraud
-CREATE QUERY tg_pagerank_wt_merchant (
+CREATE OR REPLACE QUERY tg_pagerank_wt_merchant (
   STRING v_type = "Merchant", 
   STRING e_type = "Merchant_Merchant", 
   STRING weight_attribute = "weight",
@@ -10,7 +10,8 @@ CREATE QUERY tg_pagerank_wt_merchant (
   BOOL print_results = FALSE, 
   STRING result_attribute =  "pagerank", 
   STRING file_path = "",
-  BOOL display_edges = FALSE) SYNTAX V1 {
+  BOOL display_edges = FALSE
+) SYNTAX V3 {
 
     /*
     First Author: <First Author Name>
@@ -76,12 +77,14 @@ SumAccum<FLOAT> @sum_score = 1;           # initial score for every vertex is 1.
 SetAccum<EDGE> @@edge_set;             # list of all edges, if display is needed
 SumAccum<FLOAT> @sum_total_wt;
 MinAccum<FLOAT> @pagerank_score;
+
 FILE f (file_path);
 
 Start = {v_type};
+
  # Calculate the total weight for each vertex
 Start = SELECT s                
-        FROM Start:s -(e_type:e) - v_type:t
+        FROM (s:Start) -[e:e_type]- (t:v_type)
         ACCUM s.@sum_total_wt += e.getAttr(weight_attribute, "FLOAT"); 
             
 # PageRank iterations	
@@ -89,7 +92,7 @@ Start = SELECT s
 WHILE @@max_diff > max_change LIMIT maximum_iteration DO
     @@max_diff = 0;
     V = SELECT s
-	FROM Start:s -(e_type:e)- v_type:t
+	FROM (s:Start) -[e:e_type]- (t:v_type)
 	ACCUM t.@sum_recvd_score += s.@sum_score * e.getAttr(weight_attribute, "FLOAT")/s.@sum_total_wt
 	POST-ACCUM s.@sum_score = (1.0-damping) + damping * s.@sum_recvd_score,
 		   s.@sum_recvd_score = 0,
@@ -101,7 +104,7 @@ IF file_path != "" THEN
 END;
 
 V = SELECT s 
-    FROM Start:s
+    FROM (s:Start)
     POST-ACCUM 
         IF result_attribute != "" THEN 
             s.setAttr(result_attribute, s.@sum_score) 
@@ -125,7 +128,7 @@ IF print_results THEN
        
         Top = {@@top_vertices};
         Top = SELECT s
-	        FROM Top:s -(e_type:e)- v_type:t
+	        FROM (s:Top) -[e:e_type]- (t:v_type)
             WHERE @@top_vertices.contains(t)
 	        ACCUM @@edge_set += e;
         
@@ -136,7 +139,8 @@ END;
     
     // propagate the pagerank score to the result_attribute on Payment_Transaction vertex 
     res = SELECT s 
-    FROM Merchant:s -(Merchant_Receive_Transaction:e)- Payment_Transaction:t 
+    FROM (s:Merchant) <-[e:Merchant_Receive_Transaction]- (t:Payment_Transaction)
     ACCUM t.@pagerank_score += s.@sum_score
     POST-ACCUM t.setAttr("mer_pagerank", t.@pagerank_score);
+
 }
