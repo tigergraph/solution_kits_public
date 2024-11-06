@@ -1,6 +1,7 @@
 USE GRAPH Transaction_Fraud
 CREATE OR REPLACE DISTRIBUTED QUERY merchant_category_transaction_total_amount(
-//STRING file_path = "/home/tigergraph/gsql_output/community_count_transaction.csv",
+//STRING file_path = "/home/tigergraph/gsql_output/print_example.csv",
+//STRING file_path = "s3://bucket-name/path/print_example_file.txt",
 //bool save_csv=false, 
   bool print_results=false
 ) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
