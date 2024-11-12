@@ -3,32 +3,43 @@ USE GRAPH Mule_Account_Detection
 CREATE DISTRIBUTED QUERY ratio_of_mule_account_transfer(
 ) FOR GRAPH Mule_Account_Detection {
 
-  /*
-  * Feature:
-    ratio of mule account transfers over all transfers
-  */
-  
-SumAccum<FLOAT> @mule_out_amount, @total_out_amount,@mule_in_amount, @total_in_amount;
-  
+    /*
+        Query Overview:
+        This is a feature engineering query: it calculates the ratio of mule account transfers over total 
+        transfers for each account, both incoming and outgoing. This feature provides insights into the extent 
+        of transactions involving mule accounts.
 
-  mule = SELECT s 
-        FROM Account:s -(Send_Transfer>)- Transfer_Transaction:ta -(Receive_Transfer>)- Account:d 
-           // -(<Receive_Transfer)- Transfer_Transaction:td
-        ACCUM s.@total_out_amount += ta.amount,
-              d.@total_in_amount += ta.amount,
-          IF d.is_fraud == 1 THEN s.@mule_out_amount += ta.amount END,
-          IF s.is_fraud == 1 THEN d.@mule_in_amount += ta.amount END
-          HAVING s.@mule_in_amount+s.@mule_out_amount >0 ;
+        Feature Storage Approaches:
+        - Approach 1: Store features as attributes of the Account vertex, allowing downstream ML models to access features directly from these attributes.
+        - Approach 2: Output features to CSV files, which downstream ML models can read for feature access.
+        
+        Note: This solution uses Approach 1 for direct feature updates on Account vertices.
+
+        Outputs:
+        - trans_in_mule_ratio: Attribute on Account vertices representing the ratio of incoming transfers from mule accounts.
+        - trans_out_mule_ratio: Attribute on Account vertices representing the ratio of outgoing transfers to mule accounts.
+    */
+
+    SumAccum<FLOAT> @mule_out_amount, @total_out_amount, @mule_in_amount, @total_in_amount;
+
+    mule = 
+        SELECT s 
+        FROM Account:s -(Send_Transfer>)- Transfer_Transaction:ta -(Receive_Transfer>)- Account:d
+        ACCUM 
+            s.@total_out_amount += ta.amount,
+            d.@total_in_amount += ta.amount,
+            IF d.is_fraud == 1 THEN s.@mule_out_amount += ta.amount END,
+            IF s.is_fraud == 1 THEN d.@mule_in_amount += ta.amount END
+        HAVING s.@mule_in_amount + s.@mule_out_amount > 0;
+
+    PRINT mule.size();
   
-  PRINT mule.size();
-  
-  rlt = SELECT s 
+    rlt = 
+        SELECT s 
         FROM Account:s 
         POST-ACCUM 
-          s.setAttr("trans_in_mule_ratio",s.@mule_in_amount/(s.@total_in_amount+0.01)),
-          s.setAttr("trans_out_mule_ratio",s.@mule_out_amount/(s.@total_out_amount+0.01));
-            
-  PRINT "Finished successfully" AS status;  
- 
-   
+            s.setAttr("trans_in_mule_ratio", s.@mule_in_amount / (s.@total_in_amount + 0.01)),
+            s.setAttr("trans_out_mule_ratio", s.@mule_out_amount / (s.@total_out_amount + 0.01));
+
+    PRINT "Finished successfully" AS status;  
 }

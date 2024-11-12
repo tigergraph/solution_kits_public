@@ -2,7 +2,7 @@ CREATE DISTRIBUTED QUERY insights_shortest_path(
 Vertex<Account> ver
   // 0448743965
 ) FOR GRAPH Mule_Account_Detection { 
-  
+  //This is an insights query to be installed so that Insights App Shortest Path can be built upon.
   SetAccum<EDGE> @@fraud;
   OrAccum @or_visted;
   ListAccum<VERTEX> @path_list;

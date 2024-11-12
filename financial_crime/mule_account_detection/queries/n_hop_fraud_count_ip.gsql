@@ -1,52 +1,76 @@
 USE GRAPH Mule_Account_Detection
 
 CREATE DISTRIBUTED QUERY n_hop_fraud_count_ip(
-INT max_hops=3) FOR GRAPH Mule_Account_Detection { 
- 
-/*
- This query determines number of fraudulent accounts that can be reached in max_hops of ip sharing
- */  
-  
- SetAccum<STRING> @sources;
- SumAccum<INT> @last_iter_source_size;
- MinAccum<INT> @cnt;
- 
-  mule = SELECT a 
-          FROM Account:a 
-          WHERE a.is_fraud == 1;
-  
-  fraudster = SELECT p 
-          FROM mule:a -(Party_Has_Account:e)- Party:p
-          WHERE a.is_fraud == 1
-          ACCUM p.@sources += p.id
-          POST-ACCUM p.@last_iter_source_size = p.@sources.size();
+    INT max_hops = 3
+) FOR GRAPH Mule_Account_Detection { 
+
+    /*
+        Query Overview:
+        This is a feature engineering query: it calculates the number of fraudulent accounts reachable within a 
+        specified number of hops (max_hops) through IP-sharing connections. This information helps assess the spread 
+        of fraud across accounts linked by shared IP addresses.
+
+        Feature Storage Approaches:
+        - Approach 1: Store features as attributes of the Account vertex, allowing downstream ML models to access features directly from these attributes.
+        - Approach 2: Output features to CSV files, which downstream ML models can read for feature access.
+        
+        Note: This solution uses Approach 1 for direct feature updates on Account vertices.
+
+        Parameters:
+        - max_hops: Specifies the maximum number of hops for IP-sharing traversal.
+        
+        Outputs:
+        - fraud_ip: Attribute on Account vertices representing the count of reachable fraudulent accounts.
+    */
+
+    SetAccum<STRING> @sources;
+    SumAccum<INT> @last_iter_source_size;
+    MinAccum<INT> @cnt;
+
+    // Identify fraudulent accounts
+    mule = 
+        SELECT a 
+        FROM Account:a 
+        WHERE a.is_fraud == 1;
+
+    // Initialize fraudster accounts linked to fraudulent accounts through shared IPs
+    fraudster = 
+        SELECT p 
+        FROM mule:a -(Party_Has_Account:e)- Party:p
+        WHERE a.is_fraud == 1
+        ACCUM p.@sources += p.id
+        POST-ACCUM p.@last_iter_source_size = p.@sources.size();
                 
-  start = fraudster;
- 
-  WHILE start.size() > 0 LIMIT max_hops DO
-  
-  dest =  SELECT t
-                  FROM start:s -(Has_IP:h1)- IP:ip -(Has_IP:h2)- Party:t
-                  WHERE t.id != s.id
-                  ACCUM t.@sources += s.@sources; 
-  
-  start = SELECT t 
-          FROM dest:t 
-          WHERE t.@sources.size() > t.@last_iter_source_size
-          POST-ACCUM t.@last_iter_source_size = t.@sources.size(); 
-                       
-  END;
-  
-  mule = SELECT a 
-          FROM Account:a -(Party_Has_Account:e)- Party:p
-          ACCUM a.@cnt = p.@sources.size() 
-          HAVING a.@cnt >0;
-  
-  PRINT mule.size();
-  rlt = SELECT a 
+    start = fraudster;
+
+    // Traverse up to max_hops through shared IPs
+    WHILE start.size() > 0 LIMIT max_hops DO
+        dest =  
+            SELECT t
+            FROM start:s -(Has_IP:h1)- IP:ip -(Has_IP:h2)- Party:t
+            WHERE t.id != s.id
+            ACCUM t.@sources += s.@sources;
+
+        start = 
+            SELECT t 
+            FROM dest:t 
+            WHERE t.@sources.size() > t.@last_iter_source_size
+            POST-ACCUM t.@last_iter_source_size = t.@sources.size(); 
+    END;
+
+    // Count and assign reachable fraudulent accounts for each account
+    mule = 
+        SELECT a 
+        FROM Account:a -(Party_Has_Account:e)- Party:p
+        ACCUM a.@cnt = p.@sources.size() 
+        HAVING a.@cnt > 0;
+
+    PRINT mule.size();
+    
+    rlt = 
+        SELECT a 
         FROM mule:a 
-        POST-ACCUM 
-        a.setAttr("fraud_ip", a.@cnt);
+        POST-ACCUM a.setAttr("fraud_ip", a.@cnt);
+
     PRINT "Finished successfully" AS status;  
-  
 }

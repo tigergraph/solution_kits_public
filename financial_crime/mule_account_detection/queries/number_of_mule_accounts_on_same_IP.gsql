@@ -1,33 +1,49 @@
 USE GRAPH Mule_Account_Detection
 
 CREATE DISTRIBUTED QUERY number_of_mule_accounts_on_same_IP(
- ) FOR GRAPH Mule_Account_Detection {
+) FOR GRAPH Mule_Account_Detection {
 
-  /*
-  * Feature:
-   number of distinct mule_accounts using the same IP.
-  */
-  
- SetAccum<VERTEX> @frauds;
+    /*
+        Query Overview:
+        This is a feature engineering query: it calculates the number of distinct mule (fraudulent) accounts 
+        that share the same IP address with other accounts. The result provides insights into potential IP-sharing 
+        risks among mule accounts.
 
+        Feature Storage Approaches:
+        - Approach 1: Store features as attributes of the Account vertex, allowing downstream ML models to access features directly from these attributes.
+        - Approach 2: Output features to CSV files, which downstream ML models can read for feature access.
+        
+        Note: This solution uses Approach 1 for direct feature updates on Account vertices.
+
+        Outputs:
+        - ip_collision: Attribute on Account vertices representing the count of distinct mule accounts 
+                        using the same IP address.
+    */
+
+    SetAccum<VERTEX> @frauds;
+
+    // Identify fraudulent accounts
+    fraud = 
+        SELECT s 
+        FROM Account:s 
+        WHERE s.is_fraud == 1; 
   
-  fraud = SELECT s 
-          FROM Account:s WHERE s.is_fraud ==1; 
-  
-  rlt = SELECT a2 
+    // Count distinct mule accounts sharing the same IP
+    rlt = 
+        SELECT a2 
         FROM fraud:a1 -(Party_Has_Account:e)- Party:pa 
-             -(Has_IP:e1)- IP:ip-(Has_IP)- Party:pt 
+             -(Has_IP:e1)- IP:ip -(Has_IP)- Party:pt 
              -(Party_Has_Account:e2)- Account:a2
         WHERE a1 != a2
         ACCUM a2.@frauds += a1
-        HAVING a2.@frauds.size() >0 ;
-  
-  PRINT rlt.size();
+        HAVING a2.@frauds.size() > 0;
+
+    PRINT rlt.size();
    
-  rlt = SELECT a 
+    rlt = 
+        SELECT a 
         FROM rlt:a 
-        POST-ACCUM 
-        a.setAttr("ip_collision", a.@frauds.size());
+        POST-ACCUM a.setAttr("ip_collision", a.@frauds.size());
+
     PRINT "Finished successfully" AS status;  
-  
 }
