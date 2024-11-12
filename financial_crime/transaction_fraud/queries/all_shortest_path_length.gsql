@@ -3,9 +3,9 @@ CREATE OR REPLACE DISTRIBUTED QUERY all_shortest_path_length(
  int max_hops=3) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
   
  /*
- This query determines the shortest path length from each transaction to a fraudulent one, 
- assessing the proximity to fraud risk. Due to the complexity of tracing paths across 
- numerous transactions.
+ This query invokes a sub-query, mer_shortest_path_length, for each merchant. The sub-query calculates the shortest path length from the merchant to 
+ a fraudulent transaction, providing a measure of proximity to fraud risk. Since each transaction is associated with only one merchant, the distance 
+ from the merchant to its nearest fraudulent transaction is effectively the transaction itself, allowing for significant memory savings.
  */
    
   rlt = {Merchant.*};

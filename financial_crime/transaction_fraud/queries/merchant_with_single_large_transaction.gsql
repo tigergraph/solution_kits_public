@@ -5,10 +5,13 @@ CREATE OR REPLACE DISTRIBUTED QUERY merchant_with_single_large_transaction(
   DOUBLE m=10000) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
  
   /**
-   * Feature:
+   * This is an analytical query. 
    *   This query detects and returns all the merchants that has single transaction 
-   with amount over m within specified time period
+   with amount over m within specified time period for data analytics. 
+   The global accumulator @@edges are also printed to indicate fraudulent transactions and
+   its linked card. This is used as an installed query for Insights Application. 
    */
+  
  SetAccum<VERTEX> @transaction;
  
   rlt = 
@@ -24,7 +27,6 @@ CREATE OR REPLACE DISTRIBUTED QUERY merchant_with_single_large_transaction(
 }
 
 UPDATE DESCRIPTION OF QUERY merchant_with_single_large_transaction "This query identifies and retrieves all merchants that have recorded a single transaction exceeding a specified amount m within a certain time frame. It is used to flag potential fraud or irregular activities by highlighting transactions that are unusually large for a given merchant, which could indicate suspicious or anomalous behavior."
-
 UPDATE DESCRIPTION OF QUERY_PARAM merchant_with_single_large_transaction.min_createTime "The earliest time to look back in history. Defaults to 2020-01-01"
 UPDATE DESCRIPTION OF QUERY_PARAM merchant_with_single_large_transaction.max_createTime "The latest time to look back in history. Defaults to 2024-01-01"
 UPDATE DESCRIPTION OF QUERY_PARAM merchant_with_single_large_transaction.m "The threshold amount for transaction values. Defaults to 10000"

@@ -3,7 +3,15 @@ CREATE QUERY mer_shortest_path_length (
   int max_hops = 5,
   VERTEX<Merchant> ver
 ) FOR GRAPH Transaction_Fraud RETURNS(INT) SYNTAX V3 { 
+ /*
+ This is a sub-query called by query all_shortest_path_length. The sub-query calculates the shortest path length from the merchant to 
+ a fraudulent transaction, providing a measure of proximity to fraud risk. Since each transaction is associated with only one merchant, the distance 
+ from the merchant to its nearest fraudulent transaction is effectively the transaction itself, allowing for significant memory savings.
  
+ This query stores the feature as [attribute name: shortest_path_length] on the linked Payment_Transaction vertices.
+ */
+
+
   OrAccum @or_visited;
   MinAccum<INT> @path_len;
   SetAccum<VERTEX> @@target_vertices;

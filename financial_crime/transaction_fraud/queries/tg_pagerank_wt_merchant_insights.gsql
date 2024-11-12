@@ -4,6 +4,9 @@ CREATE OR REPLACE QUERY tg_pagerank_wt_merchant_insights (
   STRING e_type = "Merchant_Merchant", 
   INT top_k = 5
  ) SYNTAX v3 {
+
+// This is an Insights Query to support merchant pagerank app. This query is better to be installed to provide better performance.
+
 TYPEDEF TUPLE<VERTEX Vertex_ID, FLOAT score> Vertex_Score;
 HeapAccum<Vertex_Score>(top_k, score DESC) @@top_scores_heap;
 SetAccum<VERTEX> @@top_vertices;      # vertices with top score

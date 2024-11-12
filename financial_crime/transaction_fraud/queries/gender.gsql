@@ -1,14 +1,22 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY gender() FOR GRAPH Transaction_Fraud SYNTAX V3{ 
- 
-  // Feature: This query propagate the gender information of the card owner to Payment_Transaction vertex.
+CREATE OR REPLACE DISTRIBUTED QUERY gender() FOR GRAPH Transaction_Fraud SYNTAX V3 { 
+    /*
+        Query Overview:
+        This is a feature engineering query: this query propagates the gender information of the card owner 
+        to the linked Payment_Transaction vertices and stores the feature as [attribute name: gender] on the 
+        linked Payment_Transaction vertices.
 
-  MinAccum<STRING> @gender;
+        Feature Storage Approaches:
+        - Approach 1: Store features as attributes of the Payment_Transaction vertex, allowing downstream ML models to access features directly from these attributes.
+        - Approach 2: Output features to CSV files, which downstream ML models can read for feature access.
+        
+        Note: This solution kit uses the first approach, storing features as attributes on the Payment_Transaction vertex for easier demonstration.
+    */
 
-  rlt = SELECT s 
-    FROM (s:Payment_Transaction) -[]- (:Card) -[]- (t:Party) 
-    ACCUM s.@gender = t.gender
-    POST-ACCUM s.setAttr("gender",s.@gender)
-  ;
+    MinAccum<STRING> @gender;
 
+    rlt = SELECT s 
+        FROM (s:Payment_Transaction) -[]- (:Card) -[]- (t:Party) 
+        ACCUM s.@gender = t.gender
+        POST-ACCUM s.setAttr("gender", s.@gender);
 }

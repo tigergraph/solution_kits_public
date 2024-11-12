@@ -5,9 +5,11 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_has_frequent_transactions(
  INT freq=3000) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
   
   /**
-   * Feature:
+   * This is an analytical query. 
    *   This query detects and returns all the cards that has more than k transactions 
-   within specified time period
+   within specified time period for data analytics. 
+   The global accumulator @@edges are also printed to indicate fraudulent transactions and
+   its linked card. This is used as an installed query for Insights Application. 
    */
  SumAccum<INT> @count;
  SetAccum<EDGE> @@edges;
@@ -30,7 +32,6 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_has_frequent_transactions(
 }
 
 UPDATE DESCRIPTION OF QUERY card_has_frequent_transactions "This query identifies and retrieves all card numbers that have conducted more than k transactions within a specified time period. It is used to detect potential fraud by pinpointing cards with unusually high transaction volumes, which may suggest stolen card details being exploited or other fraudulent behaviors."
-
 UPDATE DESCRIPTION OF QUERY_PARAM card_has_frequent_transactions.min_createTime "The earliest time to look back in history. Defaults to 2019-01-06"
 UPDATE DESCRIPTION OF QUERY_PARAM card_has_frequent_transactions.max_createTime "The latest time to look back in history. Defaults to 2024-01-01"
 UPDATE DESCRIPTION OF QUERY_PARAM card_has_frequent_transactions.freq "The threshold count or frequency value for transactions . Defaults to 3000"

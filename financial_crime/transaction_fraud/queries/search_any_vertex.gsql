@@ -1,6 +1,6 @@
 USE GRAPH Transaction_Fraud
 CREATE QUERY search_any_vertex(STRING keyword) FOR GRAPH Transaction_Fraud SYNTAX V3 { 
- 
+  // This query allows user to search any vertex by its primary key
   STRING nameSearch = "";
   STRING wildcard = "%";
   nameSearch = wildcard + lower(keyword) + wildcard;

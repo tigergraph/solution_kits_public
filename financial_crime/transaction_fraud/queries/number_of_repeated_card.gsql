@@ -1,47 +1,49 @@
 USE GRAPH Transaction_Fraud
 CREATE OR REPLACE DISTRIBUTED QUERY number_of_repeated_card() FOR GRAPH Transaction_Fraud SYNTAX V3 { 
-  
-  /*
-  Find the number of repeated cards for each merchant
-  */
-  
-  // Key = sender id, Value = number of transactions from sender
-  MapAccum<INT, INT> @count;
-  MinAccum<INT> @sender_id;
-  SumAccum<INT> @repeated;
-  MinAccum<INT> @cnt;
-  
-  // FILE f (path);
-  //f.println("id", "max_transactions_in_interval");
-  
-  
-  // Store sender id on transaction
-  Transactions =  SELECT t
-                  FROM (a:Card)-[e:Card_Send_Transaction]->(t:Payment_Transaction)
-                  ACCUM t.@sender_id += a.card_number
-  ;
-  
-  // Store sender ids on merchant vertex and count number of repeated senders
-  Merchants = SELECT m
-            FROM (t:Payment_Transaction)-[e:Merchant_Receive_Transaction]->(m:Merchant)
-            ACCUM
-              m.@count += (t.@sender_id -> 1)
-            POST-ACCUM
-              FOREACH (key, value) IN m.@count DO
+    /*
+        Query Overview:
+        This is a feature engineering query: this query calculates the number of repeated card transactions 
+        for each merchant and stores the result as a feature on Payment_Transaction vertices with the attribute 
+        [cnt_repeated_card].
+
+        Feature Storage Approaches:
+        - Approach 1: Store features as attributes of the Payment_Transaction vertex, allowing downstream ML models to access features directly from these attributes.
+        - Approach 2: Output features to CSV files, which downstream ML models can read for feature access.
+        
+        Note: This solution kit uses the first approach, storing features as attributes on the Payment_Transaction vertex for easier demonstration.
+    */
+
+    // Key = sender id, Value = number of transactions from sender
+    MapAccum<INT, INT> @count;
+    MinAccum<INT> @sender_id;
+    SumAccum<INT> @repeated;
+    MinAccum<INT> @cnt;
+
+    // Store sender id on transaction
+    Transactions =  
+        SELECT t
+        FROM (a:Card) -[e:Card_Send_Transaction]-> (t:Payment_Transaction)
+        ACCUM t.@sender_id += a.card_number;
+
+    // Store sender ids on merchant vertex and count number of repeated senders
+    Merchants = 
+        SELECT m
+        FROM (t:Payment_Transaction) -[e:Merchant_Receive_Transaction]-> (m:Merchant)
+        ACCUM
+            m.@count += (t.@sender_id -> 1)
+        POST-ACCUM
+            FOREACH (key, value) IN m.@count DO
                 IF value >= 2 THEN
-                  m.@repeated += 1
+                    m.@repeated += 1
                 END
-              END
-              //f.println(m.id, repeated)
-  ;
-  
-  // Set the Payment_Transaction feature attributes
-  rlt = SELECT s 
-    FROM (s:Merchant) <-[:Merchant_Receive_Transaction]- (t:Payment_Transaction)
-    ACCUM t.@cnt = s.@repeated  
-    Post-ACCUM t.setAttr("cnt_repeated_card", t.@cnt)
-  ;
-  
-  PRINT rlt;
-  
+            END;
+
+    // Set the Payment_Transaction feature attributes
+    rlt = 
+        SELECT s 
+        FROM (s:Merchant) <-[:Merchant_Receive_Transaction]- (t:Payment_Transaction)
+        ACCUM t.@cnt = s.@repeated  
+        POST-ACCUM t.setAttr("cnt_repeated_card", t.@cnt);
+
+    PRINT rlt;
 }

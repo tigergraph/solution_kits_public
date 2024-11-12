@@ -1,6 +1,8 @@
 CREATE OR REPLACE DISTRIBUTED QUERY insights_show_shortest_path(
 Vertex<Payment_Transaction> ver) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
-  
+    // This is an Insights Query to support shortest path app. This query is better to be installed to provide better performance.
+
+
   SetAccum<EDGE> @@fraud;
   OrAccum @or_visted;
   ListAccum<VERTEX> @path_list;

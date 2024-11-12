@@ -1,24 +1,31 @@
 USE GRAPH Transaction_Fraud
 CREATE OR REPLACE QUERY degrees() FOR GRAPH Transaction_Fraud SYNTAX V3 {
-  
-  /**
-   * Description: The query calculates the merchant in-degree and card out_degree as features 
-   of Payment_Transaction vertices.
-   *  
-   */
+    /*
+        Query Overview:
+        This is a feature engineering query: the query calculates the in-degree for Merchants (number of transactions received) 
+        and the out-degree for Cards (number of transactions sent). These values are then stored as features on 
+        Payment_Transaction vertices with attributes [indegree and outdegree].
+
+        Feature Storage Approaches:
+        - Approach 1: Store features as attributes of the Payment_Transaction vertex, allowing downstream ML models to access features directly from these attributes.
+        - Approach 2: Output features to CSV files, which downstream ML models can read for feature access.
+        
+        Note: This solution kit uses the first approach, storing features as attributes on the Payment_Transaction vertex for easier demonstration.
+    */
 
     SumAccum<INT> @in_degree;
     SumAccum<INT> @out_degree;
-    MinAccum<INT> @in,@out;
+    MinAccum<INT> @in, @out;
 
+    // Calculate in-degree for Merchant vertices and out-degree for Card vertices
     res1 = 
         SELECT p 
         FROM (p:Merchant) -[e]- (q:Card)
         ACCUM
             p.@in_degree += 1,
-            q.@out_degree += 1
-    ;
-    
+            q.@out_degree += 1;
+
+    // Propagate in-degree and out-degree to Payment_Transaction vertices
     res2 = 
         SELECT t 
         FROM (m:Merchant) <-[:Merchant_Receive_Transaction]- (t:Payment_Transaction) <-[:Card_Send_Transaction]- (c:Card)
@@ -27,9 +34,7 @@ CREATE OR REPLACE QUERY degrees() FOR GRAPH Transaction_Fraud SYNTAX V3 {
             t.@out = c.@out_degree
         POST-ACCUM
             t.setAttr("indegree", t.@in),
-            t.setAttr("outdegree",t.@out)
-    ;
-    
-    PRINT "Degrees computed Successfully" as Status; 
+            t.setAttr("outdegree", t.@out);
 
+    PRINT "Degrees computed Successfully" AS Status;
 }

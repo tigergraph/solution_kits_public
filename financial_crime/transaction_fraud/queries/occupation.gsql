@@ -1,14 +1,22 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY occupation() FOR GRAPH Transaction_Fraud SYNTAX V3{ 
- 
-  // Feature: This query propagate the occupation of the card owner to Payment_Transaction vertex.
+CREATE OR REPLACE DISTRIBUTED QUERY occupation() FOR GRAPH Transaction_Fraud SYNTAX V3 { 
+    /*
+        Query Overview:
+        This is a feature engineering query: this query propagates the occupation information of the card owner 
+        to the linked Payment_Transaction vertices and stores the feature as [attribute name: occupation] on the 
+        linked Payment_Transaction vertices.
 
-  MinAccum<STRING> @occupation;
+        Feature Storage Approaches:
+        - Approach 1: Store features as attributes of the Payment_Transaction vertex, allowing downstream ML models to access features directly from these attributes.
+        - Approach 2: Output features to CSV files, which downstream ML models can read for feature access.
+        
+        Note: This solution kit uses the first approach, storing features as attributes on the Payment_Transaction vertex for easier demonstration.
+    */
 
-  rlt = SELECT s 
-    FROM (s:Payment_Transaction) -[]- (t:Card)
-    ACCUM s.@occupation = t.occupation
-    POST-ACCUM s.setAttr("occupation",s.@occupation)
-  ;
+    MinAccum<STRING> @occupation;
 
+    rlt = SELECT s 
+        FROM (s:Payment_Transaction) -[]- (t:Card)
+        ACCUM s.@occupation = t.occupation
+        POST-ACCUM s.setAttr("occupation", s.@occupation);
 }
