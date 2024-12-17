@@ -13,7 +13,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY merchant_with_single_large_transaction(
  
   rlt = 
     SELECT s 
-    FROM (s:Merchant) <-[:Merchant_Receive_Transaction]- (t:Payment_Transaction)
+    FROM (s:Merchant) -[:Merchant_Receive_Transaction]- (t:Payment_Transaction)
     WHERE t.transaction_time >= min_createTime
            AND t.transaction_time < max_createTime
            AND t.amount >= m

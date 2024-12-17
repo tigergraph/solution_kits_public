@@ -12,11 +12,11 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_card_with_weights (
     MapAccum<VERTEX<Card>, INT> @edge_weight;
    
     // Collect all Cards on the Merchant
-    cards = SELECT c FROM (m:Merchant) -[e:Has_Interaction_With_Merchant]-> (c:Card)
+    cards = SELECT c FROM (m:Merchant) -[e:Has_Interaction_With_Merchant]- (c:Card)
                 ACCUM m.@cards+=c;
    
 
-    temp = SELECT c FROM (c:Card) -[e:Has_Interaction_With_Merchant]-> (m:Merchant)
+    temp = SELECT c FROM (c:Card) -[e:Has_Interaction_With_Merchant]- (m:Merchant)
             ACCUM
               FOREACH cd IN m.@cards DO
                 IF getvid(c) < getvid(cd) THEN

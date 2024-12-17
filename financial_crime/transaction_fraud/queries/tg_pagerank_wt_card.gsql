@@ -139,7 +139,7 @@ END;
     
     // propagate the pagerank score to the result_attribute on Payment_Transaction vertex 
     res = SELECT s 
-    FROM (s:Card) -[e:Card_Send_Transaction]-> (t:Payment_Transaction)
+    FROM (s:Card) -[e:Card_Send_Transaction]- (t:Payment_Transaction)
     ACCUM t.@pagerank_score += s.@sum_score
     POST-ACCUM t.setAttr("cd_pagerank", t.@pagerank_score);
 

@@ -26,7 +26,7 @@ Top = SELECT s
             WHERE @@top_vertices.contains(t)
           ACCUM @@edge_set += e;
 Top = SELECT s 
-        FROM (s:Top) <-[e:Merchant_Receive_Transaction]- (t:Payment_Transaction)
+        FROM (s:Top) -[e:Merchant_Receive_Transaction]- (t:Payment_Transaction)
         WHERE t.is_fraud ==1
         ACCUM @@edge_set +=e;
     

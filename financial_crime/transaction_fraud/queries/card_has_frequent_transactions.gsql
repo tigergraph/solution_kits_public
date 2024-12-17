@@ -13,7 +13,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_has_frequent_transactions(
  SetAccum<EDGE> @@edges;
   rlt = 
     SELECT s 
-    FROM (s:Card) -[:Card_Send_Transaction]-> (t:Payment_Transaction) 
+    FROM (s:Card) -[:Card_Send_Transaction]- (t:Payment_Transaction) 
     WHERE t.transaction_time >= min_createTime
            AND t.transaction_time < max_createTime
     ACCUM s.@count += 1
@@ -21,7 +21,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_has_frequent_transactions(
   PRINT rlt[rlt.@count];
    
    rlt = SELECT t 
-       FROM (s:rlt) -[e:Card_Send_Transaction]-> (t:Payment_Transaction)
+       FROM (s:rlt) -[e:Card_Send_Transaction]- (t:Payment_Transaction)
    WHERE t.is_fraud == 1     
    ACCUM @@edges += e;
    PRINT @@edges;
