@@ -1,0 +1,11 @@
+CREATE OR REPLACE DISTRIBUTED QUERY build_concept_city_region(SET<VERTEX<City>> cities, STRING concept_name, STRING description) FOR GRAPH Transaction_Fraud { 
+  start = {cities};
+  
+  INSERT INTO Concept VALUES (concept_name, "Leaf", "region");
+  res = SELECT s FROM start:s
+          POST-ACCUM
+            INSERT INTO DESCRIBES VALUES (concept_name, s);
+  
+  PRINT start.size();
+  PRINT res.size() == start.size();
+}

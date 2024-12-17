@@ -1,9 +1,9 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE QUERY tg_wcc_card_weight_based (
+CREATE QUERY tg_wcc_card_weight_based (
+  
   INT print_limit = 100,
   BOOL print_results = FALSE, 
-  STRING result_attribute = "c_id"
-)  SYNTAX V3 {
+  STRING result_attribute = "c_id")  {
 
     /*
        This query determines the connected components within a graph using undirected edges. Upon completion, each vertex 
@@ -53,22 +53,22 @@ MinAccum<FLOAT> @@min_weight;
 // reset card community id
 
 Start = SELECT s 
-        FROM (s:Card)
+        FROM Card:s
   POST-ACCUM 
       IF result_attribute != "" THEN 
           s.setAttr(result_attribute, 0) END;
     
 //clear previous edges 
     dlt =SELECT s 
-      FROM (s:Community) -[e:Has_Community]- (c:Card)
+      FROM Community:s -(Has_Community:e)- Card:c 
       ACCUM delete(e);
 # Initialize: Label each vertex with its own internal ID
 S = SELECT x 
-    FROM (x:Start)
+    FROM Start:x
     POST-ACCUM x.@min_cc_id = getvid(x);
     
 S = SELECT s
-        FROM (s:Card) -[e:Card_Card]- (t:Card)
+        FROM Card:s -(Card_Card:e)- Card:t
         ACCUM @@max_weight += e.weight, @@min_weight += e.weight;
 INT community_factor = 10;
 FLOAT rng = @@max_weight - @@min_weight;
@@ -80,13 +80,13 @@ remaining = {Card.*};
 WHILE (i<= community_factor) DO
     WHILE (S.size()>0) DO
     S = SELECT t
-        FROM (s:remaining) -[e:Card_Card]- (t:remaining)
+        FROM remaining:s -(Card_Card:e)- remaining:t
         WHERE e.weight >= (@@max_weight - i*seg)
 	ACCUM t.@min_cc_id += s.@min_cc_id // If s has smaller id than t, copy the id to t
 	HAVING t.@min_cc_id != t.@min_cc_id'; 
     END;
     S = SELECT t
-        FROM (s:remaining) -[e:Card_Card]- (t:remaining)
+        FROM remaining:s -(Card_Card:e)- remaining:t
         WHERE e.weight >= (@@max_weight - i*seg);
     //PRINT S.size();
     remaining = remaining MINUS S; 
@@ -94,11 +94,11 @@ WHILE (i<= community_factor) DO
     //PRINT remaining.size();
 END;
 S = SELECT t
-        FROM (s:remaining) -[e:Card_Card]- (t:remaining)
+        FROM remaining:s -(Card_Card:e)- remaining:t
         WHERE e.weight >= (@@max_weight - i*seg);
 
 Start = SELECT s 
-        FROM (s:Card)
+        FROM Card:s
 	POST-ACCUM 
 	    IF result_attribute != "" THEN 
 	        s.setAttr(result_attribute, s.@min_cc_id) 
@@ -110,7 +110,7 @@ Start = SELECT s
 #insert connected component edges
 
     tmp = SELECT s 
-      FROM (s:Card)
+      FROM Card:s 
       POST-ACCUM
         INSERT INTO Community VALUES (s.@min_cc_id),
         INSERT INTO Has_Community VALUES (s,s.@min_cc_id);
@@ -119,7 +119,7 @@ Start = SELECT s
   IF print_results THEN
     IF print_limit >= 0 THEN
         Start = SELECT s 
-                FROM (s:Start)
+                FROM Start:s 
                 LIMIT print_limit;
     END;
     FOREACH (compId,size) IN @@comp_sizes_map DO

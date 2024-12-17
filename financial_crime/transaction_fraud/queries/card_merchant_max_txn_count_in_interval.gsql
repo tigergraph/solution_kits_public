@@ -1,6 +1,6 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY card_merchant_max_txn_count_in_interval(
-  INT time_interval = 5) FOR GRAPH Transaction_Fraud SYNTAX V3{ 
+CREATE DISTRIBUTED QUERY card_merchant_max_txn_count_in_interval(
+  INT time_interval = 5) FOR GRAPH Transaction_Fraud { 
   /*
   Find the max number of transactions made to the same merchant within a given interval (int minutes) for each account
   */ 
@@ -23,12 +23,12 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_merchant_max_txn_count_in_interval(
   
   // Store merchant id on each transaction vertex
   Merchants = SELECT m
-              FROM (t:Payment_Transaction)-[e:Merchant_Receive_Transaction]->(m:Merchant)
+              FROM Payment_Transaction:t-(Merchant_Receive_Transaction:e)-Merchant:m
               ACCUM t.@merchant_id += m.id;
   
   
   Start = SELECT s
-          FROM (s:Card)-[e:Card_Send_Transaction]->(t:Payment_Transaction)
+          FROM Card:s-(Card_Send_Transaction:e)-Payment_Transaction:t
           ACCUM
             // Collect all dates by merchant id
             s.@dates += (t.@merchant_id -> date_tuple(t.transaction_time))
@@ -68,7 +68,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_merchant_max_txn_count_in_interval(
     
      //set Payment_Transaction feature attributes
     rlt = SELECT s 
-      FROM (s:Card)-[e:Card_Send_Transaction]->(t:Payment_Transaction)
+      FROM Card:s -(Card_Send_Transaction)- Payment_Transaction:t
       ACCUM t.@max = s.@max  
       Post-ACCUM t.setAttr("max_txn_cnt_interval", t.@max);
 }
