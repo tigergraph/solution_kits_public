@@ -1,14 +1,13 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY delete_inserted_edges(
-) FOR GRAPH Transaction_Fraud SYNTAX V3 { 
+CREATE DISTRIBUTED QUERY delete_inserted_edges(
+ ) FOR GRAPH Transaction_Fraud { 
  
-  // delete inserted edges
+ // delete inserted edges
   rlt = SELECT s 
-    FROM (s:Merchant|Card) -[e:Merchant_Merchant|Card_Card]- (t:Merchant|Card)
-    ACCUM delete(e)
-    // POST-ACCUM delete(s)
-  ;
+      FROM (Merchant|Card):s -((Merchant_Merchant|Card_Card):e)- (Merchant|Card):t
+      ACCUM delete(e)
+     // POST-ACCUM delete(s)
+  ;  
     
   PRINT "delete_data works!" AS Status; 
-
 }

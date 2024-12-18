@@ -1,6 +1,6 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY all_shortest_path_length(
- int max_hops=3) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
+CREATE DISTRIBUTED QUERY all_shortest_path_length(
+ int max_hops=3) FOR GRAPH Transaction_Fraud { 
   
  /*
  This query determines the shortest path length from each transaction to a fraudulent one, 
@@ -12,7 +12,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY all_shortest_path_length(
   //rlt = SELECT s FROM Payment_Transaction:s LIMIT 10;
 
   rlt = SELECT s 
-        FROM (s:rlt) 
+        FROM rlt:s 
         POST-ACCUM mer_shortest_path_length(max_hops,s);
   
 

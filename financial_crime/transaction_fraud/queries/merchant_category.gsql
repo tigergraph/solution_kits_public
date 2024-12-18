@@ -1,5 +1,5 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY merchant_category(/* Parameters here */) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
+CREATE DISTRIBUTED QUERY merchant_category(/* Parameters here */) FOR GRAPH Transaction_Fraud { 
   /*
   This query assigns the merchant's category to the 'feature' attribute of linked Payment_Transaction 
   vertices, updating transaction data with merchant category information
@@ -7,8 +7,8 @@ CREATE OR REPLACE DISTRIBUTED QUERY merchant_category(/* Parameters here */) FOR
   
   MinAccum<STRING> @mer_cat;
   rlt = SELECT s 
-    FROM (s:Merchant_Category) -[:Merchant_Assigned]- (m:Merchant) 
-          <-[:Merchant_Receive_Transaction]- (t:Payment_Transaction)
+    FROM Merchant_Category:s -(Merchant_Assigned)- Merchant:m 
+          -(Merchant_Receive_Transaction)- Payment_Transaction:t
     ACCUM t.@mer_cat += s.category
     POST-ACCUM t.setAttr("mer_cat", t.@mer_cat);
   

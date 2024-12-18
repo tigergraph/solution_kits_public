@@ -1,22 +1,19 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE QUERY single_Party_PII (
-  VERTEX<Party> ver // sample party VERTEX: 213137721090747
-) FOR GRAPH Transaction_Fraud SYNTAX V3 {
-
-  /**
-
-    * Feature:
-    *   This query returns the PII attributes of a single Party vertex.
-
-    * Parameters:
-    *   - Vertex<Party> ver specifies a single input Vertex
-    
-    * Output:
-    *  the query prints the results directly to the console.
-    
-  */
-  
-  SetAccum<STRING> @@edge_type_set;
+CREATE QUERY single_Party_PII(
+  Vertex<Party> ver ) FOR GRAPH Transaction_Fraud { 
+// sample party VERTEX: 213137721090747
+/**
+   * Feature:
+   *   This query returns the PII attributes of a single Party vertex. 
+   *
+   * Parameters:
+   *   - Vertex<Party> ver specifies a single input Vertex
+   
+   * Output:
+   *  the query prints the results directly to the console.
+   
+   */
+    SetAccum<STRING> @@edge_type_set;
     @@edge_type_set = (
     "Has_Address",
     "Has_Full_Name",
@@ -27,12 +24,11 @@ CREATE OR REPLACE QUERY single_Party_PII (
     "Has_Device",
     "Has_IP"
   );
-
   MinAccum<Vertex> @address, @full_name, @phone,@dob,@email,@ids,@device,@ips;
     
-  rlt = {ver};
-  rlt = SELECT s 
-    FROM (s:rlt) -[e:@@edge_type_set]- (t)
+    rlt = {ver};
+    rlt = SELECT s 
+      FROM rlt:s -(@@edge_type_set:e)- :t 
     ACCUM 
       Case e.type 
         WHEN "Has_Address" THEN
@@ -51,9 +47,7 @@ CREATE OR REPLACE QUERY single_Party_PII (
               s.@device += t  
         WHEN "Has_IP" THEN
               s.@ips += t  
-      END
-  ;
-
+    END;                     
   PRINT rlt[
     rlt.@address AS Address,
     rlt.@full_name AS Full_Name,
@@ -63,7 +57,7 @@ CREATE OR REPLACE QUERY single_Party_PII (
     rlt.@ids AS ID,
     rlt.@device AS Device,
     rlt.@ips AS IP
-  ];
+    ];
  
 }
 
