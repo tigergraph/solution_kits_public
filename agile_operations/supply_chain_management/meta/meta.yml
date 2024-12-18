@@ -1,6 +1,7 @@
 metadata:
   name: Supply Chain Management
   graph: Supply_Chain_Management
+  production: false
   description: >
     This solution kit is intended to provide a comprehensive digital twin for the domains of Manufacturing Execution, Procurement, Sales, and Inventory Management.
   categories:
