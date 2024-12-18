@@ -1,7 +1,6 @@
 metadata:
   name: Network Infrastructure
   graph: Network_Infrastructure
-  production: false
   description: >
     Enterprises have their own data centers and their own network infrastructure involving a lot of devices. Cyberattacks and other incidents can lead to issues such as data breach, corrupted files, and loss of data, resulting in billions of dollars lost each year. One aspect that can help with detecting those attacks and other incidents is to gain a better understanding of the network infrastructure of your organization. With visualizations in TigerGraph, users can gain a better visibility of the platform by seeing different components and the topology of their Network Infrastructure from data loaded from multiple sources. Different graph algorithms can be run at scale and allows for discovery of related incidents and events based on the device topology close to real-time.
   categories:
