@@ -54,7 +54,7 @@ jobs:
   export-solutions:
     needs: upload-solutions-kits
     name: Export & Upload Solutions Data
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Clone the cloud-universe repo

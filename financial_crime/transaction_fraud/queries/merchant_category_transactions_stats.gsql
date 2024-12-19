@@ -1,6 +1,6 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY merchant_category_transactions_stats(
- Vertex<Merchant_Category> v) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
+CREATE DISTRIBUTED QUERY merchant_category_transactions_stats(
+ Vertex<Merchant_Category> v) FOR GRAPH Transaction_Fraud { 
    
   /*
   This query provides transaction statistics for a specified merchant category, including the count of transactions, total transaction amount, 
@@ -11,12 +11,12 @@ CREATE OR REPLACE DISTRIBUTED QUERY merchant_category_transactions_stats(
    MaxAccum<Float> @max;
    MinAccum<FLOAT> @min;
    AvgAccum @avg;
-   start = {v};
+   start={v};
    rlt = SELECT s 
-         FROM (s:start) -[:Merchant_Assigned]- (:Merchant) <-[:Merchant_Receive_Transaction]- (t:Payment_Transaction)
+         FROM start:s -(Merchant_Assigned)- Merchant-(Merchant_Receive_Transaction)- Payment_Transaction:t 
          ACCUM 
-         s.@count += 1,
-         s.@amount += t.amount,
+         s.@count +=1,
+         s.@amount +=t.amount,
          s.@max += t.amount,
          s.@min += t.amount,
          s.@avg += t.amount;

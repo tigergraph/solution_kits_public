@@ -1,14 +1,12 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY city_pop() FOR GRAPH Transaction_Fraud SYNTAX V3 { 
+CREATE DISTRIBUTED QUERY city_pop(/* Parameters here */) FOR GRAPH Transaction_Fraud { 
  
-  // Feature: This query propagate the city population information of the card owner to Payment_Transaction vertex.
+
+// Feature: This query propagate the city population information of the card owner to Payment_Transaction vertex.
 
   MinAccum<INT> @city_pop;
-
   rlt = SELECT s 
-    FROM (s:Payment_Transaction) -[]- (:Card) -[]- (:Party) -[]- (:Address) -[]- (t:City)
-    ACCUM s.@city_pop = t.population
-    POST-ACCUM s.setAttr("city_pop",s.@city_pop)
-  ;
-
+  FROM Payment_Transaction:s -()- Card -()- Party -()- Address -()- City:t
+  ACCUM s.@city_pop = t.population
+  POST-ACCUM s.setAttr("city_pop",s.@city_pop);
 }
