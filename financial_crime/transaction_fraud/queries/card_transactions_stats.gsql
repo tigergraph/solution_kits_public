@@ -1,5 +1,6 @@
 USE GRAPH Transaction_Fraud
-CREATE OR REPLACE DISTRIBUTED QUERY card_transactions_stats(Vertex<Card> v) FOR GRAPH Transaction_Fraud SYNTAX v3 { 
+CREATE DISTRIBUTED QUERY card_transactions_stats(
+ Vertex<Card> v) FOR GRAPH Transaction_Fraud { 
    
   /*
   This query provides transaction statistics for a specified card, including the count of transactions, total transaction amount, 
@@ -10,12 +11,12 @@ CREATE OR REPLACE DISTRIBUTED QUERY card_transactions_stats(Vertex<Card> v) FOR 
    MaxAccum<Float> @max;
    MinAccum<FLOAT> @min;
    AvgAccum @avg;
-   start = {v};
+   start={v};
    rlt = SELECT s 
-         FROM (s:start) -[:Card_Send_Transaction]-> (t:Payment_Transaction)
+         FROM start:s -(Card_Send_Transaction)- Payment_Transaction:t 
          ACCUM 
-         s.@count += 1,
-         s.@amount += t.amount,
+         s.@count +=1,
+         s.@amount +=t.amount,
          s.@max += t.amount,
          s.@min += t.amount,
          s.@avg += t.amount;
