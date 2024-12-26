@@ -7,6 +7,8 @@ on:
       - dev
       - pcr-test
 
+
+
 env:
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
   AWS_REGION: us-west-1
@@ -58,9 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: test
-        run: |
-          tar --version
+
       - name: Clone the cloud-universe repo
         uses: actions/checkout@v4
         with:
