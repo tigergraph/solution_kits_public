@@ -1,3 +1,3 @@
-gsql schema/create_schema.gsql
-gsql load_jobs/load_data.gsql
+gsql schema/schema.gsql
+gsql loading_job/kyc_load_job.gsql
 . queries/install_queries.sh
