@@ -18,9 +18,9 @@ CREATE OR REPLACE DISTRIBUTED QUERY batch_party_cc_features(INT connections=2500
     "Has_IP",
     "Has_ID",
     "Has_Device",
-    "Has_Party",
-    "Has_Account",
-    "Has_Card"
+    "Application_Has_Party",
+    "Party_Has_Account",
+    "Party_Has_Card"
   );
   
   FILE f (output_file_path);
