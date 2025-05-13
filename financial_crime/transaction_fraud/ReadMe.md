@@ -111,7 +111,8 @@ The `data` folder is populated with sample data files. These files are crafted t
 
 ## ML Model and Insights Application
 
-- You can find the instructions for training the ML model and its performance metrics within the documentation located in the model folder.
+- You can find the [instructions](https://github.com/tigergraph/solution_kits/blob/main/financial_crime/transaction_fraud/model/training/model_training.md) for training the ML model and its performance metrics within the documentation located in the `model/training` folder.
+
 - The Insights Applications are available as JSON files in the meta folder.
 
 ### Insights Applications
