@@ -435,7 +435,9 @@ async function generateFileForImportSolution() {
     );
 
     // strip aws s3 url prefix
-    metadata.icon = '/studio/assets/' + metadata.icon.slice(metadata.icon.indexOf(solution));
+    if (metadata.icon) {
+      metadata.icon = '/studio/assets/' + metadata.icon.slice(metadata.icon.indexOf(solution));
+    }
     if (metadata.images) {
       metadata.images = metadata.images.map((image) => {
         return '/studio/assets/' + image.slice(image.indexOf(solution));
