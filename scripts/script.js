@@ -399,7 +399,7 @@ async function main() {
   await syncFolder(`global/udfs`);
 }
 
-main();
+// main();
 
 // Debug code
 // function decodeSolution(path) {
@@ -411,3 +411,63 @@ main();
 //   console.log(sampleLoadingJob);
 //   console.log(reset);
 // }
+
+async function generateFileForImportSolution() {
+  const dir = "import_solution_metadata";
+  fs.mkdirSync(dir);
+
+  const solutions = getAllSolutions();
+  const metadataList = [];
+  for (let solution of solutions) {
+    const { metadata, queries: { first, last } = {} } = await getSolution(solution);
+
+    if (metadata.production === false) {
+      console.log("hide solution", metadata.name);
+      continue;
+    }
+
+    const solutionDetails = await getSolutionDetail(
+      solution,
+      first || [],
+      last || [],
+      metadata.graph,
+      metadata.is_library
+    );
+
+    // strip aws s3 url prefix
+    metadata.icon = '/studio/assets/' + metadata.icon.slice(metadata.icon.indexOf(solution));
+    if (metadata.images) {
+      metadata.images = metadata.images.map((image) => {
+        return '/studio/assets/' + image.slice(image.indexOf(solution));
+      });  
+    }
+    
+    metadataList.push({
+      ...metadata,
+      path: solution,
+      initQuery: solutionDetails.lastQuery
+    });
+
+    // copy images and icon 
+    fs.mkdirSync(`${dir}/${solution}/meta`, { recursive: true });
+    if (fs.existsSync(`${solution}/meta/icon.png`)) {
+      fs.copyFileSync(`${solution}/meta/icon.png`, `${dir}/${solution}/meta/icon.png`);
+    } else if (fs.existsSync(`${solution}/meta/icon.jpg`)) {
+      fs.copyFileSync(`${solution}/meta/icon.jpg`, `${dir}/${solution}/meta/icon.jpg`);
+    } else if (fs.existsSync(`${solution}/meta/icon.svg`)) {
+      fs.copyFileSync(`${solution}/meta/icon.svg`, `${dir}/${solution}/meta/icon.svg`);
+    }
+    if (fs.existsSync(`${solution}/meta/images`)) {
+      fs.mkdirSync(`${dir}/${solution}/meta/images`);
+      const images = globSync([`${solution}/meta/images/*`]);
+      for (let image of images) {
+        const fileName = path.basename(image);
+        fs.copyFileSync(image, `${dir}/${solution}/meta/images/${fileName}`);
+      }
+    }
+  }
+
+  fs.writeFileSync(`${dir}/solution_list.json`, JSON.stringify(metadataList, null, 2));
+}
+
+generateFileForImportSolution();

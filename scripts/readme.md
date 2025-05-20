@@ -65,7 +65,7 @@ queries:
 
 3. The algorithms list all the graph algorithms used in the solution.
 
-4. The `first` and `last` sections are used to control the order of the queries. The queries listed under `first` will be executed first, and the queries listed under `last` will be executed last. 
+4. The `first` and `last` sections are used to control the order of the queries. The queries listed under `first` will be executed first, and the queries listed under `last` will be executed last. We assume the queries listed under `last` are the queries that need to run after all the data is loaded to process the data. 
 
 5. `production` is default to true, if you want to hide the solution from production environment(`tgcloud.io`), set this to `false`
 

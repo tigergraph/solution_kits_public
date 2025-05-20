@@ -4,3 +4,4 @@ node_modules/
 **/model/*.csv
 **/model/*.json
 **/concepts/*.json
+import_solution_metadata/
