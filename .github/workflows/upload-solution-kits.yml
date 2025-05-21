@@ -78,7 +78,7 @@ jobs:
           repository: 'tigergraph/cloud-universe'
           token: ${{ secrets.CICD_GITHUB_TOKEN }}
           path: cloud-universe
-          ref: main
+          ref: TCE-6633
 
       - name: Set up Python 3.10
         uses: actions/setup-python@v5

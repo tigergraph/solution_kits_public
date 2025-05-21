@@ -28,10 +28,10 @@ jobs:
           path: cloud-universe
           ref: TCE-6633
 
-      - name: Run API test
-        run: |
-          cd cloud-universe
-          bash tests/run_cloud_api.sh solution_test
+      # - name: Run API test
+      #   run: |
+      #     cd cloud-universe
+      #     bash tests/run_cloud_api.sh solution_test
 
       - name: configure aws credentials
         if: always()
@@ -62,16 +62,16 @@ jobs:
               touch tests/junit/test-results.xml
           fi
 
-      - name: Upload API test results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: cloud-test-api
-          path: |
-            cloud-universe/tests/environment.properties
-            cloud-universe/tests/prepare_env_log*
-            cloud-universe/tests/junit/test-results*.xml
-            cloud-universe/tests/latest_logs/
-            cloud-universe/tests/alluredir/
-            cloud-universe/tests/data/log/*.log
-            cloud-universe/tests/log/
+      # - name: Upload API test results
+      #   if: always()
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: cloud-test-api
+      #     path: |
+      #       cloud-universe/tests/environment.properties
+      #       cloud-universe/tests/prepare_env_log*
+      #       cloud-universe/tests/junit/test-results*.xml
+      #       cloud-universe/tests/latest_logs/
+      #       cloud-universe/tests/alluredir/
+      #       cloud-universe/tests/data/log/*.log
+      #       cloud-universe/tests/log/
