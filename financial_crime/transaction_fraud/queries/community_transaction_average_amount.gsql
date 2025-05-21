@@ -1,5 +1,5 @@
 USE GRAPH Transaction_Fraud
-CREATE DISTRIBUTED QUERY community_transaction_average_amount(
+CREATE QUERY community_transaction_average_amount(
 //STRING file_path = "/home/tigergraph/gsql_output/community_count_transaction.csv",
 //bool save_csv=false, 
   STRING community_type = "Merchant", //change to "Card" when run query on Card Community

@@ -395,6 +395,8 @@ async function main() {
     console.error("Error uploading favicon:", error);
     process.exit(1);
   }
+
+  await syncFolder(`global/udfs`);
 }
 
 main();

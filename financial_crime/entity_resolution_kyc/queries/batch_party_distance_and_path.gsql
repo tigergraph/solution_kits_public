@@ -14,9 +14,9 @@ CREATE DISTRIBUTED QUERY batch_party_distance_and_path(INT depth=5, STRING outpu
     "Has_IP",
     "Has_ID",
     "Has_Device",
-    "Has_Party",
-    "Has_Account",
-    "Has_Card"
+    "Application_Has_Party",
+    "Party_Has_Account",
+    "Party_Has_Card"
   );
   
   FILE f (output_file_path);

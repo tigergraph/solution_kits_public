@@ -9,7 +9,16 @@ on:
 
 
 
+  workflow_dispatch:
+    inputs:
+      version_dict:
+        type: string
+        description: build version dict for solutions e.g.{"4.1.3":"4.1.3-02130900"}
+        required: true
+
+
 env:
+  AWS_S3_BUCKET: tgcloud-test
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
   AWS_REGION: us-west-1
 
@@ -91,7 +100,7 @@ jobs:
       - name: configure aws credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ env.ROLE }}
+          role-to-assume: ${{ env.ROLE  }}
           role-session-name: GitHub_to_AWS_via_FederatedOIDC
           aws-region: ${{ env.AWS_REGION }}
 
@@ -103,7 +112,26 @@ jobs:
       - name: Export and Upload S3
         env:
           BUCKET_NAME: ${{ env.BUCKET_NAME }}
-          TG_VERSION_DICT: ${{ vars.TG_VERSION_DICT }}
+          TG_VERSION_DICT: ${{ inputs.version_dict || vars.TG_VERSION_DICT }}
         run: |
           cd cloud-universe/tests
           sudo -E bash run.sh -E https://test-portal.tgcloud-dev.com -M solution_export
+
+      - name: configure credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.S3_ROLE_DEV  }}
+          role-session-name: GitHub_to_AWS_via_FederatedOIDC
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Generate API Allure report and upload it to S3
+        if: always()
+        run: |
+          cd cloud-universe
+          wget --no-verbose -O /tmp/allure-commandline.zip https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/2.19.0/allure-commandline-2.19.0.zip && unzip /tmp/allure-commandline.zip
+          mkdir tests/allure-report
+          allure-2.19.0/bin/allure generate tests/alluredir/cloud_api -o tests/allure-report
+          aws s3 sync tests/allure-report s3://${{ env.AWS_S3_BUCKET }}/allure-report/${{ github.run_id }}-${{ github.run_attempt }}/api --follow-symlinks --delete
+          echo "### Solution Build Report URL:" >> $GITHUB_STEP_SUMMARY
+          echo "http://${{ env.AWS_S3_BUCKET }}.s3.us-west-1.amazonaws.com/allure-report/${{ github.run_id }}-${{ github.run_attempt }}/api/index.html" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
