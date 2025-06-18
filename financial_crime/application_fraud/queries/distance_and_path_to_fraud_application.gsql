@@ -50,9 +50,3 @@ CREATE OR REPLACE QUERY distance_and_path_to_fraud_application(VERTEX<Applicatio
   //print L2[L2.application_id];
   print result[input as input_application_id, @@cc_map.get(input.id) as input_application_id_cc, result.@dis as degree_of_connection, result.is_fraud as is_fraud, result.id as application_id, @@cc_map.get(result.id) as application_id_cc, result.@path_of_connection as path_of_connection];
 }
-
-UPDATE DESCRIPTION OF QUERY distance_and_path_to_fraud_application "This query returns the distance and path of connection to any Fraud Application vertices up to depth hops deep from any given input Application in near real time."
-
-UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application.input "Source Application vertex from which to begin traversal searching for closely connected Fraud Application vertices."
-
-UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application.depth "Maximum number of hops from source Application vertex to traverse in the graph.  Defaults to 5."

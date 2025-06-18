@@ -11,6 +11,3 @@ CREATE DISTRIBUTED QUERY Individuals_K_Most_Engagement(INT k = 10) FOR GRAPH Cus
   
   PRINT individuals;
 }
-
-UPDATE DESCRIPTION OF QUERY Individuals_K_Most_Engagement "Find the top k individuals based on total engagement"
-UPDATE DESCRIPTION OF QUERY_PARAM Individuals_K_Most_Engagement.k "Top K individuals to return"

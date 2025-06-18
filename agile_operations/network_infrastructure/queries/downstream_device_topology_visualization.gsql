@@ -106,8 +106,3 @@ CREATE OR REPLACE QUERY downstream_device_topology_visualization (
     
 }
 
-UPDATE DESCRIPTION OF QUERY downstream_device_topology_visualization "This query visualizes the downstream device topology of a provided input device."
-
-UPDATE DESCRIPTION OF QUERY_PARAM downstream_device_topology_visualization.device "The input device (accepts devices of all types)."
-
-UPDATE DESCRIPTION OF QUERY_PARAM downstream_device_topology_visualization.k_hop_switch_limit "The amount of additional hops to branching Switch devices. It dtermines the maximum depth when iterating from one Switch to another. Defaults to 3."

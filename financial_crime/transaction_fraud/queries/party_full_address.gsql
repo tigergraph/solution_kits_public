@@ -24,6 +24,3 @@ CREATE  QUERY party_full_address(
          
 }
 
-UPDATE DESCRIPTION OF QUERY party_full_address "This query retrieves the complete address for a party, encompassing the street address, city, state, and zipcode. It's essential for verifying and analyzing party location data, facilitating accurate and efficient address validation."
-
-UPDATE DESCRIPTION OF QUERY_PARAM party_full_address.p "The Party Vertex of interest."

@@ -14,7 +14,3 @@ CREATE OR REPLACE QUERY output_party_cc_to_file(STRING output_file_path = "/home
   PRINT "Results file created!" AS result;
   
 }
-
-UPDATE DESCRIPTION OF QUERY output_party_cc_to_file "This query outputs a file containing a mapping of all Party vertices to their respective Connected_Component community vertex."
-
-UPDATE DESCRIPTION OF QUERY_PARAM output_party_cc_to_file.output_file_path "File path location containing the output Party vertex to Connected_Component vertex in CSV format.  Defaults to /home/tigergraph/gsql_output/party_cc_output.csv"

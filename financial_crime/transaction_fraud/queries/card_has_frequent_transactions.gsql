@@ -28,9 +28,3 @@ CREATE DISTRIBUTED QUERY card_has_frequent_transactions(
     
     
 }
-
-UPDATE DESCRIPTION OF QUERY card_has_frequent_transactions "This query identifies and retrieves all card numbers that have conducted more than k transactions within a specified time period. It is used to detect potential fraud by pinpointing cards with unusually high transaction volumes, which may suggest stolen card details being exploited or other fraudulent behaviors."
-
-UPDATE DESCRIPTION OF QUERY_PARAM card_has_frequent_transactions.min_createTime "The earliest time to look back in history. Defaults to 2019-01-06"
-UPDATE DESCRIPTION OF QUERY_PARAM card_has_frequent_transactions.max_createTime "The latest time to look back in history. Defaults to 2024-01-01"
-UPDATE DESCRIPTION OF QUERY_PARAM card_has_frequent_transactions.freq "The threshold count or frequency value for transactions . Defaults to 3000"

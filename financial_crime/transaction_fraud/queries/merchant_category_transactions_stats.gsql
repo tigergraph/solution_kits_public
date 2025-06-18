@@ -30,6 +30,3 @@ CREATE DISTRIBUTED QUERY merchant_category_transactions_stats(
    
    
 }
-UPDATE DESCRIPTION OF QUERY merchant_category_transactions_stats "This query furnishes detailed transaction statistics for a specific merchant category, covering aspects such as the count of transactions, total transaction amount, and the maximum, average, and minimum transaction amounts. It's crucial for analyzing market trends, assessing the financial health of merchant categories, and detecting anomalies that could indicate fraudulent activity or market shifts."
-
-UPDATE DESCRIPTION OF QUERY_PARAM merchant_category_transactions_stats.v "The single Merchant_Category vertex of interest."

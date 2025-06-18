@@ -28,9 +28,3 @@ CREATE DISTRIBUTED QUERY merchant_has_frequent_transactions(
     
     
 }
-
-UPDATE DESCRIPTION OF QUERY merchant_has_frequent_transactions "This query identifies and retrieves all merchants that have processed more than k transactions within a specified time period. It is used to detect potential fraudulent or unusual activity by identifying merchants with an exceptionally high volume of transactions, which may indicate a compromised merchant account or other forms of transactional fraud."
-
-UPDATE DESCRIPTION OF QUERY_PARAM merchant_has_frequent_transactions.min_createTime "The earliest time to look back in history. Defaults to 2020-01-01"
-UPDATE DESCRIPTION OF QUERY_PARAM merchant_has_frequent_transactions.max_createTime "The latest time to look back in history. Defaults to 2024-01-01"
-UPDATE DESCRIPTION OF QUERY_PARAM merchant_has_frequent_transactions.freq "The threshold amount for transaction values. Defaults to 3000"

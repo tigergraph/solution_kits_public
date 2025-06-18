@@ -6,5 +6,3 @@ CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH C
   
   PRINT individuals;
 }
-
-UPDATE DESCRIPTION OF QUERY Individual_WebSearch "Returns individuals who engaged in searching products on the web"

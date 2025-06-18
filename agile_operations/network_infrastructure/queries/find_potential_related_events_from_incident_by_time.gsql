@@ -130,9 +130,3 @@ CREATE OR REPLACE QUERY find_potential_related_events_from_incident_by_time (
     ;
     PRINT @@edges_to_display;
 }
-
-UPDATE DESCRIPTION OF QUERY find_potential_related_events_from_incident_by_time "This query finds the events that can be potentially related to the incident within 'num_seconds_from_incident_start' seconds after the input incident. It goes over devices that is up to 'max_radius' hops away from devies the incident impacts."
-
-UPDATE DESCRIPTION OF QUERY_PARAM find_potential_related_events_from_incident_by_time.input_incident "The input incident to find related events to it."
-UPDATE DESCRIPTION OF QUERY_PARAM find_potential_related_events_from_incident_by_time.max_radius "The maximum number of hops extending from the device(s) the input incident has an impact on. Defaults to 3."
-UPDATE DESCRIPTION OF QUERY_PARAM find_potential_related_events_from_incident_by_time.num_seconds_from_incident_start "The number of seconds after an incident starts to search for related events. Defaults to 3600 seconds."

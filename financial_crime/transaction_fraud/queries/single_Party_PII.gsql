@@ -61,6 +61,3 @@ CREATE QUERY single_Party_PII(
  
 }
 
-UPDATE DESCRIPTION OF QUERY single_Party_PII "This query retrieves party identification information, including details like full name, date of birth, email address, and other personal identifiers. It is used for verifying the identity of individuals associated with transactions, which is crucial for enhancing security measures and preventing identity theft or fraud within financial operations."
-
-UPDATE DESCRIPTION OF QUERY_PARAM single_Party_PII.ver "The single Party vertex of interest."

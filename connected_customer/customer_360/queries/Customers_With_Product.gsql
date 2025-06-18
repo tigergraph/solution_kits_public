@@ -15,6 +15,3 @@ CREATE DISTRIBUTED QUERY Accounts_With_Product(STRING product_type) FOR GRAPH Cu
   PRINT @@accounts;
   
 }
-
-UPDATE DESCRIPTION OF QUERY Accounts_With_Product "Returns Accounts that hold the specified product type"
-UPDATE DESCRIPTION OF QUERY_PARAM Accounts_With_Product.product_type "The type of product held by returned accounts"

@@ -14,8 +14,3 @@ CREATE OR REPLACE DISTRIBUTED QUERY output_application_cc_to_file(STRING output_
   PRINT "Results file created!" AS result;
   
 }
-
-UPDATE DESCRIPTION OF QUERY output_application_cc_to_file "This query outputs a file containing a mapping of all Application vertices to their respective Connected_Component community vertex."
-
-UPDATE DESCRIPTION OF QUERY_PARAM output_application_cc_to_file.output_file_path "File path location containing the output Application vertex to Connected_Component vertex in CSV format.  Defaults to /home/tigergraph/gsql_output/application_cc_output.csv"
-

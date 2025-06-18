@@ -20,5 +20,3 @@ CREATE DISTRIBUTED QUERY Application_Submissions(/* Parameters here */) FOR GRAP
   
   PRINT finished_individuals;
 }
-
-UPDATE DESCRIPTION OF QUERY Application_Submissions "Returns all individuals who finished an application and submitted one"

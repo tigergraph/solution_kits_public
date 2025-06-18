@@ -37,7 +37,3 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_top_k_connected_components_by_num_applic
     PRINT top_k_connected_components, connected_applications;
     PRINT @@edges_to_display AS edges_to_display;
 }
-
-UPDATE DESCRIPTION OF QUERY get_top_k_connected_components_by_num_applications "This query returns the top top_k connected components and their applications, ranked by the number of applications it connects to."
-
-UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_connected_components_by_num_applications.top_k "The number of top connected components we want to return for this query."

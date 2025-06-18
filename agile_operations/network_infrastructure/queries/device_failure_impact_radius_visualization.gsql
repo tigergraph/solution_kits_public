@@ -48,6 +48,3 @@ CREATE OR REPLACE QUERY device_failure_impact_radius_visualization (
     
 }
 
-UPDATE DESCRIPTION OF QUERY device_failure_impact_radius_visualization "This query finds and visualizes the devices that will fail if the provided input device fails."
-
-UPDATE DESCRIPTION OF QUERY_PARAM device_failure_impact_radius_visualization.device "The input device (accepts devices of all types)."

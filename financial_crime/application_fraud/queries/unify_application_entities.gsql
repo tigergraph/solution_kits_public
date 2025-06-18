@@ -38,5 +38,3 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_application_entities() {
   ;
   
 }
-
-UPDATE DESCRIPTION OF QUERY unify_application_entities "This query associates all Application vertices in the graph to a Connected_Component vertex using Same_Application edge previously inserted by match_application_entities query."
