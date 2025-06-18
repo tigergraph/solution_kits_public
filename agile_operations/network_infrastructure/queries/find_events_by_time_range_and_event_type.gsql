@@ -111,9 +111,3 @@ CREATE OR REPLACE QUERY find_events_by_time_range_and_event_type (
         selected_events_with_info.@event_impacted_device_list AS impacted_devices_list
     ];
 }
-
-UPDATE DESCRIPTION OF QUERY find_events_by_time_range_and_event_type "This query finds the events based on a time range and optionally on event type."
-
-UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_time_range_and_event_type.start_time "The start time filter to search for events - min time an event can have."
-UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_time_range_and_event_type.end_time "The end time to search for events - max time an event can have."
-UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_time_range_and_event_type.input_event_type_filter "The event type that can be used to search for events. Defaults to an empty string for no filter on event type."

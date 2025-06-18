@@ -124,9 +124,3 @@ CREATE OR REPLACE QUERY find_potential_incident_source_of_event_by_time (
 
     PRINT @@edges_to_display;
 }
-
-UPDATE DESCRIPTION OF QUERY find_potential_incident_source_of_event_by_time "This query finds the potential source or cause of an event based on the 'input_event' event that happened 'num_seconds_before_event_start' seconds before the event and at most 'max_radius' hops away from the connected device."
-
-UPDATE DESCRIPTION OF QUERY_PARAM find_potential_incident_source_of_event_by_time.input_event "The input events to find potential source incidents to"
-UPDATE DESCRIPTION OF QUERY_PARAM find_potential_incident_source_of_event_by_time.max_radius "The maximum number of hops extending from the device(s) the input event has an impact on. Defaults to 3."
-UPDATE DESCRIPTION OF QUERY_PARAM find_potential_incident_source_of_event_by_time.num_seconds_before_event_start "The number of seconds before an event starts to search for incidents. Defaults to 3600 seconds."

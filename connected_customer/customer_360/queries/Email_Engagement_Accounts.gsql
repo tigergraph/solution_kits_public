@@ -9,5 +9,3 @@ CREATE DISTRIBUTED QUERY Email_Engagement_Accounts(/* Parameters here */) FOR GR
   
   PRINT accounts;
 }
-
-UPDATE DESCRIPTION OF QUERY Email_Engagement_Accounts "Returns accounts that have had email engagement"

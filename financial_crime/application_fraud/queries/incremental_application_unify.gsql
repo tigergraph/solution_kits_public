@@ -38,7 +38,3 @@ CREATE OR REPLACE QUERY incremental_application_unify(SET<VERTEX<Application>> a
   ;
   
 }
-
-UPDATE DESCRIPTION OF QUERY incremental_application_unify "This query associates Application vertices unable to be matched to any existing Application using incremental_application_match into its own respective Connected_Component community vertex so it can be eligible for weighted weakly connected components matching in near real time."
-
-UPDATE DESCRIPTION OF QUERY_PARAM incremental_application_unify.applications "Application vertices to put into a Connected_Component community."

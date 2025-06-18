@@ -18,5 +18,3 @@ CREATE DISTRIBUTED QUERY Application_Starts(/* Parameters here */) FOR GRAPH Cus
   
   PRINT unfinished_individuals;
 }
-
-UPDATE DESCRIPTION OF QUERY Application_Starts "This query returns all individuals who started an application but did not finish the application"

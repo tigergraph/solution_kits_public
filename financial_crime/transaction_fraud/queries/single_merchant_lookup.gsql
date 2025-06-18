@@ -31,6 +31,3 @@ CREATE QUERY single_merchant_lookup(
  
 }
 
-UPDATE DESCRIPTION OF QUERY single_merchant_lookup "This query retrieves the detailed attributes associated with a single Merchant vertex. It is used to analyze the merchant's profile and transaction behaviors, which can help in assessing risk levels and identifying patterns indicative of fraudulent activities or compromised merchant accounts."
-
-UPDATE DESCRIPTION OF QUERY_PARAM single_merchant_lookup.ver "The single Merchant vertex of interest."

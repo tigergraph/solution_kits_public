@@ -24,9 +24,3 @@ CREATE OR REPLACE QUERY find_shared_piis_of_two_parties(VERTEX<Party> party_1, V
   PRINT @@degrees_of_shared_piis;
   
 }
-
-UPDATE DESCRIPTION OF QUERY find_shared_piis_of_two_parties "This query returns all shared PII vertex type, value, and degree between the two provided Party vertex parameters."
-
-UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_parties.party_1 "First Party vertex used to search for shared PII vertices."
-
-UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_parties.party_2 "Second Party vertex used to search for shared PII vertices."

@@ -30,6 +30,3 @@ CREATE DISTRIBUTED QUERY card_transactions_stats(
    
    
 }
-UPDATE DESCRIPTION OF QUERY card_transactions_stats "This query is designed to yield comprehensive statistics on transactions made using a specific card, encapsulating transaction count, total amount, and the maximum, average, and minimum transaction amounts. It serves as a pivotal tool for monitoring card usage, identifying spending patterns, and enhancing fraud detection efforts by pinpointing irregularities in transaction activities."
-
-UPDATE DESCRIPTION OF QUERY_PARAM card_transactions_stats.v "The single Card vertex of interest."

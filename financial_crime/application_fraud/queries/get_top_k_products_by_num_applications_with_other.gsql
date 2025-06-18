@@ -107,9 +107,3 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_top_k_products_by_num_applications_with_
     
     PRINT @@top_k_products_tuple_list AS top_k_product_list;
 }
-
-UPDATE DESCRIPTION OF QUERY get_top_k_products_by_num_applications_with_other "This query returns the top top_k products, ranked by the number of applications each product connects to. Also displays how many 'other' non top_k products as well - suitable for visualization."
-
-UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications_with_other.top_k "The number of top products we want to return for this query."
-UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications_with_other.input_application_fraud_status "(Optional) Filter for fraud status of an application. Defaults to '' (no filter)."
-UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications_with_other.input_application_status "(Optional) Filter for the status of an application (case-sensitive). Defaults to '' (no filter)."

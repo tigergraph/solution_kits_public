@@ -133,9 +133,3 @@ CREATE OR REPLACE DISTRIBUTED QUERY batch_application_cc_features(INT connection
   END;
 
 }
-
-UPDATE DESCRIPTION OF QUERY batch_application_cc_features "This query outputs a file containing the following graph features for each Application vertex in the graph: Application.id, Application.is_fraud, Application Connected_Component community, Application nodes in Connected_Component, Fraud Application Nodes in Connected_Component, distinct PII nodes in Connected_Component, number of Application nodes in Connected_Component connected by PII, number of Application nodes in Connected_Component only connected by PII.  PII includes Name, DOB, Email, Phone, Address, IP, ID, Device, Party, Account, and Card vertices"
-
-UPDATE DESCRIPTION OF QUERY_PARAM batch_application_cc_features.connections "Maximum outdegree of each PII vertex allowed in search used to filter out hub nodes.  Defaults to 25000."
-
-UPDATE DESCRIPTION OF QUERY_PARAM batch_application_cc_features.output_file_path "File path location to containing the output graph features in CSV format.  Defaults to /home/tigergraph/gsql_output/batch_application_cc_features.csv"

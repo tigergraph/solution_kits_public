@@ -12,5 +12,3 @@ CREATE OR REPLACE QUERY explore_topology_from_all_router () {
     PRINT all_devices_with_connections;
     PRINT @@edges_to_display AS edges_to_display;
 }
-
-UPDATE DESCRIPTION OF QUERY explore_topology_from_all_router "This query visualizes the network topology of all devices in the database. It shows the downstream connections from all routers."

@@ -92,10 +92,3 @@ CREATE OR REPLACE QUERY find_events_by_impacted_device_and_time_range (
 
     PRINT @@edges_to_display;
 }
-
-UPDATE DESCRIPTION OF QUERY find_events_by_impacted_device_and_time_range "This query finds the events based on an input device and time range. It also visualizes the events and optionally can visualize the event type."
-
-UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_impacted_device_and_time_range.input_device "The input device (accepts devices of all types)."
-UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_impacted_device_and_time_range.start_time "The start time filter to search for events - min time an event can have."
-UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_impacted_device_and_time_range.end_time "The end time to search for events - max time an event can have."
-UPDATE DESCRIPTION OF QUERY_PARAM find_events_by_impacted_device_and_time_range.show_event_types_vis "Whether or not to display vertices that relate to the type of the event. Defaults to False."

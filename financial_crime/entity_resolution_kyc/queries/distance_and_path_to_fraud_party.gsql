@@ -43,9 +43,3 @@ CREATE OR REPLACE QUERY distance_and_path_to_fraud_party(VERTEX<Party> input, IN
   //print L2[L2.party_id];
   print result[result.@dis as degree_of_connection, result.is_fraud as is_fraud, result.id as party_id, result.@path_of_connection as path_of_connection];
 }
-
-UPDATE DESCRIPTION OF QUERY distance_and_path_to_fraud_party "This query returns the distance and path of connection to any Fraud Party vertices up to depth hops deep from any given input Party in near real time."
-
-UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_party.input "Source Party vertex from which to begin traversal searching for closely connected Fraud Party vertices."
-
-UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_party.depth "Maximum number of hops from source Party vertex to traverse in the graph.  Defaults to 5."

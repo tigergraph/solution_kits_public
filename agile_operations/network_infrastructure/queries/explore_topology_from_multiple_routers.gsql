@@ -83,6 +83,3 @@ CREATE OR REPLACE QUERY explore_topology_from_multiple_routers (SET<VERTEX<Route
     PRINT @@edges_to_display AS edges_to_display;
 }
 
-UPDATE DESCRIPTION OF QUERY explore_topology_from_multiple_routers "This query visualizes the network topology starting from the set of routers in the 'starter_router_set'."
-
-UPDATE DESCRIPTION OF QUERY_PARAM explore_topology_from_multiple_routers.starter_router_set "A set of vertices representing the starter router set to explore the network topology from."
