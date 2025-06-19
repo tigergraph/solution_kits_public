@@ -75,3 +75,8 @@ CREATE DISTRIBUTED QUERY attributes_to_party_traversal(
  
  
 }
+
+UPDATE DESCRIPTION OF QUERY attributes_to_party_traversal "Originating from a chosen attribute of party identification information, this query methodically searches the transaction fraud graph to retrieve all associated PII for the specified party. Its utility is paramount in fraud detection and prevention frameworks, enabling a comprehensive analysis of party identities."
+
+UPDATE DESCRIPTION OF QUERY_PARAM attributes_to_party_traversal.v_type "The vertex type of party's identification information Vertex type."
+UPDATE DESCRIPTION OF QUERY_PARAM attributes_to_party_traversal.id "The id of the party's identification information Vertex."

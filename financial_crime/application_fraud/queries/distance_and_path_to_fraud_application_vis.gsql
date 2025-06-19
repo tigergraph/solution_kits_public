@@ -91,3 +91,11 @@ CREATE OR REPLACE DISTRIBUTED QUERY distance_and_path_to_fraud_application_vis(V
 
   PRINT vertices_to_display, @@edges_to_display AS edges_to_display;
 }
+
+UPDATE DESCRIPTION OF QUERY distance_and_path_to_fraud_application_vis "This query returns the distance and path of connection to any Fraud Application vertices up to max_depth hops deep from any given input Application (minimum hops of min_depth hops). The results of this query can be used in TG visualization."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application_vis.input "Source Application vertex from which to begin traversal searching for closely connected Fraud Application vertices."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application_vis.min_depth "Minimum number of hops from source Application vertex to traverse in the graph.  Defaults to 2."
+
+UPDATE DESCRIPTION OF QUERY_PARAM distance_and_path_to_fraud_application_vis.max_depth "Maximum number of hops from source Application vertex to traverse in the graph.  Defaults to 5."

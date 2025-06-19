@@ -24,3 +24,9 @@ CREATE OR REPLACE QUERY find_shared_piis_of_two_applications(VERTEX<Application>
   PRINT @@degrees_of_shared_piis;
 
 }
+
+UPDATE DESCRIPTION OF QUERY find_shared_piis_of_two_applications "This query returns all shared PII vertex type, value, and degree between the two provided Application vertex parameters."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_applications.application_1 "First Application vertex used to search for shared PII vertices."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_applications.application_2 "Second Application vertex used to search for shared PII vertices."

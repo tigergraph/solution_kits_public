@@ -69,3 +69,7 @@ CREATE OR REPLACE QUERY device_failure_impact_radius_visualization_with_subgraph
     ;
     
 }
+
+UPDATE DESCRIPTION OF QUERY device_failure_impact_radius_visualization_with_subgraph_topology "This query finds and visualizes the devices that will fail if the provided input device fails along with the subgraph that the input device was in. Use only for visualization purposes."
+
+UPDATE DESCRIPTION OF QUERY_PARAM device_failure_impact_radius_visualization_with_subgraph_topology.device "The input device (accepts devices of all types)."

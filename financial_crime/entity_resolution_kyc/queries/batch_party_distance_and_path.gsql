@@ -68,3 +68,9 @@ CREATE DISTRIBUTED QUERY batch_party_distance_and_path(INT depth=5, STRING outpu
   PRINT "Results file created!" AS result;
   
 }
+
+UPDATE DESCRIPTION OF QUERY batch_party_distance_and_path "This query outputs a file containing the following graph features for each Party vertex in the graph: Party.id, Party.is_fraud, Party Connected_Component community, Fraud Party.id, Fraud Party.id Connected_Component community, Degree of Connection from Party vertex to Fraud Party vertex, Path of Connection from Party vertex to Fraud Party vertex."
+
+UPDATE DESCRIPTION OF QUERY_PARAM batch_party_distance_and_path.depth "Maximum number of hops from source Party vertex to traverse in the graph.  Defaults to 5."
+
+UPDATE DESCRIPTION OF QUERY_PARAM batch_party_distance_and_path.output_file_path "File path location to containing the output graph features in CSV format.  Defaults to /home/tigergraph/gsql_output/batch_party_distance_and_path_features.csv"

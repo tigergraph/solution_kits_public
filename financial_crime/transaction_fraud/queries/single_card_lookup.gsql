@@ -66,3 +66,6 @@ CREATE QUERY single_card_lookup(
  
 }
 
+UPDATE DESCRIPTION OF QUERY single_card_lookup "This query retrieves the detailed attributes associated with a single Card vertex. It is used for a thorough examination of a specific card's details, aiding in fraud investigation and risk assessment by providing in-depth insight into the card's attributes and usage patterns."
+
+UPDATE DESCRIPTION OF QUERY_PARAM single_card_lookup.ver "The single Card vertex of interest."

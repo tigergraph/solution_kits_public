@@ -10,3 +10,7 @@ CREATE DISTRIBUTED QUERY get_party_fraud_status(SET<VERTEX<Party>> parties) {
   
 }
 
+
+UPDATE DESCRIPTION OF QUERY get_party_fraud_status "This query returns the integer fraud status of each provided Party vertex."
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_party_fraud_status.parties "Party vertices for obtaining fraud status as stored in is_fraud integer attribute."

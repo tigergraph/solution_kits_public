@@ -57,3 +57,8 @@ CREATE OR REPLACE QUERY incident_impact_by_max_radius (
     ;
     PRINT @@edges_to_display;
 }
+
+UPDATE DESCRIPTION OF QUERY incident_impact_by_max_radius "This query finds the devices that can be impacted by an incident within 'max_radius' hops away from the devices directly impacted by the event."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incident_impact_by_max_radius.input_incident "The input incident to find devices that can be impacted by it."
+UPDATE DESCRIPTION OF QUERY_PARAM incident_impact_by_max_radius.max_radius "The maximum number of hops extending from the device(s) the input incident has an impact on. Defaults to 4."

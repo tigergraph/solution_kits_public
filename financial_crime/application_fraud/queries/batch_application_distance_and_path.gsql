@@ -68,3 +68,9 @@ CREATE DISTRIBUTED QUERY batch_application_distance_and_path(INT depth=5, STRING
   PRINT "Results file created!" AS result;
   
 }
+
+UPDATE DESCRIPTION OF QUERY batch_application_distance_and_path "This query outputs a file containing the following graph features for each Application vertex in the graph: Application.id, Application.is_fraud, Application Connected_Component community, Fraud Application.id, Fraud Application.id Connected_Component community, Degree of Connection from Application vertex to Fraud Application vertex, Path of Connection from Application vertex to Fraud Application vertex."
+
+UPDATE DESCRIPTION OF QUERY_PARAM batch_application_distance_and_path.depth "Maximum number of hops from source Application vertex to traverse in the graph.  Defaults to 5."
+
+UPDATE DESCRIPTION OF QUERY_PARAM batch_application_distance_and_path.output_file_path "File path location to containing the output graph features in CSV format.  Defaults to /home/tigergraph/gsql_output/batch_application_distance_and_path_features.csv"

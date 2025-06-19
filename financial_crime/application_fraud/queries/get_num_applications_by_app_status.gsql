@@ -18,3 +18,5 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_num_applications_by_app_status () {
 
     print @@app_status_info_list as app_status_info_list;
 }
+
+UPDATE DESCRIPTION OF QUERY get_num_applications_by_app_status "This query returns the count of application status (e.g. PENDING, APPROVED) for all applications."

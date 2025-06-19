@@ -38,3 +38,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY incremental_party_unify(SET<VERTEX<Party>> p
   ;
   
 }
+
+UPDATE DESCRIPTION OF QUERY incremental_party_unify "This query associates Party vertices unable to be matched to any existing Party using incremental_party_match into its own respective Connected_Component community vertex so it can be eligible for weighted weakly connected components matching in near real time."
+
+UPDATE DESCRIPTION OF QUERY_PARAM incremental_party_unify.parties "Party vertices to put into a Connected_Component community."

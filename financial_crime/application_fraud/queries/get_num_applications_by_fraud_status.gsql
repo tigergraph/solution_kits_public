@@ -21,3 +21,5 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_num_applications_by_fraud_status () {
 
     PRINT @@fraud_status_info_list as fraud_status_info_list;
 }
+
+UPDATE DESCRIPTION OF QUERY get_num_applications_by_fraud_status "This query returns the count of fraudulent and legitimate applications for all applications."

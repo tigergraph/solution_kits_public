@@ -81,3 +81,9 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_top_k_products_by_num_applications (
         top_k_products.description AS description
     ];
 }
+
+UPDATE DESCRIPTION OF QUERY get_top_k_products_by_num_applications "This query returns the top top_k products, ranked by the number of applications each product connects to."
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications.top_k "The number of top products we want to return for this query."
+UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications.input_application_fraud_status "(Optional) Filter for fraud status of an application. Defaults to '' (no filter)."
+UPDATE DESCRIPTION OF QUERY_PARAM get_top_k_products_by_num_applications.input_application_status "(Optional) Filter for the status of an application (case-sensitive). Defaults to '' (no filter)."

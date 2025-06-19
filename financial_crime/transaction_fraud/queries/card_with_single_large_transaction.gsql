@@ -22,3 +22,9 @@ CREATE DISTRIBUTED QUERY card_with_single_large_transaction(
     
     
 }
+
+UPDATE DESCRIPTION OF QUERY card_with_single_large_transaction "This query identifies and retrieves all card numbers that have recorded a single transaction exceeding a specified amount m within a certain time frame. It is used for flagging potentially fraudulent activity by highlighting unusually large transactions that could indicate unauthorized use or testing of the card."
+
+UPDATE DESCRIPTION OF QUERY_PARAM card_with_single_large_transaction.min_createTime "The earliest time to look back in history. Defaults to 2020-01-01"
+UPDATE DESCRIPTION OF QUERY_PARAM card_with_single_large_transaction.max_createTime "The latest time to look back in history. Defaults to 2024-01-01"
+UPDATE DESCRIPTION OF QUERY_PARAM card_with_single_large_transaction.m "The threshold amount for transaction values. Defaults to 10000"

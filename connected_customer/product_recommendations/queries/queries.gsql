@@ -204,6 +204,19 @@ CREATE QUERY k_means(
   PRINT "Created Cluster Count:", rep_verts.size();
 }
 
+UPDATE DESCRIPTION OF QUERY k_means "This query clusters vertices according to some subset of their numerical attributes using the KMeans algorithm, which is a vector quantization clustering algorithm. The algorithm iteratively attempts to cluster the vertices using an incremental number of centroids and then selects the centroid assignment which results in the best sum of squared errors, such that the clusters are not under or overfit to the dataset. The algorithm inserts the centroids as Cluster vertices and links all vertices to their respective centroids via the In_Cluster edge type."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.v_type "This is the target vertex type to cluster. It defaults to Customer."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.attr_set "This is a JSON-formatted string representing a list of tuples containing an index and the key of a numerical value contained in the MAP attribute, 'attr_map', on the target vertex type. Example: '[0, \"Age\"]'"
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.min_cluster_count "This is the minimum number of centroids to try out when clustering."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.max_cluster_count "This is the maximum number of centroids to try out when clustering. Must be greater than or equal to min_cluster_count."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.cluster_inc "This is the value by which the centroid count is incremented when moving onto the next centroid count. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.random_iter_count "The is the number of random initializations to attempt for a given centroid count. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.conv_iter_limit "This is the maximum number of iterations to perform for a given centroid count. Defaults to 25."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.conv_threshold "This is the minimum change in SSE during a clustering attempt before the algorithm considers a clustering to have converged. Defaults to 0.1"
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.random_seed "This is a seed to pseudorandomize the selection of centroids for a given centroid count."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.use_custom_timestamp "This is the timestamp attributed to the Cluster vertices. If you wish to use a custom timestamp, set this to TRUE. Defaults to FALSE."
+UPDATE DESCRIPTION OF QUERY_PARAM k_means.custom_timestamp "If 'use_custom_timestamp' is set to TRUE, then this value will be used as the timestamp for the Cluster vertices. Defaults to 'to_datetime(\"1970-01-01\")'"
+
 
 CREATE QUERY combine_features(
   SET<STRING> hub_v_type,
@@ -265,6 +278,15 @@ CREATE QUERY combine_features(
         INSERT INTO Linked VALUES (s, combined_feature_id Combined_Feature, timestamp)
       END;
 }
+
+UPDATE DESCRIPTION OF QUERY combine_features "This query concatenates feature vertices with a degree above a certain threshold. Feature vertex types in this case refer to Cluster, Customer_Attribute, Product_Attribute, and Product_Variant. If two feature vertices are merged, a Combined_Feature vertex gets created and the constituent features get linked to the Combined_Feature via the Linked edge type."
+
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.hub_v_type "These are the feature vertex types which can be considered for the purposes of combination."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.e_type "These are the edge types which should be traversed in the query for the purposes of edge counting and combination."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.target_v_type "This is the vertex type which adjoins two different feature vertices for the purpose of combination. Defaults to 'Customer'."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.feature_v_type "These are the feature vertex types which the 'hub_v_types' should traverse to via the 'target_v_type' vertex type."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.hub_threshold "If a feature vertex has more than this number of edges, it is considered a hub vertex and is eligible to be combined into a Combined_Feature vertex."
+UPDATE DESCRIPTION OF QUERY_PARAM combine_features.split_threshold "This number is the upper limit of neighbors that the source and target feature vertices may share in order to be combined into a Combined_Feature vertex."
 
 
 CREATE DISTRIBUTED QUERY recommend_products(
@@ -607,3 +629,17 @@ CREATE DISTRIBUTED QUERY recommend_products(
 
   PRINT src_customers[src_customers.@recommended_items];
 }
+
+UPDATE DESCRIPTION OF QUERY recommend_products "This generates a list of recommendations, sorted by recommendation score, for each customer. Customers can either be provided a set of vertex ids, or a non-indexed batch of customers can be specified via the 'batch_index' and 'num_batches' parameters. Recommendations can be calculated via customer-customer similarity (and popularity of items among those similar customers) and/or co-purchasing frequency of the source customer's purchase history with other products."
+
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.src_customer_input "This contains a set of customer ids for whom recommendations will be generated. If left empty, 'batch_index' and 'num_batches' will be used instead to produce the set of source customers."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.batch_index "If used, this represents which indexed fraction of num_batches to use. e.g. if num_batches is 3, then 0 represents the first third of customers, 1, represents the second third, and 2 represents the final third of customers."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.num_batches "If used, this represents the total number of batches into which the customer vertices which will split."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.target_batch "This represents the number of batches into which target vertices will be split during the item-item collaborative filtering stage of the query. If the query is running out of memory when executing, consider increasing the value of this parameter. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.ignore_threshold "This represents the minimum threshold which an item's popularity must exceed during the recommendation calculation in order to be included for further processing. Defaults to 0.001."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.recommendation_count "This is the number of recommendations which are to be provided for the source customer(s). Defaults to 10."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.data_types "This is JSON-formatted string containing the vertex and edge types to be included at each stage of the recommendation algorithm. The structure is an array of arrays, each of which contains the following elements in the following order: 1) A string value which is either 'Customer' or 'Item', which indicates whether the vertex/edge type will be used in the customer-customer similarity portion of the algorithm or the item-item co-purchasing portion of the algorithm. 2) A string value of either 'Feature' or 'Target', which specifies whether the vertex/edge type corresponds to the 'feature'/first traversal of the recommendation calculation or the 'target'/second traversal. Feature corresponds to calculating initial similarity, and target corresponds to traversing to target items to calculate popularity or recommendation score. 3) A string value of either 'Vertex' or Edge, which specifies whether the specified data type is a vertex or edge type. 4) An array of string names of the vertex or edge types matching this specification. The default value of this parameter includes Customers, Items, and all relevant edge types."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.edge_importance_factors "This is a JSON-formatted string containing edge types mapped to a scalar multiplier on that edge type's importance to the recommendation calculation. The structure of the string is an outer array of arrays. The internal arrays contain 1) A string value which is either 'Customer' or 'Item', which indicates whether this scalar multiplier will be applied in the customer-customer similarity portion of the algorithm or the item-item co-purchasing portion of the algorithm. 2) A string value representing the edge type. 3) A floating-point value representing the importance multiplier. The default value includes all edge types which are relevant for the base version of the recommendation algorithm."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.vertex_degree_scales "This is a set of strings containing the vertex types whose importance may be inversely scaled relative to their degree. e.g. If 'Item' is specified, then the importance of each item (in the context of the customer-customer similarity calculation) will be inversely dependent on how popular that item is. The intuition for this is that globally popular items may be less statistically significant than locally popular items for the purposes of recommendation. If left empty, all vertex types will be considered. If no vertex types should be considered, simply populate this parameter with a string that does not match any vertex type (such as 'null')."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.customer_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via customer-customer similarity. Defaults to 1."
+UPDATE DESCRIPTION OF QUERY_PARAM recommend_products.item_popularity_scale "This is a scalar multiplier which scales the recommendation scores generated via item-item co-purchasing frequency. Defaults to 1."
