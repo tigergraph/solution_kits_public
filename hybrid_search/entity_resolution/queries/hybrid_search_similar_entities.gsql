@@ -1,0 +1,14 @@
+CREATE OR REPLACE DISTRIBUTED QUERY hybrid_search_similar_entities(VERTEX<Entity> e, INT number_most_similar_entities=5) {
+
+  ListAccum<FLOAT> @@query_vector;
+
+  start = {e};
+
+  start = select s from start:s
+          post-accum @@query_vector += s.vector;
+
+  start = vectorSearch({Entity.vector}, @@query_vector, number_most_similar_entities);
+
+  print start as most_similar_entities;
+
+}
