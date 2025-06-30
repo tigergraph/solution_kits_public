@@ -1,0 +1,14 @@
+CREATE OR REPLACE DISTRIBUTED QUERY hybrid_search_similar_parties(VERTEX<Party> p, INT number_most_similar_customers=5) FOR GRAPH Entity_Resolution_KYC {
+
+  ListAccum<FLOAT> @@query_vector;
+
+  start = {p};
+
+  start = select s from start:s
+          post-accum @@query_vector += s.vector;
+
+  start = vectorSearch({Party.vector}, @@query_vector, number_most_similar_customers);
+
+  print start as most_similar_parties;
+
+}
