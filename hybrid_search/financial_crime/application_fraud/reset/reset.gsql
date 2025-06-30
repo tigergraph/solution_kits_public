@@ -1,0 +1,11 @@
+USE GRAPH Application_Fraud
+
+# data loading job && data source
+DROP JOB loading_application_data
+DROP DATA_SOURCE s1
+
+# clear query
+DROP QUERY ALL
+
+# clear schema
+DROP GRAPH Application_Fraud

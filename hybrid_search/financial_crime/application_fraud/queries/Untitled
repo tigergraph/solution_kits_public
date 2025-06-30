@@ -1,0 +1,14 @@
+CREATE OR REPLACE DISTRIBUTED QUERY hybrid_search_similar_applications(VERTEX<Application> a, INT number_most_similar_applications=5) {
+
+  ListAccum<FLOAT> @@query_vector;
+
+  start = {a};
+
+  start = select s from start:s
+          post-accum @@query_vector += s.vector;
+
+  start = vectorSearch({Application.vector}, @@query_vector, number_most_similar_applications);
+
+  print start as most_similar_applications;
+
+}

@@ -1,0 +1,15 @@
+CREATE OR REPLACE QUERY get_application_fraud_status(SET<VERTEX<Application>> applications) {
+
+  MapAccum<VERTEX<Application>, BOOL> @@fraud_status;
+
+  start = {applications};
+
+  start = select s from start:s post-accum @@fraud_status += (s -> s.is_fraud);
+
+  print @@fraud_status as fraud_status;
+
+}
+
+UPDATE DESCRIPTION OF QUERY get_application_fraud_status "This query returns the boolean fraud status of each provided Application vertex."
+
+UPDATE DESCRIPTION OF QUERY_PARAM get_application_fraud_status.applications "Application vertices for obtaining fraud status as stored in is_fraud boolean attribute."

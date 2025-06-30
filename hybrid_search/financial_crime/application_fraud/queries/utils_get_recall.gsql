@@ -1,0 +1,6 @@
+CREATE OR REPLACE QUERY utils_get_recall (
+    INT true_positive,
+    INT false_negative
+) RETURNS (DOUBLE) {
+    RETURN (true_positive * 1.0) / (true_positive + false_negative);
+}

@@ -1,0 +1,32 @@
+CREATE OR REPLACE QUERY find_shared_piis_of_two_applications(VERTEX<Application> application_1, VERTEX<Application> application_2) {
+
+  TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
+  ListAccum<pii_info> @@degrees_of_shared_piis;
+
+  Entity_1 = {application_1};
+  Entity_2 = {application_2};
+
+  piis_1 = SELECT t
+      FROM Entity_1:s-(:e)-:t
+  ;
+
+  piis_2 = SELECT t
+      FROM Entity_2:s-(:e)-:t
+  ;
+
+  piis = piis_1 INTERSECT piis_2;
+
+  final = SELECT t
+      FROM piis:t
+      ACCUM @@degrees_of_shared_piis += pii_info(t.type, t, t.outdegree())
+  ;
+
+  PRINT @@degrees_of_shared_piis;
+
+}
+
+UPDATE DESCRIPTION OF QUERY find_shared_piis_of_two_applications "This query returns all shared PII vertex type, value, and degree between the two provided Application vertex parameters."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_applications.application_1 "First Application vertex used to search for shared PII vertices."
+
+UPDATE DESCRIPTION OF QUERY_PARAM find_shared_piis_of_two_applications.application_2 "Second Application vertex used to search for shared PII vertices."
