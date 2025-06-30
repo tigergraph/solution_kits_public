@@ -1,0 +1,35 @@
+USE GRAPH Transaction_Fraud
+CREATE QUERY tg_pagerank_wt_merchant_insights (
+   STRING v_type = "Merchant", 
+  STRING e_type = "Merchant_Merchant", 
+  INT top_k = 5
+ )  {
+TYPEDEF TUPLE<VERTEX Vertex_ID, FLOAT score> Vertex_Score;
+HeapAccum<Vertex_Score>(top_k, score DESC) @@top_scores_heap;
+SetAccum<VERTEX> @@top_vertices;      # vertices with top score
+SetAccum<EDGE> @@edge_set;             # list of all edges, if display is needed
+# Output
+Start = SELECT s 
+    FROM Merchant:s
+    POST-ACCUM 
+            @@top_scores_heap += Vertex_Score(s, s.pagerank) ;
+
+PRINT @@top_scores_heap;
+      
+FOREACH vert IN @@top_scores_heap DO
+            @@top_vertices += vert.Vertex_ID;
+END;
+       
+Top = {@@top_vertices};
+Top = SELECT s
+          FROM Top:s -(e_type:e)- v_type:t
+            WHERE @@top_vertices.contains(t)
+          ACCUM @@edge_set += e;
+Top = SELECT s 
+        FROM Top:s -(Merchant_Receive_Transaction:e)- Payment_Transaction:t
+        WHERE t.is_fraud ==1
+        ACCUM @@edge_set +=e;
+    
+PRINT @@edge_set;
+PRINT Top;  
+}

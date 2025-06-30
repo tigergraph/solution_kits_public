@@ -1,0 +1,23 @@
+CREATE OR REPLACE DISTRIBUTED QUERY real_time_fraud_detection(LIST<FLOAT> query_vector, INT k=5) FOR GRAPH Transaction_Fraud {
+
+  // Get all fraud transactions
+  fraud_transactions = select s from Payment_Transaction:s where s.is_fraud == 1;
+
+  // Similarity search on incoming query_vector
+  similar_transactions = vectorSearch({Payment_Transaction.vector}, query_vector, k);
+
+  // See if any similar transactions are fraudulent
+  intersect_transactions = fraud_transactions intersect similar_transactions;
+
+  // If any similar_transactions are fraudulent then flag as High Fraud Similarity else Low Fraud Similarity
+  if intersect_transactions.size() > 0 then
+
+    print "High Fraud Similarity" as fraud_status;
+
+  else
+
+    print "Low Fraud Similarity" as fraud_status;
+
+  end;
+
+}

@@ -1,0 +1,1313 @@
+{
+    "defaultGraph": "Transaction_Fraud",
+    "iconURL": "/studio/assets/gvis/icons/builtin/64/285-asset.png",
+    "id": "1P8CinRDEjCp4MJC1ZeE4z",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "mKFUTzP4fjwmx7LCDHisYH": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Vertex",
+                                "id": "input_qCHJMcVwtZGXN79CvSRFYV",
+                                "name": "id",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "mKFUTzP4fjwmx7LCDHisYH",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input Payment Transaction",
+                    "type": "Inputs",
+                    "version": "1721199125801536331"
+                },
+                "pbCgshkDTGwbMf3uvmjiQX": {
+                    "chartSettings": {
+                        "rulesByType": {
+                            "Payment_Transaction": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 1,
+                                    "conditionStartValue": 1,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        },
+                        "widgetActions": [
+                            {
+                                "params": [
+                                    {
+                                        "isCreatable": false,
+                                        "name": "",
+                                        "paramGlobalInput": "variable",
+                                        "value": "variable"
+                                    }
+                                ],
+                                "text": "",
+                                "url": ""
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "pbCgshkDTGwbMf3uvmjiQX",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_show_shortest_path",
+                            "id": "insights_show_shortest_path",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "id",
+                            "id": "1fc24bf4-986c-4f3f-9e18-c80af1191eb4",
+                            "paramGlobalInput": "id",
+                            "paramName": "ver",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Payment_Transaction"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Shortest_Path_TO_Fraudulent_Transaction",
+                    "type": "internal-graph",
+                    "version": "1721199244159960797"
+                },
+                "uY8YLafrcr2ojkVpYQhvfs": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "directed"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "e_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "from_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "to_type"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "v_id",
+                            "tmp.@path_list"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "directed",
+                            "e_type",
+                            "from_id",
+                            "from_type",
+                            "to_id",
+                            "to_type"
+                        ],
+                        "tableIndex": 1
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "uY8YLafrcr2ojkVpYQhvfs",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "insights_show_shortest_path",
+                            "id": "insights_show_shortest_path",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "id",
+                            "id": "8be13a0f-2148-4c6b-8ade-d3284a78b63e",
+                            "paramGlobalInput": "id",
+                            "paramName": "ver",
+                            "paramType": "VERTEX",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM",
+                            "vertexType": "Payment_Transaction"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Path TO Fraudulent Transactions",
+                    "type": "table",
+                    "version": "1721199225896793352"
+                }
+            },
+            "globalParameters": {
+                "id": {
+                    "id": "input_qCHJMcVwtZGXN79CvSRFYV",
+                    "name": "id",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "300",
+                        "vertexType": "Payment_Transaction"
+                    }
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/052-cells.png",
+            "id": "39YYeQP4hVsfNHcchBvTpr",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 8,
+                        "i": "mKFUTzP4fjwmx7LCDHisYH",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 0
+                    },
+                    {
+                        "h": 37,
+                        "i": "pbCgshkDTGwbMf3uvmjiQX",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 29,
+                        "i": "uY8YLafrcr2ojkVpYQhvfs",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 8
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 8,
+                        "i": "mKFUTzP4fjwmx7LCDHisYH",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 29,
+                        "i": "pbCgshkDTGwbMf3uvmjiQX",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 8
+                    },
+                    {
+                        "h": 21,
+                        "i": "uY8YLafrcr2ojkVpYQhvfs",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 37
+                    }
+                ]
+            },
+            "title": "Shortest_Path_Fraudulent_Transaction",
+            "version": "1721199316951228473",
+            "weight": 30
+        },
+        {
+            "chartMap": {
+                "hYnMuQBjb12fqydSPEkxLo": {
+                    "chartSettings": {
+                        "pageSize": 20,
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "rlt.@count"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "rlt.@count"
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "hYnMuQBjb12fqydSPEkxLo",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "card_has_frequent_transactions",
+                            "id": "card_has_frequent_transactions",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "1546732800",
+                            "id": "088f92e4-f33f-421b-8a9b-ec4ebab7021c",
+                            "paramGlobalInput": "",
+                            "paramName": "min_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "1641600000",
+                            "id": "5b150d81-55ba-47bd-8ff1-953950ffea87",
+                            "paramGlobalInput": "",
+                            "paramName": "max_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "2000",
+                            "id": "af038528-275b-4001-9760-2b638d487f28",
+                            "paramGlobalInput": "",
+                            "paramName": "freq",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "High_Frequency_TXN_Card",
+                    "type": "table",
+                    "version": "1712355442556091707"
+                },
+                "hc3PGbtqu6SMVqYJTCaNbR": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "String",
+                                "id": "input_dQnAiDLpzw4xk6UNWdK9aQ",
+                                "label": "Start Time",
+                                "name": "start_time",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Datetime",
+                                "id": "input_jaGJcKirRn1YdGf14tt8K7",
+                                "label": "End Time",
+                                "name": "end_time",
+                                "settings": {},
+                                "value": "",
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_8196ywY8ViKMUoNTN5g7zT",
+                                "label": "Frequency Threshold",
+                                "name": "freq",
+                                "settings": {
+                                    "max": "10000000000",
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "hc3PGbtqu6SMVqYJTCaNbR",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input",
+                    "type": "Inputs",
+                    "version": "1713220548991674260"
+                },
+                "i3MCNi1xFiNzMzZrF6qRTk": {
+                    "chartSettings": {
+                        "algorithm": {
+                            "edgeAttr": "",
+                            "edgeType": "",
+                            "styleBy": "size",
+                            "type": "pageRank",
+                            "vertexType": "Card",
+                            "weighted": false
+                        },
+                        "layout": "Force",
+                        "widgetActions": [
+                            {
+                                "params": [
+                                    {
+                                        "name": "freq",
+                                        "value": "100"
+                                    }
+                                ],
+                                "text": "",
+                                "url": ""
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "i3MCNi1xFiNzMzZrF6qRTk",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 900,
+                    "searchPattern": [
+                        {
+                            "data": "card_has_frequent_transactions",
+                            "id": "card_has_frequent_transactions",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "start_time",
+                            "id": "6238059c-2e97-4705-ad86-b579ec0fd5a6",
+                            "paramGlobalInput": "start_time",
+                            "paramName": "min_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "end_time",
+                            "id": "1c5179ad-cb4f-4004-94c1-4a0938ab04d3",
+                            "paramGlobalInput": "end_time",
+                            "paramName": "max_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "freq",
+                            "id": "6a2f5164-f7fd-4bd3-9466-bd04b3d94260",
+                            "paramGlobalInput": "freq",
+                            "paramName": "freq",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Transaction_Frequency",
+                    "type": "internal-graph",
+                    "version": "1713220579611202029"
+                }
+            },
+            "globalParameters": {
+                "end_time": {
+                    "id": "input_jaGJcKirRn1YdGf14tt8K7",
+                    "name": "",
+                    "type": "STRING",
+                    "value": "2022-01-08"
+                },
+                "freq": {
+                    "id": "input_8196ywY8ViKMUoNTN5g7zT",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 2000
+                },
+                "start_time": {
+                    "id": "input_dQnAiDLpzw4xk6UNWdK9aQ",
+                    "name": "",
+                    "type": "STRING",
+                    "value": "2019-01-06"
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/045-book-1.png",
+            "id": "55VMRALeGMiZZmjvHfHv8p",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 27,
+                        "i": "hYnMuQBjb12fqydSPEkxLo",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 12
+                    },
+                    {
+                        "h": 12,
+                        "i": "hc3PGbtqu6SMVqYJTCaNbR",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 0
+                    },
+                    {
+                        "h": 39,
+                        "i": "i3MCNi1xFiNzMzZrF6qRTk",
+                        "moved": false,
+                        "static": false,
+                        "w": 7,
+                        "x": 0,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 30,
+                        "i": "hYnMuQBjb12fqydSPEkxLo",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "hc3PGbtqu6SMVqYJTCaNbR",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 69
+                    },
+                    {
+                        "h": 39,
+                        "i": "i3MCNi1xFiNzMzZrF6qRTk",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 30
+                    }
+                ]
+            },
+            "title": "Card Transaction Frequency",
+            "version": "1713560245804022095",
+            "weight": 50
+        },
+        {
+            "chartMap": {
+                "4QYhdJVbfoeUnGjAzhi5sG": {
+                    "chartSettings": {
+                        "pageSize": 20,
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "Vertex_ID"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "score"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "Vertex_ID",
+                            "score"
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "4QYhdJVbfoeUnGjAzhi5sG",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "tg_pagerank_wt_merchant_insights",
+                            "id": "tg_pagerank_wt_merchant_insights",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "Merchant",
+                            "id": "6d31a3fb-ca4a-4f9b-b852-79ca9f0a7a62",
+                            "paramGlobalInput": "",
+                            "paramName": "v_type",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "Merchant_Merchant",
+                            "id": "82dd6e19-9592-4e0c-b9fb-77306fcea328",
+                            "paramGlobalInput": "",
+                            "paramName": "e_type",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "weight",
+                            "id": "627242db-6e9a-41ae-8574-e92fd3f9d057",
+                            "paramGlobalInput": "",
+                            "paramName": "weight_attribute",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "0.001",
+                            "id": "7ace181c-bc48-427b-9616-a6433c0a0c8e",
+                            "paramGlobalInput": "",
+                            "paramName": "max_change",
+                            "paramType": "FLOAT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "25",
+                            "id": "efc9eb1e-c106-4e4c-b05b-eaf246a5dd26",
+                            "paramGlobalInput": "",
+                            "paramName": "maximum_iteration",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "0.85",
+                            "id": "b5ad7798-5d2f-4c5f-8458-d819b69e760c",
+                            "paramGlobalInput": "",
+                            "paramName": "damping",
+                            "paramType": "FLOAT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "100",
+                            "id": "dc9a3a5c-5937-40f7-bc49-8fb512a8f70b",
+                            "paramGlobalInput": "",
+                            "paramName": "top_k",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "true",
+                            "id": "cd6be6ee-5ca4-4eeb-92d7-83e21e36e68b",
+                            "paramGlobalInput": "",
+                            "paramName": "print_results",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "pagerank",
+                            "id": "a9a0cca7-33e9-4531-a3fb-ca736b8d7a75",
+                            "paramGlobalInput": "",
+                            "paramName": "result_attribute",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "1a7a915c-a7bb-4b7c-b021-9006d1dcc294",
+                            "paramGlobalInput": "",
+                            "paramName": "file_path",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "true",
+                            "id": "d8823c20-af8d-4a69-a313-a3516c5ac94a",
+                            "paramGlobalInput": "",
+                            "paramName": "display_edges",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Top_Pagerank_Score_Merchant",
+                    "type": "table",
+                    "version": "1709073374416093139"
+                },
+                "d3UvsqzXpUWp8BroNYLgqM": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Number",
+                                "id": "input_eUaVkSxSn53b5uTg8UNqhx",
+                                "label": "Top K Merchants",
+                                "name": "top_k",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "d3UvsqzXpUWp8BroNYLgqM",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input",
+                    "type": "Inputs",
+                    "version": "1713220697436891745"
+                },
+                "nLdSm9KfPcJrmCcdi8Y1gW": {
+                    "chartSettings": {},
+                    "graphName": "Transaction_Fraud",
+                    "id": "nLdSm9KfPcJrmCcdi8Y1gW",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "tg_pagerank_wt_merchant_insights",
+                            "id": "tg_pagerank_wt_merchant_insights",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "Merchant",
+                            "id": "12ead0ad-d5f6-4055-b351-686749599d1b",
+                            "paramGlobalInput": "",
+                            "paramName": "v_type",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "Merchant_Merchant",
+                            "id": "06200303-94be-4268-8d0d-669d21558d2d",
+                            "paramGlobalInput": "",
+                            "paramName": "e_type",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "weight",
+                            "id": "f24655b9-8711-4b9a-8260-5c2a976e402b",
+                            "paramGlobalInput": "",
+                            "paramName": "weight_attribute",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "0.001",
+                            "id": "b8bceabe-f46c-4819-ade7-ed40d7fd0bd2",
+                            "paramGlobalInput": "",
+                            "paramName": "max_change",
+                            "paramType": "FLOAT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "25",
+                            "id": "8ef84ae9-fee3-4c12-9f2c-c92b7df20fb1",
+                            "paramGlobalInput": "",
+                            "paramName": "maximum_iteration",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "0.85",
+                            "id": "9f422d93-8bd1-4ef0-9b93-60ab5d197d2e",
+                            "paramGlobalInput": "",
+                            "paramName": "damping",
+                            "paramType": "FLOAT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "top_k",
+                            "id": "ee0b5d3f-2507-4ca6-b41a-79c658f092d9",
+                            "paramGlobalInput": "top_k",
+                            "paramName": "top_k",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "true",
+                            "id": "e488294d-3059-4ce3-8216-df874c91856b",
+                            "paramGlobalInput": "",
+                            "paramName": "print_results",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "pagerank",
+                            "id": "48722f92-23b8-4e67-a4c4-3c9ab07822ba",
+                            "paramGlobalInput": "",
+                            "paramName": "result_attribute",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "7375642e-1d7c-490f-b9da-f71b75bc9bc8",
+                            "paramGlobalInput": "",
+                            "paramName": "file_path",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "true",
+                            "id": "4643a3e7-f872-48eb-a326-fa2dbe1ffe0c",
+                            "paramGlobalInput": "",
+                            "paramName": "display_edges",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Merchant_Network_Pagerank",
+                    "type": "internal-graph",
+                    "version": "1713220723202895184"
+                }
+            },
+            "globalParameters": {
+                "top_k": {
+                    "id": "input_eUaVkSxSn53b5uTg8UNqhx",
+                    "name": "top_k",
+                    "type": "NUMBER",
+                    "value": 5
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/054-ascend.png",
+            "id": "9yXVmB34tmy51WURchUbVu",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 31,
+                        "i": "4QYhdJVbfoeUnGjAzhi5sG",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 6,
+                        "y": 7
+                    },
+                    {
+                        "h": 7,
+                        "i": "d3UvsqzXpUWp8BroNYLgqM",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 6,
+                        "y": 0
+                    },
+                    {
+                        "h": 38,
+                        "i": "nLdSm9KfPcJrmCcdi8Y1gW",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 31,
+                        "i": "4QYhdJVbfoeUnGjAzhi5sG",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 38,
+                        "i": "nLdSm9KfPcJrmCcdi8Y1gW",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 31
+                    },
+                    {
+                        "h": 7,
+                        "i": "d3UvsqzXpUWp8BroNYLgqM",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 69
+                    }
+                ]
+            },
+            "title": "Merchant_Network_Pagerank",
+            "version": "1714001635440098240",
+            "weight": 20
+        },
+        {
+            "chartMap": {
+                "3qwAWAUFV5KU9ePKiKCYnu": {
+                    "chartSettings": {
+                        "pageSize": 20,
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "rlt.@totalAmount"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "v_id",
+                            "rlt.@totalAmount"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "rlt.@totalAmount"
+                        ],
+                        "tableIndex": 0
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "3qwAWAUFV5KU9ePKiKCYnu",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "card_has_large_total_amount",
+                            "id": "card_has_large_total_amount",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "946684800",
+                            "id": "147e503d-cd12-4b37-8d26-1dd61d8ec7d0",
+                            "paramGlobalInput": "",
+                            "paramName": "min_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "1704067200",
+                            "id": "45f9dcea-b826-47cb-8f62-50a1e94d403b",
+                            "paramGlobalInput": "",
+                            "paramName": "max_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "200000",
+                            "id": "320436ba-3141-43a3-a4dd-ee32e15cfdb0",
+                            "paramGlobalInput": "",
+                            "paramName": "m",
+                            "paramType": "DOUBLE",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Large_Total_Transaction_Amount",
+                    "type": "table",
+                    "version": "1709079153798667186"
+                },
+                "6bJip2yUc4Ubs6JsmkuHKv": {
+                    "chartSettings": {},
+                    "graphName": "Transaction_Fraud",
+                    "id": "6bJip2yUc4Ubs6JsmkuHKv",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "card_has_large_total_amount",
+                            "id": "card_has_large_total_amount",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "start_time",
+                            "id": "ecd2f31b-5608-4dde-8b11-013e69cf8765",
+                            "paramGlobalInput": "start_time",
+                            "paramName": "min_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "end_time",
+                            "id": "a792de6a-c5bb-4c48-871b-88657d5490d9",
+                            "paramGlobalInput": "end_time",
+                            "paramName": "max_createTime",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "amount",
+                            "id": "6d381224-d772-4ca2-8334-491540a4881f",
+                            "paramGlobalInput": "amount",
+                            "paramName": "m",
+                            "paramType": "DOUBLE",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "{}",
+                    "title": "Card_with_Large_Total_Transaction_Amount",
+                    "type": "internal-graph",
+                    "version": "1713251373559159441"
+                },
+                "sVeY3Bbne8wkk3q5xTmqZ5": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "String",
+                                "id": "input_aU1GVXdVmrff2FW76CVMva",
+                                "label": "Start Time",
+                                "name": "start_time",
+                                "settings": {},
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "String",
+                                "id": "input_hrWCn8A7RSs7eWicLRXKF2",
+                                "label": "End Time",
+                                "name": "end_time",
+                                "settings": {},
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "Number",
+                                "id": "input_2CtvspxnaQXYqximbsuJjr",
+                                "label": "Total Amount Threshold",
+                                "name": "amount",
+                                "settings": {
+                                    "max": "1000000000000000000000000",
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "sVeY3Bbne8wkk3q5xTmqZ5",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input",
+                    "type": "Inputs",
+                    "version": "1713251356968800598"
+                }
+            },
+            "globalParameters": {
+                "amount": {
+                    "id": "input_2CtvspxnaQXYqximbsuJjr",
+                    "name": "amount",
+                    "type": "NUMBER",
+                    "value": 200000
+                },
+                "end_time": {
+                    "id": "input_hrWCn8A7RSs7eWicLRXKF2",
+                    "name": "end_time",
+                    "type": "STRING",
+                    "value": "2024-01-01"
+                },
+                "start_time": {
+                    "id": "input_aU1GVXdVmrff2FW76CVMva",
+                    "name": "start_time",
+                    "type": "STRING",
+                    "value": "2019-01-01"
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/285-asset.png",
+            "id": "aWcES49wzQAbqhqAnTX3Qs",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 20,
+                        "i": "3qwAWAUFV5KU9ePKiKCYnu",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 12
+                    },
+                    {
+                        "h": 32,
+                        "i": "6bJip2yUc4Ubs6JsmkuHKv",
+                        "moved": false,
+                        "static": false,
+                        "w": 7,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "sVeY3Bbne8wkk3q5xTmqZ5",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 7,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "Large_Total_Amount_Transaction",
+            "version": "1713260562621453908",
+            "weight": 40
+        },
+        {
+            "chartMap": {
+                "jkio2L3Um2ufCJ7gkybBWw": {
+                    "chartSettings": {},
+                    "graphName": "Transaction_Fraud",
+                    "id": "jkio2L3Um2ufCJ7gkybBWw",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\nINT variable = 3) FOR GRAPH Transaction_Fraud {\n  SumAccum<INT> @size;\n  SetAccum<EDGE> @@result;\n  tmp = SELECT s \n        FROM Community:s -(Has_Community:e)- Merchant:m\n        ACCUM s.@size += 1\n        ORDER BY s.@size DESC\n        LIMIT variable;\n  tmp = SELECT s \n        FROM tmp:s -(Has_Community:e)- Merchant:m\n        ACCUM @@result += e;\n  PRINT @@result;       \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "New Widget",
+                    "type": "table",
+                    "version": "1713252041658358801"
+                },
+                "rVesAEnUrQfHxr86YV2rfy": {
+                    "chartSettings": {},
+                    "graphName": "Transaction_Fraud",
+                    "id": "rVesAEnUrQfHxr86YV2rfy",
+                    "patternLimit": 300,
+                    "query": "INTERPRET QUERY(\nINT variable = 3) FOR GRAPH Transaction_Fraud {\n  SumAccum<INT> @size;\n  SetAccum<EDGE> @@result;\n  tmp = SELECT s \n        FROM Community:s -(Has_Community:e)- Merchant:m\n        ACCUM s.@size += 1\n        ORDER BY s.@size DESC\n        LIMIT variable;\n  tmp = SELECT s \n        FROM tmp:s -(Has_Community:e)- Merchant:m\n        ACCUM @@result += e;\n  PRINT @@result;       \n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Communities",
+                    "type": "internal-graph",
+                    "version": "1713252007198331143"
+                },
+                "xsBfPK3EJ6n4J9gZMoxdhs": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "Number",
+                                "id": "input_uYs1SHw7zCwAhqayWnpcF5",
+                                "label": "Number of Communities",
+                                "name": "variable",
+                                "settings": {
+                                    "max": 100,
+                                    "min": 0,
+                                    "step": 1
+                                },
+                                "value": "",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Transaction_Fraud",
+                    "id": "xsBfPK3EJ6n4J9gZMoxdhs",
+                    "patternLimit": 300,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "{}",
+                    "title": "Input",
+                    "type": "Inputs",
+                    "version": "1713251874705686932"
+                }
+            },
+            "globalParameters": {
+                "variable": {
+                    "id": "input_uYs1SHw7zCwAhqayWnpcF5",
+                    "name": "",
+                    "type": "NUMBER",
+                    "value": 3
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/243-collaboration-1.png",
+            "id": "nMSdVzzD97FLgxTxwRb81i",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 28,
+                        "i": "jkio2L3Um2ufCJ7gkybBWw",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 8
+                    },
+                    {
+                        "h": 37,
+                        "i": "rVesAEnUrQfHxr86YV2rfy",
+                        "moved": false,
+                        "static": false,
+                        "w": 8,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 8,
+                        "i": "xsBfPK3EJ6n4J9gZMoxdhs",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "WCC Community",
+            "version": "1714582121191829924",
+            "weight": 35
+        }
+    ],
+    "title": "Transaction Fraud",
+    "userRoleForApp": "owner",
+    "version": "1709060017544243618"
+}

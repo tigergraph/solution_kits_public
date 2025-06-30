@@ -1,0 +1,33 @@
+CREATE OR REPLACE DISTRIBUTED QUERY card_transaction_attributes(VERTEX<Card> c, INT transaction_lookback_count=10) FOR GRAPH Transaction_Fraud {
+  TYPEDEF tuple<STRING transaction_id, DOUBLE transaction_amount, DATETIME transaction_time> transaction_heap;
+  HeapAccum<transaction_heap>(transaction_lookback_count, transaction_time desc) @sorted_transactions;
+  AvgAccum @transaction_amounts;
+  DeviationAccum @transaction_datetime_differences;
+  MaxAccum<datetime> @last_transaction;
+
+  start = {c};
+
+  start = select s from start:s -(Card_Send_Transaction)- Payment_Transaction:t
+          accum s.@sorted_transactions += transaction_heap(t.id, t.amount, t.transaction_time)
+
+          post-accum s.average_transaction_amount = s.@transaction_amounts,
+                     s.most_recent_transaction_datetime = s.@sorted_transactions.top().transaction_time,
+                     foreach d in s.@sorted_transactions do
+                       s.@transaction_amounts += d.transaction_amount,
+                       s.@last_transaction += d.transaction_time,
+                       s.@sorted_transactions.pop(),
+
+                       if s.@sorted_transactions.top().transaction_id != "" then
+
+                         s.@transaction_datetime_differences += datetime_diff(d.transaction_time, s.@sorted_transactions.top().transaction_time)
+
+                       end
+
+                     end;
+
+  start = select s from start:s
+          post-accum s.average_transaction_amount = s.@transaction_amounts,
+                     s.average_transaction_frequency_deviation = s.@transaction_datetime_differences,
+                     s.most_recent_transaction_datetime = s.@last_transaction;
+
+}

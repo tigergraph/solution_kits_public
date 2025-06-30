@@ -1,0 +1,28 @@
+CREATE OR REPLACE DISTRIBUTED QUERY calculate_risk_scores() FOR GRAPH Transaction_Fraud { 
+
+  fraud_transactions = select s from Payment_Transaction:s where s.is_fraud == 1;
+
+  fraud_merchants = select t from fraud_transactions:s -(Merchant_Receive_Transaction)- Merchant:t
+                    post-accum t.risk_score = 1;
+
+  fraud_cards = select t from fraud_transactions:s -(Card_Send_Transaction)- Card:t
+                post-accum t.risk_score = 1;
+
+  fraud_parties = select t from fraud_cards:s -(Party_Has_Card)- Party:t;
+
+  fraud_attributes = select t from fraud_parties:s -((Has_Address|Has_Device|Has_IP))- (Address|Device|IP):t
+                     post-accum t.risk_score = 1;
+
+  start = {Device.*, IP.*};
+
+  start = select s from start:s where s.is_blocked == True
+          post-accum s.risk_score = 1;
+
+  start = {Card.*};
+
+  start = select s from start:s where s.is_fraud == 1
+          post-accum s.risk_score = 1;
+
+  print "Done calculating risk scores" as status;
+
+}
