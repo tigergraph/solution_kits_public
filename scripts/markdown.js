@@ -67,6 +67,30 @@ export function renderMarkdown(solution, file) {
                 }
             }
         </style>        
+        <script>
+          // check to hide instructions section
+          document.addEventListener('DOMContentLoaded', function () {
+            try {
+              var params = new URLSearchParams(window.location.search);
+              var shouldHide = /^(1|true|yes)$/i.test((params.get('hideInstructions') || '').trim());
+              if (!shouldHide) return;
+              var container = document.querySelector('article.markdown-body');
+              if (!container) return;
+              var h1s = container.querySelectorAll('h1');
+              var target = null;
+              for (var i = 0; i < h1s.length; i++) {
+                var txt = (h1s[i].textContent || h1s[i].innerText || '').trim().toLowerCase();
+                if (txt === 'instructions') { target = h1s[i]; break; }
+              }
+              if (!target) return;
+              var el = target.nextElementSibling;
+              while (el && el.tagName !== 'H2') {
+                el.style.display = 'none';
+                el = el.nextElementSibling;
+              }
+            } catch (e) {}
+          });
+        </script>
       </head>
       <body>
         <article class="markdown-body">
