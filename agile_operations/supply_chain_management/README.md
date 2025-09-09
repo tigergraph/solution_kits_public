@@ -29,10 +29,9 @@ The `setup.sh` script is designed to streamline the initial setup process by seq
 We have different queries to perform the following tasks:
 
 1. **Available Inventory Measure:** This query shows the available inventory for every product. It also tells us how many inventories a particular product is stored at and the time at which the inventory stock value was last updated. With this we can get a general idea of inventory and make decisions regarding re-stocking the inventory or putting a halt on the manufacturing of products.
-2. **Determine Fulfillment of Sales Orders :**  This query determines the stock of product required in each sales order placed by a customer. It then determines the quantity of available stock of the product in the inventory which is used to realise fulfillment of sales orders. If a sales order can be fulfilled, it tells us the result stock in the inventory after fulfillment of sales order.
+2. **Determine Fulfillment of Sales Orders :** This query determines the stock of product required in each sales order placed by a customer. It then determines the quantity of available stock of the product in the inventory which is used to realise fulfillment of sales orders. If a sales order can be fulfilled, it tells us the result stock in the inventory after fulfillment of sales order.
 3. **Impact of Plant Failure on the Components :** This query gives us the impact that the failure of a plant has. With this query we can keep a track of affected products and inventories and make analysis based on this information.
-4. **Top Products in a Sales Order/Purchase Order :**  To maintain inventory levels, it is necessary to know the product that is most required and its required quantity. Among all the sales orders, certain products can most popular and important which should also require maintainance of a certain quantity of these products.
-5. ---
+4. **Top Products in a Sales Order/Purchase Order :** To maintain inventory levels, it is necessary to know the product that is most required and its required quantity. Among all the sales orders, certain products can most popular and important which should also require maintainance of a certain quantity of these products.
 
 ## Mock Data
 
