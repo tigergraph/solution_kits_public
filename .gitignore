@@ -5,3 +5,4 @@ node_modules/
 **/model/*.json
 **/concepts/*.json
 import_solution_metadata/
+solution_metadata/

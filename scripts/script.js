@@ -119,6 +119,17 @@ function getAllSolutions() {
   return metaFiles.map((file) => file.slice(0, -"/meta/meta.yml".length));
 }
 
+// Find a case-insensitive Readme.md file in the solution root
+function findReadmeFile(solutionDir) {
+  try {
+    const files = fs.readdirSync(solutionDir);
+    const readme = files.find((f) => f.toLowerCase() === "readme.md");
+    return readme ? path.join(solutionDir, readme) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 async function getSolution(dir) {
   console.log("\n\nProcessing", dir, "...");
   const file = fs.readFileSync(`${dir}/meta/meta.yml`, "utf8");
@@ -137,7 +148,10 @@ async function getSolution(dir) {
     content.metadata.icon = await syncFile(iconPath);
   }
 
-  content.metadata.images = await syncFolder(`${dir}/meta/images`, imageCacheControl);
+  content.metadata.images = await syncFolder(
+    `${dir}/meta/images`,
+    imageCacheControl
+  );
   content.metadata.images.sort();
 
   content.metadata.provider = content.metadata.provider || "TigerGraph";
@@ -152,11 +166,17 @@ async function getSolution(dir) {
   const insightsFiles = await globSync(`${dir}/meta/Insights*.json`);
   content.metadata.hasInsights = insightsFiles.length > 0;
 
-  const markdownFiles = globSync([`${dir}/model/**/*.md`, `${dir}/doc/**/*.md`]);
+  const markdownFiles = globSync([
+    `${dir}/model/**/*.md`,
+    `${dir}/doc/**/*.md`,
+  ]);
   const htmlFiles = [];
   for (let markdownFile of markdownFiles) {
     const html = renderMarkdown(dir, markdownFile);
-    const htmlFile = markdownFile.replace(".md", ".html");
+    const htmlFile = path.join(
+      path.dirname(markdownFile),
+      path.basename(markdownFile, path.extname(markdownFile)) + ".html"
+    );
 
     const params = {
       ...commonBucketConfig,
@@ -170,6 +190,34 @@ async function getSolution(dir) {
       const data = await s3.upload(params).promise();
       console.log(`${htmlFile} => ${data.Location}`);
       htmlFiles.push(data.Location);
+    } catch (error) {
+      console.error("Error uploading html file:", error);
+      process.exit(1);
+    }
+  }
+
+  // Handle root-level README (case-insensitive)
+  const readmeFile = findReadmeFile(dir);
+  if (readmeFile) {
+    const html = renderMarkdown(dir, readmeFile);
+    const htmlFile = path.join(
+      path.dirname(readmeFile),
+      path.basename(readmeFile, path.extname(readmeFile)) + ".html"
+    );
+
+    const params = {
+      ...commonBucketConfig,
+      Key: htmlFile,
+      Body: html,
+      ContentType: "text/html",
+      CacheControl: disableCacheControl,
+    };
+
+    try {
+      const data = await s3.upload(params).promise();
+      console.log(`${htmlFile} => ${data.Location}`);
+      // Expose README link separately
+      content.metadata.readme = data.Location;
     } catch (error) {
       console.error("Error uploading html file:", error);
       process.exit(1);
@@ -208,7 +256,9 @@ function concatFilesForQuery(files, lastFiles, graphName, is_library) {
     content += `INSTALL QUERY ALL\n`;
   }
 
-  const lastFileContents = lastFiles.map((file) => fs.readFileSync(file, "utf8"));
+  const lastFileContents = lastFiles.map((file) =>
+    fs.readFileSync(file, "utf8")
+  );
   for (let i = 0; i < lastFiles.length; i++) {
     content += "#File: " + lastFiles[i] + "\n";
     content += lastFileContents[i];
@@ -228,7 +278,9 @@ function concatFilesForLastFile(lastFiles, graphName, is_library) {
   }
 
   let content = `USE GRAPH ${graphName}\n`;
-  const lastFileContents = lastFiles.map((file) => fs.readFileSync(file, "utf8"));
+  const lastFileContents = lastFiles.map((file) =>
+    fs.readFileSync(file, "utf8")
+  );
   for (let i = 0; i < lastFiles.length; i++) {
     content += lastFileContents[i];
     content += "\n";
@@ -242,7 +294,9 @@ function concatFilesForLastFile(lastFiles, graphName, is_library) {
 function concatLoadingFiles(files) {
   const fileContents = files
     .map((file) => fs.readFileSync(file, "utf8"))
-    .map((content) => content.replaceAll("tigergraph-solution-kits", getBucketName()));
+    .map((content) =>
+      content.replaceAll("tigergraph-solution-kits", getBucketName())
+    );
 
   let content = "";
   for (let i = 0; i < files.length; i++) {
@@ -267,7 +321,10 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
     styleJSON = fs.readFileSync(`${dir}/meta/style.json`, "utf8");
   } catch (error) {}
 
-  const queryFiles = globSync([`${dir}/queries/*.gsql`, `${dir}/queries/*/*.gsql`]);
+  const queryFiles = globSync([
+    `${dir}/queries/*.gsql`,
+    `${dir}/queries/*/*.gsql`,
+  ]);
 
   const firstFiles = [];
   for (let file of first) {
@@ -326,7 +383,9 @@ async function main() {
   const solutions = getAllSolutions();
   const metadataList = [];
   for (let solution of solutions) {
-    const { metadata, queries: { first, last } = {} } = await getSolution(solution);
+    const { metadata, queries: { first, last } = {} } = await getSolution(
+      solution
+    );
 
     if (metadata.production === false) {
       console.log("hide solution", metadata.name);
@@ -399,7 +458,7 @@ async function main() {
   await syncFolder(`global/udfs`);
 }
 
-// main();
+main();
 
 // Debug code
 // function decodeSolution(path) {
@@ -413,13 +472,16 @@ async function main() {
 // }
 
 async function generateFileForImportSolution() {
-  const dir = "import_solution_metadata";
+  const dir = "solution_metadata";
+  const list_data = [];
   fs.mkdirSync(dir);
 
   const solutions = getAllSolutions();
   const metadataList = [];
   for (let solution of solutions) {
-    const { metadata, queries: { first, last } = {} } = await getSolution(solution);
+    const { metadata, queries: { first, last } = {} } = await getSolution(
+      solution
+    );
 
     if (metadata.production === false) {
       console.log("hide solution", metadata.name);
@@ -436,28 +498,51 @@ async function generateFileForImportSolution() {
 
     // strip aws s3 url prefix
     if (metadata.icon) {
-      metadata.icon = '/studio/assets/' + metadata.icon.slice(metadata.icon.indexOf(solution));
+      metadata.icon =
+        dir + "/" + metadata.icon.slice(metadata.icon.indexOf(solution));
     }
     if (metadata.images) {
       metadata.images = metadata.images.map((image) => {
-        return '/studio/assets/' + image.slice(image.indexOf(solution));
-      });  
+        return dir + "/" + image.slice(image.indexOf(solution));
+      });
     }
-    
+
     metadataList.push({
       ...metadata,
       path: solution,
-      initQuery: solutionDetails.lastQuery
+      initQuery: solutionDetails.lastQuery,
     });
 
-    // copy images and icon 
+    if (!solutionDetails.is_library) {
+      // https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/financial_crime/application_fraud/4.x/solution_with_data.tar.gz
+      const solution_with_data = `https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/${solution}/4.x/solution_with_data.tar.gz`;
+      const solution_without_data = `https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/${solution}/4.x/solution_without_data.tar.gz`;
+      list_data.push({
+        name: metadata.name,
+        path: solution,
+        graph: metadata.graph,
+        solution_with_data: solution_with_data,
+        solution_without_data: solution_without_data,
+      });
+    }
+
+    // copy images and icon
     fs.mkdirSync(`${dir}/${solution}/meta`, { recursive: true });
     if (fs.existsSync(`${solution}/meta/icon.png`)) {
-      fs.copyFileSync(`${solution}/meta/icon.png`, `${dir}/${solution}/meta/icon.png`);
+      fs.copyFileSync(
+        `${solution}/meta/icon.png`,
+        `${dir}/${solution}/meta/icon.png`
+      );
     } else if (fs.existsSync(`${solution}/meta/icon.jpg`)) {
-      fs.copyFileSync(`${solution}/meta/icon.jpg`, `${dir}/${solution}/meta/icon.jpg`);
+      fs.copyFileSync(
+        `${solution}/meta/icon.jpg`,
+        `${dir}/${solution}/meta/icon.jpg`
+      );
     } else if (fs.existsSync(`${solution}/meta/icon.svg`)) {
-      fs.copyFileSync(`${solution}/meta/icon.svg`, `${dir}/${solution}/meta/icon.svg`);
+      fs.copyFileSync(
+        `${solution}/meta/icon.svg`,
+        `${dir}/${solution}/meta/icon.svg`
+      );
     }
     if (fs.existsSync(`${solution}/meta/images`)) {
       fs.mkdirSync(`${dir}/${solution}/meta/images`);
@@ -469,7 +554,15 @@ async function generateFileForImportSolution() {
     }
   }
 
-  fs.writeFileSync(`${dir}/solution_list.json`, JSON.stringify(metadataList, null, 2));
+  fs.writeFileSync(
+    `${dir}/solution_list.json`,
+    JSON.stringify(metadataList, null, 2)
+  );
+  fs.writeFileSync(
+    `${dir}/solution_data.json`,
+    JSON.stringify(list_data, null, 2)
+  );
 }
 
-generateFileForImportSolution();
+// generate meta data for import solution, used by https://dl.tigergraph.com/?tab=solution
+// generateFileForImportSolution();
