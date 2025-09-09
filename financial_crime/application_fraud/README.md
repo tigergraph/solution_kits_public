@@ -1,6 +1,10 @@
 # Narratives
 
-Application fraud detection identifies and prevents unauthorized or deceptive financial applications in real-time. It analyzes shared PII attributes between Applications to detect anomalies and suspicious activity indicative of fraud. TigerGraph models complex relationships and patterns among entities such as shared Name, DOB, Email, Phone, Address, IP, ID, Device, Party, Account, and Card. This enables detection of fraudulent networks and patterns that may be difficult to uncover using traditional relational databases. Using graph algorithms enable organizations to detect and respond to fraudulent transactions quickly and efficiently, ultimately reducing financial losses and protecting consumers from fraudulent activity.
+Application fraud detection identifies and prevents unauthorized or deceptive financial applications in real-time. It analyzes shared PII attributes between Applications to detect anomalies and suspicious activity indicative of fraud.
+
+TigerGraph models complex relationships and patterns among entities such as shared Name, DOB, Email, Phone, Address, IP, ID, Device, Party, Account, and Card. This enables detection of fraudulent networks and patterns that may be difficult to uncover using traditional relational databases.
+
+Using graph algorithms enable organizations to detect and respond to fraudulent transactions quickly and efficiently, ultimately reducing financial losses and protecting consumers from fraudulent activity.
 
 # Components
 

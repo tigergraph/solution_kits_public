@@ -35,8 +35,8 @@ export function renderMarkdown(solution, file) {
             try {
               var params = new URLSearchParams(window.location.search);
               var theme = (params.get('theme') || 'light').toLowerCase();
-              var bg = theme === 'dark' ? '#0d1117' : '#ffffff';
-              var fg = theme === 'dark' ? '#c9d1d9' : '#24292f';
+              var bg = theme === 'dark' ? 'rgb(23, 23, 23)' : 'rgb(255, 255, 255)';
+              var fg = theme === 'dark' ? 'rgb(234, 236, 239)' : 'rgb(44, 50, 55)';
               // Set background ASAP before stylesheet loads
               document.documentElement.style.backgroundColor = bg;
               document.addEventListener('DOMContentLoaded', function () {
@@ -60,12 +60,10 @@ export function renderMarkdown(solution, file) {
                 min-width: 200px;
                 max-width: 980px;
                 margin: 0 auto;
-                padding: 45px;
             }
         
             @media (max-width: 767px) {
                 .markdown-body {
-                    padding: 15px;
                 }
             }
         </style>        
