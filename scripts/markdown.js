@@ -42,6 +42,8 @@ export function renderMarkdown(solution, file) {
               document.addEventListener('DOMContentLoaded', function () {
                 document.body.style.backgroundColor = bg;
                 document.body.style.color = fg;
+                var md = document.querySelector('article.markdown-body');
+                if (md) { md.style.color = fg; }
               });
               // Inject the correct theme stylesheet without flicker
               var link = document.createElement('link');
@@ -60,7 +62,7 @@ export function renderMarkdown(solution, file) {
                 min-width: 200px;
                 max-width: 980px;
                 margin: 0 auto;
-                background-color: transparent;
+                background-color: transparent;                
             }
         
             @media (max-width: 767px) {
@@ -83,17 +85,36 @@ export function renderMarkdown(solution, file) {
                 var txt = (h1s[i].textContent || h1s[i].innerText || '').trim().toLowerCase();
                 if (txt === 'instructions') { target = h1s[i]; break; }
               }
-              if (!target) return;
-              var el = target.nextElementSibling;
-              while (el && el.tagName !== 'H2') {
-                el.style.display = 'none';
-                el = el.nextElementSibling;
+              if (target) {
+                var el = target.nextElementSibling;
+                while (el && el.tagName !== 'H2') {
+                  el.style.display = 'none';
+                  el = el.nextElementSibling;
+                }
+              }
+              // Special handling for transaction_fraud: hide the entire "Installation Note for Queries" section
+              var solutionId = (document.body && document.body.getAttribute('data-solution-id')) || '';
+              if (solutionId === 'transaction_fraud') {
+                var h2s = container.querySelectorAll('h2');
+                for (var j = 0; j < h2s.length; j++) {
+                  var h2txt = (h2s[j].textContent || h2s[j].innerText || '').trim().toLowerCase();
+                  if (h2txt === 'installation note for queries') {
+                    var h2 = h2s[j];
+                    h2.style.display = 'none';
+                    var sib = h2.nextElementSibling;
+                    while (sib && sib.tagName !== 'H2') {
+                      sib.style.display = 'none';
+                      sib = sib.nextElementSibling;
+                    }
+                    break;
+                  }
+                }
               }
             } catch (e) {}
           });
         </script>
       </head>
-      <body>
+      <body data-solution-id="${basename(solution, extname(solution))}">
         <article class="markdown-body">
           ${htmlContent}
         </article>
