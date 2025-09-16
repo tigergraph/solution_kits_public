@@ -1,6 +1,0 @@
-CREATE GLOBAL SCHEMA_CHANGE JOB implement_vector_embeddings_001 {
-      ALTER VERTEX Payment_Transaction ADD VECTOR ATTRIBUTE vector(Dimension=10, IndexType="HNSW", DataType="FLOAT", Metric="COSINE");
-      ALTER VERTEX Party ADD VECTOR ATTRIBUTE vector(Dimension=128, IndexType="HNSW", DataType="FLOAT", Metric="COSINE");
-      ALTER VERTEX Application ADD VECTOR ATTRIBUTE vector(Dimension=128, IndexType="HNSW", DataType="FLOAT", Metric="COSINE");
-      ALTER VERTEX Account ADD VECTOR ATTRIBUTE vector(Dimension=128, IndexType="HNSW", DataType="FLOAT", Metric="COSINE");}
-RUN GLOBAL SCHEMA_CHANGE JOB implement_vector_embeddings_001
