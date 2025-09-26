@@ -1,6 +1,8 @@
 # Narratives
 
-Entity Resolution is the cornerstone of our approach to addressing the challenges posed by the vast array of data in today's interconnected digital landscape. Specifically tailored to the Connected Customer use-case, our Entity Resolution solution excels at accurately identifying and linking entities across disparate datasets, focusing on Personally Identifiable Information (PII) such as email addresses, phone numbers, and physical addresses. By seamlessly integrating PII from various sources, businesses can create a unified view of each customer. This comprehensive understanding empowers organizations to personalize marketing campaigns, tailor product recommendations, and optimize customer service interactions, fostering stronger customer relationships and driving business success.
+Entity Resolution is the cornerstone of our approach to addressing the challenges posed by the vast array of data in today's interconnected digital landscape. Specifically tailored to the Connected Customer use-case, our Entity Resolution solution excels at accurately identifying and linking entities across disparate datasets, focusing on Personally Identifiable Information (PII) such as email addresses, phone numbers, and physical addresses.
+
+By seamlessly integrating PII from various sources, businesses can create a unified view of each customer. This comprehensive understanding empowers organizations to personalize marketing campaigns, tailor product recommendations, and optimize customer service interactions, fostering stronger customer relationships and driving business success.
 
 # Components
 
@@ -32,8 +34,8 @@ Run the `delete_all_cc_connections` query to delete the `Entity_In_Ring` edges o
 
 The default batching parameters allows the user to execute this query in one batch:
 
-  - INT num_of_batches = 1
-  - INT batch_id = 0
+- INT num_of_batches = 1
+- INT batch_id = 0
 
 By setting the params differently the user can execute this query in multiple batches:
 
@@ -53,32 +55,32 @@ The `match_entities` query creates `Same_As` edges (similarity edges) between En
 
 This query has weights for each PII attribute and threshold parameters used by the weighted WCC matching process:
 
-  - FLOAT customer_has_birthdate_weight = 0.5
-  - FLOAT customer_has_email_address_weight = 0.5
-  - FLOAT customer_has_name_weight = 0.2
-  - FLOAT customer_has_phone_weight = 0.5
-  - FLOAT customer_has_std_city_weight = 0.2
-  - FLOAT customer_has_std_postcode_weight = 0.2
-  - FLOAT customer_has_std_state_weight = 0.2
-  - FLOAT customer_has_std_street_address_weight = 0.2
-  - FLOAT customer_has_tax_id_number_weight = 0.5
-  - FLOAT customer_has_source_customer_id_weight = 0.5
-  - FLOAT threshold = 1.0
+- FLOAT customer_has_birthdate_weight = 0.5
+- FLOAT customer_has_email_address_weight = 0.5
+- FLOAT customer_has_name_weight = 0.2
+- FLOAT customer_has_phone_weight = 0.5
+- FLOAT customer_has_std_city_weight = 0.2
+- FLOAT customer_has_std_postcode_weight = 0.2
+- FLOAT customer_has_std_state_weight = 0.2
+- FLOAT customer_has_std_street_address_weight = 0.2
+- FLOAT customer_has_tax_id_number_weight = 0.5
+- FLOAT customer_has_source_customer_id_weight = 0.5
+- FLOAT threshold = 1.0
 
 When an Entity matches another Entity through shared PII attribute(s) the respective weight(s) will accumulate and any accumulated weights equal or over threshold is considered a match. For example if a phone number has a weight of 1.0 and the threshold is 1.0 then any single matching phone between any Entities will cause those respective Entities to be put into the same Connected_Component community. If phone number has a weight of 0.5 and threshold is 1.0 then it would require at least two shared phones between any Entities to match etc. Default weights and thresholds are assigned to these queries but should be adapted if there are different business rules for matching required to satisfy.
 
 This query also has batching parameters:
 
-  - INT num_of_source_batches = 10
-  - INT num_of_target_batches = 1
+- INT num_of_source_batches = 10
+- INT num_of_target_batches = 1
 
 Setting `num_of_source_batches` to a **higher number** can potentially help **reduce memory consumption** at runtime, but the query will take **longer to execute**.
 Setting `num_of_target_batches` has the same pros/cons as `num_of_source_batches`, while both pros and cons are to a **greater extent**.
 
 This query also has degree limitation parameters:
 
-  - INT pii_low_connections_limit = 100
-  - INT pii_high_connections_limit = 25000
+- INT pii_low_connections_limit = 100
+- INT pii_high_connections_limit = 25000
 
 Setting `pii_low_connections_limit` to a **higher number** will allow us to **detect more matches**, but **the risk is an exponential increase in memory consumption and computation time**.
 Setting `pii_high_connections_limit` to a **higher number** will allow us to **detect more matches** while there is **no memory consumption penalty**, but the query will take **longer to execute**.
@@ -89,7 +91,7 @@ The logic behind these parameters determines if a pair of entities will be evalu
 
 This query also has a timestamp parameter:
 
-  - DATETIME compute_entities_after_date = to_datetime("1970-01-01 00:00:00")
+- DATETIME compute_entities_after_date = to_datetime("1970-01-01 00:00:00")
 
 The `compute_entities_after_date` defaults to the minimum DATETIME value, which will make this query execute on all the entities in the graph.
 If this parameter is set to another timestamp, then this query will calculate similarities only for the newer entities inserted to the system after this time (it will compare these entities to eachother and also compare them to the older entities, but it won't compare older entities to one another).
@@ -111,8 +113,8 @@ Run the `delete_unused_cc_nodes` query to delete the unused `Connected_Component
 
 The default batching parameters allows the user to execute this query in one batch:
 
-  - INT num_of_batches = 1
-  - INT batch_id = 0
+- INT num_of_batches = 1
+- INT batch_id = 0
 
 By setting the params differently the user can execute this query in multiple batches:
 
@@ -126,8 +128,8 @@ Instead of running this query 50 times manually from the UI, we can run this que
 
 ### Additional Queries
 
-  - `results_file`: Takes a file path as a parameters. This query prints out the Entity Resolution results to a CSV file.
-  - `find_shared_piis_of_two_entities`: Takes two Entity IDs as parameters. This query returns the attribute type, value, and degree for each PII that is shared between the provided entities.
+- `results_file`: Takes a file path as a parameters. This query prints out the Entity Resolution results to a CSV file.
+- `find_shared_piis_of_two_entities`: Takes two Entity IDs as parameters. This query returns the attribute type, value, and degree for each PII that is shared between the provided entities.
 
 ## Scalability
 
@@ -138,10 +140,10 @@ If the user wishes to execute the Entity Resolution process on high scale and it
 
 The steps to configure the system to save all edges on disk instead of Ram are as follows:
 
-  - Run the command: `gadmin config entry GPE.EdgeDataMemoryLimit`
-  - Set the value to `0`
-  - Run the command: `gadmin config apply -y`
-  - Restart cluster: `gadmin restart -y`
+- Run the command: `gadmin config entry GPE.EdgeDataMemoryLimit`
+- Set the value to `0`
+- Run the command: `gadmin config apply -y`
+- Restart cluster: `gadmin restart -y`
 
 **Note**: Additioanl scalability-related information is noted in the query details above.
 

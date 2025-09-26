@@ -1,7 +1,13 @@
 # Narratives
-Credit card transaction fraud detection identifies and prevents unauthorized or deceptive transactions in real-time. It analyzes transaction data, including cardholder information, transaction details, and historical patterns, to detect anomalies and suspicious activity indicative of fraud. TigerGraph models complex relationships and patterns among entities such as cardholders, merchants, transactions, and geographic locations. This enable detection of fraudulent networks and patterns that may be difficult to uncover using traditional relational databases. Using graph algorithms enable organizations to detect and respond to fraudulent transactions quickly and efficiently, ultimately reducing financial losses and protecting consumers from fraudulent activity.
+
+Credit card transaction fraud detection identifies and prevents unauthorized or deceptive transactions in real-time. It analyzes transaction data, including cardholder information, transaction details, and historical patterns, to detect anomalies and suspicious activity indicative of fraud.
+
+TigerGraph models complex relationships and patterns among entities such as cardholders, merchants, transactions, and geographic locations. This enable detection of fraudulent networks and patterns that may be difficult to uncover using traditional relational databases.
+
+Using graph algorithms enable organizations to detect and respond to fraudulent transactions quickly and efficiently, ultimately reducing financial losses and protecting consumers from fraudulent activity.
 
 # Components
+
 This repository includes multiple components:
 
 - `Schema` - Definition of database schema.
@@ -13,14 +19,12 @@ This repository includes multiple components:
 - `Machine Learning Model` - Source code for the machine learning model.
 - `Unit Test` - Test cases for ensuring code reliability and correctness.
 
-
-
 # Instructions
 
 The `setup.sh` script is designed to streamline the initial setup process by sequentially executing the following steps:
 
-1. **Schema Creation**: This schema is a subset of the Super Schema in financial_crime/library/schema. To create the schema, first run `gsql /home/tigergraph/solution_kits/financial_crime/library/schema/general_global_financial_crime_super_schema.gsql` to generate global vertex and edge types. Then, user can run `/home/tigergraph/solution_kits/financial_crime/transaction_fraud/schema/create_schema_bottomup.gsql` to create the graph. 
-2. **Data Loading**: Load data into the schema by running the data loading job with the `2_load_data.gsql` script. 
+1. **Schema Creation**: This schema is a subset of the Super Schema in financial_crime/library/schema. To create the schema, first run `gsql /home/tigergraph/solution_kits/financial_crime/library/schema/general_global_financial_crime_super_schema.gsql` to generate global vertex and edge types. Then, user can run `/home/tigergraph/solution_kits/financial_crime/transaction_fraud/schema/create_schema_bottomup.gsql` to create the graph.
+2. **Data Loading**: Load data into the schema by running the data loading job with the `2_load_data.gsql` script.
 3. **Query Installation**: Completes the setup by installing necessary queries through the `3_install_queries.sh` script.
 
 ## Installation Note for Queries
@@ -32,8 +36,6 @@ When installing the queries, there is **one specific query** that requires speci
 To successfully install `all_shortest_path_length`, the `mer_shortest_path_length` query **must be installed first**.
 
 The script `3_install_queries.sh` has already been configured to handle this dependency. This note is intended for users who wish to **manually install** these queries.
-
-
 
 ## Query Execution Order and Explanations
 
@@ -57,33 +59,33 @@ Subsequent queries can be run following the completion of the aforementioned two
 
 The feature engineering queries generate feature values to feed the downstream ML model. These queries aggregate the values and propagate the features as attributes of the `Payment_Transaction` vertex. To use the ML model documented in the `model` folder, the following feature engineering queries need to be executed. The right column lists the attribute name of `Payment_Transaction` corresponding to the query.
 
-| Query                                          | Attribute                            | Type   |
-|------------------------------------------------|--------------------------------------|--------|
-| `community_size`                               | `mer_com_size / cd_com_size`         | INT    |
-| `tg_pagerank_wt_merchant`                      | `mer_pagerank`                       | FLOAT  |
-| `tg_pagerank_wt_card`                          | `cd_pagerank`                        | FLOAT  |
-| `mer_shortest_path_length`                     | `shortest_path_length`               | INT    |
-| `all_shortest_path_length`                     | `shortest_path_length`               | INT    |
-| `card_merchant_max_amount_within_interval`     | `max_txn_amt_interval`               | FLOAT  |
-| `gender`                                       | `gender`                             | STRING |
-| `age`                                          | `age`                                | INT    |
-| `city_pop`                                     | `city_pop`                           | INT    |
-| `occupation`                                   | `occupation` (job is a reserved keyword) | STRING |
-| `NA` (original attribute value)                | `unix_time`                          | INT    |
-| `card_merchant_max_txn_count_in_interval`      | `max_txn_cnt_interval`               | INT    |
-| `number_of_repeated_card`                      | `cnt_repeated_card`                  | INT    |
-| `community_transaction_count`                  | `com_mer_txn_cnt / com_cd_txn_cnt`   | INT    |
-| `community_transaction_total_amount`           | `com_mer_txn_total_amt/ com_cd_txn_total_amt` | FLOAT |
-| `community_average_amount`                     | `com_mer_txn_avg_amt/ com_cd_txn_avg_amt` | FLOAT |
-| `community_maximum_amount`                     | `com_mer_txn_max_amt/com_cd_txn_max_amt` | FLOAT |
-| `community_minimum_amount`                     | `com_mer_txn_min_amt/com_cd_txn_min_amt` | FLOAT |
-| `merchant_category`                            | `mer_cat`                            | STRING |
-| `merchant_category_transaction_count`          | `mer_cat_cnt`                        | INT    |
-| `merchant_category_transaction_total_amount`   | `mer_cat_total_amt`                  | FLOAT  |
-| `merchant_category_transaction_avg_amount`     | `mer_cat_avg_amt`                    | FLOAT  |
-| `merchant_category_transaction_maximum_amount` | `mer_cat_max_amt`                    | FLOAT  |
-| `merchant_category_transaction_minimum_amount` | `mer_cat_min_amt`                    | FLOAT  |
-| `degrees`                                      | `indegree` / `outdegree`             | INT    |
+| Query                                          | Attribute                                     | Type   |
+| ---------------------------------------------- | --------------------------------------------- | ------ |
+| `community_size`                               | `mer_com_size / cd_com_size`                  | INT    |
+| `tg_pagerank_wt_merchant`                      | `mer_pagerank`                                | FLOAT  |
+| `tg_pagerank_wt_card`                          | `cd_pagerank`                                 | FLOAT  |
+| `mer_shortest_path_length`                     | `shortest_path_length`                        | INT    |
+| `all_shortest_path_length`                     | `shortest_path_length`                        | INT    |
+| `card_merchant_max_amount_within_interval`     | `max_txn_amt_interval`                        | FLOAT  |
+| `gender`                                       | `gender`                                      | STRING |
+| `age`                                          | `age`                                         | INT    |
+| `city_pop`                                     | `city_pop`                                    | INT    |
+| `occupation`                                   | `occupation` (job is a reserved keyword)      | STRING |
+| `NA` (original attribute value)                | `unix_time`                                   | INT    |
+| `card_merchant_max_txn_count_in_interval`      | `max_txn_cnt_interval`                        | INT    |
+| `number_of_repeated_card`                      | `cnt_repeated_card`                           | INT    |
+| `community_transaction_count`                  | `com_mer_txn_cnt / com_cd_txn_cnt`            | INT    |
+| `community_transaction_total_amount`           | `com_mer_txn_total_amt/ com_cd_txn_total_amt` | FLOAT  |
+| `community_average_amount`                     | `com_mer_txn_avg_amt/ com_cd_txn_avg_amt`     | FLOAT  |
+| `community_maximum_amount`                     | `com_mer_txn_max_amt/com_cd_txn_max_amt`      | FLOAT  |
+| `community_minimum_amount`                     | `com_mer_txn_min_amt/com_cd_txn_min_amt`      | FLOAT  |
+| `merchant_category`                            | `mer_cat`                                     | STRING |
+| `merchant_category_transaction_count`          | `mer_cat_cnt`                                 | INT    |
+| `merchant_category_transaction_total_amount`   | `mer_cat_total_amt`                           | FLOAT  |
+| `merchant_category_transaction_avg_amount`     | `mer_cat_avg_amt`                             | FLOAT  |
+| `merchant_category_transaction_maximum_amount` | `mer_cat_max_amt`                             | FLOAT  |
+| `merchant_category_transaction_minimum_amount` | `mer_cat_min_amt`                             | FLOAT  |
+| `degrees`                                      | `indegree` / `outdegree`                      | INT    |
 
 ### Step 4: Investigation Queries and Information Retrieval Queries
 
@@ -117,7 +119,9 @@ The `data` folder is populated with sample data files. These files are crafted t
 ### Insights Applications
 
 There are two insights applications:
+
 - **ROI Dashboard**
+
   - Shows the transaction fraud losses.
   - Live total fraud losses and amount saved by TigerGraph.
   - Live fraud distribution.
