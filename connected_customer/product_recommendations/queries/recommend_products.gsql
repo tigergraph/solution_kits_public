@@ -32,6 +32,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
   JSONARRAY arr = parse_json_array(data_types);
   JSONARRAY inner_arr;
   JSONARRAY entry;
+  // parse types out of json array
   FOREACH i IN RANGE[0, arr.size()-1] DO
     entry = arr.getJSONArray(i);
     // Customer/Item, Feature/Target, Edge/Vertex -> Type
@@ -52,7 +53,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
   END;
 
   src_customers (ANY) = {src_customer_input};
-
+  // select customers if no input was provided
   IF src_customers.size() == 0 THEN
     all_customers (ANY) = {Customer.*};
 
@@ -82,6 +83,7 @@ CREATE DISTRIBUTED QUERY recommend_products(
   previous_items =
     SELECT t FROM previous_items:s -(reverse_Belongs_To)- Product_Variant:t
     ACCUM
+      // avoid recommendations to the customers since they already bought the variants
       t.@ignore += s.@temp_set
     POST-ACCUM
       s.@temp_set.clear();
@@ -109,12 +111,14 @@ CREATE DISTRIBUTED QUERY recommend_products(
     SELECT s FROM included_customers:s -(@@e_types:e)- @@v_types:t
     WHERE @@vertex_degree_scales.contains(t.type)
     ACCUM
+      // measure feature popularity
       @@max_value += (t.type -> t.outdegree(@@data_types.get("Customer", "Target", "Edge").types)),
       @@min_value += (t.type -> t.outdegree(@@data_types.get("Customer", "Target", "Edge").types));
 
   @@e_types = @@data_types.get("Customer", "Feature", "Edge").types;
   @@v_types = @@data_types.get("Customer", "Feature", "Vertex").types;
   features =
+    // calculate per customer feature weights
     SELECT t FROM included_customers:s -(@@e_types:e)- @@v_types:t
     ACCUM
       FLOAT sim_score = 1,
@@ -135,17 +139,20 @@ CREATE DISTRIBUTED QUERY recommend_products(
 
   @@e_types = @@data_types.get("Customer", "Target", "Edge").types;
   @@v_types = @@data_types.get("Customer", "Target", "Vertex").types;
+  // convert feature overlaps into customer-customer similarity
   other_customers =
     SELECT t
     FROM features:s -(@@e_types:e)- @@v_types:t
     ACCUM
       t.@sum_intersection_size += s.@sum_similarity
     POST-ACCUM (t)
+      //weighted Jaccard similarity between customers
       FOREACH (tgt, score) IN t.@sum_intersection_size DO
         FLOAT div = (@@sum_set_size.get(t) + @@sum_set_size.get(tgt) - score),
         IF div <= 0 THEN
           div = 1.0
         END,
+        //Jaccard similarity stored here
         t.@sum_similarity += (tgt -> score*1.0/div)
       END,
       t.@sum_intersection_size.clear()
@@ -209,11 +216,13 @@ CREATE DISTRIBUTED QUERY recommend_products(
 
   @@e_types = @@data_types.get("Item", "Feature", "Edge").types;
   @@v_types = @@data_types.get("Item", "Feature", "Vertex").types;
+  // find customers connected to seed items
   customers (ANY) =
     SELECT t FROM interacted_items:s -(@@e_types)- @@v_types:t;
 
   @@e_types = @@data_types.get("Item", "Target", "Edge").types;
   @@v_types = @@data_types.get("Item", "Target", "Vertex").types;
+  // from these customers find other items
   other_items =
     SELECT t FROM customers:s -(@@e_types)- @@v_types:t;
 

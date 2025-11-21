@@ -115,6 +115,7 @@ Before you run this solution kit, make sure you have:
 
 ---
 
+
 ## Setup Instructions
 
 The instructions below assume that:
@@ -132,42 +133,13 @@ If you don't yet have the `gsql` command available, see the TigerGraph documenta
   [Using a Remote GSQL Client](https://docs.tigergraph.com/tigergraph-server/4.2/gsql-shell/using-a-remote-gsql-client)  
   (explains how to download the GSQL client JAR, configure SSL, and create a `gsql` alias)
 
-### 1. Create the graph and schema
+###  Run the setup script (recommended)
 
-From the root of the repository, run:
-
-```bash
-gsql schema/schema.gsql
-```
-
-This command will create the Product_Recommendation graph, define all
-vertices, edges and all their attributes, and add these to the graph.
-You can vertify this with the confirmation messages that you receive.
-
-### 2. Load the data from the cloud
-
-Running the following command will load all the necessary data from the
-cloud:
+From the root of the repository, make the setup script executable (once), then run it:
 
 ```bash
-gsql schema/schema.gsql
-```
-The mock data in the data/ folder is provided so that you can understand the
-columns in the actual data being loaded, since they have the same structure.
-These columns are directly mapped onto the vertices and edges of the graph.
-
-
-### 3. Install the queries
-
-Once all the data has been loaded, install all the recommended querries using:
-
-```bash
-gsql queries/queries.gsql
-```
-
-Verify that all the queries have been installed with the following command:
-```bash
-gsql -g Product_Recommendation "SHOW QUERY *"
+chmod +x setup.sh
+./setup.sh
 ```
 
 ## Query Explanations
@@ -217,35 +189,111 @@ of customer and product attributes.
 ### 3. Product Recommendations & Personalization
 
 **recommend_products(src_customer_input, batch_index, num_batches, target_batch,
-ignore_threshold, recommendation_count, data_types, edge_importance_factors, vertex_degree_scales, customer_popularity_scale, item_popularity_scale)**  
-Generates a ranked list of product recommendations (at the `Product_Variant`
-level) for each source customer. It combines:
+ignore_threshold, recommendation_count, data_types, edge_importance_factors, 
+vertex_degree_scales, customer_popularity_scale, item_popularity_scale)**  
 
-- **Customer–customer similarity** based on shared interactions and features.
-- **Item–item co-purchasing patterns** (which products are often bought together).
-- Optional **category importance** and **degree-based scaling** to downweight
-  overly popular items and emphasize more informative signals.
+This query generates personalized product recommendations for each customer by 
+combining customer–customer similarity and item–item co-purchasing patterns 
+over the graph.
 
-Use this when you want to:
+It outputs a ranked list of Product_Variant vertices for each source 
+customer, with scores that reflect both what similar customers like and which 
+products are frequently bought together. 
 
-- Produce personalized product suggestions for an individual customer or a batch
-  of customers.
-- Blend “people like you also bought…” (customer-based) with
-  “also frequently purchased with this item…” (item-based) logic.
-- Experiment with different weightings for edges and categories via
-  `edge_importance_factors`, `vertex_degree_scales`, `customer_popularity_scale`,
-  and `item_popularity_scale`.
-
-The query can operate in two modes:
-
-- **Direct**: You pass specific customers in `src_customer_input`.
-- **Batch**: You leave `src_customer_input` empty and use `batch_index` and
-  `num_batches` to process the full customer base in chunks.
-
-The output is printed as:
-
-- Each source customer plus a list of recommended `Product_Variant` vertices with
-  their normalized recommendation scores, ready to be exported, inspected in
-  GraphStudio, or integrated into an application layer.
+Use this to power e-commerce product recommendations, cross-sell/upsell offers,
+and personalized merchandising experiences directly on top of your TigerGraph data.
 
 ---
+
+## Run Example Queries
+
+After the setup is complete and the data is loaded, you can run an example query
+to validate that everything is working correctly.
+
+On TigerGraph Cloud (or locally), open the **GSQL Console** (the interactive `gsql`
+shell) for your `Product_Recommendation` graph, then run:
+
+```gsql
+USE GRAPH Product_Recommendation
+RUN QUERY recommend_products({}, 0, 1)
+```
+
+The first parameter (`{}`) leaves `src_customer_input` empty, so the query falls
+back to **batch mode** (controlled by `batch_index` and `num_batches`).
+
+`batch_index = 0` and `num_batches = 1` mean “run for all customers in a single batch,”
+returning up to the default `recommendation_count` recommendations per customer.
+
+## Using Your Own Data
+
+By default, this solution kit loads **sample product recommendation data** from a
+TigerGraph-hosted public S3 bucket, using the data source and loading job defined in
+`loading_job/load_data.gsql`. The five CSV files it loads are:
+
+- `product_categories.csv`
+- `products.csv`
+- `customers.csv`
+- `customer_styles.csv`
+- `customer_purchases.csv`
+
+TigerGraph supports multiple loading options. For detailed, up-to-date examples,
+please refer to the official documentation:
+
+- **Data loading overview** – supported sources and general workflow  
+  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/data-loading-overview
+
+- **Data loading entry page** – index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
+  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/
+
+- **Load data from cloud storage** – step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
+  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/load-from-cloud
+
+At a high level, the steps to use your own data are:
+
+1. Define a `DATA_SOURCE` object that matches your storage system and credentials.
+2. Update the `DEFINE FILENAME` lines in `load_all` so they point to your own
+   URIs (for example, your customer, product, and transaction files).
+3. Keep the `LOAD` blocks the same unless your column structure changes—if it
+   does, adjust the `VALUES(...)` mappings so each vertex/edge attribute
+   (for example `Customer.id`, `Product_Variant.id`, `Interacted.timestamp`,
+   `Has_Attribute.score`) receives the correct input column.
+
+Once those changes are in place, you can reload your data with:
+
+```bash
+gsql loading_job/load_data.gsql
+```
+
+## Resetting the Environment
+
+Sometimes you’ll want to wipe the graph environment and start fresh — for example,
+when switching to a new dataset or after changing the schema, loading logic, or
+recommendation queries.
+
+This repository provides a reset script for this purpose.
+
+> **Warning**  
+> All of the commands in this section permanently delete data (and, for a full reset,
+> the graph and its queries). Use them only in development or when you are sure
+> you want to clear the environment.
+
+### Full reset using the `reset` script
+
+If you need a complete reset of the Product Recommendation solution kit — not just
+data, but also the loading job, data source, queries, and the graph definition —
+you can use the `reset/reset.gsql` script.
+
+This script performs the following operations on the `Product_Recommendation` graph:
+
+```gsql
+USE GRAPH Product_Recommendation
+
+-- data loading job & data source
+DROP JOB load_all
+DROP DATA_SOURCE s1
+
+-- clear all installed queries (e.g., recommend_products, k_means, combine_features)
+DROP QUERY ALL
+
+-- clear schema and data
+DROP GRAPH Product_Recommendation
