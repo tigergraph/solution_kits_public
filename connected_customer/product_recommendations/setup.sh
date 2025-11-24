@@ -5,10 +5,10 @@ set -e
 GRAPH_NAME="Product_Recommendation"
 
 echo "=== Creating schema for $GRAPH_NAME ==="
-gsql schema/1_create_schema.gsql
+gsql schema/schema.gsql
 
 echo "=== Loading sample data into $GRAPH_NAME ==="
-gsql loading_job/load_data.gsql
+gsql loading_job/load_jobs.gsql
 
 echo "=== Installing queries for $GRAPH_NAME ==="
 QUERY_DIR="./queries"
