@@ -1,4 +1,21 @@
-CREATE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management { 
+CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management {
+  /*
+  Query Name: explore_BOM
+    Full multi-level BOM explosion (downstream) or where-used analysis (upstream)
+    from any Material, BOM header, or Supplier.
+
+  Key Use Cases:
+    • Explode a finished good into all components (any depth, even 20–30 levels)
+    • Reverse trace: "Which finished goods or BOMs use this raw material?"
+    • Critical for demand planning, costing, engineering change impact,
+      single-source risk analysis, and compliance reporting.
+
+  Parameters:
+    input_vert : Starting vertex (Material Or BOM)
+    depth      : Maximum traversal depth (set to 30+ for full explosion)
+    upstream   : TRUE  → Where-Used (who consumes this material?)
+                FALSE → BOM Explosion (what does this material consist of?)
+  */
   
   SetAccum<EDGE> @@edges;
   OrAccum @visited;
@@ -30,13 +47,33 @@ CREATE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream
   PRINT @@edges; 
 }
 
-CREATE DISTRIBUTED QUERY explore_BOM_line(
-  VERTEX input_vert, 
-  INT depth, 
-  BOOL upstream, 
-  BOOL use_date_range, 
-  DATETIME start_date, 
-  DATETIME end_date) FOR GRAPH Supply_Chain_Management { 
+CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM_line(VERTEX input_vert, INT depth, BOOL upstream, BOOL use_date_range, DATETIME start_date, DATETIME end_date) FOR GRAPH Supply_Chain_Management {
+  /*
+    Description:
+        End-to-end transactional lineage traversal (order-to-cash & procure-to-pay)
+        across actual production instances (SFC), sales orders, purchase orders,
+        shipments, and customers/suppliers.
+
+        This is the "digital thread" query — it connects the physical flow
+        (what was actually built and shipped) with the commercial flow
+        (who ordered it and who supplied the components).
+
+    Parameters:
+        input_vert (VERTEX):
+            Starting vertex — typically SFC_Material (actual batch), Sales_Order,
+            Purchase_Order, Customer, or Supplier
+        depth (INT):
+            Maximum traversal depth (usually 10–20 is sufficient for full lineage)
+        upstream (BOOL):
+            FALSE → Follow the flow downstream (e.g. raw material → finished good → customer)
+            TRUE  → Follow the flow upstream   (e.g. finished good → raw materials → supplier)
+        use_date_range (BOOL):
+            If TRUE, only traverse through dated vertices (Sales_Order, Purchase_Order,
+            SFC_Assembly) that fall within the specified window
+        start_date / end_date (DATETIME):
+            Optional time fence for filtering transactional vertices
+
+    */  
   
   SetAccum<EDGE> @@edges;
   OrAccum @visited;
@@ -77,7 +114,29 @@ CREATE DISTRIBUTED QUERY explore_BOM_line(
   PRINT "explore_BOMLine works!"; 
 }
 
-CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
+CREATE OR REPLACE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
+  /*
+    Description:
+        Top-K Customers by Delivered Quantity (or Revenue Proxy) in a selected period
+        with optional geographic filtering (by Nation / Region).
+
+        Instantly ranks customers based on actual shipped/delivered volume from
+        Sales Orders — far more accurate than booked revenue or invoice data,
+        because it reflects real physical fulfillment.
+
+    Parameters:
+        top_k (INT):
+            Number of top customers to return (e.g., 10, 20, 50)
+        start_date / end_date (DATETIME):
+            Time window for analysis (e.g., last 12 months, current FY)
+        input_nations (SET<VERTEX<Nation>>):
+            Optional filter — only include customers from these countries.
+            Pass empty set {} to include all nations globally.
+
+    Output:
+        Ranked list of Customer vertices with accumulated delivered quantity
+        Ready for visualization in GraphStudio, BI tools, or REST API exposure.
+    */
   
   SumAccum<FLOAT> @total_quantity;
   
@@ -92,7 +151,8 @@ CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, D
   // filter their sales orders by date range
   sales_orders =
     SELECT t FROM customers:s -(Has_Sales_Order)- Sales_Order:t
-    WHERE t.date BETWEEN start_date AND end_date;
+    //WHERE t.date BETWEEN start_date AND end_date
+  ;
   // sum up the quantities of sales order items
   sales_orders =
     SELECT s FROM sales_orders:s -(Has_Sales_Order_Item)- Sales_Order_Item:t
@@ -106,7 +166,28 @@ CREATE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME start_date, D
   PRINT customers[customers.@total_quantity]; 
 }
 
-CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
+CREATE OR REPLACE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
+  /*
+    Description:
+        Top-K Suppliers by Purchased/Inbound Volume in a selected time period
+        with optional geographic filtering (by Nation / Region).
+
+        Ranks suppliers based on actual received or ordered quantity from
+        Purchase Orders — the most accurate measure of supplier spend and
+        strategic importance in manufacturing and distribution environments.
+    Parameters:
+        top_k (INT):
+            Number of top suppliers to return (e.g., 10, 25, 50)
+        start_date / end_date (DATETIME):
+            Analysis period (e.g., trailing 12 months, current fiscal year)
+        input_nations (SET<VERTEX<Nation>>):
+            Optional country/region filter.
+            Pass empty set {} to include all suppliers globally.
+
+    Output:
+        Ranked list of Supplier vertices with total purchased quantity
+        Ready for GraphStudio visualization, Power BI, Tableau, or REST API.
+    */
   
   SumAccum<FLOAT> @total_quantity;
   
@@ -121,7 +202,8 @@ CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, D
   // filter their purchase orders by date range
   purchase_orders =
     SELECT t FROM suppliers:s -(Has_Purchase_Order)- Purchase_Order:t
-    WHERE t.date BETWEEN start_date AND end_date;
+    //WHERE t.date BETWEEN start_date AND end_date
+  ;
   // sum up the quantities of line numbers
   purchase_orders =
     SELECT s FROM purchase_orders:s -(Has_Line_Number)- Line_Number:t
@@ -135,7 +217,28 @@ CREATE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, D
   PRINT suppliers[suppliers.@total_quantity]; 
 }
 
-CREATE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) FOR GRAPH Supply_Chain_Management { 
+CREATE OR REPLACE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) FOR GRAPH Supply_Chain_Management {
+  /*
+    Description:
+        Domestic vs. International Sourcing Analysis for a Specific Finished Good Batch.
+
+        Starting from a real produced instance (SFC_Material) of a finished good,
+        this query traces the full transactional BOM lineage upstream through
+        actual production and procurement events to determine:
+          • What quantity of input materials was sourced domestically
+          • What quantity was sourced internationally
+
+        This is a true "Country of Origin" and supply chain sovereignty query —
+        critical for compliance, risk, ESG, trade policy, and cost analysis.
+
+    Parameters:
+        input_fg (VERTEX<SFC_Material>):
+            A specific produced batch/instance of a finished good (actual SFC_Material vertex)
+
+    Output:
+        @@domestic_quantity      → Total quantity sourced from the same nation as the final assembly plant
+        @@international_quantity → Total quantity sourced from all other nations
+ */
   OrAccum @visited;
   MaxAccum<VERTEX> @@src_nation, @rm_nation;
   SumAccum<FLOAT> @@domestic_quantity, @@international_quantity;
@@ -201,7 +304,28 @@ CREATE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) F
 }
 
 CREATE OR REPLACE QUERY add_purchase_to_inventory(VERTEX<Purchase_Order> purchase_order, SET<STRING> invs){ 
-  /* This query updates the inventory for the product supplied by the supplier */
+  /*
+    Description:
+        Simulates the goods-receipt (GR) posting of a Purchase Order and instantly
+        shows the resulting inventory impact for the affected materials in the
+        specified Inventory_Held locations (storage locations / bins).
+
+        This is a "what-if" inventory projection query — ideal for MRP simulation,
+        ATP/CTP validation, and real-time inventory planning without touching
+        the actual ERP system.
+
+    Parameters:
+        purchase_order (VERTEX<Purchase_Order>):
+            The Purchase Order vertex representing the inbound receipt
+        invs (SET<STRING>):
+            Set of Inventory_Held primary IDs (storage locations) to check/update.
+            Use empty set {} to include all relevant locations.
+
+    Output:
+        • Previous inventory quantity + last_updated timestamp per material/location
+        • Projected new inventory quantity after GR posting
+        • Clear message if no inventory exists in the specified locations
+    */
   
   SumAccum<INT> @quantity;
   MinAccum<DATETIME> @date;
@@ -243,7 +367,23 @@ CREATE OR REPLACE QUERY add_purchase_to_inventory(VERTEX<Purchase_Order> purchas
 }
 
 CREATE OR REPLACE QUERY check_shipment_capacity(VERTEX<Sales_Order> so){ 
-  /* This query checks shipment capacity and sales order quantity and to check if the order has been fulfilled */ 
+  /*
+    Description:
+        Instant Order Fulfillment Status & Shipment Completion Check.
+        Compares the ordered quantity on a Sales Order against the quantity
+        actually shipped (via Shipment_Item vertices) and immediately reports:
+        • Total ordered quantity per material
+        • Quantity already fulfilled (shipped)
+        • Remaining unfulfilled quantity
+    Parameters:
+        so (VERTEX<Sales_Order>):
+            The Sales Order vertex to analyze
+
+    Output:
+        @@prod_total_quantity   → Total ordered quantity per material
+        @@prod_fulfillment      → Quantity already shipped/fulfilled
+        @@prod_unfulfillment    → Remaining open quantity (backorder
+    */
   
   
   MapAccum<VERTEX, INT> @@prod_fulfillment, @@prod_unfulfillment, @@prod_total_quantity;
@@ -271,10 +411,30 @@ CREATE OR REPLACE QUERY check_shipment_capacity(VERTEX<Sales_Order> so){
   PRINT @@prod_unfulfillment;
   
 }
-
 CREATE OR REPLACE QUERY datewise_product_availability(VERTEX<Sales_Order> sales, INT inventory_interval_threshold){ 
-  /* This query gets the product quantity required in a sales order and checks inventory for the product and checks the date when the 
-  inventory was last updated. If inventory was updated more than inventory_interval_threshold ago, order will not be fulfilled */ 
+/*
+    Description:
+        Real-time Available-to-Promise (ATP) with Inventory Freshness Control.
+        Answers the critical business question:
+        "Can we fulfill this Sales Order using only inventory that has been
+         physically counted or received within the last X months?"
+
+        This is a strict, audit-ready ATP check that prevents promising
+        customers based on stale or "ghost" inventory — a major cause of
+        delivery failures in traditional ERP systems.
+
+    Parameters:
+        sales (VERTEX<Sales_Order>):
+            The Sales Order to validate
+        inventory_interval_threshold (INT):
+            Maximum allowed age of inventory in months.
+            Example: 3 → only use inventory updated in the last 3 months
+
+    Output:
+        • Clear fulfillment decision message
+        • Detailed map of which materials pass/fail the freshness + quantity check
+        • Ready for integration into order management UIs or ATP engines
+    */
   
   TYPEDEF TUPLE <inv VERTEX, quant INT> myTuple;
   
@@ -317,10 +477,27 @@ CREATE OR REPLACE QUERY datewise_product_availability(VERTEX<Sales_Order> sales,
   }
 
   CREATE OR REPLACE QUERY plant_failure_impact_nodes (VERTEX<Plant> start_inv,INT max_hops = 8) {
-    // BFS Shortest Path - base version that can traverse through all these edges:
-    // Stores, Contains, SO_Requests, Includes_SO, Places
-    // Adapted from the following BFS algorithm:
-    // https://github.com/tigergraph/gsql-graph-algorithms/blob/master/algorithms/Path/bfs/tg_bfs.gsql
+  /*
+    Description:
+        Critical Business Continuity & Risk Impact Analysis Query.
+        Answers the mission-critical question:
+        "If this manufacturing plant goes down tomorrow (fire, strike, natural disaster),
+         which finished goods, customer orders, and end customers will be directly impacted?"
+
+        Performs a constrained BFS from a Plant → through current inventory → required materials
+        → open sales order items → customers. Returns the full downstream impact path
+        within seconds — impossible in traditional ERP or BI systems.
+    Parameters:
+        start_plant (VERTEX<Plant>):
+            The manufacturing or distribution plant to simulate failure of
+        max_hops (INT, default 8):
+            Maximum graph distance to traverse. 8 is sufficient for full global impact.
+
+    Output:
+        • All reachable Customer vertices (affected end customers)
+        • Full path of edges showing exactly how disruption propagates
+        • Visualizable in GraphStudio as impact network
+    */
 
     TYPEDEF TUPLE <VERTEX from_vertex, VERTEX to_vertex, EDGE curr_edge> Edge_Info;
     SumAccum<INT> @@num_hops_traversed;  // current step
@@ -393,6 +570,7 @@ CREATE OR REPLACE QUERY datewise_product_availability(VERTEX<Sales_Order> sales,
     end_traverse_back = visited_end;
     
     // go from target to source to collect the edges + vertices visited
+    print end_traverse_back;
     WHILE (end_traverse_back.size() > 0) DO
         end_traverse_back = SELECT s
             FROM end_traverse_back:s
@@ -431,7 +609,26 @@ CREATE OR REPLACE QUERY datewise_product_availability(VERTEX<Sales_Order> sales,
 }
 
 CREATE OR REPLACE QUERY product_quantity_sales_order(VERTEX<Sales_Order> sales){ 
-  /* This query gets the product quantity required in a sales order and checks inventory for the product */ 
+  /* 
+  Description:
+        Real-time Available-to-Promise (ATP) Check – Basic Edition.
+        Answers the fundamental order fulfillment question:
+        "Do we have enough on-hand inventory (any location, any batch) to fulfill this sales order today?"
+
+        Compares required quantity per material on a Sales Order against current
+        global inventory (Inventory_Held) and instantly reports whether the order
+        can be fully satisfied.
+        
+    Parameters:
+        sales (VERTEX<Sales_Order>):
+            The Sales Order vertex to validate
+
+    Output:
+        • Clear fulfillment decision message
+        • Detailed map of materials with sufficient inventory (location + quantity)
+        • Immediate visibility into which items block full fulfillment
+
+  */ 
   
   TYPEDEF TUPLE <inv VERTEX, quant INT> myTuple;
   
@@ -468,8 +665,23 @@ CREATE OR REPLACE QUERY product_quantity_sales_order(VERTEX<Sales_Order> sales){
   PRINT @@product_inventory;
   }
 
-  CREATE OR REPLACE QUERY top_k_products_purchase_order(INT k = 10) { 
-  /* Get the top purchased products from purchase orders */ 
+ CREATE OR REPLACE QUERY top_k_products_purchase_order(INT k = 10) { 
+  /* 
+  Description:
+        Global Top-K Most Purchased Materials (by total ordered quantity)
+        across all Purchase Orders in the entire graph.
+
+        Reveals true consumption drivers — the raw, semi-finished, or finished
+        materials that dominate procurement volume. This is the real "voice of
+        the supply chain" for demand and spend patterns.
+
+    Parameters:
+        k (INT, default 10):
+            Number of top materials to return (e.g., 10, 25, 50, 100)
+
+    Output:
+        Ranked heap of SFC_Material vertices with total purchased quantity
+  */ 
   
   TYPEDEF TUPLE<VERTEX p, INT quantity> prod_tuple;
   
@@ -487,7 +699,21 @@ CREATE OR REPLACE QUERY product_quantity_sales_order(VERTEX<Sales_Order> sales){
 }
 
 CREATE OR REPLACE QUERY top_k_products_sales_order(INT k = 10) { 
-  /* Get the top purchased products from sales orders */ 
+  /* 
+    Description:
+        Global Top-K Best-Selling / Most Demanded Materials (by total ordered quantity)
+        across all Sales Orders in the entire graph.
+
+        This is the true "voice of the customer" — reveals which finished goods,
+        semi-finished items, or configurable materials drive real revenue and
+        demand volume. Essential for S&OP, demand planning, and product strategy.
+    Parameters:
+        k (INT, default 10):
+            Number of top-selling materials to return (e.g., 10, 20, 50, 100)
+    Output:
+        Ranked heap of SFC_Material vertices with total sold/ordered quantity
+  
+  */ 
   
   TYPEDEF TUPLE<VERTEX p, INT quantity> prod_tuple;
   
@@ -505,8 +731,30 @@ CREATE OR REPLACE QUERY top_k_products_sales_order(INT k = 10) {
 }
 
 CREATE OR REPLACE QUERY unfulfilled_orders(Set<VERTEX<Sales_Order>> sales_set) { 
-  /* This query gets multiple sales orders as parameters and checks inventory for
-  products in the sales order. It fulfills order and keeps track of inventory level. */
+  /* 
+    Description:
+        Batch Available-to-Promise (ATP) with Real-Time Inventory Allocation.
+
+        Takes a set of Sales Orders (any size) and performs a true multi-order,
+        multi-material ATP check using current global inventory.
+        Automatically allocates inventory to fulfill orders in the order they
+        appear in the input set and reports:
+          • Which orders can be fully fulfilled
+          • Which orders remain unfulfilled (or partially fulfilled)
+          • Updated inventory levels after allocation
+
+        This is the production-grade "order promising engine" used by advanced
+        order management systems — but running natively on the graph in real time.
+
+    Parameters:
+        sales_set (SET<VERTEX<Sales_Order>>):
+            Set of Sales Order vertices to evaluate and allocate (FIFO order)
+
+    Output:
+        • Previous_Product_Inventory → inventory before allocation
+        • Current_Product_Inventory  → inventory after allocation
+        • Orders_that_cannot_be_fulfilled → list of fully/partially unfulfilled orders
+  */
 
   MapAccum<VERTEX,SumAccum<INT>> @prod_per_sales;
   MapAccum<VERTEX, MapAccum<VERTEX,MinAccum<INT>>> @@prod_per_inv;

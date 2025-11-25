@@ -1,4 +1,18 @@
 CREATE OR REPLACE QUERY explore_topology_from_all_router () {
+    /*
+  Query Name:
+    explore_topology_from_all_router
+
+  Purpose:
+    Visualize the entire network topology by:
+      - Retrieving all devices in the graph
+      - Exploring all connected edges using Connect_To
+      - Displaying both devices and their connections
+
+  Outputs:
+    - all_devices_with_connections: List of devices connected via Connect_To edges
+    - @@edges_to_display: All edges among connected devices for visualization
+*/
     SetAccum<EDGE> @@edges_to_display;
     
     all_devices = {Device.*};

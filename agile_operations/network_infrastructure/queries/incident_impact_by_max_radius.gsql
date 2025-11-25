@@ -2,6 +2,31 @@ CREATE OR REPLACE QUERY incident_impact_by_max_radius (
     VERTEX<Incident> input_incident,
     INT max_radius = 4
 ) {
+    /*
+  Query: incident_impact_by_max_radius
+
+  Purpose:
+    Determines how far an incident can propagate through the network.
+    It finds all devices that may be impacted by a given incident,
+    up to a specified hop limit (max_radius).
+
+  What It Does:
+    1. Gets the Event linked to the input Incident.
+    2. Finds devices directly impacted by the incident (radius 0).
+    3. Iteratively explores additional devices connected via Connect_To edges,
+       marking each with its hop distance (incident_radius).
+    4. Collects all impacted devices and edges for visualization.
+
+  Key Outputs:
+    - input_incident_set → The provided incident
+    - linked_event → Event associated with the incident
+    - impacted_devices_within_radius → All potentially impacted devices
+    - @@edges_to_display → Edges used during traversal
+
+  Parameters:
+    max_radius → Max number of hops to explore propagation (default: 4)
+
+*/
     SetAccum<VERTEX> @@impacted_devices_set;
     SetAccum<EDGE> @@edges_to_display;
     OrAccum<BOOL> @visited;

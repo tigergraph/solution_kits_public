@@ -1,6 +1,26 @@
 CREATE OR REPLACE QUERY device_failure_impact_radius_visualization (
     VERTEX<Device> device
 ) {
+    /*
+  Query Name:
+    device_failure_impact_radius_visualization
+
+  Purpose:
+    1. Find devices that do NOT have an alternative communication path.
+    2. Determine devices that will be impacted if the input device fails.
+    3. Display impacted devices and their interconnections.
+    
+  Concept:
+    - If a device has an alternative path (redundant connectivity), it won't fail.
+    - Devices without alternative paths are marked as 'impacted'.
+
+  Inputs:
+    - device: The device whose failure we are analyzing.
+
+  Outputs:
+    - impacted_devices: Devices that will fail if the input device fails.
+    - @@edges_to_display: Edges between impacted devices for visual impact analysis.
+    */
 
     SetAccum<EDGE> @@edges_to_display;
     OrAccum<BOOL> @has_alternative_path;
