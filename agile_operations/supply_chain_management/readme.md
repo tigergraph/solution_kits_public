@@ -25,12 +25,6 @@ The `setup.sh` script is designed to streamline the initial setup process by seq
 
 After the script finishes (typically within minutes), the graph is fully loaded and ready for immediate use in GraphStudio or via REST API.
 
-```bash
-git clone <your-repository-url>
-cd Supply_Chain_Management_TigerGraph
-chmod +x setup.sh
-./setup.sh
-```
 
 ## Query Execution Order and Explanations
 The queries are independent and can be executed in any order for day-to-day analysis. There is no mandatory sequential workflow except when performing inventory simulation or batch allocation.
