@@ -1,0 +1,332 @@
+{
+    "defaultGraph": "Entity_Resolution",
+    "iconURL": "/insights/static/media/airplay.245a1409e0f415cae4a5c62546967039.svg",
+    "id": "tPswFHGrTWpL5A64mjdhtV",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "1sDFWDdKeFuPcv1HJSyFLt": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "number",
+                                "id": "input_rW8fa6DcKRSe18pcNWvenV",
+                                "label": "Top N Clusters",
+                                "name": "topN",
+                                "placeholder": "Top N",
+                                "settings": {
+                                    "max": "10",
+                                    "min": "1",
+                                    "step": "1"
+                                },
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Entity_Resolution",
+                    "hideWidgetName": false,
+                    "id": "1sDFWDdKeFuPcv1HJSyFLt",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "TopN",
+                    "type": "Inputs",
+                    "version": "1764560443931821966"
+                },
+                "8L4MKHtNiBav9ufE6V7U7Z": {
+                    "chartSettings": {},
+                    "graphName": "Entity_Resolution",
+                    "hideWidgetName": false,
+                    "id": "8L4MKHtNiBav9ufE6V7U7Z",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Entity_Resolution {\n\n  SumAccum<INT> @@entity_cnt;\n  SumAccum<INT> @@cc_cnt;\n\n  // Count all Entity vertices\n  _entities =\n    SELECT s\n    FROM Entity:s\n    ACCUM @@entity_cnt += 1;\n\n  // Count all Connected_Component vertices\n  _components =\n    SELECT c\n    FROM Connected_Component:c\n    ACCUM @@cc_cnt += 1;\n\n  // Compute duplicates resolved = entities - components\n  PRINT (@@entity_cnt - @@cc_cnt) AS duplicates_resolved;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Entities Resolved",
+                    "type": "value",
+                    "version": "1764562711877287648"
+                },
+                "9PZnMP9LiZrpDkRR3P7Gh4": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "bucket",
+                                "type": "string"
+                            }
+                        ],
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "bucket"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "freq"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "bucket",
+                            "freq"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "freq",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Entity_Resolution",
+                    "hideWidgetName": false,
+                    "id": "9PZnMP9LiZrpDkRR3P7Gh4",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Entity_Resolution {\n\n  // Per-component size\n  SumAccum<INT> @size;\n\n  // Global bucket counters\n  SumAccum<INT> @@size1;\n  SumAccum<INT> @@size2;\n  SumAccum<INT> @@size3_5;\n  SumAccum<INT> @@size6_10;\n  SumAccum<INT> @@size11_20;\n  SumAccum<INT> @@size21p;\n\n  // Compute size for each Connected_Component\n  Seed = { Connected_Component.* };\n\n  comps =\n    SELECT c\n    FROM   Seed:c -(Entity_In_Ring:e)- Entity:ent\n    ACCUM  c.@size += 1;\n\n  // Bucket by size\n  agg =\n    SELECT c\n    FROM   comps:c\n    POST-ACCUM\n      CASE\n        WHEN c.@size == 1 THEN\n          @@size1 += 1\n        WHEN c.@size == 2 THEN\n          @@size2 += 1\n        WHEN c.@size >= 3 AND c.@size <= 5 THEN\n          @@size3_5 += 1\n        WHEN c.@size >= 6 AND c.@size <= 10 THEN\n          @@size6_10 += 1\n        WHEN c.@size >= 11 AND c.@size <= 20 THEN\n          @@size11_20 += 1\n        ELSE\n          @@size21p += 1\n      END;\n\n  // Instead of one row with 6 columns,\n  // print 6 rows with 2 columns: (bucket, freq)\n  PRINT \"Size = 1\"      AS bucket, @@size1     AS freq;\n  PRINT \"Size = 2\"      AS bucket, @@size2     AS freq;\n  PRINT \"Size 3–5\"      AS bucket, @@size3_5   AS freq;\n  PRINT \"Size 6–10\"     AS bucket, @@size6_10  AS freq;\n  PRINT \"Size 11–20\"    AS bucket, @@size11_20 AS freq;\n  PRINT \"Size 21+\"      AS bucket, @@size21p   AS freq;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Cluster Size Distribution",
+                    "type": "table",
+                    "version": "1764566105487612322"
+                },
+                "rFHwVwsv15H4BKUi13uU5F": {
+                    "chartSettings": {
+                        "markdown": "## Entity Resolution Run Guide\n\nIf the charts and tables on this page look **empty** or show **0 Connected Components**, it means the Entity Resolution process has not been run yet on this graph.\n\nFollow this order when running ER on the **Entity_Resolution** graph:\n\n---\n\n###  Load / refresh the base data (one-time or as needed)\n\nThese steps are usually done once when the solution kit is installed, or whenever you refresh the dataset:\n\n1. **Load entities and PII**\n\n   - `RUN LOADING JOB load_data_to_er_graph`\n\n2. **Load MinHash hashes for fuzzy matching (email, name, phone)**\n\n   - `RUN LOADING JOB load_hash_to_er_graph`\n\nIf the **Entity** count is greater than 0, your base data is loaded.\n\n---\n\n###  Run the Entity Resolution Pipeline\n\nFor a fresh run (no Connected_Component data yet), you typically do:\n\n**Match entities (create Same_As edges)**  \n   Uses MinHash + Jaro–Winkler + PII weights to score similarity.   \n\n   ```gsql\n   RUN QUERY match_entities();\n```\n\n**Unify entities into Connected Components**\n\nAssigns every `Entity` to a `Connected_Component` community based on `Same_As` edges.\n\n```gsql\nRUN QUERY unify_entities();\n```\nThis should fill up the Connected_Component vertices.\n"
+                    },
+                    "graphName": "Entity_Resolution",
+                    "hideWidgetName": false,
+                    "id": "rFHwVwsv15H4BKUi13uU5F",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "StartUp Notes",
+                    "type": "markdown",
+                    "version": "1764561962840319249"
+                },
+                "sXc7DZ3wwqkqei21z36X2z": {
+                    "chartSettings": {},
+                    "graphName": "Entity_Resolution",
+                    "hideWidgetName": false,
+                    "id": "sXc7DZ3wwqkqei21z36X2z",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY(INT topN) FOR GRAPH Entity_Resolution {\n\n  // Count how many Entity vertices belong to each Connected_Component\n  SumAccum<INT> @size;\n\n  Seed = { Connected_Component.* };\n\n  Result =\n    SELECT c\n    FROM   Seed:c -(Entity_In_Ring:e)- Entity:ent\n    ACCUM  c.@size += 1\n    ORDER BY c.@size DESC\n    LIMIT topN;\n\n  PRINT Result;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Top N Clusters",
+                    "type": "table",
+                    "version": "1764323817053623261"
+                },
+                "whCPA74bT5KKghF4aUYAxX": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "avg_score"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "avg_score"
+                        ]
+                    },
+                    "graphName": "Entity_Resolution",
+                    "hideWidgetName": false,
+                    "id": "whCPA74bT5KKghF4aUYAxX",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Entity_Resolution {\n\n  // 1) Compute size (number of Entities) for each Connected_Component\n  SumAccum<INT> @size;\n  SetAccum<EDGE> @@same_as_edges;   // collect Same_As edges explicitly\n\n  comps =\n    SELECT c\n    FROM   Connected_Component:c -(Entity_In_Ring:er)- Entity:ent\n    ACCUM  c.@size += 1;\n\n  // 2) Choose one non-singleton component (size > 1), e.g. the largest\n  cc_to_show =\n    SELECT c\n    FROM   comps:c\n    WHERE  c.@size > 1\n    ORDER BY c.@size DESC\n    LIMIT  1;\n\n  // 3) Get all Entities in that component\n  ents =\n    SELECT ent\n    FROM   cc_to_show:c -(Entity_In_Ring:er)- Entity:ent;\n\n  // 4) Collect Same_As edges between those Entities\n  result_ents =\n    SELECT s\n    FROM   ents:s -(Same_As:e)- ents:t\n    ACCUM\n      @@same_as_edges += e;\n\n  // 5) Print both vertices and edges so the Graph widget can render them\n  PRINT result_ents;\n  PRINT @@same_as_edges;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Resolved Entity Graph",
+                    "type": "internal-graph",
+                    "version": "1764567808410839821"
+                }
+            },
+            "globalParameters": {
+                "topN": {
+                    "id": "input_rW8fa6DcKRSe18pcNWvenV",
+                    "name": "topN",
+                    "type": "NUMBER",
+                    "value": 4
+                }
+            },
+            "iconURL": "/insights/static/media/brain-circuit.29a9b2394d2ecb53df1b9e1c861720be.svg",
+            "id": "6xa7y24BQaKkAS2ddKMEH6",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 12,
+                        "i": "1sDFWDdKeFuPcv1HJSyFLt",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 4,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "8L4MKHtNiBav9ufE6V7U7Z",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 10,
+                        "y": 0
+                    },
+                    {
+                        "h": 15,
+                        "i": "9PZnMP9LiZrpDkRR3P7Gh4",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 12
+                    },
+                    {
+                        "h": 12,
+                        "i": "rFHwVwsv15H4BKUi13uU5F",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "sXc7DZ3wwqkqei21z36X2z",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 6,
+                        "y": 0
+                    },
+                    {
+                        "h": 15,
+                        "i": "whCPA74bT5KKghF4aUYAxX",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 4,
+                        "y": 12
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 12,
+                        "i": "rFHwVwsv15H4BKUi13uU5F",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "1sDFWDdKeFuPcv1HJSyFLt",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 12
+                    },
+                    {
+                        "h": 12,
+                        "i": "sXc7DZ3wwqkqei21z36X2z",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 24
+                    },
+                    {
+                        "h": 12,
+                        "i": "8L4MKHtNiBav9ufE6V7U7Z",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 36
+                    },
+                    {
+                        "h": 15,
+                        "i": "9PZnMP9LiZrpDkRR3P7Gh4",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 48
+                    },
+                    {
+                        "h": 12,
+                        "i": "whCPA74bT5KKghF4aUYAxX",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 63
+                    }
+                ]
+            },
+            "title": "Overview",
+            "version": "1764567463509216731",
+            "weight": 10
+        }
+    ],
+    "title": "New Application",
+    "userRoleForApp": "owner",
+    "version": "1764322614974303069"
+}

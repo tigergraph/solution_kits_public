@@ -492,7 +492,5 @@ gsql reset/reset.gsql
 ```
 
 ## ML Model and Insights Application
-You can find the instructions for training the ML model and its performance metrics
-within the documentation located in the model folder. The Insights Applications
-are available as JSON files in the meta folder.
+ The Insights Applications are available as JSON files in the meta folder.
 
