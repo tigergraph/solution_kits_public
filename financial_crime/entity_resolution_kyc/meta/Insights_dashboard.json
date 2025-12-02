@@ -1,0 +1,488 @@
+{
+    "defaultGraph": "AntiFraud",
+    "iconURL": "/insights/static/media/atom.14f5dd297b1a450cae3413a44f69a75b.svg",
+    "id": "arDCiwHPNbgkqU51x1tBNY",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "2g1ThadQg96eQw9vWvjWKc": {
+                    "chartSettings": {
+                        "rulesByType": {
+                            "Party": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 1,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "1",
+                                    "fieldName": "is_fraud",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Entity_Resolution_KYC",
+                    "hideWidgetName": false,
+                    "id": "2g1ThadQg96eQw9vWvjWKc",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY(VERTEX<Connected_Component> componentId) FOR GRAPH Entity_Resolution_KYC {\n  src = {componentId};\n  SetAccum<EDGE> @@edge;\n  SetAccum<VERTEX> @@node;\n  res = \n  SELECT s FROM\n  src:s - (:e1) - Party:p - (:e2) - (Address|Phone):t \n  ACCUM @@edge += e1,@@edge += e2,@@node += s,@@node += p,@@node += t\n  ;\n  PRINT @@edge;\n  \n  nodes = {@@node};\n  PRINT nodes;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Connected Component Graph",
+                    "type": "internal-graph",
+                    "version": "1764696139513871285"
+                },
+                "2zfNGnX5qw4YvjKuguE776": {
+                    "chartSettings": {
+                        "values": [
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "id": "h48iV6XssVA3mGqRSn3dVa",
+                                "key": "party",
+                                "label": "Total Parties",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 20,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "id": "1D9rXhSo9qv3jjqj6S7Z59",
+                                "key": "active_address",
+                                "label": "Active Address",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 20,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "id": "jJhtv54FHCFSaoUZD7Bcy7",
+                                "key": "connected_component",
+                                "label": "Connected Component",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 20,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 32,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "id": "uh2uw457meuyBNT7TnVhyW",
+                                "key": "risk_alert",
+                                "label": "Risk Alert",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 20,
+                                "styleRule": []
+                            }
+                        ]
+                    },
+                    "graphName": "Entity_Resolution_KYC",
+                    "hideWidgetName": false,
+                    "id": "2zfNGnX5qw4YvjKuguE776",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Entity_Resolution_KYC {\n  res = \n  SELECT s from Party:s\n  ;\n  PRINT res.size() as party;\n  \n  res = SELECT s from\n  Address:s - () - Party:p;\n  PRINT res.size() as active_address;\n  \n  res = SELECT s FROM Connected_Component:s - () - Party:p;\n  PRINT res.size() as connected_component;\n  \n  res = SELECT s FROM Connected_Component:s - () - Party:p WHERE p.is_fraud > 0;\n  PRINT res.size() as risk_alert;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "",
+                    "type": "value",
+                    "version": "1764693452951940468"
+                },
+                "6Yj4WGLfhs5iobubJJAgza": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "typ",
+                                "type": "string"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            71
+                        ],
+                        "tableHeaders": [
+                            "cnt",
+                            "typ"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "cnt",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Entity_Resolution_KYC",
+                    "hideWidgetName": false,
+                    "id": "6Yj4WGLfhs5iobubJJAgza",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Entity_Resolution_KYC {\n  GroupByAccum<STRING typ,SumAccum<int> cnt> @@grp;\n  SumAccum<INT> @connCount;\n  \n  parties = SELECT p FROM Party:p\n            ACCUM p.@connCount = p.outdegree()\n            POST-ACCUM\n              CASE \n                WHEN p.@connCount <= 1 THEN @@grp += (\"Single Entity\"->1)\n                WHEN p.@connCount <= 5 THEN @@grp += (\"2-5 Connections\"->1)\n                WHEN p.@connCount <= 10 THEN @@grp += (\"6-10 Connections\"->1)\n                ELSE @@grp += (\"11+ Connections\"->1)\n              END;\n  \n  PRINT @@grp;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Connection Distribution",
+                    "type": "pie",
+                    "version": "1764696420610182024"
+                },
+                "aZsdFDfkYXbLqore5CeS77": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "entity",
+                                "type": "string"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "cnt",
+                            "entity"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "cnt",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Entity_Resolution_KYC",
+                    "hideWidgetName": false,
+                    "id": "aZsdFDfkYXbLqore5CeS77",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Entity_Resolution_KYC {\n  GroupByAccum<STRING entity,SumAccum<int> cnt> @@grp;\n  \n  partySrc = \n  SELECT s FROM Party:s ACCUM @@grp += (\"Party\"->1)\n  ;\n  res = \n  SELECT t from partySrc:s - () - (Address|Phone|Email|Device|IP):t \n  POST-ACCUM @@grp += (t.type->1)\n  ;\n  PRINT @@grp;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Entity Type Distribution",
+                    "type": "bar",
+                    "version": "1764695406058758862"
+                },
+                "kSo7qKu14XSMP6mQCjryv1": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": false,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Address"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "ComponentId"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Parties"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Phone"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "Risk"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "ComponentId",
+                            "Parties",
+                            "Address",
+                            "Phone",
+                            "Risk",
+                            "Action"
+                        ],
+                        "tableActions": [
+                            {
+                                "pageID": "viZkpMCa5wFYgruGR9JSWy",
+                                "params": [
+                                    {
+                                        "isCreatable": false,
+                                        "name": "componentId",
+                                        "paramGlobalInput": "",
+                                        "value": "ComponentId"
+                                    }
+                                ],
+                                "text": "click",
+                                "url": "",
+                                "urlName": "New Page"
+                            }
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [
+                                    {
+                                        "children": [
+                                            {
+                                                "id": "phone_number",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            }
+                                        ],
+                                        "id": "Phone",
+                                        "isChecked": "true",
+                                        "type": "vertex"
+                                    },
+                                    {
+                                        "children": [
+                                            {
+                                                "id": "address",
+                                                "isChecked": "true",
+                                                "type": "vertex"
+                                            }
+                                        ],
+                                        "id": "Address",
+                                        "isChecked": "true",
+                                        "type": "vertex"
+                                    }
+                                ],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "Address",
+                            "ComponentId",
+                            "Parties",
+                            "Phone",
+                            "Risk"
+                        ]
+                    },
+                    "graphName": "Entity_Resolution_KYC",
+                    "hideWidgetName": false,
+                    "id": "kSo7qKu14XSMP6mQCjryv1",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Entity_Resolution_KYC {\n  SumAccum<INT> @parties,@address,@phone,@risk;\n  res = \n  SELECT s FROM\n  Connected_Component:s - () - Party:p - () - (Address|Phone):t\n  ACCUM\n  CASE WHEN t.type == \"Address\" THEN s.@address += 1 ELSE t.@phone += 1 END\n  //CASE WHEN p.is_fraud > 0 THEN s.@risk += 1 END\n  POST-ACCUM s.@parties += s.outdegree(\"Entity_In_Ring\"),s.@risk += sum(s.neighborAttribute( \"Entity_In_Ring\", \"Party\", \"is_fraud\" ))\n\n\n  \n  ORDER BY s.@parties DESC\n  ;\n  PRINT res[res.id as ComponentId,res.@parties as Parties,res.@address as Address,res.@phone as Phone,res.@risk as Risk];\n}",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "Top_Connected_Component",
+                            "id": "Top_Connected_Component",
+                            "type": "QUERY"
+                        }
+                    ],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Top Connected Component",
+                    "type": "table",
+                    "version": "1764697101443443105"
+                },
+                "pWVjbPx54GYQyYYTHe8Qpj": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "vertex",
+                                "id": "input_rjFCLCFNBMSX1tGBx9rHuK",
+                                "name": "componentId",
+                                "selectedGraph": "Entity_Resolution_KYC",
+                                "settings": {
+                                    "fixVertexType": true
+                                },
+                                "vertexType": "Connected_Component",
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "AntiFraud",
+                    "hideWidgetName": false,
+                    "id": "pWVjbPx54GYQyYYTHe8Qpj",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "New Widget",
+                    "type": "Inputs",
+                    "version": "1764696049224336494"
+                }
+            },
+            "globalParameters": {
+                "componentId": {
+                    "id": "input_rjFCLCFNBMSX1tGBx9rHuK",
+                    "name": "componentId",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "1678770176",
+                        "vertexType": "Connected_Component"
+                    }
+                }
+            },
+            "iconURL": "/insights/static/media/library.d3f7f207c6bb1d7be8e64045a19991b2.svg",
+            "id": "viZkpMCa5wFYgruGR9JSWy",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 33,
+                        "i": "2g1ThadQg96eQw9vWvjWKc",
+                        "moved": false,
+                        "static": false,
+                        "w": 7,
+                        "x": 5,
+                        "y": 28
+                    },
+                    {
+                        "h": 8,
+                        "i": "2zfNGnX5qw4YvjKuguE776",
+                        "moved": false,
+                        "static": false,
+                        "w": 12,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 20,
+                        "i": "6Yj4WGLfhs5iobubJJAgza",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 0,
+                        "y": 8
+                    },
+                    {
+                        "h": 20,
+                        "i": "aZsdFDfkYXbLqore5CeS77",
+                        "moved": false,
+                        "static": false,
+                        "w": 7,
+                        "x": 5,
+                        "y": 8
+                    },
+                    {
+                        "h": 33,
+                        "i": "kSo7qKu14XSMP6mQCjryv1",
+                        "moved": false,
+                        "static": false,
+                        "w": 5,
+                        "x": 0,
+                        "y": 28
+                    },
+                    {
+                        "h": 12,
+                        "i": "pWVjbPx54GYQyYYTHe8Qpj",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 61
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 8,
+                        "i": "2zfNGnX5qw4YvjKuguE776",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 20,
+                        "i": "6Yj4WGLfhs5iobubJJAgza",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 8
+                    },
+                    {
+                        "h": 20,
+                        "i": "aZsdFDfkYXbLqore5CeS77",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 28
+                    },
+                    {
+                        "h": 33,
+                        "i": "kSo7qKu14XSMP6mQCjryv1",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 48
+                    },
+                    {
+                        "h": 25,
+                        "i": "2g1ThadQg96eQw9vWvjWKc",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 81
+                    },
+                    {
+                        "h": 12,
+                        "i": "pWVjbPx54GYQyYYTHe8Qpj",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 106
+                    }
+                ]
+            },
+            "title": "Entity Network Dashboard",
+            "version": "1764696199602489941",
+            "weight": 20
+        }
+    ],
+    "title": "Entity_Resolution_KYC",
+    "userRoleForApp": "owner",
+    "version": "1764673492229672678"
+}
