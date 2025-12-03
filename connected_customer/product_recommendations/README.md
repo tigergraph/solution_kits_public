@@ -240,17 +240,18 @@ TigerGraph supports multiple loading options. For detailed, up-to-date examples,
 please refer to the official documentation:
 
 - **Data loading overview** – supported sources and general workflow  
-  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/data-loading-overview
+  https://docs.tigergraph.com/tigergraph-server/current/data-loading/data-loading-overview
 
 - **Data loading entry page** – index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
-  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/
+  https://docs.tigergraph.com/tigergraph-server/current/data-loading/
 
 - **Load data from cloud storage** – step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
-  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/load-from-cloud
+  https://docs.tigergraph.com/tigergraph-server/current/data-loading/load-from-cloud
 
 At a high level, the steps to use your own data are:
 
-1. Define a `DATA_SOURCE` object that matches your storage system and credentials.
+1. For cloud or external systems, define a `DATA_SOURCE` object that matches your storage system and credentials.  
+   For local files on the TigerGraph server, you can omit `DATA_SOURCE`.
 2. Update the `DEFINE FILENAME` lines in `load_all` so they point to your own
    URIs (for example, your customer, product, and transaction files).
 3. Keep the `LOAD` blocks the same unless your column structure changes—if it

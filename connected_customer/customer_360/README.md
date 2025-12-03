@@ -57,9 +57,9 @@ and analytics use cases, or extend the graph with your own entities and interact
   and Engagement events, defined in `schema/1_create_schema.gsql`.
 
 - **Sample Customer 360 dataset**  
-  Mock CSV data for individuals, accounts, and sessions, stored in the 
-  `data/` directory for a visualization and column mapping, but the actual data
-  is loaded from a public S3 bucket.
+  Mock CSV data for individuals, accounts, and sessions is stored in the data/
+  directory for reference and visualization. At runtime, the application 
+  actually loads this data from a public S3 bucket.
 
 - **End-to-end loading job**  
   A single loading job in `loading_job/load_data.gsql` that:
@@ -277,21 +277,25 @@ If your data lives in cloud storage or another external system
 (for example, Amazon S3, Google Cloud Storage, Azure Blob Storage, or a data warehouse), 
 you can keep the `CREATE DATA_SOURCE` pattern from the sample and adapt it to your environment.
 
+If your data is stored on the TigerGraph server’s local filesystem instead, you can
+skip `CREATE DATA_SOURCE` entirely and point `DEFINE FILENAME` directly to your local paths.
+
 TigerGraph supports multiple loading options. For detailed, up-to-date examples,
 please refer to the official documentation:
 
 - **Data loading overview** – supported sources and general workflow  
-  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/data-loading-overview
+  https://docs.tigergraph.com/tigergraph-server/current/data-loading/data-loading-overview
 
 - **Data loading entry page** – index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
-  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/
+  https://docs.tigergraph.com/tigergraph-server/current/data-loading/
 
 - **Load data from cloud storage** – step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
-  https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/load-from-cloud
+  https://docs.tigergraph.com/tigergraph-server/current/data-loading/load-from-cloud
 
 At a high level, the steps are:
 
-1. Define a `DATA_SOURCE` object that matches your storage system and credentials
+1. For cloud or external systems, define a `DATA_SOURCE` object that matches your storage system and credentials.  
+   For local files on the TigerGraph server, you can omit `DATA_SOURCE`.
 2. Update the `DEFINE FILENAME` lines in `load_all` so they point to your cloud URIs
 3. Keep the `LOAD` blocks the same unless your column structure changes—if it does,
 adjust the `VALUES(...)` mappings so each vertex/edge attribute receives the correct column.
