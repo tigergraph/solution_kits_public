@@ -1,4 +1,24 @@
 CREATE DISTRIBUTED QUERY Email_Engagement_By_Product(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  /*
+    Description:
+        Calculates email engagement rates by product type, based on the share
+        of products held by accounts that have email engagement.
+
+    Parameters:
+        (None)
+        Uses all SessionID vertices, EmailEngagement events, and products
+        linked to engaged accounts (CreditCard / Loan).
+
+    Output:
+        @@product_total:
+          Map of product_type -> total number of such products.
+        @@account_prod_total:
+          Map of product_type -> number of such products held by
+          email-engaged accounts.
+        @@engagement_rate:
+          Map of product_type -> engagement rate
+          (email-engaged products / total products), rounded to 3 decimals.
+  */
   # Get All Email Engagement Accounts
   start = {SessionID.*};
   

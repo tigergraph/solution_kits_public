@@ -1,4 +1,20 @@
 CREATE DISTRIBUTED QUERY Individuals_K_Most_Engagement(INT k = 10) FOR GRAPH Customer_360_Financial { 
+  /*
+    Description:
+        Returns the top-k Individuals with the highest total engagement,
+        where engagement is the number of action events across their
+        associated SessionID vertices.
+
+    Parameters:
+        k (INT, default = 10):
+            Number of Individuals to return, ranked by total engagements.
+
+    Output:
+        individuals:
+          Top-k Individual vertices ordered by n.@engagements, where
+          n.@engagements is the sum of outdegree("action") over all
+          sessions created by that Individual.
+  */
   MaxAccum<INT> @engagements;
   sessions = {SessionID.*};
   

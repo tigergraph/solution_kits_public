@@ -1,44 +1,19 @@
 CREATE DISTRIBUTED QUERY Application_Starts(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
  /*
     Description:
-        Identifies all Individual vertices who started a product application
-        but did not complete (submit) it.
-
-        The query compares two sets of sessions:
-          - Sessions with a "start_application" action
-          - Sessions with a "submit_application" action
-
-        Any session present in the first set but not in the second is treated
-        as an unfinished application. These sessions are then mapped to
-        Individual vertices via the created_by edge.
+        Returns Individuals who started an application but did not submit it,
+        by comparing sessions with "start_application" vs "submit_application"
+        actions.
 
     Parameters:
         (None)
-        This query currently:
-          - Uses all SessionID vertices in the graph as the starting set.
-          - Relies on action_detail values:
-                "start_application" and "submit_application"
-          - Has no date, product, or channel filters.
-        Consider adding parameters (e.g., date range, product, channel)
-        if more targeted analysis is needed.
+        Uses all SessionID vertices; relies on action_detail values
+        "start_application" and "submit_application".
 
     Output:
-        A set of Individual vertices (unfinished_individuals) representing
-        people who started an application but did not submit it, based on
-        the presence of a start event and absence of a submit event for
-        their sessions.
-
-        Useful for:
-          - Drop-off funnel analysis
-          - Re-engagement / remarketing campaigns
-          - UX and journey optimization
-
-    Notes:
-        - @@app_starts and @@app_submits are global SetAccums that collect
-          sessions with start vs submit actions.
-        - The MINUS operator on these sets computes unfinished sessions.
-  */
-  start = {SessionID.*};
+        unfinished_individuals: Individuals with started but unfinished
+        application sessions.
+  */  start = {SessionID.*};
   SetAccum<VERTEX> @@app_starts, @@app_submits, @@unfinished;
   
   app_starts = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t

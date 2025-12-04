@@ -1,5 +1,18 @@
 CREATE DISTRIBUTED QUERY Customers_With_Sessions(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
-    
+  /*
+    Description:
+        Returns Individuals who have created at least one session,
+        i.e., those with an outgoing "created_session" edge to SessionID.
+
+    Parameters:
+        (None)
+        Uses all Individual vertices in the graph.
+
+    Output:
+        engaged:
+          Individual vertices that are connected to at least one SessionID
+          via created_session.
+  */
   start = {Individual.*};
   engaged = SELECT s FROM start:s - (created_session:e) - SessionID:t;
   PRINT engaged;

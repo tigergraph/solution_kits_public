@@ -1,4 +1,18 @@
 CREATE DISTRIBUTED QUERY Accounts_With_Product(STRING product_type) FOR GRAPH Customer_360_Financial { 
+  /*
+    Description:
+        Returns Accounts that hold a specified product type, matching either
+        credit card or loan products linked via has_product edges.
+
+    Parameters:
+        product_type (STRING):
+            The product category/type to match, e.g. a CardCategory for
+            CreditCard or a LoanType for Loan.
+
+    Output:
+        @@accounts:
+          Set of Account vertices that hold the specified product_type.
+  */
   SetAccum<Vertex> @@accounts;
   
   start = {Account.*};
