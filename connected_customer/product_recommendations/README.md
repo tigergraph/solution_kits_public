@@ -62,8 +62,9 @@ and interaction types.
 
 - **Sample product recommendation dataset**  
   Mock CSV data for customers, products, categories, styles, and purchases is
-  provided in the `data/` directory for inspection and column mapping, while the
-  actual data used by the loading job is pulled from a public S3 bucket.
+  provided in the `data/` directory for inspection and column mapping. The
+  actual data used by the loading job is pulled from a public S3 bucket but it
+  contains the same data as the CSV files.
 
 - **End-to-end loading job**  
   A single loading job in `loading_job/load_jobs.gsql` that:
@@ -107,6 +108,11 @@ Before you run this solution kit, make sure you have:
 
 - **(Optional) Python environment for local mock data**  
   - Python 3.x if you want to run `data/data_generator.py` to regenerate local mock CSVs.  
+
+    Note that regenerating the data by itself does NOT change the data in the 
+    graph. You may also want to be careful if there's already some data being 
+    loaded if there's a new mock data you want to put in.
+
   - Python packages:
     - `numpy`
     - `scipy`

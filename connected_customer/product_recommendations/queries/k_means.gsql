@@ -11,6 +11,27 @@ CREATE QUERY k_means(
   BOOL use_custom_timestamp=FALSE,
   DATETIME custom_timestamp=to_datetime("1970-01-01")) SYNTAX V1
 {
+/*
+  Description:
+    Clusters vertices of type v_type using K-Means on numeric attributes
+    in attr_map, sweeping K from min_cluster_count to max_cluster_count and
+    choosing the best K by SSE.
+
+  Parameters:
+    v_type (STRING, default "Customer")
+      Vertex type to cluster.
+    attr_set (SET<STRING>, required)
+      JSON strings like "[idx,\"attr_key\"]" referring to keys in attr_map.
+    min_cluster_count, max_cluster_count (INT, required)
+      Range of K values to try; max must be >= min.
+    cluster_inc, random_iter_count, conv_iter_limit, conv_threshold,
+    random_seed, use_custom_timestamp, custom_timestamp
+      Standard K-Means and timestamp controls (see README for details).
+
+  Output:
+    Inserts Cluster vertices (centroids) and In_Cluster edges from each
+    input vertex to its assigned Cluster; prints the number of clusters.
+*/
   TYPEDEF TUPLE<FLOAT distance, VERTEX centroid> Centroid_Distance;
   TYPEDEF TUPLE<FLOAT sse_delta, INT cluster_count, INT iter> Cluster_Count_Tuple;
   // accum to store the smallest distance

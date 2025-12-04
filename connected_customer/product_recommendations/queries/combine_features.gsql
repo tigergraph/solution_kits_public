@@ -6,6 +6,34 @@ CREATE QUERY combine_features(
   INT hub_threshold,
   INT split_threshold) SYNTAX V2
 {
+/*
+  Description:
+    Builds Combined_Feature vertices from frequently co-occurring feature
+    vertices. Treats high-degree feature vertices as hubs, finds other
+    features that share a moderate number of target vertices with each hub,
+    and replaces those direct edges with Has_Attribute / Linked edges
+    to Combined_Feature vertices.
+
+  Parameters:
+    hub_v_type (SET<STRING>, required)
+      Feature vertex types considered as hubs (e.g., Cluster, Product_Attribute).
+    e_type (SET<STRING>, required)
+      Edge types used to traverse between hubs, targets, and features.
+    target_v_type (STRING, default "Customer")
+      Vertex type that connects pairs of feature vertices (the “context” node).
+    feature_v_type (SET<STRING>, required)
+      Feature vertex types reachable via target_v_type to be paired with hubs.
+    hub_threshold (INT, required)
+      Minimum degree on e_type for a feature vertex to be treated as a hub.
+    split_threshold (INT, required)
+      Upper bound on the number of shared target vertices between feature pairs
+      to be combined into a Combined_Feature.
+
+  Output:
+    Inserts Combined_Feature vertices, connects targets to them via
+    Has_Attribute, links original feature vertices to them via Linked,
+    and marks original hub/feature edges (ignore_edge = TRUE) to reduce noise.
+*/
   TYPEDEF TUPLE<VERTEX v1, VERTEX v2> Vertex_Tuple;
   MapAccum<VERTEX, SumAccum<FLOAT>> @intersection_size_map;
   OrAccum @hub;

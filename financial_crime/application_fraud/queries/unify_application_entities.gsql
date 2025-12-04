@@ -18,7 +18,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_application_entities() {
       S = SELECT t
           FROM S:s -(Same_Application:e)- :t
           ACCUM t.@cc_id += s.@cc_id // If s has smaller id than t, copy the id to t
-          HAVING t.@cc_id != t.@cc_id;
+          HAVING t.@cc_id != t.@cc_id';
   END;
 
   result = SELECT t
