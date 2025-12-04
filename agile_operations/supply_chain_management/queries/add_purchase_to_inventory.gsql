@@ -1,0 +1,62 @@
+CREATE OR REPLACE QUERY add_purchase_to_inventory(VERTEX<Purchase_Order> purchase_order, SET<STRING> invs){ 
+  /*
+    Description:
+        Simulates the goods-receipt (GR) posting of a Purchase Order and instantly
+        shows the resulting inventory impact for the affected materials in the
+        specified Inventory_Held locations (storage locations / bins).
+
+        This is a "what-if" inventory projection query — ideal for MRP simulation,
+        ATP/CTP validation, and real-time inventory planning without touching
+        the actual ERP system.
+
+    Parameters:
+        purchase_order (VERTEX<Purchase_Order>):
+            The Purchase Order vertex representing the inbound receipt
+        invs (SET<STRING>):
+            Set of Inventory_Held primary IDs (storage locations) to check/update.
+            Use empty set {} to include all relevant locations.
+
+    Output:
+        • Previous inventory quantity + last_updated timestamp per material/location
+        • Projected new inventory quantity after GR posting
+        • Clear message if no inventory exists in the specified locations
+    */
+  
+  SumAccum<INT> @quantity;
+  MinAccum<DATETIME> @date;
+  MapAccum<VERTEX,MapAccum<VERTEX,MapAccum<DATETIME,MaxAccum<INT>>>> @@prev_inv_map, @@curr_inv_map;
+  STRING err, prev, curr;
+  
+  Start = {purchase_order};
+  
+  poi = SELECT p FROM Start:s -(Has_Line_Number:i)- Line_Number:p
+          ACCUM
+            p.@date += s.date;
+  
+  prod = SELECT pr FROM poi:p -(reverse_Used_For:r)- SFC_Material:pr
+          ACCUM
+            pr.@quantity += p.quantity,
+            pr.@date += p.@date;
+  
+  inventories = to_vertex_set(invs,"Inventory_Held");
+  
+  updated_inventory_1 = SELECT i FROM inventories:i -(Inventory_Has_Material:c)- SFC_Material:p
+                  ACCUM
+                    @@prev_inv_map += (i-> (p -> (i.last_updated -> i.quantity)));
+  
+  updated_inventory = SELECT i FROM inventories:i -(Inventory_Has_Material:c)- SFC_Material:p
+                  ACCUM
+                    INT quant = i.quantity + p.@quantity,
+                    @@curr_inv_map += (i-> (p -> (p.@date -> quant)));
+  
+  
+  IF @@prev_inv_map.size()== 0 THEN
+    PRINT("There is no inventory for this product at specified inventory id.");
+  ELSE
+    PRINT( "The previous inventory for the product was- ");
+    PRINT(@@prev_inv_map);
+    PRINT("The current inventory for the product is- ");
+    PRINT(@@curr_inv_map);
+  END;
+  
+}

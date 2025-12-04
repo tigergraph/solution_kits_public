@@ -114,11 +114,11 @@ with `gsql` command installed.
 If you don't yet have the `gsql` command available, see the TigerGraph documentation:
 
 - **Local GSQL shell on the server**  
-  [The GSQL Shell](https://docs.tigergraph.com/tigergraph-server/4.2/gsql-shell/)  
+  [The GSQL Shell](https://docs.tigergraph.com/tigergraph-server/current/gsql-shell/)  
   (explains how to run `gsql` directly on a TigerGraph server)
 
 - **Remote GSQL client (from your laptop or another machine)**  
-  [Using a Remote GSQL Client](https://docs.tigergraph.com/tigergraph-server/4.2/gsql-shell/using-a-remote-gsql-client)  
+  [Using a Remote GSQL Client](https://docs.tigergraph.com/tigergraph-server/current/gsql-shell/using-a-remote-gsql-client)  
   (explains how to download the GSQL client JAR, configure SSL, and create a `gsql` alias)
 Ensure that the script is executable with:
 ```bash

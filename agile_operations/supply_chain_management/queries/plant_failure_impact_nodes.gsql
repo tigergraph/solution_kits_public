@@ -1,0 +1,132 @@
+  CREATE OR REPLACE QUERY plant_failure_impact_nodes (VERTEX<Plant> start_inv,INT max_hops = 8) {
+  /*
+    Description:
+        Critical Business Continuity & Risk Impact Analysis Query.
+        Answers the mission-critical question:
+        "If this manufacturing plant goes down tomorrow (fire, strike, natural disaster),
+         which finished goods, customer orders, and end customers will be directly impacted?"
+
+        Performs a constrained BFS from a Plant → through current inventory → required materials
+        → open sales order items → customers. Returns the full downstream impact path
+        within seconds — impossible in traditional ERP or BI systems.
+    Parameters:
+        start_plant (VERTEX<Plant>):
+            The manufacturing or distribution plant to simulate failure of
+        max_hops (INT, default 8):
+            Maximum graph distance to traverse. 8 is sufficient for full global impact.
+
+    Output:
+        • All reachable Customer vertices (affected end customers)
+        • Full path of edges showing exactly how disruption propagates
+        • Visualizable in GraphStudio as impact network
+    */
+
+    TYPEDEF TUPLE <VERTEX from_vertex, VERTEX to_vertex, EDGE curr_edge> Edge_Info;
+    SumAccum<INT> @@num_hops_traversed;  // current step
+    ListAccum<STRING> @@error_message_list;
+    ListAccum<Edge_Info> @local_from_edges;
+    OrAccum<BOOL> @or_visited;
+    SetAccum<EDGE> @@edges_to_display;
+
+    SetAccum<VERTEX> @@end_set;
+    SetAccum<VERTEX> @@vertices_to_display_set;
+    SetAccum<VERTEX> @@next_traverse_set;
+
+    SetAccum<STRING> @@e_type_set;
+
+    @@e_type_set += (
+        "Plant_Has_Inventory",
+        "Inventory_Has_Material",
+        "reverse_For_Material",
+        "reverse_Has_Sales_Order_Item",
+        "Has_Sales_Order"
+    );
+  
+  
+    start_vertices(ANY) = {start_inv};
+    end_vertices(ANY) = {Customer.*};
+
+    // initialize the step
+    @@num_hops_traversed = 0;
+
+    // start from the source node
+    start_vertices = SELECT s 
+        FROM start_vertices:s
+        POST-ACCUM
+            s.@or_visited += TRUE,
+            @@vertices_to_display_set += s
+    ;
+
+    // Select end vertex for visualization
+    end_vertices = SELECT s
+        FROM end_vertices:s
+        POST-ACCUM
+            @@vertices_to_display_set += s
+    ;
+
+    // Check if end is visited.
+    visited_end = SELECT s
+        FROM end_vertices:s
+        WHERE s.@or_visited
+    ;
+
+    // breadth-first search from source
+    WHILE (start_vertices.size() > 0 AND visited_end.size() == 0) LIMIT max_hops DO
+        @@num_hops_traversed += 1;
+
+        start_vertices = SELECT t 
+                FROM start_vertices:s -(@@e_type_set>:e)- :t
+                WHERE t.@or_visited == FALSE
+                ACCUM
+                    t.@local_from_edges += Edge_Info(s, t, e)
+                POST-ACCUM 
+                    t.@or_visited += TRUE
+        ;
+
+        visited_end = SELECT s
+            FROM end_vertices:s
+            WHERE s.@or_visited
+        ;
+    END;
+
+    end_traverse_back = visited_end;
+    
+    // go from target to source to collect the edges + vertices visited
+    print end_traverse_back;
+    WHILE (end_traverse_back.size() > 0) DO
+        end_traverse_back = SELECT s
+            FROM end_traverse_back:s
+            POST-ACCUM
+                FOREACH e_info IN s.@local_from_edges DO
+                    @@next_traverse_set += e_info.from_vertex,
+                    @@edges_to_display += e_info.curr_edge
+            END
+        ;
+
+        
+        end_traverse_back = {@@next_traverse_set};
+        @@vertices_to_display_set += @@next_traverse_set;
+        @@next_traverse_set.clear();
+    END;
+
+    vertices_to_display = {@@vertices_to_display_set};
+
+    IF (
+        @@end_set.size() == 1 AND
+        visited_end.size() == 0
+    ) THEN
+        STRING not_found_error_str = (
+            "Path "+ "not found within " + to_string(max_hops) + " hops. " + 
+            to_string(@@num_hops_traversed) + " hops were traversed in total."
+        );
+
+        @@error_message_list += not_found_error_str;
+    END;
+    
+    PRINT 
+        end_traverse_back,
+        @@error_message_list AS error_message_list
+    ;
+    PRINT vertices_to_display, @@edges_to_display AS edges_to_display;
+}
+

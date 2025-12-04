@@ -1,4 +1,23 @@
 CREATE OR REPLACE QUERY top_k_devices_with_most_alerts (INT k) {
+    /*
+  Query: top_k_devices_with_most_alerts
+
+  Purpose:
+    Identifies the devices that are associated with the highest number of alerts.
+    Useful for prioritizing monitoring, troubleshooting, and risk assessment.
+
+  What It Does:
+    1. Counts how many alerts are linked to each Event.
+    2. Aggregates alert counts from Events to connected Devices.
+    3. Sorts devices by total alert frequency in descending order.
+    4. Returns the top K most alert-prone devices.
+
+  Key Outputs:
+    - devices → Top K devices with highest aggregated alert_count
+
+  Parameter:
+    k → Number of devices to return (top K)
+*/
   
     SumAccum<INT> @alert_count;
   

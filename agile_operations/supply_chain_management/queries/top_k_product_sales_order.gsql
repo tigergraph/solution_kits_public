@@ -1,0 +1,32 @@
+CREATE OR REPLACE QUERY top_k_products_sales_order(INT k = 10) { 
+  /* 
+    Description:
+        Global Top-K Best-Selling / Most Demanded Materials (by total ordered quantity)
+        across all Sales Orders in the entire graph.
+
+        This is the true "voice of the customer" — reveals which finished goods,
+        semi-finished items, or configurable materials drive real revenue and
+        demand volume. Essential for S&OP, demand planning, and product strategy.
+    Parameters:
+        k (INT, default 10):
+            Number of top-selling materials to return (e.g., 10, 20, 50, 100)
+    Output:
+        Ranked heap of SFC_Material vertices with total sold/ordered quantity
+  
+  */ 
+  
+  TYPEDEF TUPLE<VERTEX p, INT quantity> prod_tuple;
+  
+  HeapAccum<prod_tuple>(k,quantity DESC, p ASC) @@prod_heap;
+  
+  Start = {Sales_Order.*};
+  
+  res = SELECT p FROM Start:s -(Has_Sales_Order_Item:i)- Sales_Order_Item:p;
+  
+  res = SELECT p FROM res:r -(For_Material:s)- SFC_Material:p
+          ACCUM
+            @@prod_heap += prod_tuple(p,r.quantity);
+  
+  PRINT @@prod_heap;
+}
+

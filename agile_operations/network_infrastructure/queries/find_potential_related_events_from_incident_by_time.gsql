@@ -3,6 +3,35 @@ CREATE OR REPLACE QUERY find_potential_related_events_from_incident_by_time (
     INT max_radius = 3,
     INT num_seconds_from_incident_start = 3600
 ) {
+    /*
+  Query Name:
+    find_potential_related_events_from_incident_by_time
+
+  Purpose:
+    Identifies events that could be potentially related to a given input incident.
+    It does so by:
+      • Discovering all devices impacted by the incident
+      • Expanding outward through connected devices within max_radius hops
+      • Searching for events (Alerts, Incidents) that occurred within a time window
+        starting from the incident occurrence time
+      • Classifying and linking detected related alerts and incidents with types
+
+  Inputs:
+    input_incident — Starting Incident vertex for event correlation analysis
+    max_radius — Max number of hops to discover connected impacted devices (default: 3)
+    num_seconds_from_incident_start — Time window (in seconds) after incident start to look for related events (default: 3600)
+
+  Outputs:
+    • input_incident_set — Original input incident
+    • linked_event — Event directly linked to input incident
+    • impacted_devices_within_radius — All devices reached via radius traversal
+    • alerts_from_impacted_devices — Related Alerts discovered in time range
+    • incidents_from_impacted_devices — Related Incidents discovered
+    • alert_types_of_impacted_devices — Enriched alert category details
+    • incident_types_of_impacted_devices — Enriched incident category details
+    • @@edges_to_display — All collected edges for UI / Graph visualization
+
+*/
     SetAccum<VERTEX> @@impacted_devices_set;
     SetAccum<EDGE> @@edges_to_display;
     MinAccum<DATETIME> @@start_time_accum;

@@ -1,4 +1,30 @@
 CREATE DISTRIBUTED QUERY Application_Engagement_Individuals(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+ /*
+    Description:
+        Returns all Individual vertices that have engaged with a product
+        application, as evidenced by ApplicationEngagement events linked
+        from SessionID vertices.
+
+        This query traverses the engagement path:
+            SessionID -(action)-> ApplicationEngagement -(created_by)-> Individual
+
+        It is useful for identifying the full population of individuals
+        who have interacted with any product application, regardless of
+        specific product or time window.
+
+    Parameters:
+        (None)
+        This query currently operates on the full graph:
+        - All SessionID vertices in the graph are used as the starting set.
+        - No temporal or product-level filters are applied.
+        Consider adding parameters (e.g., date range, product ID, channel)
+        if you need more targeted engagement slices in the future.
+
+    Output:
+        A deduplicated list of Individual vertices that are reachable via
+        at least one ApplicationEngagement event originating from a SessionID.
+        Ready for use in downstream segmentation, analytics, or APIs.
+  */
   start = {SessionID.*};
   
   app_sessions = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t;

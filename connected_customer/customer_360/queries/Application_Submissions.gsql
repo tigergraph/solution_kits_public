@@ -1,4 +1,20 @@
 CREATE DISTRIBUTED QUERY Application_Submissions(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+/*
+    Description:
+        Returns Individuals who both started and submitted an application,
+        based on sessions that have:
+          - "start_application" and
+          - "submit_application" actions.
+
+    Parameters:
+        (None)
+        Uses all SessionID vertices and ApplicationEngagement edges
+        filtered by action_detail.
+
+    Output:
+        - @@finished: Set of SessionID vertices with completed applications.
+        - finished_individuals: Individuals linked to those sessions.
+  */
   start = {SessionID.*};
   SetAccum<VERTEX> @@app_starts, @@app_submits, @@finished;
   

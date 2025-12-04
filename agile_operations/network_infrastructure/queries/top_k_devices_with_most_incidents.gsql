@@ -1,4 +1,23 @@
 CREATE OR REPLACE QUERY top_k_devices_with_most_incidents (INT k) {
+    /*
+  Query: top_k_devices_with_most_incidents
+
+  Purpose:
+    Identifies devices that are associated with the highest number of incidents.
+    Helps in recognizing critical devices prone to failures, security breaches, or outages.
+
+  What It Does:
+    1. Counts the number of incidents linked to each Event.
+    2. Propagates incident counts from Events to connected Devices.
+    3. Sorts devices by total incident frequency in descending order.
+    4. Returns the top K devices with the most incidents.
+
+  Key Output:
+    - devices → List of top K devices ranked by incident_count
+
+  Parameter:
+    k → Number of top devices to return..
+*/
   
     SumAccum<INT> @incident_count;
   

@@ -1,0 +1,48 @@
+CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management {
+  /*
+  Query Name: explore_BOM
+    Full multi-level BOM explosion (downstream) or where-used analysis (upstream)
+    from any Material, BOM header, or Supplier.
+
+  Key Use Cases:
+    • Explode a finished good into all components (any depth, even 20–30 levels)
+    • Reverse trace: "Which finished goods or BOMs use this raw material?"
+    • Critical for demand planning, costing, engineering change impact,
+      single-source risk analysis, and compliance reporting.
+
+  Parameters:
+    input_vert : Starting vertex (Material Or BOM)
+    depth      : Maximum traversal depth (set to 30+ for full explosion)
+    upstream   : TRUE  → Where-Used (who consumes this material?)
+                FALSE → BOM Explosion (what does this material consist of?)
+  */
+  
+  SetAccum<EDGE> @@edges;
+  OrAccum @visited;
+  
+  // get src
+  verts = {input_vert};
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Supplies|reverse_Has_Component_Material|reverse_Produced_By):e)- (Material|BOM):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Supplies|Has_Component_Material|Produced_By):e)- (Material|BOM|Supplier):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;
+  END;
+  
+  // print edges
+  PRINT @@edges; 
+}

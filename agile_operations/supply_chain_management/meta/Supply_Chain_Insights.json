@@ -1,0 +1,1262 @@
+{
+    "defaultGraph": "Supply_Chain_Management",
+    "globalVariables": [],
+    "iconURL": "/insights/static/media/factory.4354dc741f4585127af6b70c9821a211.svg",
+    "id": "3fjAZmRYTeABxn4ncYY7M3",
+    "owner": "tigergraph",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "6wa4sFXLXHJmWQzGJeDojT": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "v_id",
+                                "type": "string"
+                            }
+                        ],
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "customers.@total_quantity"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "v_id",
+                            "customers.@total_quantity"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "customers.@total_quantity"
+                        ],
+                        "value": [
+                            {
+                                "id": "customers.@total_quantity",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "6wa4sFXLXHJmWQzGJeDojT",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "get_biggest_customers",
+                            "id": "get_biggest_customers",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "Top_K",
+                            "id": "d01266d0-d7b3-451d-bb0b-71969d3dac88",
+                            "paramGlobalInput": "Top_K",
+                            "paramName": "top_k",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "e644912d-4d39-4544-8b97-afa36fbfcbdc",
+                            "paramGlobalInput": "",
+                            "paramName": "start_date",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "ad9bd726-e56d-4edf-b21e-7c1ef2bb66aa",
+                            "paramGlobalInput": "",
+                            "paramName": "end_date",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "elementType": "VERTEX",
+                            "id": "b91d25e5-d27a-43d5-9b2b-0e2ef77bc969",
+                            "paramGlobalInput": "",
+                            "paramName": "input_nations",
+                            "paramType": "SET",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Customers",
+                    "type": "bar",
+                    "version": "1763931181376086659"
+                },
+                "aepZYhHtdrKMZscobrGixq": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "p"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "quantity"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "p",
+                            "quantity"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "p",
+                            "quantity"
+                        ]
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "aepZYhHtdrKMZscobrGixq",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "top_k_products_sales_order",
+                            "id": "top_k_products_sales_order",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "Top_K",
+                            "id": "f0c011d4-d5d2-49fa-ba8c-3dd430d405af",
+                            "paramGlobalInput": "Top_K",
+                            "paramName": "k",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Top Products Sales Order",
+                    "type": "table",
+                    "version": "1763931489536489074"
+                },
+                "d1F1DV6GoqU8eBNjYT53b6": {
+                    "chartSettings": {
+                        "borderRadius": 26,
+                        "borderWidth": 16,
+                        "category": [
+                            {
+                                "id": "v_id",
+                                "type": "string"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            74
+                        ],
+                        "roseType": true,
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "v_id"
+                            },
+                            {
+                                "isChecked": false,
+                                "name": "v_type"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "suppliers.@total_quantity"
+                            }
+                        ],
+                        "showLegend": false,
+                        "sortedColumns": [
+                            "v_id",
+                            "suppliers.@total_quantity"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "suppliers.@total_quantity"
+                        ],
+                        "value": [
+                            {
+                                "id": "suppliers.@total_quantity",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "d1F1DV6GoqU8eBNjYT53b6",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "get_biggest_suppliers",
+                            "id": "get_biggest_suppliers",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "Top_K",
+                            "id": "c04ee73c-eedf-46a5-bd4a-ff8135c33bde",
+                            "paramGlobalInput": "Top_K",
+                            "paramName": "top_k",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "b4447a62-707f-4e06-839f-c7f95a624fc9",
+                            "paramGlobalInput": "",
+                            "paramName": "start_date",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "6646046a-e5fb-4700-9e15-0c04ec289e36",
+                            "paramGlobalInput": "",
+                            "paramName": "end_date",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "elementType": "VERTEX",
+                            "id": "0ed291e9-16c4-427f-983b-1ab45829fe70",
+                            "paramGlobalInput": "",
+                            "paramName": "input_nations",
+                            "paramType": "SET",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Suppliers",
+                    "type": "pie",
+                    "version": "1763931246459106033"
+                },
+                "h1DS1HwMbhESTmLuSNseGF": {
+                    "chartSettings": {
+                        "borderRadius": 32,
+                        "borderWidth": 21,
+                        "category": [
+                            {
+                                "id": "IsProduct",
+                                "type": "boolean"
+                            }
+                        ],
+                        "radius": [
+                            0,
+                            81
+                        ],
+                        "roseType": false,
+                        "tableHeaders": [
+                            "IsProduct",
+                            "cnt"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "cnt",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "h1DS1HwMbhESTmLuSNseGF",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Supply_Chain_Management {\n  GroupByAccum<string IsProduct,SumAccum<int> cnt> @@grp;\n  res = \n  SELECT s from Material:s \n  ACCUM CASE when s.is_product then @@grp += (\"Product\"->1) else @@grp += (\"Material\"->1) end\n  ;\n  PRINT @@grp;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Material Product",
+                    "type": "pie",
+                    "version": "1764011824285635441"
+                },
+                "iM7aR5tBHUSDNPuLkqCoeK": {
+                    "chartSettings": {
+                        "showColumns": [
+                            {
+                                "isChecked": true,
+                                "name": "p"
+                            },
+                            {
+                                "isChecked": true,
+                                "name": "quantity"
+                            }
+                        ],
+                        "sortedColumns": [
+                            "p",
+                            "quantity"
+                        ],
+                        "tableColumns": [
+                            {
+                                "id": "Matched pattern",
+                                "isChecked": "true",
+                                "label": ""
+                            },
+                            {
+                                "children": [],
+                                "id": "Vertices",
+                                "isChecked": "true",
+                                "isExpanded": true,
+                                "label": "Vertices"
+                            },
+                            {
+                                "children": [],
+                                "id": "Edges",
+                                "isChecked": "true",
+                                "isExpanded": false,
+                                "label": "Edges"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "p",
+                            "quantity"
+                        ]
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "iM7aR5tBHUSDNPuLkqCoeK",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "top_k_products_purchase_order",
+                            "id": "top_k_products_purchase_order",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "Top_K",
+                            "id": "27f34beb-d818-44e9-b997-9538f52f37ac",
+                            "paramGlobalInput": "Top_K",
+                            "paramName": "k",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Top Products Purchase Order",
+                    "type": "table",
+                    "version": "1763931519243173565"
+                },
+                "jiFArchKghkbBhGC4d548q": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "number",
+                                "id": "input_jVfdmk2x1Ajk4kjWZAzFmK",
+                                "name": "Top_K",
+                                "settings": {
+                                    "max": "50",
+                                    "min": "1"
+                                },
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "AntiFraud",
+                    "hideWidgetName": false,
+                    "id": "jiFArchKghkbBhGC4d548q",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "",
+                    "type": "Inputs",
+                    "version": "1763933359536882568"
+                },
+                "vYoJnjMMFWLQWr6r1hThzL": {
+                    "chartSettings": {
+                        "values": [
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 36,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "iconURL": "/insights/static/media/layout-template.4aadad8f62567d7e8735dd875cf9d307.svg",
+                                "id": "7pTWXkngZm4jQ68oDa8i8d",
+                                "key": "Plants",
+                                "label": "Plant",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 36,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "iconURL": "/insights/static/media/user-round.a4c78e138aaee380f0d4d18c1e5de9a2.svg",
+                                "id": "jNjXkiSwzVtWQGPHSkVYyA",
+                                "key": "Customers",
+                                "label": "Customer",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 36,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "iconURL": "/insights/static/media/user-pen.e57c9feb5a07ce1f9b9c05d8ee2d0786.svg",
+                                "id": "7a15tQkEd4KzMo8kJXWn9e",
+                                "key": "Suppliers",
+                                "label": "Supplier",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            },
+                            {
+                                "fontColor": "#000000",
+                                "fontSize": 36,
+                                "iconColor": "#000000",
+                                "iconPostion": "",
+                                "iconSize": 24,
+                                "iconURL": "/insights/static/media/flag.ce538663ace2f1f8f1ef1eb29d46f4bf.svg",
+                                "id": "5Nwa7ruXMyTRNz7J226TDh",
+                                "key": "Nations",
+                                "label": "Nation",
+                                "labelColor": "#000000",
+                                "labelPostion": "",
+                                "labelSize": 24,
+                                "styleRule": []
+                            }
+                        ]
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "vYoJnjMMFWLQWr6r1hThzL",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Supply_Chain_Management {\n  res = SELECT s from Plant:s \n  ;\n  PRINT res.size() as Plants;\n  res = SELECT s FROM Customer:s; \n  PRINT res.size() as Customers;\n  res = SELECT s from Nation:s;\n  PRINT res.size() as Nations;\n  res = SELECT s FROM Supplier:s;\n  PRINT res.size() as Suppliers;\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "",
+                    "type": "value",
+                    "version": "1763933189824585386"
+                }
+            },
+            "globalParameters": {
+                "Top_K": {
+                    "id": "input_jVfdmk2x1Ajk4kjWZAzFmK",
+                    "name": "Top_K",
+                    "type": "NUMBER",
+                    "value": 10
+                }
+            },
+            "iconURL": "/insights/static/media/chart-scatter.c83829978fdeba96c343f7cc07ee2bf9.svg",
+            "id": "mfgR3jZc9v78jGjp3Vn8jf",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 20,
+                        "i": "6wa4sFXLXHJmWQzGJeDojT",
+                        "moved": false,
+                        "static": false,
+                        "w": 8,
+                        "x": 4,
+                        "y": 32
+                    },
+                    {
+                        "h": 23,
+                        "i": "aepZYhHtdrKMZscobrGixq",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 4,
+                        "y": 9
+                    },
+                    {
+                        "h": 24,
+                        "i": "d1F1DV6GoqU8eBNjYT53b6",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 28
+                    },
+                    {
+                        "h": 19,
+                        "i": "h1DS1HwMbhESTmLuSNseGF",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 9
+                    },
+                    {
+                        "h": 23,
+                        "i": "iM7aR5tBHUSDNPuLkqCoeK",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 8,
+                        "y": 9
+                    },
+                    {
+                        "h": 9,
+                        "i": "jiFArchKghkbBhGC4d548q",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 9,
+                        "i": "vYoJnjMMFWLQWr6r1hThzL",
+                        "moved": false,
+                        "static": false,
+                        "w": 10,
+                        "x": 2,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 9,
+                        "i": "jiFArchKghkbBhGC4d548q",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 9,
+                        "i": "vYoJnjMMFWLQWr6r1hThzL",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 9
+                    },
+                    {
+                        "h": 19,
+                        "i": "h1DS1HwMbhESTmLuSNseGF",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 18
+                    },
+                    {
+                        "h": 23,
+                        "i": "aepZYhHtdrKMZscobrGixq",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 37
+                    },
+                    {
+                        "h": 23,
+                        "i": "iM7aR5tBHUSDNPuLkqCoeK",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 60
+                    },
+                    {
+                        "h": 24,
+                        "i": "d1F1DV6GoqU8eBNjYT53b6",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 83
+                    },
+                    {
+                        "h": 20,
+                        "i": "6wa4sFXLXHJmWQzGJeDojT",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 107
+                    }
+                ]
+            },
+            "title": "Analytics",
+            "version": "1764009629639742855",
+            "weight": -10
+        },
+        {
+            "chartMap": {
+                "5ZQJVEuiq5cAxVxZWVqoLS": {
+                    "chartSettings": {
+                        "edgeLength": 175,
+                        "rulesByType": {
+                            "Line_Number": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": true,
+                                    "fieldName": "@isSrc",
+                                    "fieldType": "boolean",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#1a7c0e"
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "5ZQJVEuiq5cAxVxZWVqoLS",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "explore_BOM_line_Insights",
+                            "id": "explore_BOM_line_Insights",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "Line_Number",
+                            "id": "9eed304b-a520-48ce-8da6-40203562c238",
+                            "paramGlobalInput": "",
+                            "paramName": "vertType",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "LineVertex",
+                            "id": "ec0f667f-e6d9-42e9-9d6b-98ad1be0bb33",
+                            "paramGlobalInput": "LineVertex",
+                            "paramName": "id",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "LineDepth",
+                            "id": "cb2c8a11-87d4-410f-980d-bd08fa44aa1e",
+                            "paramGlobalInput": "LineDepth",
+                            "paramName": "depth",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "LineUpstream",
+                            "id": "02e56b6f-bcf7-40ab-9c0f-2508fc886654",
+                            "paramGlobalInput": "LineUpstream",
+                            "paramName": "upstream",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "2ea2db6f-3568-467b-a6bf-fcb78f19b1a5",
+                            "paramGlobalInput": "",
+                            "paramName": "use_date_range",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "323ec303-484d-4ed0-a21e-74dc8de82cbe",
+                            "paramGlobalInput": "",
+                            "paramName": "start_date",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "",
+                            "id": "b5fea6eb-6b3c-47df-bddd-e1aadbc6ee9e",
+                            "paramGlobalInput": "",
+                            "paramName": "end_date",
+                            "paramType": "DATETIME",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "",
+                    "type": "internal-graph",
+                    "version": "1764021018679482546"
+                },
+                "7GwzFLnQ5dDDVtUtVx7mPv": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "string",
+                                "id": "input_rAjS1bcFu9NBPSX8wdUK4U",
+                                "name": "LineVertex",
+                                "settings": {
+                                    "graphName": "Supply_Chain_Management",
+                                    "labelKey": "Line_Number.id",
+                                    "open": false,
+                                    "options": [],
+                                    "patternLimit": 300,
+                                    "query": "",
+                                    "searchPattern": [
+                                        {
+                                            "alias": "Line_Number",
+                                            "data": "Line_Number",
+                                            "id": "93d5c9b3-f987-4cfa-9d4d-369211e92af2",
+                                            "orderBy": [
+                                                {
+                                                    "asc": true,
+                                                    "expression": {
+                                                        "type": "AttrVariable",
+                                                        "value": "alias_schema_Line_Number_0.id"
+                                                    },
+                                                    "label": "Line_Number.id"
+                                                }
+                                            ],
+                                            "type": "vertex"
+                                        }
+                                    ],
+                                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                                    "tableHeaders": [
+                                        "Matched pattern",
+                                        "Line_Number"
+                                    ],
+                                    "useQuery": true,
+                                    "valueKey": "Line_Number.id"
+                                },
+                                "widgetType": "Dropdown"
+                            },
+                            {
+                                "dataType": "number",
+                                "id": "input_1cRTwt6EKyjHGDuhpK7XUT",
+                                "name": "LineDepth",
+                                "settings": {
+                                    "max": "20",
+                                    "min": "2"
+                                },
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "bool",
+                                "id": "input_p7HJXg2VhZhgeF1pK8hv4S",
+                                "name": "LineUpstream",
+                                "settings": {
+                                    "options": []
+                                },
+                                "widgetType": "Dropdown"
+                            }
+                        ]
+                    },
+                    "graphName": "AntiFraud",
+                    "hideWidgetName": false,
+                    "id": "7GwzFLnQ5dDDVtUtVx7mPv",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "BOM Line",
+                    "type": "Inputs",
+                    "version": "1763928107928372418"
+                },
+                "hx3rVgRRGfLEwkeabZwKKi": {
+                    "chartSettings": {
+                        "edgeLength": 285,
+                        "rulesByType": {
+                            "BOM": [
+                                {
+                                    "condition": "always",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": "",
+                                    "fieldName": "id",
+                                    "fieldType": "string",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "node-radius",
+                                    "styleLabel": "0.25x",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "numeric",
+                                    "styleValue": 0.25
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": true,
+                                    "fieldName": "@isSrc",
+                                    "fieldType": "boolean",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#0571f0"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": true,
+                                    "fieldName": "@isSrc",
+                                    "fieldType": "boolean",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "node-radius",
+                                    "styleLabel": "1x",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "numeric",
+                                    "styleValue": 1
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 20,
+                                    "conditionStartValue": 1,
+                                    "conditionValue": "0",
+                                    "fieldName": "base_quantity",
+                                    "fieldType": "number",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#ff0000"
+                                }
+                            ],
+                            "Material": [
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": true,
+                                    "fieldName": "@isSrc",
+                                    "fieldType": "boolean",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "background-color",
+                                    "styleLabel": "Vertex color",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "color",
+                                    "styleValue": "#4973f3"
+                                },
+                                {
+                                    "condition": "=",
+                                    "conditionEndValue": 0,
+                                    "conditionStartValue": 0,
+                                    "conditionValue": true,
+                                    "fieldName": "is_product",
+                                    "fieldType": "boolean",
+                                    "palateName": "",
+                                    "styleEndLabel": "",
+                                    "styleEndValue": "",
+                                    "styleKey": "node-radius",
+                                    "styleLabel": "2x",
+                                    "styleStartLabel": "",
+                                    "styleStartValue": "",
+                                    "styleType": "numeric",
+                                    "styleValue": 2
+                                }
+                            ]
+                        }
+                    },
+                    "graphName": "Supply_Chain_Management",
+                    "hideWidgetName": false,
+                    "id": "hx3rVgRRGfLEwkeabZwKKi",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [
+                        {
+                            "data": "explore_BOM_insights",
+                            "id": "explore_BOM_insights",
+                            "type": "QUERY"
+                        },
+                        {
+                            "data": "vertType",
+                            "id": "2e9b80fd-030e-49fb-9c68-754bf2efca37",
+                            "paramGlobalInput": "vertType",
+                            "paramName": "vertType",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "vertexId",
+                            "id": "70e1db0f-1025-4a86-8fc3-03da2d5c8338",
+                            "paramGlobalInput": "vertexId",
+                            "paramName": "id",
+                            "paramType": "STRING",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "depth",
+                            "id": "23681b01-c596-4f2a-8208-212236a966d4",
+                            "paramGlobalInput": "depth",
+                            "paramName": "depth",
+                            "paramType": "INT",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        },
+                        {
+                            "data": "upstream",
+                            "id": "f622d4ae-0db7-4da1-af9b-54317cb0bbb3",
+                            "paramGlobalInput": "upstream",
+                            "paramName": "upstream",
+                            "paramType": "BOOL",
+                            "paramTypeReadonly": true,
+                            "type": "PARAM"
+                        }
+                    ],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "",
+                    "type": "internal-graph",
+                    "version": "1763928813910151148"
+                },
+                "wGYxHtNz9dmfUBHvh8vi8a": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "string",
+                                "id": "input_35dZipma5w14zcPa9srhP7",
+                                "name": "vertType",
+                                "settings": {
+                                    "graphName": "AntiFraud",
+                                    "open": false,
+                                    "options": [
+                                        {
+                                            "isCreatable": true,
+                                            "label": "BOM",
+                                            "value": "BOM"
+                                        },
+                                        {
+                                            "isCreatable": true,
+                                            "label": "Material",
+                                            "value": "Material"
+                                        }
+                                    ],
+                                    "patternLimit": 300,
+                                    "query": "",
+                                    "searchPattern": [],
+                                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                                    "useQuery": false
+                                },
+                                "widgetType": "Dropdown"
+                            },
+                            {
+                                "dataType": "string",
+                                "id": "input_rGNXpbuD8xm2Jp2jqYA3TR",
+                                "name": "vertexId",
+                                "settings": {
+                                    "graphName": "Supply_Chain_Management",
+                                    "open": false,
+                                    "options": [],
+                                    "patternLimit": 300,
+                                    "query": "INTERPRET QUERY(STRING vertType) FOR GRAPH Supply_Chain_Management {\n  ListAccum<STRING> @@ids;\n  res = SELECT s from (BOM|Material):s \n        where s.type == vertType\n        ACCUM @@ids += s.id \n  ;\n  PRINT @@ids;\n}",
+                                    "queryType": "interactive",
+                                    "searchPattern": [],
+                                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                                    "useQuery": true
+                                },
+                                "widgetType": "Dropdown"
+                            },
+                            {
+                                "dataType": "number",
+                                "id": "input_rHJAj5bR83viw6oAHPtzh4",
+                                "name": "depth",
+                                "settings": {
+                                    "max": "20"
+                                },
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "bool",
+                                "id": "input_gvFDPVUBoEs7WCmUUYvKiA",
+                                "name": "upstream",
+                                "settings": {
+                                    "options": [
+                                        {
+                                            "isCreatable": true,
+                                            "label": "TRUE",
+                                            "value": true
+                                        },
+                                        {
+                                            "isCreatable": true,
+                                            "label": "FALSE",
+                                            "value": false
+                                        }
+                                    ]
+                                },
+                                "widgetType": "Dropdown"
+                            }
+                        ]
+                    },
+                    "graphName": "AntiFraud",
+                    "hideWidgetName": false,
+                    "id": "wGYxHtNz9dmfUBHvh8vi8a",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "BOM",
+                    "type": "Inputs",
+                    "version": "1763928099165046718"
+                }
+            },
+            "globalParameters": {
+                "LineDepth": {
+                    "id": "input_1cRTwt6EKyjHGDuhpK7XUT",
+                    "name": "LineDepth",
+                    "type": "NUMBER",
+                    "value": 5
+                },
+                "LineUpstream": {
+                    "id": "input_p7HJXg2VhZhgeF1pK8hv4S",
+                    "name": "LineUpstream",
+                    "type": "BOOL",
+                    "value": "true"
+                },
+                "LineVertex": {
+                    "id": "input_rAjS1bcFu9NBPSX8wdUK4U",
+                    "name": "LineVertex",
+                    "type": "STRING",
+                    "value": "mat_101_China_74_3931_3634"
+                },
+                "depth": {
+                    "id": "input_rHJAj5bR83viw6oAHPtzh4",
+                    "name": "depth",
+                    "type": "NUMBER",
+                    "value": 3
+                },
+                "upstream": {
+                    "id": "input_gvFDPVUBoEs7WCmUUYvKiA",
+                    "name": "upstream",
+                    "type": "BOOL",
+                    "value": "true"
+                },
+                "vertType": {
+                    "id": "input_35dZipma5w14zcPa9srhP7",
+                    "name": "vertType",
+                    "type": "STRING",
+                    "value": "BOM"
+                },
+                "vertexId": {
+                    "id": "input_rGNXpbuD8xm2Jp2jqYA3TR",
+                    "name": "vertexId",
+                    "type": "STRING",
+                    "value": "mat_1330_China_3665"
+                }
+            },
+            "iconURL": "/insights/static/media/library.d3f7f207c6bb1d7be8e64045a19991b2.svg",
+            "id": "xB74jXwxq3KbSxpMEXvnQH",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 43,
+                        "i": "5ZQJVEuiq5cAxVxZWVqoLS",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 10
+                    },
+                    {
+                        "h": 10,
+                        "i": "7GwzFLnQ5dDDVtUtVx7mPv",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 0
+                    },
+                    {
+                        "h": 43,
+                        "i": "hx3rVgRRGfLEwkeabZwKKi",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 10
+                    },
+                    {
+                        "h": 10,
+                        "i": "wGYxHtNz9dmfUBHvh8vi8a",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 10,
+                        "i": "wGYxHtNz9dmfUBHvh8vi8a",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "7GwzFLnQ5dDDVtUtVx7mPv",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 10
+                    },
+                    {
+                        "h": 43,
+                        "i": "hx3rVgRRGfLEwkeabZwKKi",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 22
+                    },
+                    {
+                        "h": 43,
+                        "i": "5ZQJVEuiq5cAxVxZWVqoLS",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 65
+                    }
+                ]
+            },
+            "title": "BOM",
+            "version": "1763928024253252036",
+            "weight": 10
+        }
+    ],
+    "title": "Supply Chain Management",
+    "userRoleForApp": "owner",
+    "version": "1764009595079839773"
+}
