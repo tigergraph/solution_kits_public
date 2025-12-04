@@ -1,7 +1,21 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE DISTRIBUTED QUERY delete_all_cc_connections(INT num_of_batches = 1, INT batch_id = 0) FOR GRAPH Entity_Resolution{ 
+/*
+  Description:
+    Deletes Entity_In_Ring edges between Entity and Connected_Component
+    vertices, optionally in batches for large graphs.
 
+  Parameters:
+    num_of_batches (INT, default = 1)
+      Total number of batches. Run once per batch_id in [0, num_of_batches - 1].
+    batch_id (INT, default = 0)
+      0-based index of the current batch to process.
+
+  Output:
+    Prints a status message with the number of Entity_In_Ring edges deleted
+    for the current batch.
+*/
   SumAccum<INT> @@count;
   
   temp = SELECT t

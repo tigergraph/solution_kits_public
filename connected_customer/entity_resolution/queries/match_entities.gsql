@@ -1,6 +1,42 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE DISTRIBUTED QUERY match_entities(
+
+/*
+  Description:
+    Computes similarity scores between Entity vertices using shared PII
+    (including fuzzy MinHash matches) and inserts Same_As edges for pairs
+    whose accumulated score meets or exceeds the threshold. Supports batching,
+    degree limits, and incremental runs.
+
+  Parameters:
+    customer_has_*_weight (FLOAT, various defaults)
+      Weights for each PII type (birthdate, email, name, phone, address parts,
+      tax ID, source customer ID) contributing to the match score.
+    num_of_source_batches (INT, default = 10)
+      Number of source batches for splitting the Entity set to control memory.
+    num_of_target_batches (INT, default = 1)
+      Number of target batches; nested batching for large-scale matching.
+    threshold (FLOAT, default = 1.0)
+      Minimum total similarity score required to create a Same_As edge.
+    pii_low_connections_limit (INT, default = 100)
+      Max outdegree for PII considered as a low-connectivity attribute when
+      seeding candidate pairs.
+    pii_high_connections_limit (INT, default = 25000)
+      Max outdegree for PII included in scoring; higher values increase recall
+      but can add runtime.
+    compute_entities_after_date (DATETIME, default = 1970-01-01 00:00:00)
+      Only entities with created_at after this timestamp are computed as new;
+      they are compared with each other and with existing entities.
+
+  Output:
+    Prints:
+      - pairs_matched_count, max/min/avg match scores across all evaluated
+        pairs.
+      - execution_time_in_seconds for the full run.
+    Inserts Same_As edges with a score attribute between matching Entity pairs.
+*/
+
   FLOAT customer_has_birthdate_weight = 0.5,
   FLOAT customer_has_email_address_weight = 0.5,
   FLOAT customer_has_name_weight = 0.2,

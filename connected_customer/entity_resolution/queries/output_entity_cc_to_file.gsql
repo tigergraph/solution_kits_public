@@ -1,7 +1,19 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE QUERY output_entity_cc_to_file(STRING output_file_path = "/home/tigergraph/gsql_output/entity_cc_output.csv") { 
-  
+/*
+  Description:
+    Writes a CSV file mapping each Entity vertex to its Connected_Component
+    based on Entity_In_Ring edges.
+
+  Parameters:
+    output_file_path (STRING, default = "/home/tigergraph/gsql_output/entity_cc_output.csv")
+      Absolute path for the CSV file on the TigerGraph server.
+
+  Output:
+    Creates a CSV file with header "Entity,Connected_Component" and one row per
+    Entity–Connected_Component pair, then prints a confirmation message.
+*/
   FILE f (output_file_path);
   
   f.println("Entity", "Connected_Component");

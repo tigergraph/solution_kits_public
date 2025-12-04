@@ -1,7 +1,21 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE QUERY find_shared_piis_of_two_entities(VERTEX<Entity> entity_1, VERTEX<Entity> entity_2) { 
-  
+  /*
+  Description:
+    Finds all PII vertices shared by two Entity vertices and returns their
+    type, value, and degree (outdegree of each shared PII vertex).
+
+  Parameters:
+    entity_1 (VERTEX<Entity>)
+      First Entity vertex to compare.
+    entity_2 (VERTEX<Entity>)
+      Second Entity vertex to compare.
+
+  Output:
+    A list of tuples (pii_type, pii_value, degree) for each shared PII vertex
+    between entity_1 and entity_2.
+*/
   TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
   ListAccum<pii_info> @@degrees_of_shared_piis;
 

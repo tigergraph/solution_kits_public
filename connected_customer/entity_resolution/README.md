@@ -1,17 +1,76 @@
+# Entity Resolution – Connected Customer (TigerGraph Solution Kit)
+
 # Narratives
 
-Entity Resolution is the cornerstone of our approach to addressing the 
-challenges posed by the vast array of data in today's interconnected digital 
-landscape. Specifically tailored to the Connected Customer use-case, our 
-Entity Resolution solution excels at accurately identifying and linking 
-entities across disparate datasets, focusing on Personally Identifiable 
-Information (PII) such as email addresses, phone numbers, and physical 
-addresses. By seamlessly integrating PII from various sources, businesses can 
-create a unified view of each customer. This comprehensive understanding 
-empowers organizations to personalize marketing campaigns, tailor product 
-recommendations, and optimize customer service interactions, fostering stronger
-customer relationships and driving business success.
+Entity Resolution is the cornerstone of our approach to handling the vast array
+of customer data in today’s interconnected digital landscape. Specifically
+tailored to the **Connected Customer** use case, this TigerGraph solution kit
+excels at accurately identifying and linking entities across disparate
+datasets, focusing on **Personally Identifiable Information (PII)** such as
+email addresses, phone numbers, and physical addresses. By seamlessly
+integrating PII from multiple sources, businesses can create a **unified view
+of each customer**. This comprehensive understanding enables personalized
+marketing campaigns, tailored product recommendations, and optimized customer
+service interactions—fostering stronger customer relationships and driving
+business success.
 
+Under the hood, the kit provisions a complete graph environment—schema, sample
+data, loading jobs, and GSQL queries—to **resolve, connect, and unify customer
+records** at scale. Entities are grouped using a combination of deterministic
+matching (shared PII) and fuzzy matching (MinHash + similarity scoring), then
+organized into connected components that represent real-world customers.
+
+With this kit you can:
+
+- Build unified, cross-system customer profiles using shared and fuzzy-matched PII.
+- Detect and link duplicate or overlapping customer records across data sources.
+- Form connected components of matching entities for downstream analytics and activation.
+- Export resolved entity clusters for use in MDM, CDP, or downstream data pipelines.
+
+## Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Prerequisites](#prerequisites)
+- [Quickstart](#quickstart)
+- [Working-with-the-graph](#working-with-the-graph)
+  - [Entity-Resolution-workflow](#entity-resolution-workflow)
+  - [Additional-queries](#additional-queries)
+- [Scalability](#scalability)
+- [Further-reading](#further-reading)
+
+---
+
+## Overview
+
+Modern customer data is fragmented across CRM systems, product platforms,
+billing systems, marketing tools, and more. The same person may appear under
+slightly different names, email addresses, phone numbers, or addresses.
+
+This solution kit demonstrates how to use **TigerGraph** to resolve those
+fragments into unified entities:
+
+- **Entity** represents a person or customer instance as it appears in source data.
+- **PII vertices** (Email, Phone, Name, Address components, Tax ID, etc.) represent
+  individual attributes used for matching.
+- **Same_As** edges connect Entities that appear to represent the _same real-world individual_.
+- **Connected_Component** vertices represent final unified clusters of Entities,
+  each cluster being a resolved “real-world entity”.
+
+The kit includes both:
+
+- A **deterministic** matching layer using shared PII.
+- A **fuzzy** matching layer using **MinHash** and **Jaro-Winkler** similarity on
+  name, email, and phone.
+
+You can:
+
+- Run the full entity resolution workflow on sample data.
+- Tune matching thresholds and weights.
+- Re-run incremental matching as new Entities arrive.
+- Export results to CSV for external consumption.
+
+---
 # Components
 
 This repository includes multiple components:
@@ -24,7 +83,58 @@ This repository includes multiple components:
 - `readme.md` - This usage guide.
 - `setup.sh` - Automated setup script.
 
-# Instructions
+---
+
+## Prerequisites
+
+Before you run this solution kit, make sure you have:
+
+- **A running TigerGraph instance**  
+  - TigerGraph installed and running, or use the prebuilt kit on TG cloud.
+  - You must have permission to create graphs and run GSQL commands.
+
+- **GSQL client access**
+  - The `gsql` command-line tool available on the same machine/container where you cloned this repo.
+  - Ability to connect to your TigerGraph service
+
+- **Network access for sample data**
+  - Outbound internet access from the TigerGraph machine to read the sample 
+    CSV files from the public S3 bucket used in `loading_job/load_data.gsql`.  
+
+- **Shell environment**
+  - A Unix-like shell (Linux, macOS, or WSL) to run `setup.sh` and `queries/install_queries.sh`.
+  - Executable permissions for the scripts:
+    ```bash
+    chmod +x setup.sh
+    chmod +x queries/install_queries.sh
+    ```
+
+> **Graph name:** This kit creates and uses a graph named `Entity_Resolution`.
+
+# Setup Instructions
+The following instructions assume that you are running the following scripts
+with `gsql` command installed.
+
+If you don't yet have the `gsql` command available, see the TigerGraph documentation:
+
+- **Local GSQL shell on the server**  
+  [The GSQL Shell](https://docs.tigergraph.com/tigergraph-server/current/gsql-shell/)  
+  (explains how to run `gsql` directly on a TigerGraph server)
+
+- **Remote GSQL client (from your laptop or another machine)**  
+  [Using a Remote GSQL Client](https://docs.tigergraph.com/tigergraph-server/current/gsql-shell/using-a-remote-gsql-client)  
+  (explains how to download the GSQL client JAR, configure SSL, and create a `gsql` alias)
+Ensure that the script is executable with:
+```bash
+
+chmod +x setup.sh
+
+```
+Then, run the automated script using:
+```bash
+./setup.sh
+```
+
 
 The `setup.sh` script is designed to streamline the initial setup process by sequentially executing the following steps:
 

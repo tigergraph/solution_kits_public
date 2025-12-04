@@ -1,7 +1,21 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE DISTRIBUTED QUERY unify_entities() FOR GRAPH Entity_Resolution { 
+/*
+  Description:
+    Builds Connected_Component communities from Same_As edges by propagating
+    the smallest internal ID across each connected group of Entity vertices,
+    then linking each Entity to its component via Entity_In_Ring.
 
+  Parameters:
+    (None)
+
+  Output:
+    Inserts:
+      - One Connected_Component vertex per connected group of Entities.
+      - One Entity_In_Ring edge from each Entity to its component.
+    Prints execution_time_in_seconds and a timestamp of completion.
+*/
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 
   DATETIME start_time = now();
