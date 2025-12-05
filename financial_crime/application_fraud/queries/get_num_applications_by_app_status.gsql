@@ -1,4 +1,15 @@
 CREATE OR REPLACE DISTRIBUTED QUERY get_num_applications_by_app_status () {
+/*
+    Description:
+        Counts Applications grouped by status
+        (e.g. PENDING, APPROVED).
+
+    Parameters:
+        (None)
+
+    Output:
+        Summary of application counts by status value.
+*/
     TYPEDEF TUPLE <STRING app_status, INT num_applications> App_Status_Info;
     ListAccum<App_Status_Info> @@app_status_info_list;
     MapAccum<STRING, SumAccum<INT>> @@app_status_count_map;

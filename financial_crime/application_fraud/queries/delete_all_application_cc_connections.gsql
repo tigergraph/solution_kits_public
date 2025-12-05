@@ -1,5 +1,20 @@
 CREATE OR REPLACE DISTRIBUTED QUERY delete_all_application_cc_connections(INT num_of_batches = 1, INT batch_id = 0) { 
+/*
+    Description:
+        Deletes Application_In_Ring edges linking Application vertices to
+        Connected_Component vertices in batches.
 
+    Parameters:
+        num_of_batches:
+            Total number of partitions to divide Application vertices into.
+            The query must be executed once per batch_id from 0 to
+            num_of_batches - 1 to cover all vertices.
+        batch_id:
+            Index of the current batch to process (0-based). 
+    Output:
+       A summary message indicating how many Application_In_Ring
+        edges were deleted for the current batch.
+*/
   SumAccum<INT> @@count;
   
   temp = SELECT t

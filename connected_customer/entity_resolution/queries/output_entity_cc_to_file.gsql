@@ -7,7 +7,7 @@ CREATE OR REPLACE QUERY output_entity_cc_to_file(STRING output_file_path = "/hom
     based on Entity_In_Ring edges.
 
   Parameters:
-    output_file_path (STRING, default = "/home/tigergraph/gsql_output/entity_cc_output.csv")
+    output_file_path
       Absolute path for the CSV file on the TigerGraph server.
 
   Output:

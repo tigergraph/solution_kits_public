@@ -8,31 +8,28 @@ CREATE QUERY combine_features(
 {
 /*
   Description:
-    Builds Combined_Feature vertices from frequently co-occurring feature
-    vertices. Treats high-degree feature vertices as hubs, finds other
-    features that share a moderate number of target vertices with each hub,
-    and replaces those direct edges with Has_Attribute / Linked edges
-    to Combined_Feature vertices.
+    Builds Combined_Feature vertices from frequently co-occurring
+    feature vertices, rerouting edges through Combined_Feature nodes
+    to reduce hub noise.
 
   Parameters:
-    hub_v_type (SET<STRING>, required)
-      Feature vertex types considered as hubs (e.g., Cluster, Product_Attribute).
-    e_type (SET<STRING>, required)
-      Edge types used to traverse between hubs, targets, and features.
-    target_v_type (STRING, default "Customer")
-      Vertex type that connects pairs of feature vertices (the “context” node).
-    feature_v_type (SET<STRING>, required)
-      Feature vertex types reachable via target_v_type to be paired with hubs.
-    hub_threshold (INT, required)
-      Minimum degree on e_type for a feature vertex to be treated as a hub.
-    split_threshold (INT, required)
-      Upper bound on the number of shared target vertices between feature pairs
-      to be combined into a Combined_Feature.
+    hub_v_type:
+      Feature vertex types treated as potential hubs.
+    e_type:
+      Edge types used to traverse hubs, targets, and features.
+    target_v_type:
+      Context vertex type linking features (default: "Customer").
+    feature_v_type:
+      Feature vertex types paired with hubs via the target vertices.
+    hub_threshold:
+      Minimum degree on e_type for a feature to be a hub.
+    split_threshold:
+      Maximum shared targets for a feature pair to be combined.
 
   Output:
-    Inserts Combined_Feature vertices, connects targets to them via
-    Has_Attribute, links original feature vertices to them via Linked,
-    and marks original hub/feature edges (ignore_edge = TRUE) to reduce noise.
+    Creates Combined_Feature vertices, connects targets via
+    Has_Attribute, links original features via Linked, and flags
+    original hub/feature edges as ignored.
 */
   TYPEDEF TUPLE<VERTEX v1, VERTEX v2> Vertex_Tuple;
   MapAccum<VERTEX, SumAccum<FLOAT>> @intersection_size_map;

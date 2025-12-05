@@ -11,7 +11,42 @@ CREATE DISTRIBUTED QUERY recommend_products(
   FLOAT customer_popularity_scale = 1,
   FLOAT item_popularity_scale = 1) SYNTAX V1
 {
+/*
+  Description:
+    Generates personalized product recommendations for each customer using a 
+    hybrid of customer–customer and item–item collaborative filtering.
 
+  Parameters:
+    src_customer_input:
+      Optional set of Customer vertices to recommend for.
+    batch_index:
+      Zero-based index of the current customer batch 
+    num_batches:
+      Total number of batches to partition Customer vertices into
+    target_batch:
+      Number of batches used when traversing target vertex
+    ignore_threshold:
+      Minimum per-customer popularity score for an item to be kept;
+    recommendation_count:
+      Maximum number of top recommended items to keep per source
+      customer.
+    data_types:
+      JSON string configuring which vertex and edge types are treated
+      as “Feature” vs “Target” for Customer and Item similarity.
+    edge_importance_factors:
+      JSON string mapping edge types to scalar importance factors for
+      customer- and item-side similarity calculations.
+    vertex_degree_scales:
+      Set of vertex types whose contribution is inversely scaled by their degree 
+    customer_popularity_scale:
+      Global multiplier applied to scores from customer–customer similarity–based popularity.
+    item_popularity_scale:
+      Global multiplier applied to scores from item–item co-occurrence–based popularity.
+
+  Output:
+    For each source Customer, a list of up to `recommendation_count`
+    Product_Variant items with normalized recommendation scores.
+*/
   TYPEDEF TUPLE<FLOAT score, VERTEX item> Item_Tuple;
   HeapAccum<Item_Tuple> (recommendation_count, score DESC, item DESC) @recommended_items;
   MapAccum<VERTEX, SumAccum<INT>> @sum_intersection_size, @@sum_set_size;

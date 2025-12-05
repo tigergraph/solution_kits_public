@@ -13,7 +13,25 @@ CREATE OR REPLACE QUERY incremental_application_match(
   FLOAT Application_Card_weight = 1.0,
   FLOAT threshold = 1.0 // if a total matching score between two entities exceed the threshold, a similarity edge will be created between the matching entities
 ) {
+/*
+    Description:
+        Parses a JSON payload for one Application, upserts its PII into the 
+        graph, and uses weighted PII similarity to match it into an
+        existing Connected_Component (if any).
 
+    Parameters:
+        input:
+            JSON string for the Application and its PII attributes.
+        Application_*_weight:
+            Per-PII weight used when scoring matches
+        threshold:
+            Minimum total similarity score required to link into an existing 
+            component.
+
+    Output:
+        Summary of Application id and whether it was  matched into an existing 
+        component.
+*/
   TYPEDEF TUPLE<FLOAT score, VERTEX<Connected_Component> ver> Connected_Component_heap_tuple;
   HeapAccum<Connected_Component_heap_tuple>(1, score DESC) @@Connected_Component_ID_heap;
   SetAccum<STRING> @@edge_type_set, @@application_vertex, @@name, @@dob, @@email, @@phone_numbers, @@addresses, @@ip, @@ids, @@device, @@party, @@accounts, @@cards;

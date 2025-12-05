@@ -1,4 +1,18 @@
 CREATE OR REPLACE QUERY find_shared_piis_of_two_applications(VERTEX<Application> application_1, VERTEX<Application> application_2) {
+/*
+    Description:
+        Given two Applications, finds shared PII vertices and returns their 
+        type, value, and degree (outdegree).
+
+    Parameters:
+        application_1:
+            First Application vertex used to search for shared PII vertices.
+        application_2:
+            Second Application vertex used to search for shared PII vertices.
+
+    Output:
+       Result set of (pii_type, pii_value, degree) for PII shared by both apps.
+*/
 
   TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
   ListAccum<pii_info> @@degrees_of_shared_piis;

@@ -3,6 +3,11 @@ CREATE OR REPLACE QUERY insights_get_detected_fraud_amount (
     INT tg_true_positive,
     DOUBLE avg_loss_per_app_fraud
 ) {
+/*
+    Description:
+        Estimates total detected fraud loss  for insights application
+
+*/
     TYPEDEF TUPLE <STRING Category, FLOAT Amount_Dollar, STRING Legend> Table_Entry;
     ListAccum<Table_Entry> @@detected_fraud_stats;
 

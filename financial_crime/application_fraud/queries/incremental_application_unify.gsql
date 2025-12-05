@@ -1,4 +1,14 @@
 CREATE OR REPLACE QUERY incremental_application_unify(SET<VERTEX<Application>> applications) { 
+/*
+    Description:
+        Unifies a given set of Applications into connected components via 
+        Same_Application, updating Connected_Component and Application_In_Ring 
+        in near real time.
+
+    Parameters:
+        applications:
+            Set of Application vertices to group into Connected_Components.
+*/
 
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 

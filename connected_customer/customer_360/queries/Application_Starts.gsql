@@ -13,7 +13,8 @@ CREATE DISTRIBUTED QUERY Application_Starts(/* Parameters here */) FOR GRAPH Cus
     Output:
         unfinished_individuals: Individuals with started but unfinished
         application sessions.
-  */  start = {SessionID.*};
+  */
+ start = {SessionID.*};
   SetAccum<VERTEX> @@app_starts, @@app_submits, @@unfinished;
   
   app_starts = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t

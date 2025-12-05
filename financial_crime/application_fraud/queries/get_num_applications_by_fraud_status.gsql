@@ -1,4 +1,9 @@
 CREATE OR REPLACE DISTRIBUTED QUERY get_num_applications_by_fraud_status () {
+/*
+    Description:
+        Counts all Application vertices by fraud status and returns the
+        total number of fraudulent and legitimate applications.
+*/
     TYPEDEF TUPLE <STRING fraud_status, INT num_applications> Fraud_Status_Info;
     ListAccum<Fraud_Status_Info> @@fraud_status_info_list;
     SumAccum<INT> @@num_fraud_applications;

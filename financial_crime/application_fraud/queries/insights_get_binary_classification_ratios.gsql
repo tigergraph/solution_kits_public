@@ -8,6 +8,10 @@ CREATE OR REPLACE QUERY insights_get_binary_classification_ratios (
     INT tg_false_negative,
     INT tg_false_positive
 ) {
+/*
+    Description:
+        Computes binary classification metrics for insights application
+*/
     TYPEDEF TUPLE <STRING Performance_Metrics, DOUBLE Percentage_Without_TG, DOUBLE Percentage_With_TG> Table_Entry;
     ListAccum<Table_Entry> @@performance_metrics_stats;
     

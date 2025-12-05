@@ -1,4 +1,22 @@
 CREATE OR REPLACE DISTRIBUTED QUERY distance_and_path_to_fraud_application_vis(VERTEX<Application> input, INT min_depth = 2, INT max_depth = 5) {
+
+/*
+    Description:
+        From an input Application, finds fraudulent Applications within a hop
+        range and returns both summary rows and a subgraph for visualization.
+
+    Parameters:
+        input:
+            Source Application vertex.
+        min_depth:
+            Min hop distance for fraud matches.
+        max_depth:
+            Max hop distance from input (default 5).
+
+    Output:
+        Result sets: fraud rows plus vertices/edges
+        for visualization.
+*/
   TYPEDEF TUPLE <VERTEX from_vertex, VERTEX to_vertex, EDGE curr_edge> Edge_Info;
   MapAccum<STRING, VERTEX<Connected_Component>> @@cc_map;
   MinAccum<INT> @dis;

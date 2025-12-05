@@ -11,7 +11,8 @@ CREATE DISTRIBUTED QUERY Application_Engagement_Individuals(/* Parameters here *
 
     Output:
         Set of Individual vertices with at least one application engagement.
-  */  start = {SessionID.*};
+  */
+start = {SessionID.*};
   
   app_sessions = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t;
   individuals = SELECT t FROM app_sessions:s - (created_by:e) - Individual:t;
