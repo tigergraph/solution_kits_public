@@ -1,0 +1,67 @@
+CREATE OR REPLACE DISTRIBUTED QUERY explore_er_steps (
+    SET<VERTEX<Party>> party_to_explore,
+    BOOL explore_step_01,
+    BOOL explore_step_02,
+    BOOL explore_step_03
+) {
+    // The visualization for this query will be more intuitive
+    // if all vertices in party_to_explore were all in the same vertex community
+
+    // Step 01 = explore attribute edges - before match_party_entities
+    // Step 02 = status after match_party_entities was run
+    // Step 03 = status after unify_party_entities was run
+    SetAccum<EDGE> @@edges_to_display;
+    SetAccum<STRING> @@attr_edges;
+    OrAccum @is_start_set;
+
+    @@attr_edges += (
+        "Has_Full_Name",
+        "Has_DOB",
+        "Has_Email",
+        "Has_Phone",
+        "Has_Address",
+        "Has_IP",
+        "Has_ID",
+        "Has_Device",
+        "Application_Has_Party",
+        "Party_Has_Account",
+        "Party_Has_Card"
+    );
+
+    party_to_explore_set = {party_to_explore};
+
+    party_to_explore_set = SELECT s
+        FROM party_to_explore_set:s
+        POST-ACCUM s.@is_start_set += TRUE
+    ;
+
+    IF explore_step_01 THEN
+        attributes_explore_step_01 = SELECT t
+            FROM party_to_explore_set:s -(@@attr_edges:e)- :t
+            ACCUM @@edges_to_display += e
+        ;
+
+        PRINT attributes_explore_step_01;
+    END;
+
+    IF explore_step_02 THEN
+        party_with_same_as_edges = SELECT s
+            FROM party_to_explore_set:s -(Same_As:e)- Party:t
+            WHERE t.@is_start_set == TRUE
+            ACCUM @@edges_to_display += e
+        ;
+    END;
+
+    IF explore_step_03 THEN
+        curr_party_cc_step_03 = SELECT t
+            FROM party_to_explore_set:s -(Entity_In_Ring:e)- Connected_Component:t
+            ACCUM @@edges_to_display += e
+        ;
+
+        PRINT curr_party_cc_step_03;
+    END;
+    
+
+    PRINT party_to_explore_set;
+    PRINT @@edges_to_display;
+}

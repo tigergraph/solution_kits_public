@@ -1,0 +1,64 @@
+CREATE OR REPLACE DISTRIBUTED QUERY expand_connected_components_to_entities_vis (
+    VERTEX<Connected_Component> input_connected_component,
+    BOOL show_only_shared_features = False
+) {
+
+    /*
+    Query: expand_connected_components_to_entities_vis
+    Description:
+    Following Query is used to give an holistic view of all connected edges for the Connected_Component node 
+    input: Connected_Component : `1678770178`
+
+    output: connected edges 
+    */
+    SumAccum<INT> @num_parties_linked_to_features;
+    SetAccum<EDGE> @@edges_to_display;
+    input_connected_component_set = {input_connected_component};
+
+    SetAccum<STRING> @@edge_type_set = (
+        "Has_Full_Name",
+        "Has_DOB",
+        "Has_Email",
+        "Has_Phone",
+        "Has_Address",
+        "Has_IP",
+        "Has_ID",
+        "Has_Device",
+        "Application_Has_Party",
+        "Party_Has_Account",
+        "Party_Has_Card"
+    );
+
+    linked_parties = SELECT t
+        FROM input_connected_component_set:s -(Entity_In_Ring:e)- Party:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    selected_features_to_display = SELECT t
+        FROM linked_parties:s -(@@edge_type_set:e)- :t
+        ACCUM t.@num_parties_linked_to_features += 1
+    ;
+
+    IF show_only_shared_features THEN
+        selected_features_to_display = SELECT s
+            FROM selected_features_to_display:s
+            WHERE s.@num_parties_linked_to_features > 1
+        ;
+    END;
+
+    selected_features_to_display = SELECT s
+        FROM selected_features_to_display:s -(@@edge_type_set:e)- linked_parties:t
+        ACCUM @@edges_to_display += e
+    ;
+
+    PRINT
+        input_connected_component,
+        show_only_shared_features
+    ;
+    PRINT
+        input_connected_component_set,
+        linked_parties,
+        selected_features_to_display
+    ;
+    PRINT @@edges_to_display;
+}
