@@ -11,27 +11,52 @@ CREATE QUERY k_means(
   BOOL use_custom_timestamp=FALSE,
   DATETIME custom_timestamp=to_datetime("1970-01-01")) SYNTAX V1
 {
-/*
-  Description:
-    Clusters vertices of type v_type using K-Means on numeric attributes
-    in attr_map, sweeping K from min_cluster_count to max_cluster_count and
-    choosing the best K by SSE.
 
-  Parameters:
-    v_type (STRING, default "Customer")
-      Vertex type to cluster.
-    attr_set (SET<STRING>, required)
-      JSON strings like "[idx,\"attr_key\"]" referring to keys in attr_map.
-    min_cluster_count, max_cluster_count (INT, required)
-      Range of K values to try; max must be >= min.
-    cluster_inc, random_iter_count, conv_iter_limit, conv_threshold,
-    random_seed, use_custom_timestamp, custom_timestamp
-      Standard K-Means and timestamp controls (see README for details).
+  /*
+  Query Name: k_means
+    K-Means Clustering over Vertex Attribute Vectors
+
+  Purpose:
+    Cluster vertices of type `v_type` using K-Means on normalized numeric
+    features taken from each vertex’s `attr_map`. The query sweeps K from
+    `min_cluster_count` to `max_cluster_count` and picks the “best” cluster
+    count based on changes in sum of squared errors (SSE), approximating the
+    elbow point.
+
+  High-Level Flow:
+    • Build feature vectors:
+        Parse `attr_set` to select a subset of numeric keys from `attr_map`,
+        normalize each feature across all vertices, and construct per-vertex
+        vectors.
+    • K sweep & initialization:
+        For each candidate K in [min_cluster_count, max_cluster_count] (step
+        `cluster_inc`), run up to `random_iter_count` random initializations of
+        centroids using a seeded PRNG (`random_seed`).
+    • K-Means iterations:
+        Assign each vertex to its closest centroid, recompute centroids from
+        assigned members, and repeat until convergence (change in SSE below
+        `conv_threshold` or `conv_iter_limit` reached).
+    • Model selection & merge:
+        Track SSE across K values and iterations, approximate the elbow via
+        second differences in SSE, and optionally merge nearly identical
+        centroids.
+    • Materialization:
+        For the chosen K and iteration, insert one `Cluster` vertex per
+        centroid and an `In_Cluster` edge from each vertex to its cluster,
+        stamped with either `now()` or `custom_timestamp`.
+
+  Configuration:
+    Parameters control the vertex type (`v_type`), feature subset (`attr_set`),
+    K range and convergence behavior (min/max_cluster_count, cluster_inc,
+    random_iter_count, conv_iter_limit, conv_threshold, random_seed), and
+    the timestamp used on `Cluster`/`In_Cluster` (`use_custom_timestamp`,
+    `custom_timestamp`).
 
   Output:
-    Inserts Cluster vertices (centroids) and In_Cluster edges from each
-    input vertex to its assigned Cluster; prints the number of clusters.
-*/
+    Inserts `Cluster` vertices and `In_Cluster` edges for all clustered
+    vertices, then prints the number of clusters created.
+  */
+
   TYPEDEF TUPLE<FLOAT distance, VERTEX centroid> Centroid_Distance;
   TYPEDEF TUPLE<FLOAT sse_delta, INT cluster_count, INT iter> Cluster_Count_Tuple;
   // accum to store the smallest distance

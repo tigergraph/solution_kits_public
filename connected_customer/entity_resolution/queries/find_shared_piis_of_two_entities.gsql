@@ -2,20 +2,28 @@ USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE QUERY find_shared_piis_of_two_entities(VERTEX<Entity> entity_1, VERTEX<Entity> entity_2) { 
   /*
-  Description:
-    Finds all PII vertices shared by two Entity vertices and returns their
-    type, value, and degree (outdegree of each shared PII vertex).
+  Query Name: find_shared_piis_of_two_entities
+    Real-Time PII Linkage Analysis between Two Entities
+
+  Purpose:
+    Given two `Entity` vertices, identify all **PII vertices** that are directly
+    shared between them. This helps explain why two entities are connected or
+    suspected to be related (e.g., fraud review, ER explainability, data quality).
+
+  Key Output Fields:
+    • pii_type   – The type/label of the shared PII vertex.
+    • pii_value  – The shared PII vertex instance (its ID/value).
+    • degree     – Outdegree of the PII vertex, i.e., how many entities share it.
+                   High-degree PII may indicate a common hub (e.g., shared email domain).
 
   Parameters:
-    entity_1 (VERTEX<Entity>)
-      First Entity vertex to compare.
-    entity_2 (VERTEX<Entity>)
-      Second Entity vertex to compare.
+    entity_1 – First `Entity` vertex to compare.
+    entity_2 – Second `Entity` vertex to compare.
 
   Output:
-    A list of tuples (pii_type, pii_value, degree) for each shared PII vertex
-    between entity_1 and entity_2.
-*/
+    A list of tuples (pii_type, pii_value, degree) for each PII vertex that is
+    connected to both `entity_1` and `entity_2`.
+  */
   TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
   ListAccum<pii_info> @@degrees_of_shared_piis;
 

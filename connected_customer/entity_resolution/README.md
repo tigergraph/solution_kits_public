@@ -1,9 +1,9 @@
-# Entity Resolution – Connected Customer (TigerGraph Solution Kit)
+# Entity Resolution - Connected Customer (TigerGraph Solution Kit)
 
 # Narratives
 
 Entity Resolution is the cornerstone of our approach to handling the vast array
-of customer data in today’s interconnected digital landscape. Specifically
+of customer data in today's interconnected digital landscape. Specifically
 tailored to the **Connected Customer** use case, this TigerGraph solution kit
 excels at accurately identifying and linking entities across disparate
 datasets, focusing on **Personally Identifiable Information (PII)** such as
@@ -11,11 +11,10 @@ email addresses, phone numbers, and physical addresses. By seamlessly
 integrating PII from multiple sources, businesses can create a **unified view
 of each customer**. This comprehensive understanding enables personalized
 marketing campaigns, tailored product recommendations, and optimized customer
-service interactions—fostering stronger customer relationships and driving
+service interactions, fostering stronger customer relationships and driving
 business success.
 
-Under the hood, the kit provisions a complete graph environment—schema, sample
-data, loading jobs, and GSQL queries—to **resolve, connect, and unify customer
+Under the hood, the kit provisions a complete graph environment to **resolve, connect, and unify customer
 records** at scale. Entities are grouped using a combination of deterministic
 matching (shared PII) and fuzzy matching (MinHash + similarity scoring), then
 organized into connected components that represent real-world customers.
@@ -55,7 +54,7 @@ fragments into unified entities:
   individual attributes used for matching.
 - **Same_As** edges connect Entities that appear to represent the _same real-world individual_.
 - **Connected_Component** vertices represent final unified clusters of Entities,
-  each cluster being a resolved “real-world entity”.
+  each cluster being a resolved "real-world entity".
 
 The kit includes both:
 

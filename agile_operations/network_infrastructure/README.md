@@ -1,11 +1,11 @@
-# Network Infrastructure – Cybersecurity (TigerGraph Solution Kit)
+# Network Infrastructure - Cybersecurity (TigerGraph Solution Kit)
 
 Cybersecurity is a crucial aspect of large organizations. Enterprises operate
 their own data centers and network infrastructure involving many different
 devices. Cyberattacks and other incidents can lead to issues such as data
-breaches, corrupted files, and loss of data — resulting in billions of
+breaches, corrupted files, and loss of data - resulting in billions of
 dollars lost each year. One key capability for detecting and responding to
-these threats is a deep understanding of your organization’s network
+these threats is a deep understanding of your organization's network
 infrastructure and how devices are connected.
 
 TigerGraph allows you to connect data from multiple sources and load data
@@ -14,10 +14,10 @@ topology of their network infrastructure, understand how components relate,
 and run graph algorithms at scale to discover related incidents and events
 based on device topology in near real time.
 
-This solution kit provisions a complete graph environment — schema, sample
-data, and GSQL queries — to help you:
+This solution kit provisions a complete graph environment - schema, sample
+data, and GSQL queries to help you:
 
-- Visualize router–firewall–switch–server topologies.
+- Visualize router-firewall-switch-server topologies.
 - Identify single points of failure and the blast radius of device failures.
 - Trace incidents and alerts through network paths and time.
 - Find unsecured routes and devices with frequent alerts and incidents.
@@ -68,7 +68,7 @@ model and traverse it in real time. This solution kit combines:
   (`Has_Minute`, `Has_Hour`, `Has_Date`, `Has_Month`, `Has_Year`).
 
 You can use the included queries as building blocks for operations,
-security analysis, and incident investigation — or extend the graph with
+security analysis, and incident investigation - or extend the graph with
 your own device types, log sources, or analytics.
 
 > **Graph name:** This kit creates and uses a graph named `Network_Infrastructure`.

@@ -1,9 +1,9 @@
-# Customer 360 – Financial (TigerGraph Solution Kit)
+# Customer 360 - Financial (TigerGraph Solution Kit)
 
-A TigerGraph solution kit that builds a Customer 360° view for financial institutions.
+A TigerGraph solution kit that builds a Customer 360 degree view for financial institutions.
 
-This project provisions a complete graph environment — schema, sample data,
-and GSQL queries — to analyze customer behavior and engagement across accounts,
+This project provisions a complete graph environment - schema, sample data,
+and GSQL queries - to analyze customer behavior and engagement across accounts,
 products, and digital touchpoints.
 
 With this kit you can:
@@ -31,11 +31,11 @@ With this kit you can:
 
 ## Overview
 
-Customer 360° is about consolidating all customer interactions — accounts,
-transactions, digital engagement, and product holdings — into a single, 
+Customer_360 is about consolidating all customer interactions - accounts,
+transactions, digital engagement, and product holdings - into a single, 
 connected view. Graph databases like TigerGraph are well-suited for this 
-because they can traverse deeply connected data (e.g., customers → sessions → 
-actions → products) in real time.
+because they can traverse deeply connected data (e.g., customers -> sessions -> 
+actions -> products) in real time.
 
 This solution kit models a retail banking environment with:
 
@@ -172,7 +172,7 @@ touchpoint captured in the graph.
 
 **Customers_With_Sessions**  
 Returns all individuals who have created at least one session. This effectively
-gives you your “digitally active” customer population and can be used to
+gives you your "digitally active" customer population and can be used to
 segment customers into active versus inactive, or to measure adoption of your
 digital channels over time.
 
@@ -205,7 +205,7 @@ products such as loans or credit cards.
 
 **Application_Submissions**  
 Returns individuals who have started and successfully submitted at least one
-application. You can use this as a “converted” cohort, analyze their profiles
+application. You can use this as a "converted" cohort, analyze their profiles
 and behaviors, or compare them against abandoned-application segments to
 understand which attributes or journeys correlate with successful completion.
 
@@ -277,19 +277,19 @@ If your data lives in cloud storage or another external system
 (for example, Amazon S3, Google Cloud Storage, Azure Blob Storage, or a data warehouse), 
 you can keep the `CREATE DATA_SOURCE` pattern from the sample and adapt it to your environment.
 
-If your data is stored on the TigerGraph server’s local filesystem instead, you can
+If your data is stored on the TigerGraph server's local filesystem instead, you can
 skip `CREATE DATA_SOURCE` entirely and point `DEFINE FILENAME` directly to your local paths.
 
 TigerGraph supports multiple loading options. For detailed, up-to-date examples,
 please refer to the official documentation:
 
-- **Data loading overview** – supported sources and general workflow  
+- **Data loading overview** - supported sources and general workflow  
   https://docs.tigergraph.com/tigergraph-server/current/data-loading/data-loading-overview
 
-- **Data loading entry page** – index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
+- **Data loading entry page** - index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
   https://docs.tigergraph.com/tigergraph-server/current/data-loading/
 
-- **Load data from cloud storage** – step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
+- **Load data from cloud storage** - step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
   https://docs.tigergraph.com/tigergraph-server/current/data-loading/load-from-cloud
 
 At a high level, the steps are:
@@ -297,7 +297,7 @@ At a high level, the steps are:
 1. For cloud or external systems, define a `DATA_SOURCE` object that matches your storage system and credentials.  
    For local files on the TigerGraph server, you can omit `DATA_SOURCE`.
 2. Update the `DEFINE FILENAME` lines in `load_all` so they point to your cloud URIs
-3. Keep the `LOAD` blocks the same unless your column structure changes—if it does,
+3. Keep the `LOAD` blocks the same unless your column structure changes and if it does,
 adjust the `VALUES(...)` mappings so each vertex/edge attribute receives the correct column.
 
 Once those changes are in place, you can reload your data with:
@@ -309,7 +309,7 @@ gsql loading_job/load_data.gsql
 
 ## Resetting the Environment
 
-Sometimes you’ll want to wipe the graph data and start fresh — for example, when
+Sometimes you'll want to wipe the graph data and start fresh - for example, when
 switching to a new dataset or after updating the schema and loading logic.
 
 This repository provides a utility query to delete all data, and a separate
@@ -354,8 +354,8 @@ removed.
 
 ### 2. Full reset using the `reset` script
 
-If you need a complete reset of the solution kit — not just data, but also the
-loading job, data source, queries, and the graph definition — you can use the
+If you need a complete reset of the solution kit - not just data, but also the
+loading job, data source, queries, and the graph definition - you can use the
 `reset/reset.gsql` script.
 
 This script performs the following operations on `Customer_360_Financial`:

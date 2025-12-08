@@ -15,9 +15,9 @@ questions, this graph enables real-time, highly connected analytics, including:
 - Full **forward/backward traceability** of production batches.
 - Real-time **Available-to-Promise (ATP)**, with optional inventory freshness rules.
 - **Country-of-origin** and domestic vs. international sourcing analysis.
-- **Demand–supply matching** and identification of bottlenecks or constraints.
+- **Demand-supply matching** and identification of bottlenecks or constraints.
 
-By leveraging TigerGraph’s native parallel engine and bi-directional traversals,
+By leveraging TigerGraph-s native parallel engine and bi-directional traversals,
 analysts, planners, sourcing managers, and risk teams can get instant answers to
 complex multi-hop questions, improving agility, resilience, and decision quality
 across the supply chain.
@@ -48,7 +48,7 @@ a manufacturing supply chain:
 - **Production & genealogy**
   - `SFC_Material` and `SFC_Assembly` represent actual production batches and
     assembly operations.
-  - Graph edges capture “produced at”, “used for”, and BOM relationships.
+  - Graph edges capture "produced at", "used for", and BOM relationships.
 - **Orders & pricing**
   - `Purchase_Order`, `Line_Number` for inbound procurement.
   - `Sales_Order`, `Sales_Order_Item` for outbound customer demand.
@@ -66,7 +66,7 @@ a manufacturing supply chain:
 > **Graph name:** This kit creates and uses a graph named `Supply_Chain_Management`.
 
 You can use the included queries for operations, planning, risk, and analytics
-— or extend the graph with your own entities, KPIs, and business rules.
+ or extend the graph with your own entities, KPIs, and business rules.
 
 ---
 # Components
@@ -147,28 +147,28 @@ After the script finishes (typically within minutes), the graph is fully loaded 
 The queries are independent and can be executed in any order for day-to-day analysis. There is no mandatory sequential workflow except when performing inventory simulation or batch allocation.
 
 ### Core Operational Queries (run on-demand)
-- `product_quantity_sales_order` – Standard Available-to-Promise (ATP): checks if sufficient quantity exists for a Sales Order.
-- `datewise_product_availability` – Smart ATP with freshness: only considers inventory updated within the last X months.
-- `unfulfilled_orders` – Batch allocation engine: processes a set of Sales Orders and virtually reserves inventory.
-- `check_shipment_capacity` – Compares ordered vs shipped quantities to find partially fulfilled items.
-- `add_purchase_to_inventory` – Simulates the effect of receiving a Purchase Order on current stock levels.
+- `product_quantity_sales_order` - Standard Available-to-Promise (ATP): checks if sufficient quantity exists for a Sales Order.
+- `datewise_product_availability` - Smart ATP with freshness: only considers inventory updated within the last X months.
+- `unfulfilled_orders` - Batch allocation engine: processes a set of Sales Orders and virtually reserves inventory.
+- `check_shipment_capacity` - Compares ordered vs shipped quantities to find partially fulfilled items.
+- `add_purchase_to_inventory` - Simulates the effect of receiving a Purchase Order on current stock levels.
 
-### Traceability & Risk Queries (recursive – run anytime)
-- `explore_BOM` – Explodes a Bill of Materials downstream or traces where-used upstream to any depth.
-- `explore_BOM_line` – Traces the actual physical genealogy of a specific batch (SFC) across production and consumption.
-- `plant_failure_impact_nodes` – BFS impact analysis: returns all customers, orders, and finished goods affected if a Plant fails.
-- `trace_BOM_line_nations` – Calculates the exact percentage of domestic vs international raw materials in a finished good.
+### Traceability & Risk Queries (recursive - run anytime)
+- `explore_BOM` - Explodes a Bill of Materials downstream or traces where-used upstream to any depth.
+- `explore_BOM_line` - Traces the actual physical genealogy of a specific batch (SFC) across production and consumption.
+- `plant_failure_impact_nodes` - BFS impact analysis: returns all customers, orders, and finished goods affected if a Plant fails.
+- `trace_BOM_line_nations` - Calculates the exact percentage of domestic vs international raw materials in a finished good.
 
-### Analytics & Reporting Queries (aggregation – run on-demand)
-- `get_biggest_customers` – Top-K customers by ordered quantity (optional date range and nation filter).
-- `get_biggest_suppliers` – Top-K suppliers by supplied quantity (optional date range and nation filter).
-- `top_k_products_sales_order` – Most demanded finished goods across all Sales Orders.
-- `top_k_products_purchase_order` – Most purchased raw/semi-finished materials.
+### Analytics & Reporting Queries (aggregation - run on-demand)
+- `get_biggest_customers` - Top-K customers by ordered quantity (optional date range and nation filter).
+- `get_biggest_suppliers` - Top-K suppliers by supplied quantity (optional date range and nation filter).
+- `top_k_products_sales_order` - Most demanded finished goods across all Sales Orders.
+- `top_k_products_purchase_order` - Most purchased raw/semi-finished materials.
 
 All queries are distributed, highly parameterized (depth, date ranges, top-K, nation filters, etc.), and complete in seconds even on datasets with millions of orders and multi-level BOMs.
 
 ## Scalability
-The heaviest queries (`explore_BOM`, `explore_BOM_line`, `plant_failure_impact_nodes`, `unfulfilled_orders`) use TigerGraph’s native parallel traversal and recursion engines and scale linearly across the cluster.
+The heaviest queries (`explore_BOM`, `explore_BOM_line`, `plant_failure_impact_nodes`, `unfulfilled_orders`) use TigerGraph's native parallel traversal and recursion engines and scale linearly across the cluster.
 
 For extremely large supply chains (hundreds of millions of SFC instances or deep BOMs):
 - Depth/hop limits are built into queries to guarantee predictable runtime.

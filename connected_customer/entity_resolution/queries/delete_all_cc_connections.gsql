@@ -1,17 +1,31 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE DISTRIBUTED QUERY delete_all_cc_connections(INT num_of_batches = 1, INT batch_id = 0) FOR GRAPH Entity_Resolution{ 
-/*
-  Description:
-    Deletes Entity_In_Ring edges between Entity and Connected_Component
-    vertices, optionally in batches for large graphs.
+  /*
+  Query Name: delete_all_cc_connections
+    Graph Maintenance: Clear Connected Component (CC) Assignments for Entities
+
+  Purpose:
+    Remove all `Entity_In_Ring` edges linking `Entity` vertices to
+    `Connected_Component` vertices. This is typically run before a new
+    community-detection or CC assignment step so that fresh connections can
+    be recomputed from scratch.
+
+  Key Concept:
+    • Batch Deletion:
+        Uses `num_of_batches` and `batch_id` to partition the `Entity` vertex
+        space so that very large graphs can be processed across multiple jobs
+        without overloading resources.
 
   Parameters:
-    num_of_batches (INT, default = 1)
-      Total number of batches. Run once per batch_id in [0, num_of_batches - 1].
-    batch_id (INT, default = 0)
-      0-based index of the current batch to process.
-*/
+    num_of_batches – Total number of batches to divide the `Entity` set into.
+    batch_id       – Zero-based index (0 … num_of_batches - 1) of the batch
+                     to process in this execution.
+
+  Output:
+    Deletes the matching `Entity_In_Ring` edges for the selected batch and
+    prints a summary string with the number of edges deleted.
+  */
   SumAccum<INT> @@count;
   
   temp = SELECT t

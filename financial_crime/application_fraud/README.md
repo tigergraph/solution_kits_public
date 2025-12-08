@@ -3,8 +3,7 @@
 A TigerGraph solution kit for detecting **application fraud** and uncovering
 fraud rings using shared Personally Identifiable Information (PII) and **entity resolution**.
 
-This project provisions a complete graph environment — schema, sample data,
-and GSQL queries — to analyze how applications are connected via devices, IPs,
+This project provisions a complete graph environment to analyze how applications are connected via devices, IPs,
 addresses, and other identity signals.
 
 With this kit you can:
@@ -39,10 +38,10 @@ before they are approved, when:
 
 - Multiple applications share the same PII.
 - Applications are part of a larger, tightly connected ring.
-- New applications appear “close” in the graph to known fraud.
+- New applications appear "close" in the graph to known fraud.
 
 Relational databases struggle to track these many-to-many, multi-hop
-relationships at scale. TigerGraph’s native graph engine is well suited
+relationships at scale. TigerGraph's native graph engine is well suited
 because it can:
 
 **Fast traversals.** Move from an application through its PII and back to other
@@ -290,7 +289,7 @@ This keeps the graph lean and avoids clutter from obsolete components.
 ---
 
 **output_application_cc_to_file(output_file_path)**  
-Exports a simple mapping of `Application` → `Connected_Component` into a CSV 
+Exports a simple mapping of `Application` -> `Connected_Component` into a CSV 
 file. This is useful for joining graph-based communities back into downstream
 systems such as your warehouse, feature store, or BI dashboards.
 
@@ -300,7 +299,7 @@ systems such as your warehouse, feature store, or BI dashboards.
 
 **batch_application_cc_features(connections, output_file_path)**  
 Generates a CSV of connected-component features for every `Application`. 
-For each application’s community, it counts distinct PII nodes and how many 
+For each application's community, it counts distinct PII nodes and how many 
 applications are connected via each PII type. Use this to build offline 
 training datasets capturing the structure and density of each fraud ring.
 
@@ -383,8 +382,8 @@ optionally filtered by application fraud status and/or application status.
 ---
 
 **get_top_k_products_by_num_applications_with_other(top_k, input_application_fraud_status, input_application_status)**  
-Provides a “top-k + Other” breakdown: the top products by number of applications
-plus an aggregated “Other Products” bucket. 
+Provides a "top-k + Other" breakdown: the top products by number of applications
+plus an aggregated "Other Products" bucket. 
 
 ---
 
@@ -398,8 +397,8 @@ into uplift and dollar amounts.
 ---
 
 **insights_get_application_count_by_binary_classification(...)**  
-Takes confusion-matrix counts for two model runs—typically a baseline model 
-and a model augmented with graph features—and returns a side-by-side table 
+Takes confusion-matrix counts for two model runs- a baseline model 
+and a model augmented with graph features-and returns a side-by-side table 
 plus totals. 
 
 ---
@@ -412,7 +411,7 @@ negative predictive value) for both scenarios and expresses them as percentages.
 
 **insights_get_detected_fraud_amount(no_tg_true_positive, tg_true_positive, avg_loss_per_app_fraud)**  
 Given an average monetary loss per fraudulent application, this query converts
-true positives into “detected fraud dollars” with and without graph features. 
+true positives into "detected fraud dollars" with and without graph features. 
 
 ---
 
@@ -450,7 +449,7 @@ gsql 'USE GRAPH Application_Fraud RUN QUERY get_application_cc_features("7da7048
 ```
 
 
-This returns a JSON-style record with the application’s connected-component 
+This returns a JSON-style record with the application's connected-component 
 ID, fraud count in its ring, and PII-based graph feature that you can feed 
 directly into an ML model or rules engine.
 
@@ -466,20 +465,20 @@ TigerGraph-hosted public S3 bucket, using the loading job defined in
 TigerGraph supports multiple loading options. For detailed, up-to-date examples,
 please refer to the official documentation:
 
-- **Data loading overview** – supported sources and general workflow  
+- **Data loading overview** - supported sources and general workflow  
   https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/data-loading-overview
 
-- **Data loading entry page** – index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
+- **Data loading entry page** - index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
   https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/
 
-- **Load data from cloud storage** – step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
+- **Load data from cloud storage** - step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
   https://docs.tigergraph.com/tigergraph-server/4.2/data-loading/load-from-cloud
 
 
 
 ## Resetting the Environment
 
-Sometimes you’ll want to wipe the graph data and start fresh — for example, when
+Sometimes you'll want to wipe the graph data and start fresh - for example, when
 switching to a new dataset or after updating the schema and loading logic.
 
 This repository provides a utility query to delete all data, and a separate

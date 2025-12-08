@@ -19,32 +19,48 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_entities(
   DATETIME compute_entities_after_date = to_datetime("1970-01-01 00:00:00") // All entities that were created in TG after this date, will be computed to find similarity edges related to these new entities. The default value is the earliest time possible (great for the first time running this query)
 ) FOR GRAPH Entity_Resolution {
 
-/*
-  Description:
-    Computes similarity scores between Entity vertices using shared PII
-    (including fuzzy MinHash matches) and inserts Same_As edges for pairs.
+/
+  /*
+  Query Name: match_entities
+    Batch-Based Weighted & Fuzzy Entity Resolution (All-Pairs Similarity)
 
-  Parameters:
-    customer_has_*_weight (FLOAT, various defaults)
-      Weights for each PII type contributing to the match score.
-    num_of_source_batches (INT, default = 10)
-      Number of source batches for splitting the Entity set to control memory.
-    num_of_target_batches (INT, default = 1)
-      Number of target batches; nested batching for large-scale matching.
-    threshold (FLOAT, default = 1.0)
-      Minimum total similarity score required to create a Same_As edge.
-    pii_low_connections_limit (INT, default = 100)
-        Max outdegree for PII considered as a low-connectivity attribute
-    pii_high_connections_limit (INT, default = 25000)
-      Max outdegree for PII included in scoring; 
-    compute_entities_after_date (DATETIME, default = 1970-01-01 00:00:00)
-      Only entities with created_at after this timestamp are computed as new;
+  Purpose:
+    Offline batch job that finds and links similar `Entity` vertices based on shared PII.
+    Uses both exact matches and fuzzy string similarity (on hashed email, name, and phone)
+    to compute a weighted similarity score. When the score exceeds `threshold`, a `Same_As`
+    edge is created between the matching entities.
+
+  Key Concepts:
+    • Weighted Similarity:
+        Each PII type contributes a configurable weight to the final match score.
+    • Fuzzy Matching:
+        Hashed email, name, and phone are compared with Jaro–Winkler–based scores
+        derived from the original values.
+    • Nested Batching:
+        Entities are divided into `source` and `target` batches to scale all-pairs
+        comparison and control memory usage.
+    • Super-Node Filtering:
+        Highly connected PII vertices are skipped using `pii_low_connections_limit`
+        and `pii_high_connections_limit` to prevent false positives and hot spots.
+    • Incremental Runs:
+        `compute_entities_after_date` allows focusing on recently created entities
+        for incremental/recurring execution.
+
+  Parameters (high-level):
+    customer_has_*_weight
+        Controls how strongly each PII attribute influences the similarity score.
+    num_of_source_batches, num_of_target_batches
+        Control batching strategy and parallelism.
+    threshold
+        Minimum total similarity score required to create a `Same_As` edge.
+    compute_entities_after_date
+        Only `Entity` vertices created after this timestamp are treated as new
+        and considered for similarity edge creation.
 
   Output:
-    For each source Customer, a list of up to `recommendation_count` 
-    Product_Variant items with normalized recommendation scores, sorted in 
-    descending order of score.
-*/
+    Inserts `Same_As` edges between matched `Entity` pairs and prints aggregate
+    statistics (number of pairs matched and score distribution).
+  */
   TYPEDEF TUPLE<ver VERTEX<Entity>, str STRING, created_at DATETIME> entity_fuzzy_vertex_info;
   ListAccum<entity_fuzzy_vertex_info> @entity_email_address_list;
   ListAccum<entity_fuzzy_vertex_info> @entity_name_list;

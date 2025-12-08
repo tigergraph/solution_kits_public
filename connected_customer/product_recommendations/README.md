@@ -1,17 +1,17 @@
-# Product Recommendations – Retail (TigerGraph Solution Kit)
+# Product Recommendations - Retail (TigerGraph Solution Kit)
 
 A TigerGraph solution kit that builds a graph-powered product recommendation 
 engine for retail and e-commerce.
 
-This kit provides a complete graph environment — schema, sample data,
-and GSQL queries — to understand customer behavior and generate personalized
-product recommendations based on purchases, attributes, and shared affinities.
+This kit provides a complete graph environment to understand customer behavior 
+and generate personalized product recommendations based on purchases, 
+attributes, and shared affinities.
 
 With this kit you can:
 
 - Cluster customers by behavior and numeric attributes (e.g., age).
 - Discover products that are frequently co-purchased or share similar audiences.
-- Build and explore combined “feature” nodes (clusters, styles, attributes).
+- Build and explore combined "feature" nodes (clusters, styles, attributes).
 - Generate ranked product recommendations for one or many customers.
 
 ---
@@ -33,10 +33,10 @@ With this kit you can:
 ## Overview
 
 Product recommendations are about connecting who your customers are with
-what they buy and why they choose certain products — and then turning
+what they buy and why they choose certain products - and then turning
 those insights into relevant suggestions in real time. Graph databases like
 TigerGraph are well-suited for this because they can traverse deeply connected
-data (e.g., customers → purchases → products → attributes → clusters) efficiently.
+data (e.g., customers -> purchases -> products -> attributes -> clusters) efficiently.
 
 This solution kit models a retail / e-commerce environment with:
 
@@ -157,7 +157,7 @@ queries and what you can get from each of them, grouped by business purpose.
 
 ### 1. Customer Segmentation & Profiling
 
-**k_means(v_type, attr_set, min_cluster_count, max_cluster_count, …)**  
+**k_means(v_type, attr_set, min_cluster_count, max_cluster_count, ")**  
 This uses the K-Means algorithm to turn random data into groups of k clusters.
 Clusters customers (or any vertex type) are grouped into behaviorally similar 
 groups based on numerical attributes. The query normalizes the selected 
@@ -174,7 +174,7 @@ A/B tests, or to enrich downstream analytics with stable cluster labels.
 
 **combine_features(hub_v_type, e_type, target_v_type, feature_v_type, hub_threshold, split_threshold)**  
 This builds combined feature concepts from frequently co-occurring attributes. 
-The query first finds “hub” feature vertices whose degree is above hub_threshold.
+The query first finds "hub" feature vertices whose degree is above hub_threshold.
 Hub vertices are those that have a very high degree - above our threshold.
 It then looks for other feature vertices that share a moderate number of common 
 target vertices with each hub vertex, where the shared neighbor count is between 2 and
@@ -186,7 +186,7 @@ We flag `e.ignore_edge =  TRUE` on the Combined_Feature edges for future queries
 to avoid them and reduce noise.
 
 Use this to turn very popular but generic features into more informative 
-interaction features (e.g. “Nike × RunningShoes” instead of just “Nike”), 
+interaction features (e.g. "Nike x RunningShoes" instead of just "Nike"), 
 to enrich recommendation or similarity queries with more meaningful combinations
 of customer and product attributes.
 
@@ -199,7 +199,7 @@ ignore_threshold, recommendation_count, data_types, edge_importance_factors,
 vertex_degree_scales, customer_popularity_scale, item_popularity_scale)**  
 
 This query generates personalized product recommendations for each customer by 
-combining customer–customer similarity and item–item co-purchasing patterns 
+combining customer-customer similarity and item-item co-purchasing patterns 
 over the graph.
 
 It outputs a ranked list of Product_Variant vertices for each source 
@@ -227,7 +227,7 @@ RUN QUERY recommend_products({}, 0, 1)
 The first parameter (`{}`) leaves `src_customer_input` empty, so the query falls
 back to **batch mode** (controlled by `batch_index` and `num_batches`).
 
-`batch_index = 0` and `num_batches = 1` mean “run for all customers in a single batch,”
+`batch_index = 0` and `num_batches = 1` mean "run for all customers in a single batch,"
 returning up to the default `recommendation_count` recommendations per customer.
 
 ## Using Your Own Data
@@ -245,13 +245,13 @@ TigerGraph-hosted public S3 bucket, using the data source and loading job define
 TigerGraph supports multiple loading options. For detailed, up-to-date examples,
 please refer to the official documentation:
 
-- **Data loading overview** – supported sources and general workflow  
+- **Data loading overview** - supported sources and general workflow  
   https://docs.tigergraph.com/tigergraph-server/current/data-loading/data-loading-overview
 
-- **Data loading entry page** – index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
+- **Data loading entry page** - index of all loading methods (local files, cloud storage, warehouses, Spark, etc.)  
   https://docs.tigergraph.com/tigergraph-server/current/data-loading/
 
-- **Load data from cloud storage** – step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
+- **Load data from cloud storage** - step-by-step guide for Amazon S3, Google Cloud Storage, and Azure Blob Storage  
   https://docs.tigergraph.com/tigergraph-server/current/data-loading/load-from-cloud
 
 At a high level, the steps to use your own data are:
@@ -260,7 +260,7 @@ At a high level, the steps to use your own data are:
    For local files on the TigerGraph server, you can omit `DATA_SOURCE`.
 2. Update the `DEFINE FILENAME` lines in `load_all` so they point to your own
    URIs (for example, your customer, product, and transaction files).
-3. Keep the `LOAD` blocks the same unless your column structure changes—if it
+3. Keep the `LOAD` blocks the same unless your column structure changes-if it
    does, adjust the `VALUES(...)` mappings so each vertex/edge attribute
    (for example `Customer.id`, `Product_Variant.id`, `Interacted.timestamp`,
    `Has_Attribute.score`) receives the correct input column.
@@ -273,7 +273,7 @@ gsql loading_job/load_data.gsql
 
 ## Resetting the Environment
 
-Sometimes you’ll want to wipe the graph environment and start fresh — for example,
+Sometimes you'll want to wipe the graph environment and start fresh - for example,
 when switching to a new dataset or after changing the schema, loading logic, or
 recommendation queries.
 
@@ -286,8 +286,8 @@ This repository provides a reset script for this purpose.
 
 ### Full reset using the `reset` script
 
-If you need a complete reset of the Product Recommendation solution kit — not just
-data, but also the loading job, data source, queries, and the graph definition —
+If you need a complete reset of the Product Recommendation solution kit - not just
+data, but also the loading job, data source, queries, and the graph definition -
 you can use the `reset/reset.gsql` script.
 
 This script performs the following operations on the `Product_Recommendation` graph:

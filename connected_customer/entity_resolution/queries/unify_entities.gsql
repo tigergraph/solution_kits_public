@@ -1,21 +1,32 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE DISTRIBUTED QUERY unify_entities() FOR GRAPH Entity_Resolution { 
-/*
-  Description:
-    Builds Connected_Component communities from Same_As edges by propagating
-    the smallest internal ID across each connected group of Entity vertices,
-    then linking each Entity to its component via Entity_In_Ring.
+  /*
+  Query Name: unify_entities
+    Finalize Entity Resolution: Connected Component Assignment for Entities
 
-  Parameters:
-    (None)
+  Purpose:
+    Use existing `Same_As` similarity edges (e.g., created by `match_entities`)
+    to group all connected `Entity` vertices into communities, then materialize
+    each community as a `Connected_Component` vertex linked by `Entity_In_Ring`
+    edges.
+
+  Core Logic (Label Propagation with MinAccum):
+    1. Initialization:
+       Each `Entity` vertex is labeled with its own internal ID as a tentative
+       component ID.
+    2. Propagation:
+       The smallest ID is iteratively propagated across `Same_As` edges until
+       all vertices in a connected group share the same ID.
+    3. Creation:
+       For each final ID, a `Connected_Component` vertex is created and every
+       member `Entity` is connected to it via `Entity_In_Ring`.
 
   Output:
-    Inserts:
-      - One Connected_Component vertex per connected group of Entities.
-      - One Entity_In_Ring edge from each Entity to its component.
-    Prints execution_time_in_seconds and a timestamp of completion.
-*/
+    • One `Connected_Component` vertex per connected group of `Entity` vertices.
+    • One `Entity_In_Ring` edge from each `Entity` to its community.
+    • Printed execution time (in seconds) and a completion timestamp.
+  */
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 
   DATETIME start_time = now();

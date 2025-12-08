@@ -6,31 +6,46 @@ CREATE QUERY combine_features(
   INT hub_threshold,
   INT split_threshold) SYNTAX V2
 {
-/*
-  Description:
-    Builds Combined_Feature vertices from frequently co-occurring
-    feature vertices, rerouting edges through Combined_Feature nodes
-    to reduce hub noise.
 
-  Parameters:
-    hub_v_type:
-      Feature vertex types treated as potential hubs.
-    e_type:
-      Edge types used to traverse hubs, targets, and features.
-    target_v_type:
-      Context vertex type linking features (default: "Customer").
-    feature_v_type:
-      Feature vertex types paired with hubs via the target vertices.
-    hub_threshold:
-      Minimum degree on e_type for a feature to be a hub.
-    split_threshold:
-      Maximum shared targets for a feature pair to be combined.
+  /*
+  Query Name: combine_features
+    Feature Co-Occurrence Grouping 
+
+  Purpose:
+    Identify frequently co-occurring feature pairs around high-degree (“hub”)
+    feature vertices and collapse them into `Combined_Feature` vertices. This
+    reduces hub noise and creates more informative composite features for
+    downstream models or recommenders.
+
+  High-Level Flow:
+    • Hub detection:
+        Select `hub_v_type` vertices whose degree over `e_type` exceeds
+        `hub_threshold` and mark them as hubs.
+    • Co-occurrence counting:
+        For each hub–feature pair connected through `target_v_type` vertices
+        (e.g., Customers), count how many targets they share.
+    • Pair selection:
+        Keep hub–feature pairs whose shared target count lies between 2 and
+        `split_threshold`, treating them as meaningful but not overly common
+        co-occurrences.
+    • Combined feature creation:
+        For each selected pair and its associated targets:
+          – Create/attach a `Combined_Feature` vertex.
+          – Flag original hub/feature edges as `ignore_edge = TRUE`.
+          – Connect targets to the combined feature via `Has_Attribute`.
+          – Link original feature vertices to the combined feature via `Linked`.
+
+  Configuration:
+    `hub_v_type`, `feature_v_type`, `target_v_type`, and `e_type` define the
+    schema context (which vertices/edges are treated as hubs, features, and
+    targets), while `hub_threshold` and `split_threshold` control how aggressively
+    features are combined.
 
   Output:
-    Creates Combined_Feature vertices, connects targets via
-    Has_Attribute, links original features via Linked, and flags
-    original hub/feature edges as ignored.
-*/
+    Inserts `Combined_Feature` vertices, `Has_Attribute` edges from targets to
+    combined features, `Linked` edges from original features to combined features,
+    and marks affected original edges as ignored.
+  */
   TYPEDEF TUPLE<VERTEX v1, VERTEX v2> Vertex_Tuple;
   MapAccum<VERTEX, SumAccum<FLOAT>> @intersection_size_map;
   OrAccum @hub;
