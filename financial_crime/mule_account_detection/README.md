@@ -232,23 +232,23 @@ This loads:
 
 The sample schema includes the following **vertex types**:
 
-- **Customer** — account owner  
-- **Account** — bank accounts under the customer  
-- **Transaction** — money movement events  
-- **Device** — login devices  
-- **IP_Address** — IP used for login  
-- **Merchant** — merchant receiving funds  
-- **Location** — geographical tag
+- **Customer** - account owner  
+- **Account** - bank accounts under the customer  
+- **Transaction** - money movement events  
+- **Device** - login devices  
+- **IP_Address** - IP used for login  
+- **Merchant** - merchant receiving funds  
+- **Location** - geographical tag
 
 ### **Edges**
 
-- `OWNS` — Customer → Account  
-- `HAS_TRANSACTION` — Account → Transaction  
-- `SENT_TO` — Transaction → Account (target)  
-- `USED_DEVICE` — Customer → Device  
-- `USED_IP` — Device → IP_Address  
-- `VISITED` — Customer → Location  
-- `RECEIVED_BY` — Transaction → Merchant  
+- `OWNS` - Customer -> Account  
+- `HAS_TRANSACTION` -> Account -> Transaction  
+- `SENT_TO` - Transaction -> Account (target)  
+- `USED_DEVICE` - Customer -> Device  
+- `USED_IP` - Device -> IP_Address  
+- `VISITED` - Customer -> Location  
+- `RECEIVED_BY` - Transaction -> Merchant  
 
 This structure enables deep multi-hop investigative analytics.
 
