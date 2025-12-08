@@ -1,5 +1,23 @@
 CREATE OR REPLACE DISTRIBUTED QUERY Top_Connected_Component(/* Parameters here */) FOR GRAPH Entity_Resolution_KYC { 
-   SumAccum<INT> @parties,@address,@phone,@risk;
+  
+  /*
+  Query Name: Top_Connected_Component
+    Top Connected Component Summary Analysis
+
+  Purpose: Community Profiling and Risk Prioritization
+    This query traverses the graph to aggregate key statistics for each `Connected_Component` (CC) 
+    vertex. It focuses on gathering the total count of associated `Party` vertices, the number of 
+    unique PII entities (specifically `Address` and `Phone`), and a cumulative risk score. The 
+    results are then sorted to show the largest/most active communities first.
+
+  Key Metrics Calculated per Connected_Component:
+    • Parties: Total number of Party vertices belonging to the CC.
+    • Address: Total number of unique Address PII vertices linked to the CC.
+    • Phone: Total number of unique Phone PII vertices linked to the CC.
+    • Risk: The sum of the `is_fraud` attribute from all associated Party vertices (cumulative risk score).
+  */
+  
+  SumAccum<INT> @parties,@address,@phone,@risk;
   res = 
   SELECT s FROM
   Connected_Component:s - () - Party:p - () - (Address|Phone):t

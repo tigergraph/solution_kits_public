@@ -1,5 +1,25 @@
 CREATE OR REPLACE DISTRIBUTED QUERY delete_all_party_cc_connections(INT num_of_batches = 1, INT batch_id = 0) { 
 
+  /*
+  Query Name: delete_all_party_cc_connections
+    Graph Maintenance: Clear Connected Component (CC) Assignments
+
+  Purpose: Preparation for Community Detection 
+    This query's sole purpose is to efficiently **delete** all existing `Entity_In_Ring` edges
+    that link `Party` vertices to their associated `Connected_Component` vertices. This action is
+    a required precursor before running a fresh community detection algorithm (like a new Connected 
+    Component run) to ensure the graph features are calculated based on the latest community structure.
+
+  Key Concept: Batch Processing
+    The query is designed to run in distributed, manageable batches (`num_of_batches` and `batch_id`)
+    to prevent memory/resource exhaustion when deleting a massive number of edges (millions or billions)
+    in a single transaction.
+
+  Parameters:
+    num_of_batches: Total number of jobs required to process all `Party` vertices.
+    batch_id: The specific partition of `Party` vertices to process in the current run (0 to num_of_batches - 1).
+  */
+
   SumAccum<INT> @@count;
   
   temp = SELECT t

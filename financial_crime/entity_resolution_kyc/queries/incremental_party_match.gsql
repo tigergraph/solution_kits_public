@@ -14,6 +14,25 @@ CREATE OR REPLACE QUERY incremental_party_match(
   FLOAT threshold = 1.0 // if a total matching score between two entities exceed the threshold, a similarity edge will be created between the matching entities
 ) {
 
+  /*
+  Query Name: incremental_party_match
+    Real-Time Weighted Entity Resolution and Matching
+
+  Purpose: Incremental Graph Update and De-duplication 
+    This query handles the full lifecycle of a new (or updated) Party record:
+    1. **Data Ingestion:** Parses a JSON payload and inserts the new Party and all associated PII/Entity nodes (like Address, IP, Account) into the graph.
+    2. **Scoring:** Calculates a **weighted match score** between the new Party and *all existing Parties* by summing the weights of their shared PII/Entities.
+    3. **Resolution:** If the score to an existing Party's community exceeds a defined `threshold`, the new Party is linked to that highest-scoring `Connected_Component` (CC), effectively merging it into an existing group.
+
+  Key Concept: Weighted Matching
+    Different PII/Entity types carry different evidential weight for matching (e.g., a shared Device ID is a strong match, a shared Name is weaker). This is controlled by the input `weight` parameters.
+
+  Parameters:
+    input: The JSON string containing the new Party and PII data.
+    Customer_[Entity]_weight: Weights defining the contribution of each shared PII/Entity type to the total score.
+    threshold: The minimum cumulative score required to declare a match and perform the merge.
+  */
+
   TYPEDEF TUPLE<FLOAT score, VERTEX<Connected_Component> ver> Connected_Component_heap_tuple;
   HeapAccum<Connected_Component_heap_tuple>(1, score DESC) @@Connected_Component_ID_heap;
   SetAccum<STRING> @@edge_type_set, @@party_vertex, @@name, @@dob, @@email, @@phone_numbers, @@addresses, @@ip, @@ids, @@device, @@applications, @@accounts, @@cards;

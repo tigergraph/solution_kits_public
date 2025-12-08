@@ -1,5 +1,27 @@
 CREATE OR REPLACE DISTRIBUTED QUERY incremental_party_unify(SET<VERTEX<Party>> parties) { 
 
+  /*
+  Query Name: incremental_party_unify
+    Incremental Community Initialization (Connected Component Assignment)
+
+  Purpose: Graph Structure Completion
+    This query takes a set of newly inserted `Party` vertices that were not successfully
+    matched to an existing `Connected_Component` (CC) community by the matching logic 
+    (e.g., `incremental_party_match`). It then assigns each of these unmatched Parties
+    to a **new, unique CC** of its own.
+
+  Core Logic:
+    1. **Self-Assignment:** Initially treat each Party (or small group linked by `Same_As` edges)
+       as its own CC.
+    2. **Propagation (Optional):** If the input Parties are linked by `Same_As` edges (a rare scenario
+       in a strictly incremental flow, but accounted for), this step uses the standard Connected 
+       Component algorithm (specifically, label propagation) to group them.
+    3. **Creation:** Inserts a new `Connected_Component` vertex and links the Party to it.
+
+  Parameters:
+    parties: The set of new Party vertices that need to be assigned to a CC.
+  */
+
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 
   DATETIME start_time = now();

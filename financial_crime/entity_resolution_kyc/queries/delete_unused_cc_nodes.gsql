@@ -1,4 +1,24 @@
 CREATE OR REPLACE DISTRIBUTED QUERY delete_unused_cc_nodes(INT num_of_batches = 1, INT batch_id = 0) { 
+  /*
+  Query Name: delete_unused_cc_nodes
+    Graph Maintenance: Prune Unused Connected Component (CC) Vertices
+
+  Purpose: Cleanup and Optimization
+    This query is designed to clean up the graph by **deleting** any `Connected_Component` (CC)
+    vertex that no longer serves a purpose. After running a community detection algorithm and then
+    deleting the assignment edges (e.g., using `delete_all_party_cc_connections`), some CC nodes 
+    might remain but have no connections to any `Party` vertices. Deleting these "orphaned" nodes
+    reduces graph size, improves query performance, and maintains graph integrity.
+
+  Key Concept: Orphaned Node Removal
+    A CC node is considered 'unused' or 'orphaned' if its **out-degree is zero** (it has no outgoing edges). 
+    Since the CC node is only supposed to have outgoing edges to `Party` vertices, an out-degree of zero 
+    means it is not linked to any entities and can be safely removed.
+
+  Parameters:
+    num_of_batches: Total number of jobs required to process all `Connected_Component` vertices.
+    batch_id: The specific partition of `Connected_Component` vertices to process in the current run.
+  */
   
   SumAccum<INT> @@count;
   
