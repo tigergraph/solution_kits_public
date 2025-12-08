@@ -1,5 +1,26 @@
 CREATE OR REPLACE QUERY find_shared_piis_of_two_parties(VERTEX<Party> party_1, VERTEX<Party> party_2) { 
   
+  /*
+  Query Name: find_shared_piis_of_two_parties
+    Real-Time PII Linkage Analysis between Two Parties
+
+  Purpose: Investigative Link Discovery
+    The query's goal is to identify all **Personally Identifiable Information (PII)** nodes 
+    (like Name, Address, IP, Device, etc.) that are **directly shared** by the two input 
+    `Party` vertices. This immediately reveals the underlying connection, which is a critical 
+    step in verifying potential fraud rings or suspicious collusion.
+
+  Key Output Features:
+    • PII Type (e.g., 'Full_Name'): What type of entity is shared.
+    • PII Value (Vertex ID): The ID of the shared entity itself.
+    • Degree (Out-degree): How many *other* parties are also connected to this shared PII. 
+      A high degree indicates a high-risk 'hub' entity.
+
+  Parameters:
+    party_1: The first Party vertex ID.
+    party_2: The second Party vertex ID.
+  */
+
   TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
   ListAccum<pii_info> @@degrees_of_shared_piis;
 

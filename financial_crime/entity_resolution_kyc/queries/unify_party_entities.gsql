@@ -1,5 +1,26 @@
 CREATE OR REPLACE DISTRIBUTED QUERY unify_party_entities() { 
 
+  /*
+  Query Name: unify_party_entities
+    Finalization of Entity Resolution: Connected Component Assignment
+
+  Purpose: Clustering and Community Creation 
+    This query is the final, essential step in a batch Entity Resolution pipeline. It performs 
+    the Connected Components (CC) algorithm, using the transitive links established by the 
+    `Same_As` similarity edges (created by `match_party_entities`), to **group all connected 
+    `Party` vertices** into single, distinct communities.
+
+  Core Logic: Label Propagation (MinAccum)
+    1. **Initialization:** Every Party vertex is initially labeled with its own unique ID.
+    2. **Propagation:** Smaller IDs are iteratively passed across `Same_As` edges until every 
+       Party in a connected cluster has adopted the smallest ID among them. This smallest ID 
+       becomes the unique identifier for the entire community (the CC ID).
+    3. **Creation:** New `Connected_Component` vertices are created using these final CC IDs, 
+       and linking edges (`Entity_In_Ring`) are established.
+
+  Key Outcome: Graph structure is finalized with explicit community assignments.
+  */
+
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 
   DATETIME start_time = now();

@@ -1,5 +1,24 @@
 CREATE OR REPLACE DISTRIBUTED QUERY batch_party_cc_features(INT connections=25000, STRING output_file_path = "/home/tigergraph/gsql_output/batch_party_cc_features.csv") {
 
+  /*
+  Query Name: batch_party_cc_features
+  
+  Purpose: Generate Machine Learning Features for Fraud Detection 
+    This query traverses the graph to extract aggregated features from the Connected Component (CC)
+    that each 'Party' belongs to, focusing on shared Personally Identifiable Information (PII) 
+    and other related entities (Accounts, Cards, etc.).
+
+  Key Use Cases:
+    • Feature Engineering: Create robust, graph-based variables to train a fraud prediction model.
+    • Ring Detection: Identify 'Parties' that are linked via shared PII, often indicative of fraud rings.
+    • Risk Profiling: Assess the risk of a Party based on the size and fraudulence of its community.
+
+  Parameters:
+    connections: Upper limit for the out-degree of PII/Entity nodes (e.g., limit a shared IP address 
+                 to prevent overly broad, non-specific connections, often called 'Super-Node' filtering).
+    output_file_path: Location to save the resulting CSV file with all features.
+  */
+
   MapAccum<INT, INT> @@connect_component, @@distinct_name, @@distinct_dob, @@distinct_email, @@distinct_phone, @@distinct_address, @@distinct_ip, @@distinct_id, @@distinct_device, @@distinct_party, @@distinct_account, @@distinct_card, @@connected_via_name, @@connected_via_dob, @@connected_via_email, @@connected_via_phone, @@connected_via_address, @@connected_via_ip, @@connected_via_id, @@connected_via_device, @@connected_via_party, @@connected_via_account, @@connected_via_card, @@only_connected_via_name, @@only_connected_via_dob, @@only_connected_via_email, @@only_connected_via_phone, @@only_connected_via_address, @@only_connected_via_ip, @@only_connected_via_id, @@only_connected_via_device, @@only_connected_via_party, @@only_connected_via_account, @@only_connected_via_card;
   OrAccum @connected_via_name, @connected_via_dob, @connected_via_email, @connected_via_phone, @connected_via_address, @connected_via_ip, @connected_via_id, @connected_via_device, @connected_via_party, @connected_via_account, @connected_via_card;
   SetAccum<STRING> @middle_type;

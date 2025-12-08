@@ -1,0 +1,51 @@
+CREATE OR REPLACE DISTRIBUTED QUERY expand_connected_component_entities_same_as_edge (
+    VERTEX<Connected_Component> input_connected_component
+) {
+    /*
+    Query: expand_connected_component_entities_same_as_edge
+    Description:
+    Following Query is used to give an holistic view of the given input Connected_Component node using Same_As edge 
+
+    input: Connected_Component : `1678770178`
+
+    output: connected edges 
+    */
+    OrAccum @visited;
+    SetAccum<EDGE> @@edges_to_display;
+    input_connected_component_set = {input_connected_component};
+
+    curr_linked_parties = SELECT t
+        FROM input_connected_component_set:s -(Entity_In_Ring:e)- Party:t
+        WHERE getvid(t) == s.id
+        ACCUM @@edges_to_display += e
+
+    ;
+
+    WHILE curr_linked_parties.size() > 0 DO
+        curr_linked_parties = SELECT t
+            FROM curr_linked_parties:s -(Same_As:e)- Party:t
+            ACCUM @@edges_to_display += e
+            HAVING NOT t.@visited
+        ;
+
+        curr_linked_parties = SELECT s
+            FROM curr_linked_parties:s
+            POST-ACCUM s.@visited += True
+        ;
+    END;
+
+    all_related_parties = SELECT s
+        FROM Party:s
+        WHERE s.@visited
+    ;
+
+    PRINT
+        input_connected_component
+    ;
+
+    PRINT
+        input_connected_component_set,
+        all_related_parties
+    ;
+    PRINT @@edges_to_display;
+}
