@@ -1,8 +1,7 @@
 CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   /*
     Description:
-        Returns Individuals who have performed a web search activity,
-        via WebSearch events linked from SessionID.
+        Returns Individuals who have performed a web search activity.
 
     Parameters:
         (None)

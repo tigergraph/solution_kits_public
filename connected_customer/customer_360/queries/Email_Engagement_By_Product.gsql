@@ -10,11 +10,11 @@ CREATE DISTRIBUTED QUERY Email_Engagement_By_Product(/* Parameters here */) FOR 
         linked to engaged accounts (CreditCard / Loan).
 
     Output:
-        @@product_total:
-          Map of product_type -> total number of such products.
         @@account_prod_total:
           Map of product_type -> number of such products held by
           email-engaged accounts.
+        @@product_total:
+          Map of product_type -> total number of such products.
         @@engagement_rate:
           Map of product_type -> engagement rate
           (email-engaged products / total products), rounded to 3 decimals.

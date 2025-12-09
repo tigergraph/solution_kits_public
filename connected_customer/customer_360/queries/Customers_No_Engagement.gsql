@@ -10,7 +10,7 @@ CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAP
 
     Output:
         not_engaged:
-          Individual vertices where outdegree("created_session") == 0.
+        Individual vertices with no recorded engagement
   */
   start = {Individual.*};
   

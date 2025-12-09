@@ -1,9 +1,7 @@
 CREATE DISTRIBUTED QUERY Application_Engagement_Individuals(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
 /*
     Description:
-        Returns Individuals who have engaged with a product application,
-        via the path: SessionID -(action)-> ApplicationEngagement
-        -(created_by)-> Individual.
+        Returns individuals who have engaged with a product application via at least one session
 
     Parameters:
         (None)

@@ -1,8 +1,8 @@
 CREATE DISTRIBUTED QUERY Email_Engagement_Accounts(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   /*
     Description:
-        Returns Accounts that have had email engagement, by traversing from
-        SessionID through EmailEngagement to Individual and then to Account.
+        Returns accounts whose representing individuals initiated sessions that 
+        include an EmailEngagement action.
 
     Parameters:
         (None)
@@ -10,9 +10,7 @@ CREATE DISTRIBUTED QUERY Email_Engagement_Accounts(/* Parameters here */) FOR GR
 
     Output:
         accounts:
-          Account vertices reachable via
-          SessionID -(action)-> EmailEngagement -(created_by)-> Individual
-          -(represents_account)-> Account.
+        Account vertices reachable with linkage to EmailEngagement through a session
   */
   start = {SessionID.*};
   

@@ -1,8 +1,7 @@
 CREATE DISTRIBUTED QUERY Individuals_Product_Browse(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   /*
     Description:
-        Returns Individuals who have browsed products, via ProductBrowse
-        events linked from SessionID.
+        Returns Individuals who have browsed products, via ProductBrowse.
 
     Parameters:
         (None)

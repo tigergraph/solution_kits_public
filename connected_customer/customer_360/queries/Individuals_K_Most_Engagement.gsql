@@ -11,10 +11,8 @@ CREATE DISTRIBUTED QUERY Individuals_K_Most_Engagement(INT k = 10) FOR GRAPH Cus
 
     Output:
         individuals:
-          Top-k Individual vertices ordered by n.@engagements, where
-          n.@engagements is the sum of outdegree("action") over all
-          sessions created by that Individual.
-  */
+          Top-k Individual vertices with the highest total engagement
+*/
   MaxAccum<INT> @engagements;
   sessions = {SessionID.*};
   
