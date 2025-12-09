@@ -23,23 +23,6 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_application_entities(
         similarity and inserts Same_Application edges for pairs whose score 
         exceeds a threshold.
 
-    Parameters:
-        Application_*_weight:
-            Weights for each PII type 
-        num_of_source_batches:
-            Number of source-side batches for Applications.
-        num_of_target_batches:
-            Number of target-side batches for candidate matches.
-        threshold:
-            Minimum similarity score to create Same_Application.
-        pii_low_connections_limit:
-            Max total degree for “low-degree” PII candidates.
-        pii_high_connections_limit:
-            Max total degree for PII in high-degree phase.
-        compute_entities_after_date:
-            Only Applications created after this timestamp are
-            considered as “new” for similarity computation.
-
     Output:
         Summary of matched pairs and score statistics plus total execution time.
 */

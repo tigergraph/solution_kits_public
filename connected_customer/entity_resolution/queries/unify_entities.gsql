@@ -23,9 +23,9 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_entities() FOR GRAPH Entity_Resolution
        member `Entity` is connected to it via `Entity_In_Ring`.
 
   Output:
-    • One `Connected_Component` vertex per connected group of `Entity` vertices.
-    • One `Entity_In_Ring` edge from each `Entity` to its community.
-    • Printed execution time (in seconds) and a completion timestamp.
+    . One `Connected_Component` vertex per connected group of `Entity` vertices.
+    . One `Entity_In_Ring` edge from each `Entity` to its community.
+    . Printed execution time (in seconds) and a completion timestamp.
   */
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 

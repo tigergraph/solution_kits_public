@@ -5,19 +5,19 @@ CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM_line(VERTEX input_vert, INT dept
         across actual production instances (SFC), sales orders, purchase orders,
         shipments, and customers/suppliers.
 
-        This is the "digital thread" query — it connects the physical flow
+        This is the "digital thread" query - it connects the physical flow
         (what was actually built and shipped) with the commercial flow
         (who ordered it and who supplied the components).
 
     Parameters:
         input_vert (VERTEX):
-            Starting vertex — typically SFC_Material (actual batch), Sales_Order,
+            Starting vertex - typically SFC_Material (actual batch), Sales_Order,
             Purchase_Order, Customer, or Supplier
         depth (INT):
-            Maximum traversal depth (usually 10–20 is sufficient for full lineage)
+            Maximum traversal depth (usually 10-20 is sufficient for full lineage)
         upstream (BOOL):
-            FALSE → Follow the flow downstream (e.g. raw material → finished good → customer)
-            TRUE  → Follow the flow upstream   (e.g. finished good → raw materials → supplier)
+            FALSE -> Follow the flow downstream (e.g. raw material -> finished good -> customer)
+            TRUE  -> Follow the flow upstream   (e.g. finished good -> raw materials -> supplier)
         use_date_range (BOOL):
             If TRUE, only traverse through dated vertices (Sales_Order, Purchase_Order,
             SFC_Assembly) that fall within the specified window

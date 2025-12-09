@@ -6,10 +6,10 @@ CREATE OR REPLACE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> 
         Starting from a real produced instance (SFC_Material) of a finished good,
         this query traces the full transactional BOM lineage upstream through
         actual production and procurement events to determine:
-          • What quantity of input materials was sourced domestically
-          • What quantity was sourced internationally
+          . What quantity of input materials was sourced domestically
+          . What quantity was sourced internationally
 
-        This is a true "Country of Origin" and supply chain sovereignty query —
+        This is a true "Country of Origin" and supply chain sovereignty query -
         critical for compliance, risk, ESG, trade policy, and cost analysis.
 
     Parameters:
@@ -17,8 +17,8 @@ CREATE OR REPLACE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> 
             A specific produced batch/instance of a finished good (actual SFC_Material vertex)
 
     Output:
-        @@domestic_quantity      → Total quantity sourced from the same nation as the final assembly plant
-        @@international_quantity → Total quantity sourced from all other nations
+        @@domestic_quantity      -> Total quantity sourced from the same nation as the final assembly plant
+        @@international_quantity -> Total quantity sourced from all other nations
  */
   OrAccum @visited;
   MaxAccum<VERTEX> @@src_nation, @rm_nation;

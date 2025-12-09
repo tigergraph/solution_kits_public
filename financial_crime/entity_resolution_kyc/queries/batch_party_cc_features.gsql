@@ -9,9 +9,9 @@ CREATE OR REPLACE DISTRIBUTED QUERY batch_party_cc_features(INT connections=2500
     and other related entities (Accounts, Cards, etc.).
 
   Key Use Cases:
-    • Feature Engineering: Create robust, graph-based variables to train a fraud prediction model.
-    • Ring Detection: Identify 'Parties' that are linked via shared PII, often indicative of fraud rings.
-    • Risk Profiling: Assess the risk of a Party based on the size and fraudulence of its community.
+    . Feature Engineering: Create robust, graph-based variables to train a fraud prediction model.
+    . Ring Detection: Identify 'Parties' that are linked via shared PII, often indicative of fraud rings.
+    . Risk Profiling: Assess the risk of a Party based on the size and fraudulence of its community.
 
   Parameters:
     connections: Upper limit for the out-degree of PII/Entity nodes (e.g., limit a shared IP address 

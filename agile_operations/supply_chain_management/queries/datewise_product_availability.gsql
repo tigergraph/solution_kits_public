@@ -7,7 +7,7 @@ CREATE OR REPLACE QUERY datewise_product_availability(VERTEX<Sales_Order> sales,
          physically counted or received within the last X months?"
 
         This is a strict, audit-ready ATP check that prevents promising
-        customers based on stale or "ghost" inventory — a major cause of
+        customers based on stale or "ghost" inventory - a major cause of
         delivery failures in traditional ERP systems.
 
     Parameters:
@@ -15,12 +15,12 @@ CREATE OR REPLACE QUERY datewise_product_availability(VERTEX<Sales_Order> sales,
             The Sales Order to validate
         inventory_interval_threshold (INT):
             Maximum allowed age of inventory in months.
-            Example: 3 → only use inventory updated in the last 3 months
+            Example: 3 -> only use inventory updated in the last 3 months
 
     Output:
-        • Clear fulfillment decision message
-        • Detailed map of which materials pass/fail the freshness + quantity check
-        • Ready for integration into order management UIs or ATP engines
+        . Clear fulfillment decision message
+        . Detailed map of which materials pass/fail the freshness + quantity check
+        . Ready for integration into order management UIs or ATP engines
     */
   
   TYPEDEF TUPLE <inv VERTEX, quant INT> myTuple;

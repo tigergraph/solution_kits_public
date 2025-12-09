@@ -13,7 +13,7 @@ CREATE DISTRIBUTED QUERY batch_application_distance_and_path(INT depth=5, STRING
             Absolute path of the CSV output file.
 
     Output:
-        CSV of app–fraud distances and PII paths
+        CSV of app-fraud distances and PII paths
 */
   MapAccum<VERTEX<Application>, VERTEX<Connected_Component>> @@cc_map;
   MaxAccum<INT> @dis;

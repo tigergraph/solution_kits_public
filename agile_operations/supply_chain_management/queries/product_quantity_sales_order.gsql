@@ -1,7 +1,7 @@
 CREATE OR REPLACE QUERY product_quantity_sales_order(VERTEX<Sales_Order> sales){ 
   /* 
   Description:
-        Real-time Available-to-Promise (ATP) Check – Basic Edition.
+        Real-time Available-to-Promise (ATP) Check - Basic Edition.
         Answers the fundamental order fulfillment question:
         "Do we have enough on-hand inventory (any location, any batch) to fulfill this sales order today?"
 
@@ -14,9 +14,9 @@ CREATE OR REPLACE QUERY product_quantity_sales_order(VERTEX<Sales_Order> sales){
             The Sales Order vertex to validate
 
     Output:
-        • Clear fulfillment decision message
-        • Detailed map of materials with sufficient inventory (location + quantity)
-        • Immediate visibility into which items block full fulfillment
+        . Clear fulfillment decision message
+        . Detailed map of materials with sufficient inventory (location + quantity)
+        . Immediate visibility into which items block full fulfillment
 
   */ 
   

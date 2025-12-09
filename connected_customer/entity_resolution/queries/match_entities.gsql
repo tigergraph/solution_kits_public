@@ -31,18 +31,18 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_entities(
     edge is created between the matching entities.
 
   Key Concepts:
-    • Weighted Similarity:
+    . Weighted Similarity:
         Each PII type contributes a configurable weight to the final match score.
-    • Fuzzy Matching:
-        Hashed email, name, and phone are compared with Jaro–Winkler–based scores
+    . Fuzzy Matching:
+        Hashed email, name, and phone are compared with Jaro-Winkler-based scores
         derived from the original values.
-    • Nested Batching:
+    . Nested Batching:
         Entities are divided into `source` and `target` batches to scale all-pairs
         comparison and control memory usage.
-    • Super-Node Filtering:
+    . Super-Node Filtering:
         Highly connected PII vertices are skipped using `pii_low_connections_limit`
         and `pii_high_connections_limit` to prevent false positives and hot spots.
-    • Incremental Runs:
+    . Incremental Runs:
         `compute_entities_after_date` allows focusing on recently created entities
         for incremental/recurring execution.
 

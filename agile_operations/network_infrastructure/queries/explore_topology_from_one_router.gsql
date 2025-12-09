@@ -6,22 +6,22 @@ CREATE OR REPLACE QUERY explore_topology_from_one_router (VERTEX<Router> starter
   Purpose:
     Visualizes the downstream network topology starting from a single router.
     Traverses devices in this structured order:
-      Router → Firewall → Switch → Server
+      Router -> Firewall -> Switch -> Server
 
   Key Features:
-    ✔ Discovers all downstream Firewalls and Switches (including bypass paths)
-    ✔ Uses BFS to find all connected Switches (multi-hop exploration)
-    ✔ Captures all edges forming the full topology view
+    . Discovers all downstream Firewalls and Switches (including bypass paths)
+    . Uses BFS to find all connected Switches (multi-hop exploration)
+    . Captures all edges forming the full topology view
 
   Input:
-    starter_router — A single Router vertex that acts as the exploration starting point.
+    starter_router - A single Router vertex that acts as the exploration starting point.
 
   Outputs:
-    - all_visited_router_devices — Devices directly connected to starter router via Device_Has_Type
-    - all_visited_firewalls — Firewalls downstream of the router
-    - all_visited_switches — All discovered Switches (including BFS expansion)
-    - all_visited_servers — Servers connected downstream of switches
-    - @@edges_to_display — Complete collection of edges forming the explored topology
+    - all_visited_router_devices - Devices directly connected to starter router via Device_Has_Type
+    - all_visited_firewalls - Firewalls downstream of the router
+    - all_visited_switches - All discovered Switches (including BFS expansion)
+    - all_visited_servers - Servers connected downstream of switches
+    - @@edges_to_display - Complete collection of edges forming the explored topology
 */
     OrAccum<BOOL> @visited;
     SetAccum<EDGE> @@edges_to_display;

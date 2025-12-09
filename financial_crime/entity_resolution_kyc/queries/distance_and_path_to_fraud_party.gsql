@@ -10,9 +10,9 @@ CREATE OR REPLACE QUERY distance_and_path_to_fraud_party(VERTEX<Party> input, IN
     `Fraud Party` within a specified hop `depth`.
 
   Key Use Cases:
-    • Transaction Monitoring: Identify if a customer is closely linked to fraud before approving a transaction.
-    • New Application Scoring: Immediately flag new applicants connected to high-risk communities.
-    • Investigation: Quickly map the shortest connection path between a suspect and known fraud entities.
+    . Transaction Monitoring: Identify if a customer is closely linked to fraud before approving a transaction.
+    . New Application Scoring: Immediately flag new applicants connected to high-risk communities.
+    . Investigation: Quickly map the shortest connection path between a suspect and known fraud entities.
 
   Parameters:
     input: The specific Party vertex to start the search from (the target of the risk assessment).

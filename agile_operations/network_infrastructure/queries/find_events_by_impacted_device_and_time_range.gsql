@@ -10,28 +10,28 @@ CREATE OR REPLACE QUERY find_events_by_impacted_device_and_time_range (
 
   Purpose:
     Finds and visualizes events linked to a specific device within a given time range.
-    Also traces time hierarchy (Minute → Hour → Date → Month → Year) for chronological visualization.
+    Also traces time hierarchy (Minute -> Hour -> Date -> Month -> Year) for chronological visualization.
     Optionally includes detailed event type information (Alert, Incident, and their classifications).
 
   Key Features:
-    ✔ Filters events by impacted device and time window.
-    ✔ Visualizes full time-based hierarchy for each event.
-    ✔ Option to include related event type, alert, and incident classifications.
-    ✔ Collects all traversal edges for easy visualization.
+    . Filters events by impacted device and time window.
+    . Visualizes full time-based hierarchy for each event.
+    . Option to include related event type, alert, and incident classifications.
+    . Collects all traversal edges for easy visualization.
 
   Inputs:
-    input_device — The impacted device to search events for.
-    start_time — Minimum timestamp of events to include.
-    end_time — Maximum timestamp of events to include.
-    show_event_types_vis — (Optional) If TRUE, includes event/alert/incident types.
+    input_device - The impacted device to search events for.
+    start_time - Minimum timestamp of events to include.
+    end_time - Maximum timestamp of events to include.
+    show_event_types_vis - (Optional) If TRUE, includes event/alert/incident types.
 
   Outputs:
-    - linked_events_within_time — Events impacting the input device within the time range.
-    - linked_time_date_minute / hour / date / month / year — Chronologically related time vertices.
-    - linked_event_types — Event classification (if enabled).
-    - linked_alerts_within_time, linked_incidents_within_time — Associated alerts and incidents.
-    - linked_alert_types, linked_incident_types — Alert/Incident categories.
-    - @@edges_to_display — All edges used to visualize event and time relationships.
+    - linked_events_within_time - Events impacting the input device within the time range.
+    - linked_time_date_minute / hour / date / month / year - Chronologically related time vertices.
+    - linked_event_types - Event classification (if enabled).
+    - linked_alerts_within_time, linked_incidents_within_time - Associated alerts and incidents.
+    - linked_alert_types, linked_incident_types - Alert/Incident categories.
+    - @@edges_to_display - All edges used to visualize event and time relationships.
 */
     SetAccum<EDGE> @@edges_to_display;
     input_device_set = {input_device};

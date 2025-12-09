@@ -1,7 +1,7 @@
 CREATE OR REPLACE QUERY get_application_cc_features(VERTEX<Application> application, INT connections=25000) {
 /*
     Description:
-        For an input Application, computes connected-component–level PII 
+        For an input Application, computes connected-component-level PII 
         connectivity features for use in near real-time fraud analysis.
 
     Parameters:

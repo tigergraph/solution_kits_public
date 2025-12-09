@@ -11,14 +11,14 @@ CREATE OR REPLACE QUERY find_shared_piis_of_two_entities(VERTEX<Entity> entity_1
     suspected to be related (e.g., fraud review, ER explainability, data quality).
 
   Key Output Fields:
-    • pii_type   – The type/label of the shared PII vertex.
-    • pii_value  – The shared PII vertex instance (its ID/value).
-    • degree     – Outdegree of the PII vertex, i.e., how many entities share it.
+    . pii_type   - The type/label of the shared PII vertex.
+    . pii_value  - The shared PII vertex instance (its ID/value).
+    . degree     - Outdegree of the PII vertex, i.e., how many entities share it.
                    High-degree PII may indicate a common hub (e.g., shared email domain).
 
   Parameters:
-    entity_1 – First `Entity` vertex to compare.
-    entity_2 – Second `Entity` vertex to compare.
+    entity_1 - First `Entity` vertex to compare.
+    entity_2 - Second `Entity` vertex to compare.
 
   Output:
     A list of tuples (pii_type, pii_value, degree) for each PII vertex that is

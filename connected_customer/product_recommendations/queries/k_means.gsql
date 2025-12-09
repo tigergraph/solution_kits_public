@@ -18,29 +18,29 @@ CREATE QUERY k_means(
 
   Purpose:
     Cluster vertices of type `v_type` using K-Means on normalized numeric
-    features taken from each vertex’s `attr_map`. The query sweeps K from
-    `min_cluster_count` to `max_cluster_count` and picks the “best” cluster
+    features taken from each vertex's `attr_map`. The query sweeps K from
+    `min_cluster_count` to `max_cluster_count` and picks the "best" cluster
     count based on changes in sum of squared errors (SSE), approximating the
     elbow point.
 
   High-Level Flow:
-    • Build feature vectors:
+    . Build feature vectors:
         Parse `attr_set` to select a subset of numeric keys from `attr_map`,
         normalize each feature across all vertices, and construct per-vertex
         vectors.
-    • K sweep & initialization:
+    . K sweep & initialization:
         For each candidate K in [min_cluster_count, max_cluster_count] (step
         `cluster_inc`), run up to `random_iter_count` random initializations of
         centroids using a seeded PRNG (`random_seed`).
-    • K-Means iterations:
+    . K-Means iterations:
         Assign each vertex to its closest centroid, recompute centroids from
         assigned members, and repeat until convergence (change in SSE below
         `conv_threshold` or `conv_iter_limit` reached).
-    • Model selection & merge:
+    . Model selection & merge:
         Track SSE across K values and iterations, approximate the elbow via
         second differences in SSE, and optionally merge nearly identical
         centroids.
-    • Materialization:
+    . Materialization:
         For the chosen K and iteration, insert one `Cluster` vertex per
         centroid and an `In_Cluster` edge from each vertex to its cluster,
         stamped with either `now()` or `custom_timestamp`.

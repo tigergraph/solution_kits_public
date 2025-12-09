@@ -12,19 +12,19 @@ CREATE OR REPLACE QUERY output_entity_cc_to_file(STRING output_file_path = "/hom
     downstream ML or warehousing workflows.
 
   Key Concepts:
-    • FILE output:
-        Uses TigerGraph’s `FILE` object to write directly to a server-side file.
-    • One-hop traversal:
+    . FILE output:
+        Uses TigerGraph's `FILE` object to write directly to a server-side file.
+    . One-hop traversal:
         Traverses from each `Entity` to its `Connected_Component` in a single hop.
 
   Parameters:
-    output_file_path – Absolute path where the CSV file will be created on
+    output_file_path - Absolute path where the CSV file will be created on
                        the TigerGraph server.
 
   Output:
     Creates a CSV file with header:
       "Entity,Connected_Component"
-    and one row per `Entity`–`Connected_Component` pair, then prints a
+    and one row per `Entity`-`Connected_Component` pair, then prints a
     confirmation message.
   */
   FILE f (output_file_path);

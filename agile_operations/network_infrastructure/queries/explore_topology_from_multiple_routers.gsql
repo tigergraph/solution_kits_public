@@ -6,21 +6,21 @@ CREATE OR REPLACE QUERY explore_topology_from_multiple_routers (SET<VERTEX<Route
   Purpose:
     Visualizes the downstream network topology starting from one or more routers.
     Traverses devices in this structured order:
-      Router → Firewall → Switch → Server
+      Router -> Firewall -> Switch -> Server
 
   Key Features:
-    ✔ Uses BFS to exhaustively discover downstream switches.
+     Uses BFS to exhaustively discover downstream switches.
 
   Inputs:
-    starter_router_set — Set of router vertices to start the topology exploration.
+    starter_router_set - Set of router vertices to start the topology exploration.
       If empty, all routers in the graph are selected automatically.
 
   Outputs:
-    - all_visited_router_devices — Routers connected to input routers via Device_Has_Type
-    - all_visited_firewalls — First downstream stage (Firewalls)
-    - all_visited_switches — All connected Switches (multi-hop via BFS)
-    - all_visited_servers — Downstream Servers
-    - @@edges_to_display — All edges to display full topology
+    - all_visited_router_devices - Routers connected to input routers via Device_Has_Type
+    - all_visited_firewalls - First downstream stage (Firewalls)
+    - all_visited_switches - All connected Switches (multi-hop via BFS)
+    - all_visited_servers - Downstream Servers
+    - @@edges_to_display - All edges to display full topology
 */
     OrAccum<BOOL> @visited;
     SetAccum<EDGE> @@edges_to_display;

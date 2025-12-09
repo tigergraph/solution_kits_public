@@ -10,9 +10,9 @@ CREATE OR REPLACE QUERY get_party_cc_features(VERTEX<Party> party, INT connectio
     for calculating a risk score for a single entity (e.g., a new loan application or login attempt).
 
   Key Features Calculated (for the CC):
-    • Size and Composition: Total Party nodes, distinct PII nodes (Name, IP, Device, etc.).
-    • Linkage Strength: Number of Parties connected via shared PII.
-    • Specificity: Number of Parties connected *only* by a single type of shared PII (e.g., only by DOB).
+    . Size and Composition: Total Party nodes, distinct PII nodes (Name, IP, Device, etc.).
+    . Linkage Strength: Number of Parties connected via shared PII.
+    . Specificity: Number of Parties connected *only* by a single type of shared PII (e.g., only by DOB).
 
   Parameters:
     party: The specific Party vertex ID to analyze.

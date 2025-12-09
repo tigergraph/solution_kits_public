@@ -13,10 +13,10 @@ CREATE OR REPLACE QUERY top_k_devices_with_most_alerts (INT k) {
     4. Returns the top K most alert-prone devices.
 
   Key Outputs:
-    - devices → Top K devices with highest aggregated alert_count
+    - devices -> Top K devices with highest aggregated alert_count
 
   Parameter:
-    k → Number of devices to return (top K)
+    k -> Number of devices to return (top K)
 */
   
     SumAccum<INT> @alert_count;

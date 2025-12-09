@@ -7,7 +7,7 @@ Prerequisites for this tutorial are working knowledge of TigerGraph database and
 
 Our journey begins with an exploration of a sample graph included in the Solution Kit, embodying transactions between credit cards and merchants, alongside cardholders ('Party') and their attributes such as addresses. For a visual guide and more details on the graph schema, please refer to the **Solution Kit Documentation**.
 
-Utilizing an XGBoost model, we will demonstrate the stark contrast in performance between models trained with and without our graph features. Here’s a glimpse of the empirical evidence highlighting the effectiveness of incorporating graph features:
+Utilizing an XGBoost model, we will demonstrate the stark contrast in performance between models trained with and without our graph features. Here's a glimpse of the empirical evidence highlighting the effectiveness of incorporating graph features:
 
 
 | Model | Precision | Recall | 

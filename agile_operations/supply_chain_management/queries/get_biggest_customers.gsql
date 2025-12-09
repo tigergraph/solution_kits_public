@@ -5,7 +5,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME st
         with optional geographic filtering (by Nation / Region).
 
         Instantly ranks customers based on actual shipped/delivered volume from
-        Sales Orders — far more accurate than booked revenue or invoice data,
+        Sales Orders - far more accurate than booked revenue or invoice data,
         because it reflects real physical fulfillment.
 
     Parameters:
@@ -14,7 +14,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_biggest_customers(INT top_k, DATETIME st
         start_date / end_date (DATETIME):
             Time window for analysis (e.g., last 12 months, current FY)
         input_nations (SET<VERTEX<Nation>>):
-            Optional filter — only include customers from these countries.
+            Optional filter - only include customers from these countries.
             Pass empty set {} to include all nations globally.
 
     Output:

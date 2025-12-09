@@ -8,14 +8,14 @@ CREATE OR REPLACE QUERY downstream_device_topology_visualization (
 
   Purpose:
     Visualize the downstream topology from a given device, following the device hierarchy:
-      Router → Firewall → Switch → Server
+      Router -> Firewall -> Switch -> Server
     Also explores multiple downstream Switch layers (k-hop depth traversal).
 
   Key Features:
-    ✔ Identifies all downstream devices classified by device type.
-    ✔ Follows device hierarchy dynamically based on input device type.
-    ✔ Limits multi-hop Switch traversal using k_hop_switch_limit.
-    ✔ Returns devices and connecting edges for visualization.
+    . Identifies all downstream devices classified by device type.
+    . Follows device hierarchy dynamically based on input device type.
+    . Limits multi-hop Switch traversal using k_hop_switch_limit.
+    . Returns devices and connecting edges for visualization.
 
   Inputs:
     - device: Starting device.

@@ -4,7 +4,7 @@ CREATE OR REPLACE QUERY top_k_products_sales_order(INT k = 10) {
         Global Top-K Best-Selling / Most Demanded Materials (by total ordered quantity)
         across all Sales Orders in the entire graph.
 
-        This is the true "voice of the customer" — reveals which finished goods,
+        This is the true "voice of the customer" - reveals which finished goods,
         semi-finished items, or configurable materials drive real revenue and
         demand volume. Essential for S&OP, demand planning, and product strategy.
     Parameters:

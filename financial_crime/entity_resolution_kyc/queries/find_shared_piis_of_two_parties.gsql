@@ -11,9 +11,9 @@ CREATE OR REPLACE QUERY find_shared_piis_of_two_parties(VERTEX<Party> party_1, V
     step in verifying potential fraud rings or suspicious collusion.
 
   Key Output Features:
-    • PII Type (e.g., 'Full_Name'): What type of entity is shared.
-    • PII Value (Vertex ID): The ID of the shared entity itself.
-    • Degree (Out-degree): How many *other* parties are also connected to this shared PII. 
+    . PII Type (e.g., 'Full_Name'): What type of entity is shared.
+    . PII Value (Vertex ID): The ID of the shared entity itself.
+    . Degree (Out-degree): How many *other* parties are also connected to this shared PII. 
       A high degree indicates a high-risk 'hub' entity.
 
   Parameters:

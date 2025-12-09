@@ -13,18 +13,18 @@ CREATE OR REPLACE QUERY find_events_by_time_range_and_event_type (
     and incident types for comprehensive event analysis.
 
   Inputs:
-    start_time — Minimum datetime filter for event retrieval.
-    end_time — Maximum datetime filter for event retrieval.
-    input_event_type_filter — (Optional) Filters by event type. If empty, all types are included.
+    start_time - Minimum datetime filter for event retrieval.
+    end_time - Maximum datetime filter for event retrieval.
+    input_event_type_filter - (Optional) Filters by event type. If empty, all types are included.
 
   Outputs:
     - selected_events_with_info:
-        • event_id — Event identifier
-        • event_time — Timestamp of the event
-        • event_type — Type classification (Security, System, Network, etc.)
-        • event_alert_type — Enriched alert type data (if any)
-        • event_incident_type — Enriched incident type data (if any)
-        • impacted_devices_list — Devices affected by this event
+        . event_id - Event identifier
+        . event_time - Timestamp of the event
+        . event_type . Type classification (Security, System, Network, etc.)
+        . event_alert_type - Enriched alert type data (if any)
+        . event_incident_type - Enriched incident type data (if any)
+        . impacted_devices_list - Devices affected by this event
 
 */
     MaxAccum<STRING> @event_type;

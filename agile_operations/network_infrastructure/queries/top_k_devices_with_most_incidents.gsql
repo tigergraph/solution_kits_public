@@ -13,10 +13,10 @@ CREATE OR REPLACE QUERY top_k_devices_with_most_incidents (INT k) {
     4. Returns the top K devices with the most incidents.
 
   Key Output:
-    - devices → List of top K devices ranked by incident_count
+    - devices -> List of top K devices ranked by incident_count
 
   Parameter:
-    k → Number of top devices to return..
+    k -> Number of top devices to return..
 */
   
     SumAccum<INT> @incident_count;

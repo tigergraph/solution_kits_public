@@ -11,14 +11,14 @@ CREATE OR REPLACE DISTRIBUTED QUERY delete_unused_cc_nodes(INT num_of_batches = 
     assignment edges so that orphaned CC nodes are removed.
 
   Key Concept:
-    • Orphaned CC Nodes:
+    . Orphaned CC Nodes:
         A `Connected_Component` vertex with `outdegree() == 0` is considered
         unused and can be safely deleted.
 
   Parameters:
-    num_of_batches – Total number of batches used to partition all
+    num_of_batches - Total number of batches used to partition all
                      `Connected_Component` vertices for deletion.
-    batch_id       – Zero-based index (0 … num_of_batches - 1) of the batch
+    batch_id       - Zero-based index (0 -> num_of_batches - 1) of the batch
                      processed in this execution.
 
   Output:

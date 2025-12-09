@@ -12,14 +12,14 @@ CREATE OR REPLACE DISTRIBUTED QUERY delete_all_cc_connections(INT num_of_batches
     be recomputed from scratch.
 
   Key Concept:
-    • Batch Deletion:
+    . Batch Deletion:
         Uses `num_of_batches` and `batch_id` to partition the `Entity` vertex
         space so that very large graphs can be processed across multiple jobs
         without overloading resources.
 
   Parameters:
-    num_of_batches – Total number of batches to divide the `Entity` set into.
-    batch_id       – Zero-based index (0 … num_of_batches - 1) of the batch
+    num_of_batches - Total number of batches to divide the `Entity` set into.
+    batch_id       - Zero-based index (0 -> num_of_batches - 1) of the batch
                      to process in this execution.
 
   Output:

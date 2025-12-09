@@ -5,7 +5,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME st
         with optional geographic filtering (by Nation / Region).
 
         Ranks suppliers based on actual received or ordered quantity from
-        Purchase Orders — the most accurate measure of supplier spend and
+        Purchase Orders - the most accurate measure of supplier spend and
         strategic importance in manufacturing and distribution environments.
     Parameters:
         top_k (INT):

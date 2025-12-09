@@ -14,22 +14,22 @@ CREATE DISTRIBUTED QUERY recommend_products(
 
   /*
   Query Name: recommend_products
-    Hybrid Customer–Item Collaborative Filtering Recommender
+    Hybrid Customer-Item Collaborative Filtering Recommender
 
   Purpose:
     For each source `Customer`, generate a ranked list of `Product_Variant`
     recommendations using a combination of:
-      • customer–customer similarity (shared features/interactions)
-      • item–item co-occurrence (co-purchasing behavior).
+      . customer-customer similarity (shared features/interactions)
+      . item-item co-occurrence (co-purchasing behavior).
 
   High-Level Flow:
-    • Select source customers (explicit input set or batched over all customers).
-    • Build customer–customer similarity from feature overlaps, weighted by
+    . Select source customers (explicit input set or batched over all customers).
+    . Build customer-customer similarity from feature overlaps, weighted by
       interaction strength, edge importance, and feature popularity.
-    • Derive item popularity per customer from similar customers and
+    . Derive item popularity per customer from similar customers and
       co-occurring items.
-    • Optionally reweight by category importance and vertex-degree scaling.
-    • Keep up to `recommendation_count` best items per customer.
+    . Optionally reweight by category importance and vertex-degree scaling.
+    . Keep up to `recommendation_count` best items per customer.
 
   Configuration:
     Key parameters control which customers are processed (src_customer_input,

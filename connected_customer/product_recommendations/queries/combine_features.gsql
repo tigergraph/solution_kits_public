@@ -12,28 +12,28 @@ CREATE QUERY combine_features(
     Feature Co-Occurrence Grouping 
 
   Purpose:
-    Identify frequently co-occurring feature pairs around high-degree (“hub”)
+    Identify frequently co-occurring feature pairs around high-degree 
     feature vertices and collapse them into `Combined_Feature` vertices. This
     reduces hub noise and creates more informative composite features for
     downstream models or recommenders.
 
   High-Level Flow:
-    • Hub detection:
+    . Hub detection:
         Select `hub_v_type` vertices whose degree over `e_type` exceeds
         `hub_threshold` and mark them as hubs.
-    • Co-occurrence counting:
-        For each hub–feature pair connected through `target_v_type` vertices
+    . Co-occurrence counting:
+        For each hub-feature pair connected through `target_v_type` vertices
         (e.g., Customers), count how many targets they share.
-    • Pair selection:
-        Keep hub–feature pairs whose shared target count lies between 2 and
+    . Pair selection:
+        Keep hub-feature pairs whose shared target count lies between 2 and
         `split_threshold`, treating them as meaningful but not overly common
         co-occurrences.
-    • Combined feature creation:
+    . Combined feature creation:
         For each selected pair and its associated targets:
-          – Create/attach a `Combined_Feature` vertex.
-          – Flag original hub/feature edges as `ignore_edge = TRUE`.
-          – Connect targets to the combined feature via `Has_Attribute`.
-          – Link original feature vertices to the combined feature via `Linked`.
+          - Create/attach a `Combined_Feature` vertex.
+          - Flag original hub/feature edges as `ignore_edge = TRUE`.
+          - Connect targets to the combined feature via `Has_Attribute`.
+          - Link original feature vertices to the combined feature via `Linked`.
 
   Configuration:
     `hub_v_type`, `feature_v_type`, `target_v_type`, and `e_type` define the

@@ -4,17 +4,17 @@ CREATE OR REPLACE QUERY check_shipment_capacity(VERTEX<Sales_Order> so){
         Instant Order Fulfillment Status & Shipment Completion Check.
         Compares the ordered quantity on a Sales Order against the quantity
         actually shipped (via Shipment_Item vertices) and immediately reports:
-        • Total ordered quantity per material
-        • Quantity already fulfilled (shipped)
-        • Remaining unfulfilled quantity
+        . Total ordered quantity per material
+        . Quantity already fulfilled (shipped)
+        . Remaining unfulfilled quantity
     Parameters:
         so (VERTEX<Sales_Order>):
             The Sales Order vertex to analyze
 
     Output:
-        @@prod_total_quantity   → Total ordered quantity per material
-        @@prod_fulfillment      → Quantity already shipped/fulfilled
-        @@prod_unfulfillment    → Remaining open quantity (backorder
+        @@prod_total_quantity   -> Total ordered quantity per material
+        @@prod_fulfillment      -> Quantity already shipped/fulfilled
+        @@prod_unfulfillment    -> Remaining open quantity (backorder
     */
   
   

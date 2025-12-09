@@ -5,7 +5,7 @@ CREATE OR REPLACE QUERY add_purchase_to_inventory(VERTEX<Purchase_Order> purchas
         shows the resulting inventory impact for the affected materials in the
         specified Inventory_Held locations (storage locations / bins).
 
-        This is a "what-if" inventory projection query — ideal for MRP simulation,
+        This is a "what-if" inventory projection query - ideal for MRP simulation,
         ATP/CTP validation, and real-time inventory planning without touching
         the actual ERP system.
 
@@ -17,9 +17,9 @@ CREATE OR REPLACE QUERY add_purchase_to_inventory(VERTEX<Purchase_Order> purchas
             Use empty set {} to include all relevant locations.
 
     Output:
-        • Previous inventory quantity + last_updated timestamp per material/location
-        • Projected new inventory quantity after GR posting
-        • Clear message if no inventory exists in the specified locations
+        . Previous inventory quantity + last_updated timestamp per material/location
+        . Projected new inventory quantity after GR posting
+        . Clear message if no inventory exists in the specified locations
     */
   
   SumAccum<INT> @quantity;

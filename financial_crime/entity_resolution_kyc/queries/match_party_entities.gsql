@@ -29,9 +29,9 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_party_entities(
     `threshold`, it creates a `Same_As` edge between them.
 
   Key Concepts:
-    • **Weighted Similarity:** Each shared PII type contributes a different weight to the final score.
-    • **Nested Batching:** The graph is divided into `source` and `target` batches to manage memory and parallelize the all-pairs comparison efficiently.
-    • **Super-Node Filtering:** PII nodes (e.g., a common IP address shared by millions of users) are filtered out using `pii_low_connections_limit` and `pii_high_connections_limit` to prevent false positives and poor performance.
+    . **Weighted Similarity:** Each shared PII type contributes a different weight to the final score.
+    . **Nested Batching:** The graph is divided into `source` and `target` batches to manage memory and parallelize the all-pairs comparison efficiently.
+    . **Super-Node Filtering:** PII nodes (e.g., a common IP address shared by millions of users) are filtered out using `pii_low_connections_limit` and `pii_high_connections_limit` to prevent false positives and poor performance.
 
   Parameters:
     Customer_[Entity]_weight: Weights for each PII type defining match strength.

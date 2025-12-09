@@ -4,11 +4,6 @@ CREATE OR REPLACE DISTRIBUTED QUERY output_application_cc_to_file(STRING output_
         Exports a CSV mapping each Application vertex to its
         Connected_Component via Application_In_Ring edges.
 
-    Parameters:
-        output_file_path:
-            Path to the output CSV file for Application →
-            Connected_Component mappings. 
-
     Output:
         CSV file listing Application id and Connected_Component id
         for all mapped Applications, plus a status message.

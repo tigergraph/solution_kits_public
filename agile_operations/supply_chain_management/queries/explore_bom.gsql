@@ -5,16 +5,16 @@ CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM(VERTEX input_vert, INT depth, BO
     from any Material, BOM header, or Supplier.
 
   Key Use Cases:
-    • Explode a finished good into all components (any depth, even 20–30 levels)
-    • Reverse trace: "Which finished goods or BOMs use this raw material?"
-    • Critical for demand planning, costing, engineering change impact,
+    . Explode a finished good into all components (any depth, even 20-30 levels)
+    . Reverse trace: "Which finished goods or BOMs use this raw material?"
+    . Critical for demand planning, costing, engineering change impact,
       single-source risk analysis, and compliance reporting.
 
   Parameters:
     input_vert : Starting vertex (Material Or BOM)
     depth      : Maximum traversal depth (set to 30+ for full explosion)
-    upstream   : TRUE  → Where-Used (who consumes this material?)
-                FALSE → BOM Explosion (what does this material consist of?)
+    upstream   : TRUE  -> Where-Used (who consumes this material?)
+                FALSE -> BOM Explosion (what does this material consist of?)
   */
   
   SetAccum<EDGE> @@edges;

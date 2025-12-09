@@ -6,9 +6,9 @@
         "If this manufacturing plant goes down tomorrow (fire, strike, natural disaster),
          which finished goods, customer orders, and end customers will be directly impacted?"
 
-        Performs a constrained BFS from a Plant → through current inventory → required materials
-        → open sales order items → customers. Returns the full downstream impact path
-        within seconds — impossible in traditional ERP or BI systems.
+        Performs a constrained BFS from a Plant -> through current inventory -> required materials
+        -> open sales order items -> customers. Returns the full downstream impact path
+        within seconds - impossible in traditional ERP or BI systems.
     Parameters:
         start_plant (VERTEX<Plant>):
             The manufacturing or distribution plant to simulate failure of
@@ -16,9 +16,9 @@
             Maximum graph distance to traverse. 8 is sufficient for full global impact.
 
     Output:
-        • All reachable Customer vertices (affected end customers)
-        • Full path of edges showing exactly how disruption propagates
-        • Visualizable in GraphStudio as impact network
+        . All reachable Customer vertices (affected end customers)
+        . Full path of edges showing exactly how disruption propagates
+        . Visualizable in GraphStudio as impact network
     */
 
     TYPEDEF TUPLE <VERTEX from_vertex, VERTEX to_vertex, EDGE curr_edge> Edge_Info;

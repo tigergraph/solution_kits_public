@@ -18,13 +18,13 @@ CREATE OR REPLACE QUERY incident_impact_by_max_radius (
     4. Collects all impacted devices and edges for visualization.
 
   Key Outputs:
-    - input_incident_set → The provided incident
-    - linked_event → Event associated with the incident
-    - impacted_devices_within_radius → All potentially impacted devices
-    - @@edges_to_display → Edges used during traversal
+    - input_incident_set -> The provided incident
+    - linked_event -> Event associated with the incident
+    - impacted_devices_within_radius -> All potentially impacted devices
+    - @@edges_to_display -> Edges used during traversal
 
   Parameters:
-    max_radius → Max number of hops to explore propagation (default: 4)
+    max_radius -> Max number of hops to explore propagation (default: 4)
 
 */
     SetAccum<VERTEX> @@impacted_devices_set;

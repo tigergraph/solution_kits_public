@@ -11,9 +11,9 @@ CREATE DISTRIBUTED QUERY batch_party_distance_and_path(INT depth=5, STRING outpu
     3. Generate a feature set that shows the degree of separation between a Party and known fraud.
 
   Key Use Cases:
-    • Feature Engineering: Create "Distance-to-Fraud" and "Path-Type" features for ML models.
-    • Risk Prioritization: Identify non-fraudulent parties (is_fraud=0) that are only 1-2 hops away from known fraud.
-    • Investigation: Quickly trace the PII/Entity linkage for high-risk individuals.
+    . Feature Engineering: Create "Distance-to-Fraud" and "Path-Type" features for ML models.
+    . Risk Prioritization: Identify non-fraudulent parties (is_fraud=0) that are only 1-2 hops away from known fraud.
+    . Investigation: Quickly trace the PII/Entity linkage for high-risk individuals.
 
   Parameters:
     depth: Maximum traversal depth (number of hops) for the search. Limits search time and focuses on close connections.
