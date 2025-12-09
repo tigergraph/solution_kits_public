@@ -1,4 +1,24 @@
-# Narratives
+# Credit Card Transaction Fraud Detection 
+
+A real-time, graph-powered solution for detecting credit card fraud rings, 
+busting coordinated attacks, and preventing financial losses using TigerGraph.
+
+## Contents
+- [Overview](#Overview)
+- [ML Features](#ML-Features)
+- [Queries Included](#Queries-Included)
+- [Components](#Components)
+- [Prerequisites](#Prerequisites)
+- [Quickstart Guide](#Quickstart-Guide)
+- [Query Execution Order and Explanations](#Query-Execution-Order-and-Explanations)
+- [Load Sample Data](#Load-Sample-Data)
+- [Graph Schema](#Graph-Schema)
+- [Sample Dataset](#Sample-Dataset)
+- [Using Your Own Data](#Using-Your-Own-Data)
+- [Cleanup (Optional)](#Cleanup-(Optional))
+- [Insights Applications](#Insights-Applications)
+## Overview
+
 Credit card transaction fraud detection identifies and prevents unauthorized 
 or deceptive transactions in real-time. It analyzes transaction data, 
 including cardholder information, transaction details, and historical patterns,
@@ -10,36 +30,40 @@ relational databases. Using graph algorithms enable organizations to detect and
 respond to fraudulent transactions quickly and efficiently, ultimately reducing
 financial losses and protecting consumers from fraudulent activity.
 
-# Components
+## Components
+- Schema - Graph schema definition
+- Queries - Complete GSQL query library
+- Query Installation Script - 3_install_queries.sh (handles dependencies automatically)
+- Mock Data - Realistic synthetic dataset
+- Loading Job - loading_job/load_data.gsql
+- Insights Applications - Pre-built JSON dashboards
+- Machine Learning Model - Training code & docs in ./model
+- Unit Tests - Validation suite
 
-This repository includes multiple components:
+## Prerequisites
+- TigerGraph 3.x or 4.x (Cloud or Enterprise)
+- GSQL client access
+- RESTPP endpoint enabled
+- Linux shell or Windows WSL
 
-- `Schema` - Definition of database schema.
-- `Queries` - Collection of GSQL queries.
-- `Query Installation Automation Script` - Scripts for automating the installation of queries.
-- `Mock Data` - Sample data.
-- `Loading Jobs` - Scripts for data loading tasks.
-- `Insights Applications (JSON)` - Applications for data analysis and visualization, configured in JSON.
-- `Machine Learning Model` - Source code for the machine learning model.
-- `Unit Test` - Test cases for ensuring code reliability and correctness.
+## Quickstart Guide
+One-command full setup (recommended):
+```bash
+./setup.sh
+```
+This would run the following commands
 
-# Instructions
-
-The `setup.sh` script is designed to streamline the initial setup process by sequentially executing the following steps:
-
-1. **Schema Creation**: This schema is a subset of the Super Schema in financial_crime/library/schema. To create the schema, first run `gsql /home/tigergraph/solution_kits/financial_crime/library/schema/general_global_financial_crime_super_schema.gsql` to generate global vertex and edge types. Then, user can run `/home/tigergraph/solution_kits/financial_crime/transaction_fraud/schema/create_schema_bottomup.gsql` to create the graph.
-2. **Data Loading**: Load data into the schema by running the data loading job with the `2_load_data.gsql` script.
-3. **Query Installation**: Completes the setup by installing necessary queries through the `3_install_queries.sh` script.
-
-## Installation Note for Queries
-
-When installing the queries, there is **one specific query** that requires special attention:
-
-- `mer_shortest_path_length` is a subquery of `all_shortest_path_length`.
-
-To successfully install `all_shortest_path_length`, the `mer_shortest_path_length` query **must be installed first**.
-
-The script `3_install_queries.sh` has already been configured to handle this dependency. This note is intended for users who wish to **manually install** these queries.
+```bash
+# 1. Create global vertex/edge types (run once per instance)
+gsql /home/tigergraph/solution_kits/financial_crime/library/schema/general_global_financial_crime_super_schema.gsql
+# 2. Create the TransactionFraud graph and local schema
+gsql /home/tigergraph/solution_kits/financial_crime/transaction_fraud/schema/create_schema_bottomup.gsql
+# 3. Load sample data
+gsql -g TransactionFraud run loading_job load_data
+# 4. Install all queries (automatically respects mer_shortest_path_length dependency)
+./3_install_queries.sh
+```
+You are now ready to explore fraud patterns and launch the Insights apps!
 
 ## Query Execution Order and Explanations
 
@@ -110,6 +134,60 @@ These queries can be executed at any time and have no dependencies on the previo
 - `merchant_transactions_stats`: Provides statistical analysis of transactions per merchant.
 - `card_transactions_stats`: Offers statistical analysis of transactions per card.
 - `merchant_category_transaction_stats`: Delivers transaction statistics categorized by merchant types.
+
+## ML Features
+Graph-derived features automatically attached to each Payment_Transaction vertex for the included machine learning model:
+Feature                                    | Query                                      | Attribute on Payment_Transaction       | Type
+-------------------------------------------|--------------------------------------------|----------------------------------------|-------
+Community Size (Merchant & Card)           | tg_wcc_*_weight_based                      | mer_com_size, cd_com_size              | INT
+PageRank (Merchant & Card)                 | tg_pagerank_wt_*                           | mer_pagerank, cd_pagerank              | FLOAT
+Shortest Path to Known Fraud               | all_shortest_path_length                   | shortest_path_length                   | INT
+Max Amount in Recent Interval              | card_merchant_max_amount_within_interval   | max_txn_amt_interval                   | FLOAT
+Max Tx Count in Interval                   | card_merchant_max_txn_count_in_interval    | max_txn_cnt_interval                   | INT
+Repeated Card Count                        | number_of_repeated_card                    | cnt_repeated_card                      | INT
+Community Tx Stats (count,total,avg,max,min)| community_transaction_*                    | com_mer_* / com_cd_*                   | INT/FLOAT
+Merchant Category Stats (count,total,avg,max,min) | merchant_category_*                  | mer_cat_*                              | INT/FLOAT
+In/Out Degree                              | degrees                                    | indegree, outdegree                    | INT
+Demographics & Context                     | direct attributes                          | gender, age, city_pop, occupation, unix_time, mer_cat | STRING/INT
+
+## Graph Schema
+Main vertices: Cardholder, Credit_Card, Payment_Transaction, Merchant, Merchant_Category, Location
+Full schema available in ./schema/
+
+## Sample Dataset
+Realistic synthetic data with intentionally injected fraud patterns:
+- Multi-card / multi-merchant fraud rings
+- Single large transactions
+- High-frequency attacks
+- Geographic and demographic enrichment
+Ideal for testing all queries, ML model, and visualizations end-to-end.
+
+## Using Your Own Data
+1. Place your files in **/data/your_sources/**
+2. Modify column mappings in **loading_job/load_data.gsql**
+3. Adjust thresholds or feature logic as needed
+
+## Cleanup (Optional)
+```bash
+gsql drop graph TransactionFraud
+# or
+gsql -g TransactionFraud drop all
+```
+
+## Insights Applications
+**ROI Dashboard**
+1. Shows the transaction fraud losses.
+2. Live total fraud losses and amount saved by TigerGraph.
+3. Live fraud distribution.
+4. ML performance.
+**Transaction Fraud Analytics**
+1. Merchant network pagerank.
+2. Shortest path to frauds with user-specified limit.
+3. Community.
+4. Card With Large Total Transaction Amount.
+5. Card with high transaction frequency.
+**Note**: For ```Card With Large Total Transaction Amount``` and ```Card with high transaction frequency,``` the graph only shows fraudulent transactions to avoid overcrowded visualizations.
+
 
 ## Mock Data
 
