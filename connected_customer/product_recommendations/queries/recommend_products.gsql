@@ -17,32 +17,30 @@ CREATE DISTRIBUTED QUERY recommend_products(
     Hybrid Customer-Item Collaborative Filtering Recommender
 
   Purpose:
-    For each source `Customer`, generate a ranked list of `Product_Variant`
+    For each `Customer` vertex, generate a ranked list of `Product_Variant`
     recommendations using a combination of:
-      . customer-customer similarity (shared features/interactions)
+      . customer-customer similarity.
       . item-item co-occurrence (co-purchasing behavior).
 
   High-Level Flow:
-    . Select source customers (explicit input set or batched over all customers).
+    . Select source customers 
     . Build customer-customer similarity from feature overlaps, weighted by
       interaction strength, edge importance, and feature popularity.
     . Derive item popularity per customer from similar customers and
       co-occurring items.
-    . Optionally reweight by category importance and vertex-degree scaling.
+    . (Optionally reweight by category importance and vertex-degree scaling.)
     . Keep up to `recommendation_count` best items per customer.
 
   Configuration:
-    Key parameters control which customers are processed (src_customer_input,
+    Parameters that control which customers are processed (src_customer_input,
     batch_index/num_batches), filtering and list length (ignore_threshold,
     recommendation_count), and how schema/weights are applied
     (data_types, edge_importance_factors, vertex_degree_scales,
     customer_popularity_scale, item_popularity_scale).
 
   Output:
-    For each source `Customer`, returns a list of up to `recommendation_count`
-    `Product_Variant` recommendations with normalized scores, ordered by
-    descending score.
-  */
+    For each `Customer` vertex, returns a list of `Product_Variant` recommendations
+    */
   TYPEDEF TUPLE<FLOAT score, VERTEX item> Item_Tuple;
   HeapAccum<Item_Tuple> (recommendation_count, score DESC, item DESC) @recommended_items;
   MapAccum<VERTEX, SumAccum<INT>> @sum_intersection_size, @@sum_set_size;

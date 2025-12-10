@@ -11,7 +11,6 @@ CREATE QUERY k_means(
   BOOL use_custom_timestamp=FALSE,
   DATETIME custom_timestamp=to_datetime("1970-01-01")) SYNTAX V1
 {
-
   /*
   Query Name: k_means
     K-Means Clustering over Vertex Attribute Vectors
@@ -24,26 +23,16 @@ CREATE QUERY k_means(
     elbow point.
 
   High-Level Flow:
-    . Build feature vectors:
-        Parse `attr_set` to select a subset of numeric keys from `attr_map`,
-        normalize each feature across all vertices, and construct per-vertex
+    .   Select a subset of numeric keys from `attr_map` and construct per-vertex
         vectors.
-    . K sweep & initialization:
-        For each candidate K in [min_cluster_count, max_cluster_count] (step
+    .   For each candidate K in [min_cluster_count, max_cluster_count] (step
         `cluster_inc`), run up to `random_iter_count` random initializations of
-        centroids using a seeded PRNG (`random_seed`).
-    . K-Means iterations:
-        Assign each vertex to its closest centroid, recompute centroids from
-        assigned members, and repeat until convergence (change in SSE below
-        `conv_threshold` or `conv_iter_limit` reached).
-    . Model selection & merge:
-        Track SSE across K values and iterations, approximate the elbow via
+        centroids 
+    .   Assign each vertex to its closest centroid, recompute centroids from
+        assigned members, and repeat until convergence 
+    .   Track SSE across K values and iterations, approximate the elbow via
         second differences in SSE, and optionally merge nearly identical
         centroids.
-    . Materialization:
-        For the chosen K and iteration, insert one `Cluster` vertex per
-        centroid and an `In_Cluster` edge from each vertex to its cluster,
-        stamped with either `now()` or `custom_timestamp`.
 
   Configuration:
     Parameters control the vertex type (`v_type`), feature subset (`attr_set`),

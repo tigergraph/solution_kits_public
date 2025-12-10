@@ -6,26 +6,19 @@ CREATE QUERY combine_features(
   INT hub_threshold,
   INT split_threshold) SYNTAX V2
 {
-
   /*
   Query Name: combine_features
     Feature Co-Occurrence Grouping 
 
   Purpose:
     Identify frequently co-occurring feature pairs around high-degree 
-    feature vertices and collapse them into `Combined_Feature` vertices. This
-    reduces hub noise and creates more informative composite features for
-    downstream models or recommenders.
+    feature vertices and collapse them into `Combined_Feature` vertices.
 
   High-Level Flow:
-    . Hub detection:
-        Select `hub_v_type` vertices whose degree over `e_type` exceeds
-        `hub_threshold` and mark them as hubs.
-    . Co-occurrence counting:
-        For each hub-feature pair connected through `target_v_type` vertices
+    . Find hub vertices.
+    . For each hub-feature pair connected through `target_v_type` vertices
         (e.g., Customers), count how many targets they share.
-    . Pair selection:
-        Keep hub-feature pairs whose shared target count lies between 2 and
+    . Keep hub-feature pairs whose shared target count lies between 2 and
         `split_threshold`, treating them as meaningful but not overly common
         co-occurrences.
     . Combined feature creation:
@@ -37,8 +30,7 @@ CREATE QUERY combine_features(
 
   Configuration:
     `hub_v_type`, `feature_v_type`, `target_v_type`, and `e_type` define the
-    schema context (which vertices/edges are treated as hubs, features, and
-    targets), while `hub_threshold` and `split_threshold` control how aggressively
+    schema context, while `hub_threshold` and `split_threshold` control how aggressively
     features are combined.
 
   Output:
