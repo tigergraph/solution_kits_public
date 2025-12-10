@@ -7,8 +7,7 @@ CREATE DISTRIBUTED QUERY Application_Starts(/* Parameters here */) FOR GRAPH Cus
 
     Parameters:
         (None)
-        Uses all SessionID vertices; relies on action_detail values
-        "start_application" and "submit_application".
+        Uses all SessionID vertices;
 
     Output:
         unfinished_individuals: Individuals with started but unfinished

@@ -9,9 +9,8 @@ CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH C
 
     Output:
         individuals:
-          Individual vertices reachable through
-          SessionID -(action)-> WebSearch -(created_by)-> Individual.
-  */
+          Individuals (vertices) that have used web_sessions.
+          */
   start = {SessionID.*};
   
   web_sessions = SELECT s FROM start:s - (action:e) - WebSearch:t;

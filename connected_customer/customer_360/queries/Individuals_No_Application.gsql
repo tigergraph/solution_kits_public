@@ -6,12 +6,6 @@ CREATE DISTRIBUTED QUERY Individuals_No_Application(/* Parameters here */) FOR G
     Parameters:
         (None)
         Uses all SessionID vertices in the graph.
-
-    Output:
-        individuals:
-          Individual vertices reachable from sessions in 'interest',
-          where 'interest' are SessionID vertices with at least one
-          action to a non-ApplicationEngagement vertex.
   */
   sessions = {SessionID.*};
   

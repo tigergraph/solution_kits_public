@@ -1,7 +1,7 @@
 CREATE DISTRIBUTED QUERY Accounts_With_Product(STRING product_type) FOR GRAPH Customer_360_Financial { 
   /*
     Description:
-        Returns Accounts that hold a specified product type, matching either
+        Returns Accounts that are associated with either a 
         credit card or loan products linked via has_product edges.
 
     Parameters:

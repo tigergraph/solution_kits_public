@@ -1,15 +1,13 @@
 CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   /*
     Description:
-        Returns Individuals who have never had any recorded engagement,
-        defined as having no outgoing "created_session" edges.
+        Returns Individuals who have never had any recorded engagement.
 
     Parameters:
         (None)
         Uses all Individual vertices in the graph.
 
     Output:
-        not_engaged:
         Individual vertices with no recorded engagement
   */
   start = {Individual.*};

@@ -7,10 +7,6 @@ CREATE DISTRIBUTED QUERY Individuals_Product_Browse(/* Parameters here */) FOR G
         (None)
         Uses all SessionID vertices in the graph.
 
-    Output:
-        individuals:
-          Individual vertices reachable through
-          SessionID -(action)-> ProductBrowse -(created_by)-> Individual.
   */
   start = {SessionID.*};
   

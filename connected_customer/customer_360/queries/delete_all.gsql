@@ -3,14 +3,6 @@ CREATE DISTRIBUTED QUERY delete_all(/* Parameters here */) FOR GRAPH Customer_36
     Description:
         Deletes all vertices and edges from the Customer_360_Financial graph,
         effectively clearing the graph.
-
-    Parameters:
-        (None)
-
-    Output:
-        (None)
-        The graph is emptied; all vertices and edges are removed.
-        Use with extreme caution in non-production or reset scenarios only.
   */
   all = {ANY};
 
