@@ -19,34 +19,24 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_entities(
   DATETIME compute_entities_after_date = to_datetime("1970-01-01 00:00:00") // All entities that were created in TG after this date, will be computed to find similarity edges related to these new entities. The default value is the earliest time possible (great for the first time running this query)
 ) FOR GRAPH Entity_Resolution {
 
-/
   /*
   Query Name: match_entities
     Batch-Based Weighted & Fuzzy Entity Resolution (All-Pairs Similarity)
 
   Purpose:
-    Offline batch job that finds and links similar `Entity` vertices based on shared PII.
-    Uses both exact matches and fuzzy string similarity (on hashed email, name, and phone)
-    to compute a weighted similarity score. When the score exceeds `threshold`, a `Same_As`
-    edge is created between the matching entities.
+    Batch job that finds and links similar `Entity` vertices based on shared PII
+    using exact and fuzzy matching to compute a weighted similarity score.
+    When the score exceeds `threshold`, a `Same_As` edge is created between 
+    the matching entities.
+    This operation may be resource intensive.
 
   Key Concepts:
-    . Weighted Similarity:
-        Each PII type contributes a configurable weight to the final match score.
-    . Fuzzy Matching:
-        Hashed email, name, and phone are compared with Jaro-Winkler-based scores
-        derived from the original values.
-    . Nested Batching:
-        Entities are divided into `source` and `target` batches to scale all-pairs
-        comparison and control memory usage.
-    . Super-Node Filtering:
-        Highly connected PII vertices are skipped using `pii_low_connections_limit`
-        and `pii_high_connections_limit` to prevent false positives and hot spots.
-    . Incremental Runs:
-        `compute_entities_after_date` allows focusing on recently created entities
-        for incremental/recurring execution.
+    . Each PII type contributes a configurable weight to the final match score.
+    . PIIs like name, email and phone number are hashed and compared with 
+      derived Jaro-Winkler scores.
+    . Highly connected PII vertices are skipped to prevent false positives and hot spots.
 
-  Parameters (high-level):
+  Parameters:
     customer_has_*_weight
         Controls how strongly each PII attribute influences the similarity score.
     num_of_source_batches, num_of_target_batches
@@ -58,8 +48,7 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_entities(
         and considered for similarity edge creation.
 
   Output:
-    Inserts `Same_As` edges between matched `Entity` pairs and prints aggregate
-    statistics (number of pairs matched and score distribution).
+    Inserts `Same_As` edges between matched `Entity` pairs and prints these stats
   */
   TYPEDEF TUPLE<ver VERTEX<Entity>, str STRING, created_at DATETIME> entity_fuzzy_vertex_info;
   ListAccum<entity_fuzzy_vertex_info> @entity_email_address_list;
