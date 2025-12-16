@@ -1,7 +1,7 @@
 CREATE DISTRIBUTED QUERY Individuals_No_Application(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
   /*
     Description:
-        Find individuals who looked at a product but never started an application
+        Find individuals who looked at a product but dont ONLY have an application
 
     Parameters:
         (None)
@@ -19,4 +19,4 @@ CREATE DISTRIBUTED QUERY Individuals_No_Application(/* Parameters here */) FOR G
   PRINT individuals;
 }
 
-UPDATE DESCRIPTION OF QUERY Individuals_No_Application "Return individuals who have never started an application but have looked at products"
+UPDATE DESCRIPTION OF QUERY Individuals_No_Application "Return individuals who have not ONLY made an application, but have products"

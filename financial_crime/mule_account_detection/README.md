@@ -122,6 +122,9 @@ This repository includes multiple components:
 
 ## Prerequisites
 
+On TG Savanna, you can install these with the click of a button, and the
+following prerequisites are for an on-prem setup.
+
 You will need:
 
 - **TigerGraph 3.x or 4.x**  
