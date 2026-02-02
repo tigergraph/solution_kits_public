@@ -29,16 +29,12 @@ With this kit you can:
 ## Contents
 
 - [Overview](#overview)
-- [Features](#features)
+- [Components](#components)
 - [Prerequisites](#prerequisites)
-- [Quickstart](#quickstart)
-- [Working-with-the-graph](#working-with-the-graph)
-  - [Entity-Resolution-workflow](#entity-resolution-workflow)
-  - [Additional-queries](#additional-queries)
+- [Setup Instructions](#setup-instructions)
+- [Query Execution Order and Explanations](#query-execution-order-and-explanations)
 - [Scalability](#scalability)
-- [Further-reading](#further-reading)
-
----
+- [Mock Data](#mock-data)---
 
 ## Overview
 

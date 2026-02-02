@@ -4,19 +4,23 @@ A real-time, graph-powered solution for detecting credit card fraud rings,
 busting coordinated attacks, and preventing financial losses using TigerGraph.
 
 ## Contents
-- [Overview](#Overview)
-- [ML Features](#ML-Features)
-- [Queries Included](#Queries-Included)
-- [Components](#Components)
-- [Prerequisites](#Prerequisites)
-- [Quickstart Guide](#Quickstart-Guide)
-- [Query Execution Order and Explanations](#Query-Execution-Order-and-Explanations)
-- [Load Sample Data](#Load-Sample-Data)
-- [Graph Schema](#Graph-Schema)
-- [Sample Dataset](#Sample-Dataset)
-- [Using Your Own Data](#Using-Your-Own-Data)
-- [Cleanup (Optional)](#Cleanup-(Optional))
-- [Insights Applications](#Insights-Applications)
+
+- [Overview](#overview)
+- [Components](#components)
+- [Prerequisites](#prerequisites)
+- [Quickstart Guide](#quickstart-guide)
+- [Query Execution Order and Explanations](#query-execution-order-and-explanations)
+- [ML Features](#ml-features)
+- [Graph Schema](#graph-schema)
+- [Sample Dataset](#sample-dataset)
+- [Using Your Own Data](#using-your-own-data)
+- [Cleanup (Optional)](#cleanup-optional)
+- [Insights Applications](#insights-applications)
+- [ML Model and Insights Application](#ml-model-and-insights-application)
+
+---
+
+
 ## Overview
 
 Credit card transaction fraud detection identifies and prevents unauthorized 

@@ -20,14 +20,13 @@ With this kit you can:
 - [Overview](#overview)
 - [Features](#features)
 - [Prerequisites](#prerequisites)
-- [Setup Instructions](#setupInstructions)
-- [Installation Notes](#InstallationNotes)
-- [Working-with-the-graph](#working-with-the-graph)  
-  - [Query-Explanations](#query-explanations)  
-  - [Running-example-queries](#running-example-queries)
-- [Using-your-own-data](#using-your-own-data)
-- [Resetting-the-environment](#resetting-the-environment)
-- [ML-model-and-insights-application](#ml-model-and-insights-application)
+- [Setup Instructions](#setup-instructions)
+- [Installation Note for Queries](#installation-note-for-queries)
+- [Query Execution Order and Explanations](#query-execution-order-and-explanations)
+- [Run an Example Query](#run-an-example-query)
+- [Using Your Own Data](#using-your-own-data)
+- [Resetting the Environment](#resetting-the-environment)
+- [ML Model and Insights Application](#ml-model-and-insights-application)
 
 ---
 

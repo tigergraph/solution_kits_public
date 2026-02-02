@@ -27,15 +27,15 @@ data, and GSQL queries to help you:
 ## Contents
 
 - [Overview](#overview)
-- [Features](#features)
-- [Repository layout](#repository-layout)
+- [Components](#components)
 - [Prerequisites](#prerequisites)
-- [Quickstart](#quickstart)
-- [Working with the graph](#working-with-the-graph)
-  - [Query explanations](#query-explanations)
-  - [Insights application](#insights-application)
+- [Setup Instructions](#setup-instructions)
+- [Query Explanations](#query-explanations)
+- [Mock Data](#mock-data)
+- [Insights Application](#insights-application)
 
 ---
+
 ## Overview
 
 Modern enterprises operate complex on-premise and hybrid data centers with

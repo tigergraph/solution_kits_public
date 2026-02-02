@@ -22,11 +22,10 @@ With this kit you can:
 - [Features](#features)
 - [Prerequisites](#prerequisites)
 - [Setup Instructions](#setup-instructions)
-- [Working-with-the-graph](#working-with-the-graph)
-  - [Query-Explanations](#query-explanations)
-  - [Running-example-queries](#running-example-queries)
-- [Using-your-own-data](#using-your-own-data)
-- [Resetting-the-environment](#resetting-the-environment)
+- [Query Explanations](#query-explanations)
+- [Run Example Queries](#run-example-queries)
+- [Using Your Own Data](#using-your-own-data)
+- [Resetting the Environment](#resetting-the-environment)
 
 ---
 

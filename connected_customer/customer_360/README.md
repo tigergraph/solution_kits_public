@@ -20,11 +20,11 @@ With this kit you can:
 - [Overview](#overview)
 - [Features](#features)
 - [Prerequisites](#prerequisites)
-- [Working-with-the-graph]
-  - [Query-Explanations](#query-explanations)
-  - [Run-example-queries](#run-example-queries)
-- [Using-your-own-data](#using-your-own-data)
-- [Resetting-the-environment](#resetting-the-environment)
+- [Setup Instructions](#setup-instructions)
+- [Query Explanations](#query-explanations)
+- [Run Example Queries](#run-example-queries)
+- [Using Your Own Data](#using-your-own-data)
+- [Resetting the Environment](#resetting-the-environment)
 
 ---
 
@@ -133,13 +133,22 @@ Then, run the automated script using:
 This script will:
 * Create the Customer_360_Financial graph and schema by defining all the
   vertices, edges and their attributes with the command:
+  ```bash
+
   gsql schema/1_create_schema.gsql
+  ```
 
 * Loads all the data from TigerGraph's public s3 bucket using the command:
+  ```bash
+
   gsql loading_job/load_data.gsql
+  ```
 
 * Installs all the queries using another shell script located in:
+```bash
   queries/install_queries.sh
+
+```
   This script runs through all the queries in the repository and installs them
   one by one.
 

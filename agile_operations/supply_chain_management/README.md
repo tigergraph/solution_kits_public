@@ -27,13 +27,12 @@ across the supply chain.
 ## Contents
 
 - [Overview](#overview)
-- [Features](#features)
-- [Repository layout](#repository-layout)
+- [Components](#components)
 - [Prerequisites](#prerequisites)
-- [Quickstart](#quickstart)
-- [Working with the graph](#working-with-the-graph)
-  - [Query explanations](#query-explanations)
-  - [Scalability](#Scalability)
+- [Setup Instructions](#setup-instructions)
+- [Query Execution Order and Explanations](#query-execution-order-and-explanations)
+- [Scalability](#scalability)
+- [Mock Data](#mock-data)
 
 ---
 

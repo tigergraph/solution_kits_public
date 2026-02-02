@@ -5,19 +5,19 @@
 
 ## Contents
 
-- [Overview](#overview)  
-- [ML Features](#ml-features)  
-- [Queries Included](#queries-included)  
-- [Components](#components)  
-- [Prerequisites](#prerequisites)  
-- [Quickstart Guide](#quickstart-guide)  
-- [Query Execution Order and Explanations](#query-execution-order-and-explanations)  
-- [Load Sample Data](#load-sample-data)  
-- [Graph Schema](#graph-schema)  
-- [Sample Dataset](#sample-dataset)  
-- [Using Your Own Data](#using-your-own-data)  
-- [Cleanup (Optional)](#cleanup-optional)  
-- [Insights Applications](#insights-applications)  
+- [Overview](#overview)
+- [ML Features](#ml-features)
+- [Queries Included](#queries-included)
+- [Components](#components)
+- [Prerequisites](#prerequisites)
+- [Quickstart Guide](#quickstart-guide)
+- [Query Execution Order and Explanations](#query-execution-order-and-explanations)
+- [Load Sample Data](#load-sample-data)
+- [Graph Schema](#graph-schema)
+- [Sample Dataset](#sample-dataset)
+- [Using Your Own Data](#using-your-own-data)
+- [Cleanup](#cleanup-optional)
+- [Insights Applications](#insights-applications)
 
 ---
 
