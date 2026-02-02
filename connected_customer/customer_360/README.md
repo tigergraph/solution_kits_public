@@ -20,10 +20,9 @@ With this kit you can:
 - [Overview](#overview)
 - [Features](#features)
 - [Prerequisites](#prerequisites)
-- [Quickstart](#quickstart)
-- [Working-with-the-graph](#working-with-the-graph)
+- [Working-with-the-graph]
   - [Query-Explanations](#query-explanations)
-  - [Running-example-queries](#running-example-queries)
+  - [Run-example-queries](#run-example-queries)
 - [Using-your-own-data](#using-your-own-data)
 - [Resetting-the-environment](#resetting-the-environment)
 
