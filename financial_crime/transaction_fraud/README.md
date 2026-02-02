@@ -37,11 +37,11 @@ financial losses and protecting consumers from fraudulent activity.
 ## Components
 - Schema - Graph schema definition
 - Queries - Complete GSQL query library
-- Query Installation Script - 3_install_queries.sh (handles dependencies automatically)
+- Query Installation Script - `3_install_queries.sh` (handles dependencies automatically)
 - Mock Data - Realistic synthetic dataset
-- Loading Job - loading_job/load_data.gsql
+- Loading Job - `loading_job/load_data.gsql`
 - Insights Applications - Pre-built JSON dashboards
-- Machine Learning Model - Training code & docs in ./model
+- Machine Learning Model - Training code & docs in `./model`
 - Unit Tests - Validation suite
 
 ## Prerequisites
@@ -140,20 +140,21 @@ These queries can be executed at any time and have no dependencies on the previo
 - `merchant_category_transaction_stats`: Delivers transaction statistics categorized by merchant types.
 
 ## ML Features
-Graph-derived features automatically attached to each Payment_Transaction vertex for the included machine learning model:
-Feature                                    | Query                                      | Attribute on Payment_Transaction       | Type
--------------------------------------------|--------------------------------------------|----------------------------------------|-------
-Community Size (Merchant & Card)           | tg_wcc_*_weight_based                      | mer_com_size, cd_com_size              | INT
-PageRank (Merchant & Card)                 | tg_pagerank_wt_*                           | mer_pagerank, cd_pagerank              | FLOAT
-Shortest Path to Known Fraud               | all_shortest_path_length                   | shortest_path_length                   | INT
-Max Amount in Recent Interval              | card_merchant_max_amount_within_interval   | max_txn_amt_interval                   | FLOAT
-Max Tx Count in Interval                   | card_merchant_max_txn_count_in_interval    | max_txn_cnt_interval                   | INT
-Repeated Card Count                        | number_of_repeated_card                    | cnt_repeated_card                      | INT
-Community Tx Stats (count,total,avg,max,min)| community_transaction_*                    | com_mer_* / com_cd_*                   | INT/FLOAT
-Merchant Category Stats (count,total,avg,max,min) | merchant_category_*                  | mer_cat_*                              | INT/FLOAT
-In/Out Degree                              | degrees                                    | indegree, outdegree                    | INT
-Demographics & Context                     | direct attributes                          | gender, age, city_pop, occupation, unix_time, mer_cat | STRING/INT
 
+Graph-derived features automatically attached to each `Payment_Transaction` vertex for the included machine learning model:
+
+| Feature | Query | Attribute on Payment_Transaction | Type |
+| :--- | :--- | :--- | :--- |
+| **Community Size** (Merchant & Card) | `tg_wcc_*_weight_based` | `mer_com_size`, `cd_com_size` | INT |
+| **PageRank** (Merchant & Card) | `tg_pagerank_wt_*` | `mer_pagerank`, `cd_pagerank` | FLOAT |
+| **Shortest Path to Known Fraud** | `all_shortest_path_length` | `shortest_path_length` | INT |
+| **Max Amount in Recent Interval** | `card_merchant_max_amount_within_interval` | `max_txn_amt_interval` | FLOAT |
+| **Max Tx Count in Interval** | `card_merchant_max_txn_count_in_interval` | `max_txn_cnt_interval` | INT |
+| **Repeated Card Count** | `number_of_repeated_card` | `cnt_repeated_card` | INT |
+| **Community Tx Stats** | `community_transaction_*` | `com_mer_*` / `com_cd_*` | INT/FLOAT |
+| **Merchant Category Stats** | `merchant_category_*` | `mer_cat_*` | INT/FLOAT |
+| **In/Out Degree** | `degrees` | `indegree`, `outdegree` | INT |
+| **Demographics & Context** | direct attributes | `gender`, `age`, `city_pop`, `occupation`, `unix_time`, `mer_cat` | STRING/INT |
 ## Graph Schema
 Main vertices: Cardholder, Credit_Card, Payment_Transaction, Merchant, Merchant_Category, Location
 Full schema available in ./schema/

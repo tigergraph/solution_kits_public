@@ -34,7 +34,9 @@ With this kit you can:
 - [Setup Instructions](#setup-instructions)
 - [Query Execution Order and Explanations](#query-execution-order-and-explanations)
 - [Scalability](#scalability)
-- [Mock Data](#mock-data)---
+- [Mock Data](#mock-data)
+
+---
 
 ## Overview
 
@@ -159,8 +161,12 @@ the value of `batch_id` will initially be `0` and we'll increment it each run
 until `49`.
 Instead of running this query 50 times manually from the UI, we can run this 
 query 50 times as a REST endpoint from Linux shell:
+```bash
 
-`for i in {0..49};do curl -X GET "http://<IP_ADDRESS>:9000/query/ER_2023/delete_all_cc_connections?num_of_batches=50&batch_id=${i}";done;`
+for i in {0..49};do 
+    curl -X GET "http://<IP_ADDRESS>:9000/query/ER_2023/delete_all_cc_connections?num_of_batches=50&batch_id=${i}";
+done;
+```
 
 **Note**: By calling this query multiple times and deleting data in hard 
 batches it allows us to delete data in parallel, and make the deltion process 
@@ -282,7 +288,11 @@ until `49`.
 Instead of running this query 50 times manually from the UI, we can run this 
 query 50 times as a REST endpoint from Linux shell:
 
-`for i in {0..49};do curl -X GET "http://<IP_ADDRESS>:9000/query/ER_2023/delete_unused_cc_nodes?num_of_batches=50&batch_id=${i}";done;`
+```bash
+for i in {0..49};
+    do curl -X GET "http://<IP_ADDRESS>:9000/query/ER_2023/delete_unused_cc_nodes?num_of_batches=50&batch_id=${i}";
+done;
+```
 
 **Note**: By calling this query multiple times and deleting data in hard batches 
 it allows us to delete data in parallel, and make the deltion process run 
@@ -313,6 +323,12 @@ The steps to configure the system to save all edges on disk instead of Ram are a
 - Set the value to `0`
 - Run the command: `gadmin config apply -y`
 - Restart cluster: `gadmin restart -y`
+
+```bash
+gadmin config set GPE.EdgeDataMemoryLimit 0
+gadmin config apply -y
+gadmin restart -y
+```
 
 **Note**: Additional scalability-related information is noted in the query details above.
 

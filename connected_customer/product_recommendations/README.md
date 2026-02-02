@@ -303,3 +303,4 @@ DROP QUERY ALL
 
 -- clear schema and data
 DROP GRAPH Product_Recommendation
+```

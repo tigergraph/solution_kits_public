@@ -344,7 +344,7 @@ To use it:
 
    ```bash
    gsql -g Customer_360_Financial queries/delete_all.gsql
-
+    ```
 
 2. **Run the delete query**
 

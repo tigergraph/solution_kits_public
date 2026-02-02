@@ -147,9 +147,8 @@ mule-account detection solution:
 ```bash
 gsql /home/tigergraph/solution_kits/financial_crime/library/schema/general_global_financial_crime_super_schema.gsql
 
-gsql /home/tigergraph/solution_kits/financial_crime/mule_account_detection/schema/create_schema_bottomup.gsql### **3. Install queries**
+gsql /home/tigergraph/solution_kits/financial_crime/mule_account_detection/schema/create_schema_bottomup.gsql
 ```
-
 
 ### 2. Load data
 
