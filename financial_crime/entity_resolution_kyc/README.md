@@ -1,4 +1,23 @@
-## Narratives: Enhanced KYC and Fraud Linkage
+# Entitiy Resolution (ER) and Know Your Customer (KYC)
+This solution kit provides a comprehensive graph-based approach to Entity Resolution (ER)
+and Know Your Customer (KYC) compliance. It enables the creation of a Single Customer 
+View (SCV) by linking scattered records through weighted attribute matching, 
+detecting fraud rings in real-time, and generating powerful graph features for
+downstream machine learning models.
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Components](#components)
+- [ML Features](#ml-features-er-derived-features-for-risk-scoring)
+- [Instructions](#instructions)
+  - [Setup and Installation](#setup-and-installation)
+  - [Query Execution Order and Explanations](#query-execution-order-and-explanations)
+
+---
+
+## Overview
 
 Accurate **Entity Resolution (ER)** is the foundation of effective Know Your Customer (KYC) compliance and financial crime detection. Traditional systems often fail to link scattered customer records, leading to gaps in risk profiles. This TigerGraph solution addresses this by:
 
