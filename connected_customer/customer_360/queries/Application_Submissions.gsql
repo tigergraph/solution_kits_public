@@ -17,7 +17,7 @@ CREATE DISTRIBUTED QUERY Application_Submissions(/* Parameters here */) FOR GRAP
                 ACCUM @@app_starts += s;
   
   app_submits = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t
-                WHERE e.action_detail == "submit_application"
+                WHERE e.action_detail == "submitted_application"
                 ACCUM @@app_submits += s;
   
   @@finished = @@app_starts INTERSECT @@app_submits; 
