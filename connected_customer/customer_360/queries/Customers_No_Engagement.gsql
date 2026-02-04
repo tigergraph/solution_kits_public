@@ -1,54 +1,11 @@
-CREATE OR REPLACE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) 
-    FOR GRAPH Customer_360_Financial SYNTAX V1 { 
-  /*
-    Description:
-        Returns Individuals who have never had any recorded engagement.
-
-    Parameters:
-        (None)
-        Uses all Individual vertices in the graph.
-    Checks two association paths:
-      1) Individual ->(created_session)-> SessionID -(action)- ApplicationEngagement
-      2) Individual -(has_contact_point)- Contact_Point -(has_contact_point)- SessionID -(action)- ApplicationEngagement
-    Output:
-        Individual vertices with no recorded engagement
-  */
-      OrAccum @app_engagement;
-      start = {Individual.*};
-      
-      // Path 1: individual -> created_session -> action -> ApplicationEngagement
-      sessions = SELECT s
-             FROM start:i -(created_session:e1)-> SessionID:s;
-
-      sessions_by_app = SELECT s
-                        FROM sessions:s -(action:e2)- ApplicationEngagement:a;
-
-      engaged_p1 = SELECT i
-                   FROM sessions_by_app:s -(created_by:e3)-> Individual:i
-                   ACCUM i.@app_engagement = true;      
-
-      // Path 2: individual -> has_contact_point -> Contact_Point -> has_contact_point -> session_id -> action -> ApplicationEngagement
-
-      contact_pts = SELECT cp
-                    FROM start:i -(has_contact_point:e4)- Contact_Point:cp;
-
-      sessions_cp = SELECT s
-                    FROM contact_pts:cp -(has_contact_point:e5)- SessionID:s;
-
-      sessions_cp_by_app = SELECT s
-                           FROM sessions_cp:s -(action:e6)- ApplicationEngagement:a;
-
-      cp_from_app_sessions = SELECT cp
-                             FROM sessions_cp_by_app:s -(has_contact_point:e7)- Contact_Point:cp;
-
-      engaged_p2 = SELECT i
-                   FROM cp_from_app_sessions:cp -(has_contact_point:e8)- Individual:i
-                   ACCUM i.@app_engagement = true;
-
-      not_engaged = SELECT i
-                    FROM start:i
-                    WHERE i.@app_engagement == false;      
-      PRINT not_engaged;
+CREATE DISTRIBUTED QUERY Customers_No_Engagement(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  
+  start = {Individual.*};
+  
+  not_engaged = SELECT s FROM start:s 
+                WHERE s.outdegree("created_session") == 0;
+  
+  PRINT not_engaged;
 }
 
 UPDATE DESCRIPTION OF QUERY Customers_No_Engagement "Returns individuals who have never had any engagement"
