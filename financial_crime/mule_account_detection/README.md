@@ -52,39 +52,60 @@ the movement of illicit funds.
 
 ### Here is a list of graph features we provide in the solution kit:
 
-1. **Community Detection**:
-   We use the weighted Weakly Connected Components (WCC) algorithm to detect communities within the graph. This includes updating the size of each community and assigning community IDs, which help enhance the machine learning models for identifying mule accounts.
+1. **Community Detection**: 
+   We use the weighted Weakly Connected Components (WCC) algorithm to detect 
+   communities within the graph. This includes updating the size of each community 
+   and assigning community IDs, which help enhance the machine learning models 
+   for identifying mule accounts.
 
-2. **PageRank Score**:
-   The PageRank score for each account vertex in the account network is calculated. This score represents the importance or influence of each account, aiding the machine learning models in detecting mule accounts.
+2. **PageRank Score**: 
+   The PageRank score for each account vertex in the account network is calculated.
+   This score represents the importance or influence of each account, aiding the 
+   machine learning models in detecting mule accounts.
 
-3. **Shortest Path Length**:
-   We calculate the shortest path length from each account to identified mule accounts. This metric helps determine the proximity of each account to known mule accounts, providing valuable features for the models.
+3. **Shortest Path Length**: 
+   We calculate the shortest path length from each account to identified mule 
+   accounts. This metric helps determine the proximity of each account to known 
+   mule accounts, providing valuable features for the models.
 
-4. **IP Sharing**:
-   The number of mule accounts that share the same IP address for each account is calculated. This feature helps identify suspicious accounts connected through the same IP address.
+4. **IP Sharing**: 
+   The number of mule accounts that share the same IP address for each account 
+   is calculated. This feature helps identify suspicious accounts connected 
+   through the same IP address.
 
-5. **Multi-Hop IP Analysis**:
-   We calculate the number of IP addresses linked to any mule accounts within a specified number of hops. This feature identifies potentially fraudulent IP connections, enhancing the machine learning models.
+5. **Multi-Hop IP Analysis**: 
+   We calculate the number of IP addresses linked to any mule accounts within a
+   specified number of hops. This feature identifies potentially fraudulent IP 
+   connections, enhancing the machine learning models.
 
-6. **Device Sharing**:
-   The number of mule accounts that share the same device for each account is calculated. This aids in identifying suspicious accounts connected through the same device.
+6. **Device Sharing**: 
+   The number of mule accounts that share the same device for each account is 
+   calculated. This aids in identifying suspicious accounts connected through 
+   the same device.
 
-7. **Multi-Hop Device Analysis**:
-   We calculate the number of devices linked to any mule accounts within a specified number of hops, helping to identify potentially fraudulent device connections.
+7. **Multi-Hop Device Analysis**: 
+   We calculate the number of devices linked to any mule accounts within a 
+   specified number of hops, helping to identify potentially fraudulent device 
+   connections.
 
-8. **Transfer Ratio**:
-   The ratio of the total amount of money transferred to and from mule accounts relative to the total transfer amount for each account is calculated. This includes the ratio of incoming and outgoing transfers, identifying suspicious transfer patterns.
+8. **Transfer Ratio**: 
+   The ratio of the total amount of money transferred to and from mule accounts 
+   relative to the total transfer amount for each account is calculated. This 
+   includes the ratio of incoming and outgoing transfers, identifying suspicious 
+   transfer patterns.
 
-9. **Multi-Hop Mule Account Analysis**:
-   We calculate the total number of mule accounts within a specified number of hops from each account. This helps assess the proximity and density of mule accounts in the network.
+9. **Multi-Hop Mule Account Analysis**: 
+   We calculate the total number of mule accounts within a specified number of 
+   hops from each account. This helps assess the proximity and density of mule 
+   accounts in the network.
 
 ## Queries Included
 
 Below is a list of queries included in this solution.
 
 ### **1. Identify Potential Mule Accounts**  
-Scores accounts based on suspicious behavior patterns such as high-velocity flows, layering, quick pass-through transactions, etc.
+Scores accounts based on suspicious behavior patterns such as high-velocity flows,
+layering, quick pass-through transactions, etc.
 
 ### **2. Multi-hop Transaction Tracing**  
 Finds the complete chain of fund movement starting from a given account up to N hops.
@@ -99,7 +120,8 @@ Uses graph connectivity to identify tightly linked groups behaving in coordinate
 Compares current account transaction behavior against its own historical patterns.
 
 ### **6. Account Profile Explorer**  
-Retrieves everything related to a specific account: customer, devices, IPs, merchants, inflow/outflow, partner accounts, and more.
+Retrieves everything related to a specific account: customer, devices, IPs,
+merchants, inflow/outflow, partner accounts, and more.
 
 ### **7. Counterparty Risk Aggregation**  
 Measures the risk level of counterparties transacting with a given account.
@@ -169,13 +191,15 @@ Load data into the schema by running the local loading job script:
 
 ### Step 1: Insert Edges for Merchant and Card Networks
 
-To initiate the `wcc` and `pagerank` algorithms on the Merchant and Card network, it's essential to first execute the following two queries:
+To initiate the `wcc` and `pagerank` algorithms on the Merchant and Card network,
+it's essential to first execute the following two queries:
 
 - `account_account_with_weights`
 
 ### Step 2: Form Communities
 
-The following query runs weighted wcc algorithm using the weights on Account_Account edge.
+The following query runs weighted wcc algorithm using the weights on Account_Account 
+edge.
 
 - `tg_wcc_account_with_weights`
 
