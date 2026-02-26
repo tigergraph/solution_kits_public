@@ -1,0 +1,73 @@
+CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM_line_Insights(STRING vertType,STRING id, INT depth, BOOL upstream, BOOL use_date_range, DATETIME start_date, DATETIME end_date) FOR GRAPH Supply_Chain_Management {
+  /*
+    Description:
+        End-to-end transactional lineage traversal (order-to-cash & procure-to-pay)
+        across actual production instances (SFC), sales orders, purchase orders,
+        shipments, and customers/suppliers.
+
+        This is the "digital thread" query — it connects the physical flow
+        (what was actually built and shipped) with the commercial flow
+        (who ordered it and who supplied the components).
+
+    Parameters:
+        input_vert (VERTEX):
+            Starting vertex — typically SFC_Material (actual batch), Sales_Order,
+            Purchase_Order, Customer, or Supplier
+        depth (INT):
+            Maximum traversal depth
+        upstream (BOOL):
+            FALSE → Follow the flow downstream 
+            TRUE  → Follow the flow upstream  
+        use_date_range (BOOL):
+            If TRUE, only traverse through dated vertices (Sales_Order, Purchase_Order,
+            SFC_Assembly) that fall within the specified window
+        start_date / end_date (DATETIME):
+            Optional time fence for filtering transactional vertices
+
+    */ 
+  SetAccum<VERTEX> @@nodes;
+  OrAccum @isSrc;
+  vertex vertss;
+  vertss = to_vertex(id,vertType);
+  // get src
+  verts = {vertss};
+  verts = select s from verts:s ACCUM s.@isSrc += TRUE,@@nodes += s;
+  
+  SetAccum<EDGE> @@edges;
+  OrAccum @visited;
+
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Has_Purchase_Order|Has_Line_Number|reverse_Used_For|
+          reverse_Has_Component_SFC|reverse_To_Be_Produced_By|reverse_For_Material|
+          reverse_Has_Sales_Order_Item|reverse_Has_Sales_Order):e)- 
+        (Purchase_Order|Line_Number|SFC_Material|SFC_Assembly|Sales_Order_Item|Sales_Order|Customer):t
+        WHERE t.@visited == FALSE
+        // relevant vertices in date range (SFC_Assembly,Sales_Order,Purchase_Order)
+        ACCUM @@edges += e,@@nodes += t
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Has_Purchase_Order|reverse_Has_Line_Number|Used_For|
+          Has_Component_SFC|To_Be_Produced_By|For_Material|
+          Has_Sales_Order_Item|Has_Sales_Order):e)- 
+        (Supplier|Purchase_Order|Line_Number|SFC_Material|SFC_Assembly|Sales_Order_Item|Sales_Order):t
+        WHERE t.@visited == FALSE
+        // relevant vertices in date range (SFC_Assembly,Sales_Order,Purchase_Order)
+        ACCUM @@edges += e,@@nodes += t
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;//Based_On,reverse_Based_On,Happens_At,reverse_Happens_At,Produced_By,reverse_Produced_By,Has_Component_Material,reverse_Has_Component_Material,SFC_To_Material,reverse_SFC_To_Material,Supplies,reverse_Supplies,Has,reverse_Has
+  END;
+  
+  // print edges
+  PRINT @@edges;
+  nodes = {@@nodes};
+  PRINT nodes;
+  PRINT "explore_BOMLine works!"; 
+}

@@ -441,7 +441,7 @@
                             }
                         ]
                     },
-                    "graphName": "AntiFraud",
+                    "graphName": "Supply_Chain_Management",
                     "hideWidgetName": false,
                     "id": "jiFArchKghkbBhGC4d548q",
                     "patternLimit": 5,
@@ -853,7 +853,7 @@
                             }
                         ]
                     },
-                    "graphName": "AntiFraud",
+                    "graphName": "Supply_Chain_Management",
                     "hideWidgetName": false,
                     "id": "7GwzFLnQ5dDDVtUtVx7mPv",
                     "patternLimit": 5,
@@ -1041,7 +1041,7 @@
                                 "id": "input_35dZipma5w14zcPa9srhP7",
                                 "name": "vertType",
                                 "settings": {
-                                    "graphName": "AntiFraud",
+                                    "graphName": "Supply_Chain_Management",
                                     "open": false,
                                     "options": [
                                         {
@@ -1111,7 +1111,7 @@
                             }
                         ]
                     },
-                    "graphName": "AntiFraud",
+                    "graphName": "Supply_Chain_Management",
                     "hideWidgetName": false,
                     "id": "wGYxHtNz9dmfUBHvh8vi8a",
                     "patternLimit": 5,

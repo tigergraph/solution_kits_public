@@ -1,0 +1,37 @@
+CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM_insights(STRING vertType,STRING id, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management { 
+  
+  SetAccum<EDGE> @@edges;
+  SetAccum<VERTEX> @@nodes;
+  OrAccum @visited;
+  OrAccum @isSrc;
+  vertex vertss;
+  vertss = to_vertex(id,vertType);
+  // get src
+  verts = {vertss};
+  verts = select s from verts:s ACCUM s.@isSrc += TRUE,@@nodes += s;
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Supplies|reverse_Has_Component_Material|reverse_Produced_By):e)- (Material|BOM):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e,@@nodes += t
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Supplies|Has_Component_Material|Produced_By):e)- (Material|BOM|Supplier):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e,@@nodes += t
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;
+  END;
+  
+  // print edges
+  PRINT @@edges;
+  nodes = {@@nodes};
+  PRINT nodes;
+}
