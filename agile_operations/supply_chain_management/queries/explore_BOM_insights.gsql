@@ -1,5 +1,28 @@
 CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM_insights(STRING vertType,STRING id, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management { 
-  
+    /*
+    Query Name: explore_BOM_insights
+      Multi-level BOM exploration (downstream) or where-used analysis (upstream)
+      starting from a vertex identified by (vertType, id).
+
+    Key Use Cases:
+      . Explode a material/BOM into its components and related suppliers (downstream)
+      . Reverse trace: find BOMs/material relationships and supply paths (upstream)
+      . Useful for impact analysis, sourcing visibility, and BOM troubleshooting.
+
+    Parameters:
+      vertType (STRING):
+        Vertex type name of the starting vertex (e.g., Material, BOM, Supplier)
+      id (STRING):
+        Primary/external ID of the starting vertex (converted via to_vertex(id, vertType))
+      depth (INT):
+        Maximum traversal depth
+      upstream (BOOL):
+        TRUE  -> Where-used / reverse trace
+        FALSE -> BOM explosion / forward trace
+
+    Output:
+      Prints the traversed edge set (@@edges) and vertex set (@@nodes).
+  */
   SetAccum<EDGE> @@edges;
   SetAccum<VERTEX> @@nodes;
   OrAccum @visited;

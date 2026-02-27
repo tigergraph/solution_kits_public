@@ -10,9 +10,12 @@ CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM_line_Insights(STRING vertType,ST
         (who ordered it and who supplied the components).
 
     Parameters:
-        input_vert (VERTEX):
-            Starting vertex — typically SFC_Material (actual batch), Sales_Order,
-            Purchase_Order, Customer, or Supplier
+        vertType (STRING):
+            Vertex type name of the starting vertex — typically SFC_Material (actual batch),
+            Sales_Order, Purchase_Order, Customer, or Supplier
+        id (STRING):
+            Primary/external ID of the starting vertex (paired with vertType and converted
+            to a vertex via to_vertex(id, vertType))
         depth (INT):
             Maximum traversal depth
         upstream (BOOL):
