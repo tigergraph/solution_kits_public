@@ -467,3 +467,81 @@ async function main() {
 }
 
 main();
+
+async function generateFileForImportSolution() {
+  const dir = "solution_metadata";
+  const list_data = [];
+  const solutions = getAllSolutions();
+  const metadataList = [];
+
+  fs.mkdirSync(dir, { recursive: true });
+
+  for (let solution of solutions) {
+    const { metadata, queries: { first, last } = {} } = await getSolution(solution);
+
+    if (metadata.production === false) {
+      console.log("hide solution", metadata.name);
+      continue;
+    }
+
+    const solutionDetails = await getSolutionDetail(
+      solution,
+      first || [],
+      last || [],
+      metadata.graph,
+      metadata.is_library
+    );
+
+    if (metadata.icon) {
+      metadata.icon = dir + "/" + metadata.icon.slice(metadata.icon.indexOf(solution));
+    }
+    if (metadata.images) {
+      metadata.images = metadata.images.map((image) => {
+        return dir + "/" + image.slice(image.indexOf(solution));
+      });
+    }
+
+    metadataList.push({
+      ...metadata,
+      path: solution,
+      initQuery: solutionDetails.lastQuery,
+    });
+
+
+    if (!metadata.is_library) {
+      // https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/<solution>/4.x/solution_with_data.tar.gz
+      const solution_with_data = `https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/${solution}/4.x/solution_with_data.tar.gz`;
+      const solution_without_data = `https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/${solution}/4.x/solution_without_data.tar.gz`;
+      list_data.push({
+        name: metadata.name,
+        path: solution,
+        graph: metadata.graph,
+        solution_with_data,
+        solution_without_data,
+      });
+    }
+
+    // copy images and icon (kept from dev branch)
+    fs.mkdirSync(`${dir}/${solution}/meta`, { recursive: true });
+
+    if (fs.existsSync(`${solution}/meta/icon.png`)) {
+      fs.copyFileSync(`${solution}/meta/icon.png`, `${dir}/${solution}/meta/icon.png`);
+    } else if (fs.existsSync(`${solution}/meta/icon.jpg`)) {
+      fs.copyFileSync(`${solution}/meta/icon.jpg`, `${dir}/${solution}/meta/icon.jpg`);
+    } else if (fs.existsSync(`${solution}/meta/icon.svg`)) {
+      fs.copyFileSync(`${solution}/meta/icon.svg`, `${dir}/${solution}/meta/icon.svg`);
+    }
+
+    if (fs.existsSync(`${solution}/meta/images`)) {
+      fs.mkdirSync(`${dir}/${solution}/meta/images`, { recursive: true });
+      const images = globSync([`${solution}/meta/images/*`]);
+      for (let image of images) {
+        const fileName = path.basename(image);
+        fs.copyFileSync(image, `${dir}/${solution}/meta/images/${fileName}`);
+      }
+    }
+  }
+
+  fs.writeFileSync(`${dir}/solution_list.json`, JSON.stringify(metadataList, null, 2));
+  fs.writeFileSync(`${dir}/solution_data.json`, JSON.stringify(list_data, null, 2));
+}
