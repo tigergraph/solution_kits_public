@@ -1,6 +1,25 @@
 CREATE OR REPLACE QUERY device_failure_impact_radius_visualization_with_subgraph_topology (
     VERTEX<Device> device
 ) {
+    /*  
+  Query Name:
+    device_failure_impact_radius_visualization_with_subgraph_topology
+
+  Purpose:
+    1. Build the subgraph that contains the input device (based on connectivity).
+    2. Explore and detect devices that have alternative network paths (redundancy).
+    3. Identify devices that will be impacted (fail) if the given device fails.
+    4. Collect and return visualization data: subgraph topology and failure impact edges.
+
+  Input:
+    - device: The starting device whose failure impact we want to analyze.
+
+  Output:
+    - all_vertices_in_subgraph: Devices in the connectivity region of the input device.
+    - @@edges_to_display_in_subgraph: Edges representing overall subgraph structure.
+    - impacted_devices: Devices that do not have an alternative path (will fail).
+    - @@edges_to_display: Edges among impacted devices (failure impact radius).
+    */
     SetAccum<EDGE> @@edges_to_display;
     SetAccum<EDGE> @@edges_to_display_in_subgraph;
     OrAccum<BOOL> @has_alternative_path;

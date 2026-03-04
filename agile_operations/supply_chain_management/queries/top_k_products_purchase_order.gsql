@@ -1,0 +1,32 @@
+ CREATE OR REPLACE QUERY top_k_products_purchase_order(INT k = 10) { 
+  /* 
+  Description:
+        Global Top-K Most Purchased Materials (by total ordered quantity)
+        across all Purchase Orders in the entire graph.
+
+        Reveals true consumption drivers - the raw, semi-finished, or finished
+        materials that dominate procurement volume. This is the real "voice of
+        the supply chain" for demand and spend patterns.
+
+    Parameters:
+        k (INT, default 10):
+            Number of top materials to return (e.g., 10, 25, 50, 100)
+
+    Output:
+        Ranked heap of SFC_Material vertices with total purchased quantity
+  */ 
+  
+  TYPEDEF TUPLE<VERTEX p, INT quantity> prod_tuple;
+  
+  HeapAccum<prod_tuple>(k,quantity DESC, p ASC) @@prod_heap;
+  
+  Start = {Purchase_Order.*};
+  
+  res = SELECT p FROM Start:s -(Has_Line_Number:i)- Line_Number:p;
+  
+  res = SELECT p FROM res:r -(reverse_Used_For:s)- SFC_Material:p
+          ACCUM
+            @@prod_heap += prod_tuple(p,r.quantity);
+  
+  PRINT @@prod_heap;
+}

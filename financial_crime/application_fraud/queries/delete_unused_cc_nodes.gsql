@@ -1,5 +1,20 @@
 CREATE OR REPLACE DISTRIBUTED QUERY delete_unused_cc_nodes(INT num_of_batches = 1, INT batch_id = 0) { 
-  
+/*
+    Description:
+        Deletes unused Connected_Component vertices in batches 
+
+    Parameters:
+        num_of_batches:
+            Total number of partitions to divide Connected_Component vertices
+            into. The query must be executed once per batch_id from 0 to
+            num_of_batches - 1 to cover all vertices.
+        batch_id:
+            Index of the current batch to process (0-based).
+
+    Output:
+        Prints a summary message indicating how many unused
+        Connected_Component vertices were deleted for the current batch.
+*/
   SumAccum<INT> @@count;
   
   start = {Connected_Component.*};

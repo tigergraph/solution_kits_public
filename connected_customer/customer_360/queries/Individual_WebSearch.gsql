@@ -1,4 +1,16 @@
 CREATE DISTRIBUTED QUERY Individual_WebSearch(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  /*
+    Description:
+        Returns Individuals who have performed a web search activity.
+
+    Parameters:
+        (None)
+        Uses all SessionID vertices in the graph.
+
+    Output:
+        individuals:
+          Individuals (vertices) that have used web_sessions.
+          */
   start = {SessionID.*};
   
   web_sessions = SELECT s FROM start:s - (action:e) - WebSearch:t;

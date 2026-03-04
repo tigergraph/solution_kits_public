@@ -1,5 +1,20 @@
 CREATE DISTRIBUTED QUERY batch_application_distance_and_path(INT depth=5, STRING output_file_path = "/home/tigergraph/gsql_output/batch_application_distance_and_path_features.csv") { 
+/*
+    Description:
+        For each Application, exports to CSV the shortest-hop distance
+        and PII-based connection path to any reachable fraudulent
+        Applications, along with their connected-component ids.
 
+    Parameters:
+        depth:
+            Maximum number of hops from the source Application when
+            traversing via PII links.
+        output_file_path:
+            Absolute path of the CSV output file.
+
+    Output:
+        CSV of app-fraud distances and PII paths
+*/
   MapAccum<VERTEX<Application>, VERTEX<Connected_Component>> @@cc_map;
   MaxAccum<INT> @dis;
   MaxAccum<BOOL> @visited;

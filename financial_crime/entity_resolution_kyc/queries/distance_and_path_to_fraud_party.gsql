@@ -1,4 +1,23 @@
 CREATE OR REPLACE QUERY distance_and_path_to_fraud_party(VERTEX<Party> input, INT depth=5) {
+  /*
+  Query Name: distance_and_path_to_fraud_party
+    Real-Time Shortest Path to Fraudulent Parties
+
+  Purpose: Real-Time Risk Assessment 
+    This query is designed for near **real-time execution**, performing a single Breadth-First Search (BFS)
+    starting from a specific `Party` (e.g., a new applicant). Its goal is to quickly find the shortest 
+    distance and the precise chain of shared PII/Entities linking the input Party to any known 
+    `Fraud Party` within a specified hop `depth`.
+
+  Key Use Cases:
+    . Transaction Monitoring: Identify if a customer is closely linked to fraud before approving a transaction.
+    . New Application Scoring: Immediately flag new applicants connected to high-risk communities.
+    . Investigation: Quickly map the shortest connection path between a suspect and known fraud entities.
+
+  Parameters:
+    input: The specific Party vertex to start the search from (the target of the risk assessment).
+    depth: Maximum number of hops allowed. Keeps the search fast and focused on close-range risk.
+  */
 
   MinAccum<INT> @dis;
   OrAccum @visited;

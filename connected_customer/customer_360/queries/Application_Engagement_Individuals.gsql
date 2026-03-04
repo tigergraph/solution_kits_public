@@ -1,5 +1,17 @@
 CREATE DISTRIBUTED QUERY Application_Engagement_Individuals(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
-  start = {SessionID.*};
+/*
+    Description:
+        Returns individuals who have engaged with a product application via 
+        at least one session
+
+    Parameters:
+        (None)
+        Uses all SessionID vertices;
+
+    Output:
+        Set of Individual vertices with at least one application engagement.
+  */
+start = {SessionID.*};
   
   app_sessions = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t;
   individuals = SELECT t FROM app_sessions:s - (created_by:e) - Individual:t;

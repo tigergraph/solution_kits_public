@@ -2,6 +2,29 @@ CREATE OR REPLACE QUERY downstream_device_topology_visualization (
     VERTEX<Device> device,
     UINT k_hop_switch_limit = 3
 ) {
+    /*
+  Query Name:
+    downstream_device_topology_visualization
+
+  Purpose:
+    Visualize the downstream topology from a given device, following the device hierarchy:
+      Router -> Firewall -> Switch -> Server
+    Also explores multiple downstream Switch layers (k-hop depth traversal).
+
+  Key Features:
+    . Identifies all downstream devices classified by device type.
+    . Follows device hierarchy dynamically based on input device type.
+    . Limits multi-hop Switch traversal using k_hop_switch_limit.
+    . Returns devices and connecting edges for visualization.
+
+  Inputs:
+    - device: Starting device.
+    - k_hop_switch_limit: Maximum depth for switch-to-switch iterations (default = 3).
+
+  Outputs:
+    - impacted_devices: All discovered downstream devices.
+    - @@edges_to_display: Edges to visualize the downstream network path.
+*/
 
     SetAccum<VERTEX> @@impacted_devices;
     SetAccum<EDGE> @@edges_to_display;

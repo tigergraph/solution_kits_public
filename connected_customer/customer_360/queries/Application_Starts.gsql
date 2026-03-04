@@ -1,5 +1,19 @@
 CREATE DISTRIBUTED QUERY Application_Starts(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
-  start = {SessionID.*};
+ /*
+    Description:
+        Returns Individuals who started an application but did not submit it,
+        by comparing sessions with "start_application" vs "submit_application"
+        actions.
+
+    Parameters:
+        (None)
+        Uses all SessionID vertices;
+
+    Output:
+        unfinished_individuals: Individuals with started but unfinished
+        application sessions.
+  */
+ start = {SessionID.*};
   SetAccum<VERTEX> @@app_starts, @@app_submits, @@unfinished;
   
   app_starts = SELECT s FROM start:s - (action:e) - ApplicationEngagement:t

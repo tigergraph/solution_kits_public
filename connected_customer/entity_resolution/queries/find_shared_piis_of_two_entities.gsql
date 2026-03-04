@@ -1,7 +1,23 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE QUERY find_shared_piis_of_two_entities(VERTEX<Entity> entity_1, VERTEX<Entity> entity_2) { 
-  
+  /*
+  Query Name: find_shared_piis_of_two_entities
+    Real-Time PII Linkage Analysis between Two Entities
+
+  Purpose:
+    Given two `Entity` vertices, identify all **PII vertices** that are directly
+    shared between them.
+
+  Key Output Fields:
+    . pii_type   - The type/label of the shared PII vertex.
+    . pii_value  - The shared PII vertex instance 
+    . degree     - How many vertices share the PII
+
+  Output:
+    A list of tuples (pii_type, pii_value, degree) for each PII vertex that is
+    connected to both entities
+  */
   TYPEDEF TUPLE<pii_type STRING, pii_value VERTEX, degree INT> pii_info;
   ListAccum<pii_info> @@degrees_of_shared_piis;
 

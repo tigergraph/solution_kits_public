@@ -1,5 +1,15 @@
 CREATE DISTRIBUTED QUERY Email_Engagement_Accounts(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
-  
+  /*
+    Description:
+        Returns accounts whose representing individuals have an EmailEngagement.
+
+    Parameters:
+        (None)
+        Uses all SessionID vertices in the graph.
+
+    Output:
+        Account vertices reachable with linkage to EmailEngagement through a session
+  */
   start = {SessionID.*};
   
   email_sessions = SELECT s FROM start:s - (action:e) - EmailEngagement:t;

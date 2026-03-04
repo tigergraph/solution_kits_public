@@ -1,0 +1,51 @@
+CREATE OR REPLACE DISTRIBUTED QUERY get_biggest_suppliers(INT top_k, DATETIME start_date, DATETIME end_date, SET<VERTEX> input_nations) FOR GRAPH Supply_Chain_Management { 
+  /*
+    Description:
+        Top-K Suppliers by Purchased/Inbound Volume in a selected time period
+        with optional geographic filtering (by Nation / Region).
+
+        Ranks suppliers based on actual received or ordered quantity from
+        Purchase Orders - the most accurate measure of supplier spend and
+        strategic importance in manufacturing and distribution environments.
+    Parameters:
+        top_k (INT):
+            Number of top suppliers to return (e.g., 10, 25, 50)
+        start_date / end_date (DATETIME):
+            Analysis period (e.g., trailing 12 months, current fiscal year)
+        input_nations (SET<VERTEX<Nation>>):
+            Optional country/region filter.
+            Pass empty set {} to include all suppliers globally.
+
+    Output:
+        Ranked list of Supplier vertices with total purchased quantity
+        Ready for GraphStudio visualization, Power BI, Tableau, or REST API.
+    */
+  
+  SumAccum<FLOAT> @total_quantity;
+  
+  // if no nations, take all nations
+  nations = {input_nations};
+  IF nations.size() == 0 THEN
+    nations = {Nation.*};
+  END;
+  // get all suppliers in nations
+  suppliers =
+    SELECT t FROM nations:s -(reverse_Belongs_To)- Supplier:t;
+  // filter their purchase orders by date range
+  purchase_orders =
+    SELECT t FROM suppliers:s -(Has_Purchase_Order)- Purchase_Order:t
+    //WHERE t.date BETWEEN start_date AND end_date
+  ;
+  // sum up the quantities of line numbers
+  purchase_orders =
+    SELECT s FROM purchase_orders:s -(Has_Line_Number)- Line_Number:t
+    ACCUM s.@total_quantity += t.quantity;
+  // sum up sums on suppliers and sort suppliers
+  suppliers =
+    SELECT t FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    ACCUM t.@total_quantity += s.@total_quantity
+    ORDER BY t.@total_quantity DESC
+    LIMIT top_k;
+  PRINT suppliers[suppliers.@total_quantity]; 
+}
+

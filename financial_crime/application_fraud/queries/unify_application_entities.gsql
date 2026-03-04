@@ -1,5 +1,20 @@
 CREATE OR REPLACE DISTRIBUTED QUERY unify_application_entities() { 
+/*
+    Description:
+        Groups all Application vertices in the graph into connected
+        components via Same_Application edges, creating or updating the
+        corresponding Connected_Component vertices and Application_In_Ring
+        edges.
 
+    Parameters:
+        (None)
+
+    Output:
+        A single row with:
+            - execution_time_in_seconds : total query runtime in seconds
+            - timestamp                 : end-time timestamp for the unify
+                                         operation.
+*/
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 
   DATETIME start_time = now();
@@ -7,13 +22,13 @@ CREATE OR REPLACE DISTRIBUTED QUERY unify_application_entities() {
 
   start = {Application.*};
 
-  # Initialize: Label each vertex with its own internal ID
+  // Initialize: Label each vertex with its own internal ID
   S = SELECT x
       FROM start:x
       POST-ACCUM x.@cc_id = getvid(x)
   ;
 
-  # Propagate smaller internal IDs until no more ID changes can be done
+  // Propagate smaller internal IDs until no more ID changes can be done
   WHILE (S.size()>0) DO
       S = SELECT t
           FROM S:s -(Same_Application:e)- :t

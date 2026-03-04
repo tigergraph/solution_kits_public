@@ -3,6 +3,22 @@ CREATE OR REPLACE DISTRIBUTED QUERY get_top_k_products_by_num_applications_with_
     STRING input_application_fraud_status = "",
     STRING input_application_status = ""
 ) {
+/*
+    Description:
+        Finds top-k Products by number of linked Applications and adds an 
+        aggregated "Other" bucket for all remaining Products.
+
+    Parameters:
+        top_k:
+            Number of top Products to return
+        input_application_fraud_status:
+            Optional fraud-status filter 
+        input_application_status:
+            Optional Application.status filter
+
+    Output:
+        Summary of top-k Products and application counts.
+*/
     TYPEDEF TUPLE <
         VERTEX<Product> product_vertex,
         STRING product_id,

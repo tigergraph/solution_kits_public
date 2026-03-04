@@ -3,6 +3,31 @@ CREATE OR REPLACE QUERY find_potential_incident_source_of_event_by_time (
     INT max_radius = 3,
     INT num_seconds_before_event_start = 3600
 ) {
+    /*
+  Query Name:
+    find_potential_incident_source_of_event_by_time
+
+  Purpose:
+    Identifies potential root-cause incidents for a given input event by:
+      . Retrieving impacted devices of the event
+      . Exploring connected devices within a specified hop radius
+      . Scanning for past incident events within a defined timeframe
+      . Linking discovered incidents with their incident types
+
+  Inputs:
+    input_event - The event vertex to investigate potential source incidents for
+    max_radius - Max number of hops allowed for device connectivity exploration (default: 3)
+    num_seconds_before_event_start - Time window (in seconds) before input_event.timestamp to search for related incidents (default: 3600)
+
+  Outputs:
+    . input_event_set - Original event input
+    . related_devices_within_radius - Connected devices marked by event radius
+    . incident_events_from_related_devices - Incident events found in time range
+    . incidents_from_related_devices - Linked incident entities
+    . incident_types_of_related_devices - Final categorized incident types
+    . @@edges_to_display - All traversal edges for visualization/UI mapping
+
+*/
     SetAccum<VERTEX> @@related_devices_set;
     SetAccum<EDGE> @@edges_to_display;
     MinAccum<DATETIME> @@end_time_accum;

@@ -1,5 +1,25 @@
 CREATE DISTRIBUTED QUERY batch_party_distance_and_path(INT depth=5, STRING output_file_path = "/home/tigergraph/gsql_output/batch_party_distance_and_path_features.csv") { 
 
+  /*
+  Query Name: batch_party_distance_and_path
+    Fraudulent Party Linkage Analysis (Shortest Path & Distance)
+
+  Purpose: Graph Linkage Feature Generation 
+    This query is run for *every* 'Party' in the graph (a batch process) to:
+    1. Find the shortest path and distance (in hops) to any other 'Party' that is marked as **fraudulent**.
+    2. Record the precise path of shared PII/Entities that connects the two.
+    3. Generate a feature set that shows the degree of separation between a Party and known fraud.
+
+  Key Use Cases:
+    . Feature Engineering: Create "Distance-to-Fraud" and "Path-Type" features for ML models.
+    . Risk Prioritization: Identify non-fraudulent parties (is_fraud=0) that are only 1-2 hops away from known fraud.
+    . Investigation: Quickly trace the PII/Entity linkage for high-risk individuals.
+
+  Parameters:
+    depth: Maximum traversal depth (number of hops) for the search. Limits search time and focuses on close connections.
+    output_file_path: Location to save the resulting CSV file.
+  */
+
   MapAccum<VERTEX<Party>, VERTEX<Connected_Component>> @@cc_map;
   MaxAccum<INT> @dis;
   MaxAccum<BOOL> @visited;

@@ -18,6 +18,28 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_party_entities(
   DATETIME compute_entities_after_date = to_datetime("1970-01-01 00:00:00") // All entities that were created in TG after this date, will be computed to find similarity edges related to these new entities. The default value is the earliest time possible (great for the first time running this query)
 ) {
 
+  /*
+  Query Name: match_party_entities
+    Batch-Based Weighted Entity Resolution (All-Pairs Similarity)
+
+  Purpose: Full Graph De-Duplication 
+    This query is an **offline batch job** designed to find and link similar `Party` vertices 
+    across the entire graph based on shared PII/Entities. It calculates a weighted score
+    for every pair of parties connected by a shared PII, and if the score exceeds the 
+    `threshold`, it creates a `Same_As` edge between them.
+
+  Key Concepts:
+    . **Weighted Similarity:** Each shared PII type contributes a different weight to the final score.
+    . **Nested Batching:** The graph is divided into `source` and `target` batches to manage memory and parallelize the all-pairs comparison efficiently.
+    . **Super-Node Filtering:** PII nodes (e.g., a common IP address shared by millions of users) are filtered out using `pii_low_connections_limit` and `pii_high_connections_limit` to prevent false positives and poor performance.
+
+  Parameters:
+    Customer_[Entity]_weight: Weights for each PII type defining match strength.
+    num_of_source_batches/num_of_target_batches: Control the size and number of batches for distributed processing.
+    threshold: Score required to create a `Same_As` link.
+    compute_entities_after_date: Incremental processing date filter, useful for re-running the job on recent data only.
+  */
+
   ListAccum<VERTEX<Party>> @entity_list;
   MapAccum<VERTEX<Party>,FLOAT> @entity_map;
   SumAccum<INT> @@count;

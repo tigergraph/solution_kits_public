@@ -1,7 +1,20 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE DISTRIBUTED QUERY delete_unused_cc_nodes(INT num_of_batches = 1, INT batch_id = 0) FOR GRAPH Entity_Resolution { 
-  
+  /*
+  Query Name: delete_unused_cc_nodes
+    Graph Maintenance: Prune Unused Connected Component (CC) Vertices
+
+  Purpose:
+    Clean up the graph by deleting `Connected_Component` vertices that are no
+    longer referenced by any entities. Typically run after clearing CC
+    assignment edges so that orphaned CC nodes are removed.
+
+  Key Concept:
+    . Orphaned CC Nodes:
+        A `Connected_Component` vertex with `outdegree() == 0` is considered
+        unused and can be safely deleted.
+  */
   SumAccum<INT> @@count;
   
   start = {Connected_Component.*};

@@ -1,5 +1,19 @@
 CREATE OR REPLACE QUERY get_application_cc_features(VERTEX<Application> application, INT connections=25000) {
+/*
+    Description:
+        For an input Application, computes connected-component-level PII 
+        connectivity features for use in near real-time fraud analysis.
 
+    Parameters:
+        application:
+            Source Application whose CC features are
+            being computed.
+        connections:
+            Max PII vertex outdegree when traversing;
+
+    Output:
+        Summary of application CC size, fraud count, and PII connectivity.
+        */
   MapAccum<INT, INT> @@connect_component, @@distinct_name, @@distinct_dob, @@distinct_email, @@distinct_phone, @@distinct_address, @@distinct_ip, @@distinct_id, @@distinct_device, @@distinct_party, @@distinct_account, @@distinct_card, @@connected_via_name, @@connected_via_dob, @@connected_via_email, @@connected_via_phone, @@connected_via_address, @@connected_via_ip, @@connected_via_id, @@connected_via_device, @@connected_via_party, @@connected_via_account, @@connected_via_card, @@only_connected_via_name, @@only_connected_via_dob, @@only_connected_via_email, @@only_connected_via_phone, @@only_connected_via_address, @@only_connected_via_ip, @@only_connected_via_id, @@only_connected_via_device, @@only_connected_via_party, @@only_connected_via_account, @@only_connected_via_card;
   OrAccum @connected_via_name, @connected_via_dob, @connected_via_email, @connected_via_phone, @connected_via_address, @connected_via_ip, @connected_via_id, @connected_via_device, @connected_via_party, @connected_via_account, @connected_via_card;
   SetAccum<STRING> @middle_type;

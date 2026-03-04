@@ -1,4 +1,9 @@
 CREATE DISTRIBUTED QUERY delete_all(/* Parameters here */) FOR GRAPH Customer_360_Financial{ 
+  /*
+    Description:
+        Deletes all vertices and edges from the Customer_360_Financial graph,
+        effectively clearing the graph.
+  */
   all = {ANY};
 
   results = SELECT a FROM all:a - (:e) - ANY

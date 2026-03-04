@@ -1,0 +1,86 @@
+CREATE OR REPLACE DISTRIBUTED QUERY trace_BOM_line_nations(VERTEX<SFC_Material> input_fg) FOR GRAPH Supply_Chain_Management {
+  /*
+    Description:
+        Domestic vs. International Sourcing Analysis for a Specific Finished Good Batch.
+
+        Starting from a real produced instance (SFC_Material) of a finished good,
+        this query traces the full transactional BOM lineage upstream through
+        actual production and procurement events to determine:
+          . What quantity of input materials was sourced domestically
+          . What quantity was sourced internationally
+
+        This is a true "Country of Origin" and supply chain sovereignty query -
+        critical for compliance, risk, ESG, trade policy, and cost analysis.
+
+    Parameters:
+        input_fg (VERTEX<SFC_Material>):
+            A specific produced batch/instance of a finished good (actual SFC_Material vertex)
+
+    Output:
+        @@domestic_quantity      -> Total quantity sourced from the same nation as the final assembly plant
+        @@international_quantity -> Total quantity sourced from all other nations
+ */
+  OrAccum @visited;
+  MaxAccum<VERTEX> @@src_nation, @rm_nation;
+  SumAccum<FLOAT> @@domestic_quantity, @@international_quantity;
+  
+  verts (ANY) = {input_fg};
+  
+  sfc_assembly =
+    SELECT t FROM verts:s -(To_Be_Produced_By)- SFC_Assembly:t;
+  bom =
+    SELECT t FROM sfc_assembly:s -(Based_On)- BOM:t;
+  plant = 
+    SELECT t FROM bom:s -(Happens_At)- Plant:t;
+  src_nation =
+    SELECT t FROM plant:s -(Belongs_To)- Nation:t
+    POST-ACCUM @@src_nation += t;
+  
+  raw_materials (ANY) = {};
+  WHILE verts.size() > 0 DO
+    // traverse until suppliers
+    // categorize raw materials as domestic or international
+    verts =
+      SELECT t FROM verts:s -((Has_Component_SFC|To_Be_Produced_By|For_Material):e)- 
+      (SFC_Material|SFC_Assembly):t
+      WHERE t.@visited == FALSE
+      POST-ACCUM
+        s.@visited = TRUE;
+  
+    // collect raw materials (sfc_materials with edge to line number)
+    temp_raw_materials =
+      SELECT s FROM verts:s WHERE s.outdegree("Used_For") > 0;
+    raw_materials = raw_materials UNION temp_raw_materials;
+  END;
+  
+  // traverse from raw materials -> line number -> purchase order -> supplier (pass in MaxAccum)
+  line_numbers =
+    SELECT t FROM raw_materials:s -(Used_For)- Line_Number:t
+    POST-ACCUM t.@visited += TRUE;
+  purchase_orders =
+    SELECT t FROM line_numbers:s -(reverse_Has_Line_Number)- Purchase_Order:t
+    ACCUM t.@visited += TRUE;
+  suppliers =
+    SELECT t FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    POST-ACCUM t.@visited += TRUE;
+  suppliers =
+    SELECT s FROM suppliers:s -(Belongs_To)- Nation:t
+    POST-ACCUM t.@rm_nation += t;
+  purchase_orders =
+    SELECT s FROM purchase_orders:s -(reverse_Has_Purchase_Order)- Supplier:t
+    ACCUM s.@rm_nation += t.@rm_nation;
+  line_numbers =
+    SELECT s FROM line_numbers:s -(reverse_Has_Line_Number)- Purchase_Order:t
+    ACCUM s.@rm_nation += t.@rm_nation;
+  raw_materials =
+    SELECT s FROM raw_materials:s -(Used_For)- Line_Number:t
+    ACCUM
+      IF t.@rm_nation == @@src_nation THEN
+        @@domestic_quantity += s.quantity
+      ELSE
+        @@international_quantity += s.quantity
+      END;
+  
+  PRINT @@domestic_quantity, @@international_quantity; 
+}
+

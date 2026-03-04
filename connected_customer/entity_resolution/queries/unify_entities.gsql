@@ -1,7 +1,27 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE DISTRIBUTED QUERY unify_entities() FOR GRAPH Entity_Resolution { 
+  /*
+  Query Name: unify_entities
+    Finalize Entity Resolution: Connected Component Assignment for Similar Entities
 
+  Purpose:
+    Using the existing `Same_As` similarity edges created by `match_entities`, we
+    group all connected `Entity` vertices into communities, then each community 
+    is a `Connected_Component` vertex linked by `Entity_In_Ring` edges.
+
+  Core Logic
+    1. Each `Entity` vertex is labeled with its own internal ID 
+    2. The smallest ID is iteratively propagated across `Same_As` edges until
+       all vertices in a connected group share the same ID.
+    3. For each final ID, a `Connected_Component` vertex is created and every
+       member `Entity` is connected to it via `Entity_In_Ring`.
+
+  Output:
+    . One `Connected_Component` vertex per connected group of `Entity` vertices.
+    . One `Entity_In_Ring` edge from each `Entity` to its community.
+    . Printed execution time 
+  */
   MinAccum<INT> @cc_id; // Each vertex's tentative component id
 
   DATETIME start_time = now();

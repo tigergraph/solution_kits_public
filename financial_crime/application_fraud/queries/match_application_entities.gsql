@@ -17,6 +17,15 @@ CREATE OR REPLACE DISTRIBUTED QUERY match_application_entities(
   INT pii_high_connections_limit = 25000, // maximum out degree of an attribute. The case will be skipped if the same attribute is connected to too many entities
   DATETIME compute_entities_after_date = to_datetime("1970-01-01 00:00:00") // All entities that were created in TG after this date, will be computed to find similarity edges related to these new entities. The default value is the earliest time possible (great for the first time running this query)
 ) {
+/*
+    Description:
+        Runs batched entity resolution on all Applications using weighted PII 
+        similarity and inserts Same_Application edges for pairs whose score 
+        exceeds a threshold.
+
+    Output:
+        Summary of matched pairs and score statistics plus total execution time.
+*/
 
   ListAccum<VERTEX<Application>> @entity_list;
   MapAccum<VERTEX<Application>,FLOAT> @entity_map;

@@ -1,15 +1,22 @@
-CREATE DISTRIBUTED QUERY Individuals_No_Application(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
-  /* Find individuals who looked at a product but never started an application */ 
-  sessions = {SessionID.*};
-  
-  # Sessions with ProductBrowse or Websearch
-  
-  interest = SELECT s FROM sessions:s - (action:e) - :t
-            WHERE t.type != "ApplicationEngagement"; 
-  
-  individuals = SELECT t FROM interest:s - (created_by:e) - Individual:t;
-  
-  PRINT individuals;
+CREATE OR REPLACE DISTRIBUTED QUERY Individuals_No_Application()
+FOR GRAPH Customer_360_Financial SYNTAX V1 {
+  // Find individuals who never started an application
+
+  all_people = {Individual.*};
+
+  // Any session that has ApplicationEngagement
+  app_sessions = SELECT s
+                    FROM SessionID:s -(action:e1)- ApplicationEngagement:a;
+
+  // Individuals who have at least one such session
+  applied_people = SELECT i
+                      FROM app_sessions:s -(created_by:e2)-> Individual:i;
+
+  // People with no application sessions
+  result = all_people MINUS applied_people;
+
+  PRINT result;
 }
 
-UPDATE DESCRIPTION OF QUERY Individuals_No_Application "Return individuals who have never started an application but have looked at products"
+
+UPDATE DESCRIPTION OF QUERY Individuals_No_Application "Return individuals who have not made an application"

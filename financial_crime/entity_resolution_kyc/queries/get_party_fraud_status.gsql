@@ -1,4 +1,23 @@
 CREATE DISTRIBUTED QUERY get_party_fraud_status(SET<VERTEX<Party>> parties) { 
+
+  /*
+  Query Name: get_party_fraud_status
+    Bulk Retrieval of Party Fraud Status
+
+  Purpose: Data Lookup and Status Verification
+    This query takes a set of specific `Party` vertices as input and quickly returns 
+    the value of their `is_fraud` attribute. It is typically used for external systems 
+    to retrieve known labels for downstream analysis, model evaluation, or auditing. 
+    It performs no graph traversal, making it extremely fast.
+
+  Key Use Cases:
+    . Model Evaluation: Retrieve ground truth labels for a set of Parties for model performance testing.
+    . System Integration: Fetch current fraud flags for multiple entities efficiently.
+    . Audit and Reporting: Generate a quick report on the current status of specific accounts.
+
+  Parameters:
+    parties: A set of Party vertex IDs whose fraud status needs to be retrieved.
+  */
   
   MapAccum<VERTEX<Party>, INT> @@fraud_status;
   

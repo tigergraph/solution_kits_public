@@ -1,4 +1,27 @@
-CREATE OR REPLACE QUERY find_unsecured_servers_visualization (UINT k_hop_switch_limit = 3) { 
+CREATE OR REPLACE QUERY find_unsecured_servers_visualization (UINT k_hop_switch_limit = 3) {
+    /*
+  Query: find_unsecured_servers_visualization
+
+  Purpose:
+    Visualizes unsecured network paths from Routers to Servers through Switches.
+    It identifies Servers that are reachable via Switches without passing through security devices (like Firewalls).
+
+  What It Does:
+    . Finds all Routers, Switches, and Servers.
+    . Traverses paths from Routers -> Switches -> Servers using Connect_To edges.
+    . Expands through Switch-to-Switch connections up to 'k_hop_switch_limit' hops.
+    . Collects all involved vertices and edges for visualization.
+
+  Key Outputs:
+    - routers_to_display     -> Starting routers
+    - switches_to_display    -> Switches on the unsecured path
+    - servers_to_display     -> Potentially unsecured servers
+    - edges_to_display       -> All traversal edges for graph visualization
+
+  Parameter:
+    k_hop_switch_limit -> Maximum number of Switch-to-Switch traversal hops (default: 3)
+
+*/
     
     SetAccum<VERTEX> @@routers_to_display;
     SetAccum<VERTEX> @@switches_to_display;

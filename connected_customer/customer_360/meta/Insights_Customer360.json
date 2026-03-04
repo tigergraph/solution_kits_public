@@ -1,0 +1,406 @@
+{
+    "defaultGraph": "Customer_360_Financial",
+    "iconURL": "/insights/static/media/circle-dollar-sign.8d7e49ebacc3cd7e7d503996e0fa61ed.svg",
+    "id": "3XoL8Yj78BwTk7C1KUSXKs",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "4hyu4V6Vf7jMG9S7ANWLH3": {
+                    "chartSettings": {
+                        "markdown": "# Customer 360 – Financial Overview\n\nThis dashboard is built on the **Customer_360_Financial** graph from the TigerGraph solution kit.  \nIt combines **Individuals, Accounts, Products, Sessions, and Engagement Events** into a single, connected view so you can analyze customer behaviour across digital touchpoints.\n\nUse this page as your **high-level summary** of customer activity and engagement.  \nOther pages (Engagement, Funnel & Applications, Segments, Customer Detail) can be added later to drill into specific areas.\n\n---\n\n## What data is this using?\n\nThis application uses the schema and sample data provisioned by the solution kit:\n\n- **Individuals** and their **Accounts**\n- **Products** held by those accounts (Loans, Credit Cards)\n- **Sessions** and **Engagement events**:\n  - Web search, product browsing, application-related events\n  - Email interactions\n  - App / device activity\n- **Contact information**, tied back to individuals and accounts\n\nAll widgets on this page read from the `Customer_360_Financial` graph.  \nMost logic is implemented as **interpreted GSQL queries** in the dashboard (e.g. “engaged customers in date range”, “customers with no engagement”, “engaged vs not engaged split”).\n\n---\n\n## How to read this page\n\n### 1. Global Filters (top)\n\nUse the controls at the top of the page to change the scope of most metrics:\n\n- **Date Range** – `start_date` / `end_date`  \n  Used by the engagement KPIs, the engagement split chart, the trend widget, and the graph.\n\n- **Top-K Customers for Graph** – `top_k_customers`  \n  Controls how many high-engagement customers are included in the network graph.\n\n> Note: This kit ships with **sample data**, so trends and counts may look sparse.  \n> In a real environment, the same queries will surface much richer patterns.\n\n---\n\n### 2. KPI Strip – “Who do we have, and who is active?”\n\nThe top row of **KPI tiles** answers the basic health questions:\n\n- **Total Customers**  \n  Total number of `Individual` vertices in the graph.  \n  This gives you the size of the customer base represented in the dataset.\n\n- **Engaged Customers (in range)**  \n  Customers who have at least one **Session** with at least one **action** between `start_date` and `end_date`.  \n  This is calculated from sessions whose `Created_On` falls within the selected window and have outgoing `\"action\"` edges.\n\n- **Customers with No Engagement**  \n  Individuals who exist in the graph but **have never had any session with actions**.  \n  This highlights dormant or unreachable customers who might need re-activation or data-quality review.\n\nUse these numbers together to understand:\n\n- How large the addressable base is.\n- What share of that base is actually active in the selected time window.\n- How much “hidden potential” sits in never-engaged customers.\n\n---\n\n### 3. Engagement Snapshot – “Who is active vs not?”\n\nThis section gives a quick **segmentation of the base**:\n\n- **Engaged vs Not Engaged (Pie Chart)**  \n  Splits customers into two segments for the selected date range:\n  - **Engaged** – at least one session with actions in the window  \n  - **Not Engaged** – no engaged sessions in the window  \n\nThis uses the same definition as the Engaged Customers KPI and is driven by an interpreted query that counts how many Individuals fall into each bucket.\n\nUse this to answer:\n\n- “What fraction of my base was active in this period?”\n- “If I ran a campaign, did the engaged slice grow?”\n\n---\n\n### 4. Activity Trend (Sample Data)\n\n> *Optional / demo:* Because the solution kit uses a small synthetic dataset,  \n> activity over time can look sparse or spiky. In a real deployment, this chart becomes much more informative.\n\n- **Engaged Sessions Over Time (Line Chart)**  \n  Plots engaged sessions over time (e.g. per month) within the selected date range.  \n  Each point represents the number of sessions that:\n  - Occurred between `start_date` and `end_date`, and  \n  - Have at least one `\"action\"` edge.\n\nUse this as a **sanity check** that queries and filters are wired correctly.  \nIn production data, this widget will highlight peaks after campaigns, seasonal patterns, or drops in engagement.\n\n---\n\n### 5. Network Snapshot – “What does engagement look like as a graph?”\n\nThe bottom section shows a small **360° network slice** instead of just numbers:\n\n- **Top Engaged Customers Network (Graph Widget)**  \n  Shows the ego-network for the most engaged customers in the selected date range:\n  - **Individuals**: the top-K customers ranked by engaged session count  \n  - **Sessions**: sessions (with actions) connected to those customers in the same window\n\nThe widget uses an interpreted query to:\n\n1. Find all engaged sessions within `start_date` / `end_date`.  \n2. Aggregate session counts per `Individual`.  \n3. Select the top-K customers (`top_k_customers`).  \n4. Bring in their related sessions so the graph widget can visualize the connections.\n\nUse this graph to:\n\n- Visually inspect which customers are driving the most digital activity.\n- Explain the value of a connected Customer 360° view in demos.\n- Validate that the schema and engagement edges (`created_session`, `\"action\"`, etc.) are wired as expected.\n\n---\n\n## Where to go next\n\nThis Overview page is designed as a **starting point** for analysts:\n\n- Start here to understand **how many customers you have**, **how many are engaged**, and **how that engagement is distributed**.\n- If a number or slice looks unusual (e.g. very high never-engaged count, sudden drop in engaged customers),  \n  use dedicated pages (to be added) such as:\n  - **Engagement** – channel usage, engagement by segment, session-level patterns  \n  - **Funnel & Applications** – application starts/submissions, drop-off by stage  \n  - **Segments** – product holdings, engagement tiers, region, or other attributes  \n  - **Customer Detail** – a focused 360° view for a single Individual\n\nAs you extend the app (e.g. add application KPIs or product splits), you can come back and expand this markdown to describe the new widgets. For now, it reflects the **current depth** of the dashboard you’ve actually built.\n"
+                    },
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "4hyu4V6Vf7jMG9S7ANWLH3",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Overview Header & Help",
+                    "type": "markdown",
+                    "version": "1763474010331720264"
+                },
+                "89P8HpShYntxmhLaJgi8sF": {
+                    "chartSettings": {},
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "89P8HpShYntxmhLaJgi8sF",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY () FOR GRAPH Customer_360_Financial {\n\n  // All individuals in the graph\n  all_people = {Individual.*};\n\n  // All sessions that have at least one action\n  all_sessions = {SessionID.*};\n\n  engaged_sessions = SELECT s\n    FROM all_sessions:s\n    WHERE s.outdegree(\"action\") > 0;\n\n  // All individuals who *do* have at least one engaged session\n  engaged_customers = SELECT i\n    FROM all_people:i -(created_session>:cs)- engaged_sessions:s;\n\n  // Now compute the set difference: all_people - engaged_customers\n  never_engaged = all_people MINUS engaged_customers;\n\n  // KPI: number of never-engaged customers\n  PRINT never_engaged.size() AS customers_with_no_engagement;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Customers With No Engagement",
+                    "type": "value",
+                    "version": "1763462170883246644"
+                },
+                "8KvjFYQviXDrcQhcr7Y1kZ": {
+                    "chartSettings": {},
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "8KvjFYQviXDrcQhcr7Y1kZ",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY (\n  DATETIME start_date,\n  DATETIME end_date,\n  INT      top_k\n)\nFOR GRAPH Customer_360_Financial SYNTAX V2 {\n\n  // Count sessions per individual\n  SumAccum<INT> @sess_ct;\n\n  // Base sets\n  all_people   = {Individual.*};\n  all_sessions = {SessionID.*};\n\n  // 1) Sessions in the window with at least one action\n  engaged_sessions = SELECT s\n    FROM all_sessions:s\n    WHERE s.Created_On >= start_date\n      AND s.Created_On <  end_date\n      AND s.outdegree(\"action\") > 0;\n\n  // 2) Individuals who own those engaged sessions, with session counts\n  engaged_customers = SELECT i\n    FROM all_people:i -(created_session>:cs)- engaged_sessions:s\n    ACCUM i.@sess_ct += 1;\n\n  // 3) Top-K engaged customers by session count\n  top_customers = SELECT i\n    FROM engaged_customers:i\n    ORDER BY i.@sess_ct DESC\n    LIMIT top_k;\n\n  // 4) Sessions for those top customers in the same window\n  top_sessions = SELECT s\n    FROM top_customers:i -(created_session>:cs)- engaged_sessions:s;\n\n  // 5) Output vertex sets for the graph widget\n  PRINT top_customers;\n  PRINT top_sessions;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Top K Engaged Customers",
+                    "type": "internal-graph",
+                    "version": "1763473737976082290"
+                },
+                "inoZB26qaA23sNaQdAHUHT": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "segment",
+                                "type": "string"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "segment",
+                            "value"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "value",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "inoZB26qaA23sNaQdAHUHT",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY (\n  DATETIME start_date,\n  DATETIME end_date\n)\nFOR GRAPH Customer_360_Financial SYNTAX V2 {\n\n  // Each record is: { segment: \"Engaged\"/\"Not Engaged\", value: count }\n  TYPEDEF TUPLE <STRING segment, INT value> SegmentRec;\n  BagAccum<SegmentRec> @@segments;\n\n  // Global counters\n  SumAccum<INT> @@engaged_count;\n  SumAccum<INT> @@not_engaged_count;\n\n  // Base sets\n  all_people   = {Individual.*};\n  all_sessions = {SessionID.*};\n\n  // 1) Sessions in the window with at least one action\n  engaged_sessions = SELECT s\n    FROM all_sessions:s\n    WHERE s.Created_On >= start_date\n      AND s.Created_On <  end_date\n      AND s.outdegree(\"action\") > 0;\n\n  // 2) Individuals who have at least one such session\n  engaged_customers = SELECT i\n    FROM all_people:i -(created_session>:cs)- engaged_sessions:s;\n\n  // 3) Count engaged customers\n  count_engaged = SELECT i\n    FROM engaged_customers:i\n    ACCUM @@engaged_count += 1;\n\n  // 4) Individuals who are NOT engaged in this window\n  not_engaged_customers = all_people MINUS engaged_customers;\n\n  // 5) Count not-engaged customers\n  count_not = SELECT i\n    FROM not_engaged_customers:i\n    ACCUM @@not_engaged_count += 1;\n\n  // 6) Build the two segment records (no ACCUM, just body-level assignments)\n  @@segments += SegmentRec(\"Engaged\",     @@engaged_count);\n  @@segments += SegmentRec(\"Not Engaged\", @@not_engaged_count);\n\n  // 7) Output for the pie chart\n  PRINT @@segments;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "New Widget",
+                    "type": "pie",
+                    "version": "1763462945105139904"
+                },
+                "rnTgCXrPVVi7XiTUoWMtgu": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "day",
+                                "type": "string"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "day",
+                            "sessions"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "sessions",
+                                "type": "number"
+                            }
+                        ],
+                        "valueAggregation": [
+                            {
+                                "id": "SUM"
+                            }
+                        ]
+                    },
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "rnTgCXrPVVi7XiTUoWMtgu",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY (\n  DATETIME start_date,\n  DATETIME end_date\n)\nFOR GRAPH Customer_360_Financial SYNTAX V2 {\n\n  // Each record: { day: \"YYYY-MM-DD\", sessions: 1 }\n  TYPEDEF TUPLE <STRING day, INT sessions> DayRec;\n  BagAccum<DayRec> @@rows;\n\n  all_sessions = {SessionID.*};\n\n  // Sessions in the window with at least one action\n  engaged_sessions = SELECT s\n    FROM all_sessions:s\n    WHERE s.Created_On >= start_date\n      AND s.Created_On <  end_date\n      AND s.outdegree(\"action\") > 0\n    ACCUM\n      // One row per engaged session, bucketed by day string\n      @@rows += DayRec(SUBSTR(to_string(s.Created_On), 0, 10), 1);\n\n  PRINT @@rows;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Engaged Trend",
+                    "type": "line",
+                    "version": "1763472119725255424"
+                },
+                "uwSbY4oNEapyvoWWxeRhPq": {
+                    "chartSettings": {},
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "uwSbY4oNEapyvoWWxeRhPq",
+                    "memoryLimit": 0,
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY() FOR GRAPH Customer_360_Financial {\n  \n    // Get all customer vertices\n  all_customers = {Individual.*};\n\n  // Print the total number of customers\n  PRINT all_customers.size();\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Total Customers",
+                    "type": "value",
+                    "version": "1763456053754105891"
+                },
+                "v5PQtWshtbjLcMV6KkKsHP": {
+                    "chartSettings": {
+                        "inputStates": [
+                            {
+                                "dataType": "datetime",
+                                "id": "input_1pVKxX1oUujfsHEQgTF8vD",
+                                "label": "Start Date",
+                                "name": "start_date",
+                                "placeholder": "YYYY-MM-DD",
+                                "settings": {},
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "datetime",
+                                "id": "input_hVV5pmWdGHS6j8yxWDU9eB",
+                                "label": "End Date",
+                                "name": "end_date",
+                                "placeholder": "YYYY-MM-DD",
+                                "settings": {},
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "string",
+                                "id": "input_hoh3tu6PvjkG5oiBY84xyN",
+                                "label": "Product",
+                                "name": "product_filter",
+                                "placeholder": "ALL / LOAN / CARD",
+                                "settings": {},
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "number",
+                                "id": "input_rtqpRDDoTENRA4c45MzfEN",
+                                "label": "Minimum Engagement",
+                                "name": "min_engagement",
+                                "placeholder": "e.g. 1",
+                                "settings": {},
+                                "widgetType": "Input"
+                            },
+                            {
+                                "dataType": "number",
+                                "id": "input_sqzUrnDcy26dhpx3CyijfS",
+                                "label": "Top K Customers",
+                                "name": "top_k",
+                                "settings": {},
+                                "widgetType": "Input"
+                            }
+                        ]
+                    },
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "v5PQtWshtbjLcMV6KkKsHP",
+                    "patternLimit": 5,
+                    "query": "",
+                    "queryType": "pattern",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Filter",
+                    "type": "Inputs",
+                    "version": "1763473500047112960"
+                },
+                "xv7HDXoJDMtoCc2s3g5B7S": {
+                    "chartSettings": {},
+                    "graphName": "Customer_360_Financial",
+                    "hideWidgetName": false,
+                    "id": "xv7HDXoJDMtoCc2s3g5B7S",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY (\n  DATETIME start_date,\n  DATETIME end_date\n)\nFOR GRAPH Customer_360_Financial {\n\n  SumAccum<INT> @@total_sessions;\n  SumAccum<INT> @@total_customers;\n\n  SumAccum<INT>      @sess_ct;\n  MaxAccum<DATETIME> @last_seen;\n\n  all_people   = {Individual.*};\n  all_sessions = {SessionID.*};\n\n  engaged_sessions = SELECT s\n    FROM all_sessions:s\n    WHERE s.Created_On >= start_date\n      AND s.Created_On <  end_date\n      AND s.outdegree(\"action\") > 0\n    ACCUM @@total_sessions += 1;\n\n  engaged_customers = SELECT i\n    FROM all_people:i -(created_session>:cs)- engaged_sessions:s\n    ACCUM i.@sess_ct   += 1,\n           i.@last_seen += s.Created_On;\n\n  counted_customers = SELECT i\n    FROM engaged_customers:i\n    ACCUM @@total_customers += 1;\n\n  FLOAT avg_sessions_per_customer = 0.0;\n  IF @@total_customers != 0 THEN\n    avg_sessions_per_customer =\n      toFloat(@@total_sessions) / toFloat(@@total_customers);\n  END;\n\n  // Only print the KPI row for this widget\n  PRINT @@total_customers AS total_engaged_customers;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Engaged Customers",
+                    "type": "value",
+                    "version": "1763461647398691173"
+                }
+            },
+            "globalParameters": {
+                "end_date": {
+                    "id": "input_hVV5pmWdGHS6j8yxWDU9eB",
+                    "name": "end_date",
+                    "type": "DATETIME",
+                    "value": "2025-11-01 00:00:00"
+                },
+                "min_engagement": {
+                    "id": "input_rtqpRDDoTENRA4c45MzfEN",
+                    "name": "min_engagement",
+                    "type": "NUMBER",
+                    "value": 1
+                },
+                "product_filter": {
+                    "id": "input_hoh3tu6PvjkG5oiBY84xyN",
+                    "name": "product_filter",
+                    "type": "STRING",
+                    "value": "ALL"
+                },
+                "start_date": {
+                    "id": "input_1pVKxX1oUujfsHEQgTF8vD",
+                    "name": "start_date",
+                    "type": "DATETIME",
+                    "value": "2020-08-01 00:00:00"
+                },
+                "top_k": {
+                    "id": "input_sqzUrnDcy26dhpx3CyijfS",
+                    "name": "top_k",
+                    "type": "NUMBER",
+                    "value": 20
+                }
+            },
+            "iconURL": "/insights/static/media/library.d3f7f207c6bb1d7be8e64045a19991b2.svg",
+            "id": "ukVwHvhc7JkdnKrxEUuViw",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 15,
+                        "i": "4hyu4V6Vf7jMG9S7ANWLH3",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 10,
+                        "y": 0
+                    },
+                    {
+                        "h": 5,
+                        "i": "89P8HpShYntxmhLaJgi8sF",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 4,
+                        "y": 0
+                    },
+                    {
+                        "h": 12,
+                        "i": "8KvjFYQviXDrcQhcr7Y1kZ",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 15
+                    },
+                    {
+                        "h": 10,
+                        "i": "inoZB26qaA23sNaQdAHUHT",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 8,
+                        "y": 5
+                    },
+                    {
+                        "h": 12,
+                        "i": "rnTgCXrPVVi7XiTUoWMtgu",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 4,
+                        "y": 5
+                    },
+                    {
+                        "h": 5,
+                        "i": "uwSbY4oNEapyvoWWxeRhPq",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 8,
+                        "y": 0
+                    },
+                    {
+                        "h": 15,
+                        "i": "v5PQtWshtbjLcMV6KkKsHP",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 5,
+                        "i": "xv7HDXoJDMtoCc2s3g5B7S",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 6,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 15,
+                        "i": "v5PQtWshtbjLcMV6KkKsHP",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 5,
+                        "i": "89P8HpShYntxmhLaJgi8sF",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 15
+                    },
+                    {
+                        "h": 5,
+                        "i": "xv7HDXoJDMtoCc2s3g5B7S",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 20
+                    },
+                    {
+                        "h": 5,
+                        "i": "uwSbY4oNEapyvoWWxeRhPq",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 25
+                    },
+                    {
+                        "h": 15,
+                        "i": "4hyu4V6Vf7jMG9S7ANWLH3",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 30
+                    },
+                    {
+                        "h": 12,
+                        "i": "rnTgCXrPVVi7XiTUoWMtgu",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 45
+                    },
+                    {
+                        "h": 10,
+                        "i": "inoZB26qaA23sNaQdAHUHT",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 57
+                    }
+                ]
+            },
+            "title": "Overview",
+            "version": "1763473738844877827",
+            "weight": 10
+        }
+    ],
+    "title": "Customer_360_Financial",
+    "userRoleForApp": "owner",
+    "version": "1763451431356995546"
+}

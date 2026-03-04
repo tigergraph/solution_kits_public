@@ -1,5 +1,24 @@
 CREATE OR REPLACE QUERY output_party_cc_to_file(STRING output_file_path = "/home/tigergraph/gsql_output/party_cc_output.txt") { 
-  
+  /*
+  Query Name: output_party_cc_to_file
+    Export Party-to-Community Mapping to File
+
+  Purpose: Data Export and Downstream Integration
+    The primary goal of this query is to **generate a plain text or CSV file** that maps 
+    every `Party` vertex in the graph to the `Connected_Component` community vertex it 
+    currently belongs to. This output is critical for:
+    . **Model Training:** Providing ground truth labels (community IDs) for machine learning models.
+    . **Reporting/Auditing:** Creating a comprehensive record of the current entity resolution state.
+    . **External System Integration:** Loading the community assignments into a data warehouse or external database.
+
+  Key Concepts:
+    . FILE Object: TigerGraph's utility to write data directly to a file on the server.
+    . Simple Traversal: A single hop is used to link the Party to its assigned community.
+
+  Parameters:
+    output_file_path: The full path where the output file (e.g., CSV) should be created on the TigerGraph server.
+  */
+
   FILE f (output_file_path);
   
   f.println("Party", "Connected_Component");

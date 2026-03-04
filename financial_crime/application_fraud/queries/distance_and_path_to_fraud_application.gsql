@@ -1,6 +1,22 @@
 CREATE OR REPLACE QUERY distance_and_path_to_fraud_application(VERTEX<Application> input, INT depth=5) {
+/*
+    Description:
+        From an input Application, finds fraudulent Applications reachable 
+        within a given hop limit and returns distance, PII-based path,
+        and connected-component ids.
 
-  MapAccum<STRING, VERTEX<Connected_Component>> @@cc_map;
+    Parameters:
+        input:
+            Source Application vertex.
+        depth:
+            Max hop distance from input (default 5).
+
+    Output:
+        One row per reachable fraud Application with
+        ids, hop distance, and PII path from input.
+*/
+
+    MapAccum<STRING, VERTEX<Connected_Component>> @@cc_map;
   MinAccum<INT> @dis;
   OrAccum @visited;
   SetAccum<VERTEX<Application>> @@fraud_app;

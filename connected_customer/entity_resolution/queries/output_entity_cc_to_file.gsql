@@ -1,7 +1,17 @@
 USE GRAPH Entity_Resolution
 
 CREATE OR REPLACE QUERY output_entity_cc_to_file(STRING output_file_path = "/home/tigergraph/gsql_output/entity_cc_output.csv") { 
-  
+  /*
+  Query Name: output_entity_cc_to_file
+    Export Entity-to-Community Mapping to File
+
+  Purpose:
+    Generate a CSV file that maps every `Entity` vertex to the
+    `Connected_Component` vertex it is currently assigned to via
+    `Entity_In_Ring` edges. Useful for reporting, audits, and
+    downstream ML or warehousing workflows.
+
+  */
   FILE f (output_file_path);
   
   f.println("Entity", "Connected_Component");

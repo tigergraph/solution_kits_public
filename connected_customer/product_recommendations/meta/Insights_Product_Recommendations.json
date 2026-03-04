@@ -1,0 +1,288 @@
+{
+    "defaultGraph": "Product_Recommendation",
+    "iconURL": "/insights/static/media/atom.14f5dd297b1a450cae3413a44f69a75b.svg",
+    "id": "t7fsPyC7qKW5V5Rngu9JnB",
+    "pageConfigSeparated": true,
+    "pages": [
+        {
+            "chartMap": {
+                "9ArCu34uUJA22RCnncEKUk": {
+                    "chartSettings": {},
+                    "graphName": "Product_Recommendation",
+                    "hideWidgetName": false,
+                    "id": "9ArCu34uUJA22RCnncEKUk",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY get_customer_neighborhood()\nFOR GRAPH Product_Recommendation\nSYNTAX V1 {\n\n  //  Pick a small sample of customers (to keep the graph readable)\n  customers =\n    SELECT c\n    FROM   Customer:c\n    LIMIT  3;\n\n  // Customer --(Interacted)-- Product_Variant (purchases)\n  variants =\n    SELECT pv\n    FROM  customers:c -(Interacted:e)- Product_Variant:pv\n    WHERE e.interaction_type == \"purchase\";\n\n  //  Product_Variant --(Belongs_To)-> Product\n  prods =\n    SELECT p\n    FROM  variants:pv -(Belongs_To:e)-> Product:p;\n\n  //  Product --(Belongs_To)-> Product_Category\n  cats =\n    SELECT cat\n    FROM  prods:p -(Belongs_To:e)-> Product_Category:cat;\n\n  //  Customers' style preferences: Customer --(Has_Attribute)-- Customer_Attribute\n  cust_attrs =\n    SELECT ca\n    FROM  customers:c -(Has_Attribute:e)- Customer_Attribute:ca;\n\n  //  Product attributes: Product_Variant --(Has_Attribute)-- Product_Attribute\n  prod_attrs =\n    SELECT pa\n    FROM  variants:pv -(Has_Attribute:e)- Product_Attribute:pa;\n\n  //  Output all vertex sets so Insights can draw them\n  PRINT customers;\n  // PRINT cust_attrs;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Customer Neighborhood",
+                    "type": "internal-graph",
+                    "version": "1764000506666763971"
+                }
+            },
+            "globalParameters": {},
+            "iconURL": "/insights/static/media/globe-lock.ce36fa55b625acabad473652568e1813.svg",
+            "id": "hxb4w9c9zu3Lyzmgkhptsm",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 32,
+                        "i": "9ArCu34uUJA22RCnncEKUk",
+                        "moved": false,
+                        "static": false,
+                        "w": 8,
+                        "x": 0,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 12,
+                        "i": "9ArCu34uUJA22RCnncEKUk",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "Customer Explorer",
+            "version": "1763990634442345384",
+            "weight": 20
+        },
+        {
+            "chartMap": {
+                "2FYeuKde8FNqTMhxYgtkA6": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "v_id",
+                                "type": "string"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "@purchase_count",
+                            "id"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "@purchase_count",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Product_Recommendation",
+                    "hideWidgetName": false,
+                    "id": "2FYeuKde8FNqTMhxYgtkA6",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY get_purchases_by_category()\nFOR GRAPH Product_Recommendation\nSYNTAX V1 {\n\n  // We’ll reuse this vertex-attached accumulator on multiple vertex types.\n  // It will hold:\n  // - on Product_Variant: number of purchases for that variant\n  // - on Product:         total purchases for that product\n  // - on Product_Category:total purchases for that category\n  SumAccum<INT> @purchase_count;\n\n  //  Start from all customers\n  start = {Customer.*};\n\n  //  Customer --(Interacted)--> Product_Variant\n  //    Count how many purchase edges hit each variant.\n  variants =\n    SELECT pv\n    FROM  start:s -(Interacted:e)- Product_Variant:pv\n    WHERE e.interaction_type == \"purchase\"\n    ACCUM pv.@purchase_count += 1;\n\n  //  Product_Variant --(Belongs_To)-> Product\n  //    Roll up purchase counts from variants to products.\n  prods =\n    SELECT p\n    FROM  variants:pv -(Belongs_To:e)-> Product:p\n    ACCUM p.@purchase_count += pv.@purchase_count;\n\n  //  Product --(Belongs_To)-> Product_Category\n  //    Roll up purchase counts from products to categories.\n  categories =\n    SELECT cat\n    FROM  prods:p -(Belongs_To:e)-> Product_Category:cat\n    ACCUM cat.@purchase_count += p.@purchase_count;\n\n  //  Print categories\n  PRINT categories;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Purchases By Product Category",
+                    "type": "pie",
+                    "version": "1763984583051629662"
+                },
+                "82qGfNTjt6wBAxcx6qnhmp": {
+                    "chartSettings": {
+                        "category": [
+                            {
+                                "id": "v_id",
+                                "type": "string"
+                            }
+                        ],
+                        "tableHeaders": [
+                            "v_id",
+                            "v_type",
+                            "@purchase_count",
+                            "id",
+                            "in_stock",
+                            "price",
+                            "timestamp"
+                        ],
+                        "tableIndex": 0,
+                        "value": [
+                            {
+                                "id": "@purchase_count",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "graphName": "Product_Recommendation",
+                    "hideWidgetName": false,
+                    "id": "82qGfNTjt6wBAxcx6qnhmp",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY get_top_products_by_purchases()\nFOR GRAPH Product_Recommendation\nSYNTAX V1 {\n\n  // Each Product_Variant will store how many times it was purchased.\n  SumAccum<INT> @purchase_count;\n\n  //  Start from all customers\n  start = {Customer.*};\n\n  //  Customer --(Interacted)--> Product_Variant\n  //    Count purchases per variant, then sort & limit in the SELECT.\n  variants =\n    SELECT pv\n    FROM  start:s -(Interacted:e)- Product_Variant:pv\n    WHERE e.interaction_type == \"purchase\"\n    ACCUM pv.@purchase_count += 1\n    ORDER BY pv.@purchase_count DESC\n    LIMIT 10;   \n\n  //  Print the vertex set for Insights\n  PRINT variants;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Top Products By Purchases",
+                    "type": "bar",
+                    "version": "1763985739818153518"
+                },
+                "aGXWqVkdrcr1fJD3Nr2PZQ": {
+                    "chartSettings": {},
+                    "graphName": "Product_Recommendation",
+                    "hideWidgetName": false,
+                    "id": "aGXWqVkdrcr1fJD3Nr2PZQ",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY get_total_purchase_events() FOR GRAPH Product_Recommendation {\n\n  SumAccum<INT> @@total_purchases;\n\n  start = {Customer.*};\n\n  start =\n    SELECT s FROM start:s -(Interacted:e)- Product_Variant:t\n    WHERE e.interaction_type == \"purchase\"\n    ACCUM\n      @@total_purchases += 1;\n\n  PRINT @@total_purchases AS total_purchase_events;\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Total Purchases",
+                    "type": "value",
+                    "version": "1763983800972271547"
+                },
+                "qiJvz1R3jtwheHY7n248fh": {
+                    "chartSettings": {},
+                    "graphName": "Product_Recommendation",
+                    "hideWidgetName": false,
+                    "id": "qiJvz1R3jtwheHY7n248fh",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY get_total_customers() FOR GRAPH Product_Recommendation {\n  start = {Customer.*};\n  PRINT start.size();\n}\n",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Total Customers",
+                    "type": "value",
+                    "version": "1763983589358074731"
+                },
+                "rtLCUDSijWCnyJ4VZKigVE": {
+                    "chartSettings": {},
+                    "graphName": "Product_Recommendation",
+                    "hideWidgetName": false,
+                    "id": "rtLCUDSijWCnyJ4VZKigVE",
+                    "patternLimit": 5,
+                    "query": "INTERPRET QUERY get_total_products() FOR GRAPH Product_Recommendation {\n  start = {Product.*};\n  PRINT start.size();\n}",
+                    "queryType": "interactive",
+                    "refreshRate": 0,
+                    "searchPattern": [],
+                    "staticData": "[\n    {\n        \"key\": \"value\"\n    }\n]",
+                    "title": "Total Products",
+                    "type": "value",
+                    "version": "1763983674813496143"
+                }
+            },
+            "globalParameters": {},
+            "iconURL": "/insights/static/media/badge-info.d87dd45b19b490018f24dc6e82113abc.svg",
+            "id": "oPpn6XgAzT2Barjjzit6U5",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 21,
+                        "i": "2FYeuKde8FNqTMhxYgtkA6",
+                        "moved": false,
+                        "static": false,
+                        "w": 3,
+                        "x": 0,
+                        "y": 9
+                    },
+                    {
+                        "h": 36,
+                        "i": "82qGfNTjt6wBAxcx6qnhmp",
+                        "moved": false,
+                        "static": false,
+                        "w": 7,
+                        "x": 3,
+                        "y": 9
+                    },
+                    {
+                        "h": 9,
+                        "i": "aGXWqVkdrcr1fJD3Nr2PZQ",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 4,
+                        "y": 0
+                    },
+                    {
+                        "h": 9,
+                        "i": "qiJvz1R3jtwheHY7n248fh",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 9,
+                        "i": "rtLCUDSijWCnyJ4VZKigVE",
+                        "moved": false,
+                        "static": false,
+                        "w": 2,
+                        "x": 2,
+                        "y": 0
+                    }
+                ],
+                "xs": [
+                    {
+                        "h": 9,
+                        "i": "qiJvz1R3jtwheHY7n248fh",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 9,
+                        "i": "rtLCUDSijWCnyJ4VZKigVE",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 9
+                    },
+                    {
+                        "h": 9,
+                        "i": "aGXWqVkdrcr1fJD3Nr2PZQ",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 18
+                    },
+                    {
+                        "h": 21,
+                        "i": "2FYeuKde8FNqTMhxYgtkA6",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 27
+                    },
+                    {
+                        "h": 36,
+                        "i": "82qGfNTjt6wBAxcx6qnhmp",
+                        "moved": false,
+                        "static": false,
+                        "w": 4,
+                        "x": 0,
+                        "y": 48
+                    }
+                ]
+            },
+            "title": "Overview",
+            "version": "1763994516788879761",
+            "weight": 10
+        }
+    ],
+    "title": "Retail Insights",
+    "userRoleForApp": "owner",
+    "version": "1763982709365410423"
+}

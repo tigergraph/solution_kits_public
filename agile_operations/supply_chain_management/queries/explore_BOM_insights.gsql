@@ -1,0 +1,60 @@
+CREATE OR REPLACE DISTRIBUTED QUERY explore_BOM_insights(STRING vertType,STRING id, INT depth, BOOL upstream) FOR GRAPH Supply_Chain_Management { 
+    /*
+    Query Name: explore_BOM_insights
+      Multi-level BOM exploration (downstream) or where-used analysis (upstream)
+      starting from a vertex identified by (vertType, id).
+
+    Key Use Cases:
+      . Explode a material/BOM into its components and related suppliers (downstream)
+      . Reverse trace: find BOMs/material relationships and supply paths (upstream)
+      . Useful for impact analysis, sourcing visibility, and BOM troubleshooting.
+
+    Parameters:
+      vertType (STRING):
+        Vertex type name of the starting vertex (e.g., Material, BOM, Supplier)
+      id (STRING):
+        Primary/external ID of the starting vertex (converted via to_vertex(id, vertType))
+      depth (INT):
+        Maximum traversal depth
+      upstream (BOOL):
+        TRUE  -> Where-used / reverse trace
+        FALSE -> BOM explosion / forward trace
+
+    Output:
+      Prints the traversed edge set (@@edges) and vertex set (@@nodes).
+  */
+  SetAccum<EDGE> @@edges;
+  SetAccum<VERTEX> @@nodes;
+  OrAccum @visited;
+  OrAccum @isSrc;
+  vertex vertss;
+  vertss = to_vertex(id,vertType);
+  // get src
+  verts = {vertss};
+  verts = select s from verts:s ACCUM s.@isSrc += TRUE,@@nodes += s;
+  
+  // while loop
+  WHILE verts.size() > 0 LIMIT depth DO
+    // traverse up or down
+    IF upstream == TRUE THEN
+      verts =
+        SELECT t FROM verts:s -((Supplies|reverse_Has_Component_Material|reverse_Produced_By):e)- (Material|BOM):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e,@@nodes += t
+        POST-ACCUM
+          s.@visited = TRUE;
+    ELSE
+      verts =
+        SELECT t FROM verts:s -((reverse_Supplies|Has_Component_Material|Produced_By):e)- (Material|BOM|Supplier):t
+        WHERE t.@visited == FALSE
+        ACCUM @@edges += e,@@nodes += t
+        POST-ACCUM
+          s.@visited = TRUE;
+    END;
+  END;
+  
+  // print edges
+  PRINT @@edges;
+  nodes = {@@nodes};
+  PRINT nodes;
+}

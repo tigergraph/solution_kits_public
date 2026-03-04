@@ -1,6 +1,19 @@
 CREATE OR REPLACE DISTRIBUTED QUERY get_top_k_connected_components_by_num_applications (
     INT top_k = 10
 ) {
+/*
+    Description:
+        Finds top-k Connected_Component vertices by number of Applications and
+        returns components, their applications, and edges for visualization.
+
+    Parameters:
+        top_k:
+            Number of top components to return
+            (default 10).
+
+    Output:
+        Summary of top-k components, apps, and CC edges.
+*/
     TYPEDEF TUPLE <VERTEX<Connected_Component> cc_vertex, INT cc_id, INT num_applications> Connected_Component_Info;
     HeapAccum<Connected_Component_Info>(top_k, num_applications DESC, cc_id ASC) @@top_cc_heap;
     SetAccum<VERTEX<Connected_Component>> @@top_k_connected_components_set;

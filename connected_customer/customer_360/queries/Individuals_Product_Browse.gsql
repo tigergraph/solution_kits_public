@@ -1,4 +1,13 @@
 CREATE DISTRIBUTED QUERY Individuals_Product_Browse(/* Parameters here */) FOR GRAPH Customer_360_Financial { 
+  /*
+    Description:
+        Returns Individuals who have browsed products, via ProductBrowse.
+
+    Parameters:
+        (None)
+        Uses all SessionID vertices in the graph.
+
+  */
   start = {SessionID.*};
   
   prod_sessions = SELECT s FROM start:s - (action:e) - ProductBrowse:t;
