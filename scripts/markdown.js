@@ -25,11 +25,12 @@ export function renderMarkdown(solution, file) {
     <html>
       <head>
         <meta charset="utf-8">
-        <link rel="icon" type="image/svg+xml"  sizes="any" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
-        <title>TigerGraph - ${normalizeName(
-          basename(solution, extname(solution))
-        )} - ${normalizeName(basename(file, extname(file)))} </title>
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TigerGraph - ${normalizeName(solutionId)} - ${normalizeName(
+    basename(file, extname(file))
+  )}</title>
+
         <script>
           (function () {
             try {
@@ -37,6 +38,7 @@ export function renderMarkdown(solution, file) {
               var theme = (params.get('theme') || 'light').toLowerCase();
               var bg = theme === 'dark' ? 'rgb(23, 23, 23)' : 'rgb(255, 255, 255)';
               var fg = theme === 'dark' ? 'rgb(234, 236, 239)' : 'rgb(44, 50, 55)';
+
               // Set background ASAP before stylesheet loads
               document.documentElement.style.backgroundColor = bg;
               document.addEventListener('DOMContentLoaded', function () {
@@ -45,7 +47,8 @@ export function renderMarkdown(solution, file) {
                 var md = document.querySelector('article.markdown-body');
                 if (md) { md.style.color = fg; }
               });
-              // Inject the correct theme stylesheet without flicker
+
+              // Inject the correct theme stylesheet
               var link = document.createElement('link');
               link.id = 'md-theme';
               link.rel = 'stylesheet';
@@ -56,35 +59,42 @@ export function renderMarkdown(solution, file) {
             } catch (e) {}
           })();
         </script>
+
         <style>
+          .markdown-body {
+            box-sizing: border-box;
+            min-width: 200px;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 45px;
+
+            background-color: transparent;
+          }
+
+          @media (max-width: 767px) {
             .markdown-body {
-                box-sizing: border-box;
-                min-width: 200px;
-                max-width: 980px;
-                margin: 0 auto;
-                background-color: transparent;                
+              padding: 15px;
             }
-        
-            @media (max-width: 767px) {
-                .markdown-body {
-                }
-            }
-        </style>        
+          }
+        </style>
         <script>
-          // check to hide instructions section
           document.addEventListener('DOMContentLoaded', function () {
             try {
               var params = new URLSearchParams(window.location.search);
               var shouldHide = /^(1|true|yes)$/i.test((params.get('hideInstructions') || '').trim());
               if (!shouldHide) return;
+
               var container = document.querySelector('article.markdown-body');
               if (!container) return;
+
+              // Hide everything under H1 "Instructions" until the next H2
               var h1s = container.querySelectorAll('h1');
               var target = null;
               for (var i = 0; i < h1s.length; i++) {
                 var txt = (h1s[i].textContent || h1s[i].innerText || '').trim().toLowerCase();
                 if (txt === 'instructions') { target = h1s[i]; break; }
               }
+
               if (target) {
                 var el = target.nextElementSibling;
                 while (el && el.tagName !== 'H2') {
@@ -92,6 +102,7 @@ export function renderMarkdown(solution, file) {
                   el = el.nextElementSibling;
                 }
               }
+
               // Special handling for transaction_fraud: hide the entire "Installation Note for Queries" section
               var solutionId = (document.body && document.body.getAttribute('data-solution-id')) || '';
               if (solutionId === 'transaction_fraud') {
@@ -114,7 +125,8 @@ export function renderMarkdown(solution, file) {
           });
         </script>
       </head>
-      <body data-solution-id="${basename(solution, extname(solution))}">
+
+      <body data-solution-id="${solutionId}">
         <article class="markdown-body">
           ${htmlContent}
         </article>
