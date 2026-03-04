@@ -4,6 +4,7 @@ and Know Your Customer (KYC) compliance. It enables the creation of a Single Cus
 View (SCV) by linking scattered records through weighted attribute matching, 
 detecting fraud rings in real-time, and generating powerful graph features for
 downstream machine learning models.
+
 ---
 
 ## Contents

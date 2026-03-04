@@ -1,5 +1,5 @@
 {
-    "defaultGraph": "AntiFraud",
+    "defaultGraph": "Entity_Resolution_KYC",
     "iconURL": "/insights/static/media/atom.14f5dd297b1a450cae3413a44f69a75b.svg",
     "id": "arDCiwHPNbgkqU51x1tBNY",
     "pageConfigSeparated": true,
@@ -334,7 +334,7 @@
                             }
                         ]
                     },
-                    "graphName": "AntiFraud",
+                    "graphName": "Entity_Resolution_KYC",
                     "hideWidgetName": false,
                     "id": "pWVjbPx54GYQyYYTHe8Qpj",
                     "patternLimit": 5,
