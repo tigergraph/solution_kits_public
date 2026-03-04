@@ -25,44 +25,15 @@ const commonBucketConfig = {
   Bucket: getBucketName(),
 };
 
-
-function toS3Key(p) {
-  return p.split(path.sep).join("/");
-}
-function toLocalPathFromS3Key(k) {
-  return k.split("/").join(path.sep);
-}
-
-
-function mdToHtmlKey(markdownFile) {
-  const htmlLocalPath = path.join(
-    path.dirname(markdownFile),
-    path.basename(markdownFile, path.extname(markdownFile)) + ".html"
-  );
-  return toS3Key(htmlLocalPath);
-}
-
-
-function findReadmeFile(solutionDir) {
-  try {
-    const files = fs.readdirSync(solutionDir);
-    const readme = files.find((f) => f.toLowerCase() === "readme.md");
-    return readme ? path.join(solutionDir, readme) : null;
-  } catch (_) {
-    return null;
-  }
-}
-
 async function syncFile(file, cacheControl = disableCacheControl) {
   const fileStat = fs.statSync(file);
-  const s3Key = toS3Key(file);
 
   let shouldUpload = true;
   try {
     const object = await s3
       .headObject({
         Bucket: getBucketName(),
-        Key: s3Key,
+        Key: file,
       })
       .promise();
 
@@ -77,7 +48,6 @@ async function syncFile(file, cacheControl = disableCacheControl) {
     }
   } catch (error) {
     if (error.code === "NotFound") {
-      // keep shouldUpload = true
     } else {
       shouldUpload = false;
     }
@@ -87,7 +57,7 @@ async function syncFile(file, cacheControl = disableCacheControl) {
   if (shouldUpload) {
     const params = {
       ...commonBucketConfig,
-      Key: s3Key,
+      Key: file,
       Body: fs.readFileSync(file),
       ContentType: mime.getType(path.extname(file)),
       CacheControl: cacheControl,
@@ -98,30 +68,28 @@ async function syncFile(file, cacheControl = disableCacheControl) {
 
     try {
       const data = await s3.upload(params).promise();
-      console.log(`${s3Key} => ${data.Location}`);
+      console.log(`${file} => ${data.Location}`);
       return data.Location;
     } catch (error) {
       console.error(`Error uploading ${file}:`, error);
     }
   }
 
-  return `https://${getBucketName()}.s3.us-west-1.amazonaws.com/${s3Key}`;
+  return `https://${getBucketName()}.s3.us-west-1.amazonaws.com/${file}`;
 }
 
 async function syncFolder(folder, cacheControl = disableCacheControl) {
   const result = await s3
     .listObjectsV2({
       Bucket: getBucketName(),
-      Prefix: toS3Key(folder),
+      Prefix: folder,
     })
     .promise();
-
-  const conents = result.Contents || []; // small robustness improvement (both branches assumed Contents exists)
+  const conents = result.Contents || [];
 
   // delete all remote file not existed on local
   for (let content of conents) {
-    const localPath = toLocalPathFromS3Key(content.Key);
-    if (!fs.existsSync(localPath)) {
+    if (!fs.existsSync(content.Key)) {
       console.log(`${content.Key} not existed on local, delete it.`);
       await s3
         .deleteObject({
@@ -149,6 +117,17 @@ function getAllSolutions() {
   });
 
   return metaFiles.map((file) => file.slice(0, -"/meta/meta.yml".length));
+}
+
+
+function findReadmeFile(solutionDir) {
+  try {
+    const files = fs.readdirSync(solutionDir);
+    const readme = files.find((f) => f.toLowerCase() === "readme.md");
+    return readme ? path.join(solutionDir, readme) : null;
+  } catch (_) {
+    return null;
+  }
 }
 
 async function getSolution(dir) {
@@ -187,20 +166,19 @@ async function getSolution(dir) {
   const insightsFiles = globSync(`${dir}/meta/Insights*.json`);
   content.metadata.hasInsights = insightsFiles.length > 0;
 
-  // KEEP (from main): docLinks behavior stays the same so Savanna panes keep working
   const markdownFiles = globSync([`${dir}/model/**/*.md`, `${dir}/doc/**/*.md`]);
   const htmlFiles = [];
-
   for (let markdownFile of markdownFiles) {
     const html = renderMarkdown(dir, markdownFile);
 
-    // UPDATED (merge helper):
-    // safer extension replacement + consistent S3 key formatting
-    const htmlKey = mdToHtmlKey(markdownFile);
+    const htmlFile = path.join(
+      path.dirname(markdownFile),
+      path.basename(markdownFile, path.extname(markdownFile)) + ".html"
+    );
 
     const params = {
       ...commonBucketConfig,
-      Key: htmlKey,
+      Key: htmlFile,
       Body: html,
       ContentType: "text/html",
       CacheControl: disableCacheControl,
@@ -208,7 +186,7 @@ async function getSolution(dir) {
 
     try {
       const data = await s3.upload(params).promise();
-      console.log(`${htmlKey} => ${data.Location}`);
+      console.log(`${htmlFile} => ${data.Location}`);
       htmlFiles.push(data.Location);
     } catch (error) {
       console.error("Error uploading html file:", error);
@@ -216,14 +194,18 @@ async function getSolution(dir) {
     }
   }
 
+
   const readmeFile = findReadmeFile(dir);
   if (readmeFile) {
     const html = renderMarkdown(dir, readmeFile);
-    const htmlKey = mdToHtmlKey(readmeFile);
+    const htmlFile = path.join(
+      path.dirname(readmeFile),
+      path.basename(readmeFile, path.extname(readmeFile)) + ".html"
+    );
 
     const params = {
       ...commonBucketConfig,
-      Key: htmlKey,
+      Key: htmlFile,
       Body: html,
       ContentType: "text/html",
       CacheControl: disableCacheControl,
@@ -231,11 +213,10 @@ async function getSolution(dir) {
 
     try {
       const data = await s3.upload(params).promise();
-      console.log(`${htmlKey} => ${data.Location}`);
-
+      console.log(`${htmlFile} => ${data.Location}`);
       content.metadata.readme = data.Location;
     } catch (error) {
-      console.error("Error uploading README html file:", error);
+      console.error("Error uploading html file:", error);
       process.exit(1);
     }
   }
@@ -389,7 +370,6 @@ async function getSolutionDetail(dir, first, last, graphName, is_library) {
 async function main() {
   const solutions = getAllSolutions();
   const metadataList = [];
-
   for (let solution of solutions) {
     const { metadata, queries: { first, last } = {} } = await getSolution(solution);
 
@@ -399,7 +379,7 @@ async function main() {
     }
 
     metadataList.push({
-      ...metadata, // includes metadata.readme when present (ADDED path)
+      ...metadata, // includes metadata.images, metadata.docLinks, and ADDED metadata.readme when present
       path: solution,
     });
 
@@ -429,7 +409,6 @@ async function main() {
     }
   }
 
-  // list.json now also contains metadata.readme per solution (ADDED)
   const params = {
     ...commonBucketConfig,
     Key: "list.json",
@@ -471,11 +450,11 @@ main();
 async function generateFileForImportSolution() {
   const dir = "solution_metadata";
   const list_data = [];
-  const solutions = getAllSolutions();
-  const metadataList = [];
-
+  // (small safety: allow reruns without throwing)
   fs.mkdirSync(dir, { recursive: true });
 
+  const solutions = getAllSolutions();
+  const metadataList = [];
   for (let solution of solutions) {
     const { metadata, queries: { first, last } = {} } = await getSolution(solution);
 
@@ -492,6 +471,7 @@ async function generateFileForImportSolution() {
       metadata.is_library
     );
 
+    // strip aws s3 url prefix
     if (metadata.icon) {
       metadata.icon = dir + "/" + metadata.icon.slice(metadata.icon.indexOf(solution));
     }
@@ -509,21 +489,19 @@ async function generateFileForImportSolution() {
 
 
     if (!metadata.is_library) {
-      // https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/<solution>/4.x/solution_with_data.tar.gz
       const solution_with_data = `https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/${solution}/4.x/solution_with_data.tar.gz`;
       const solution_without_data = `https://tigergraph-solution-kits-prod.s3.us-west-1.amazonaws.com/${solution}/4.x/solution_without_data.tar.gz`;
       list_data.push({
         name: metadata.name,
         path: solution,
         graph: metadata.graph,
-        solution_with_data,
-        solution_without_data,
+        solution_with_data: solution_with_data,
+        solution_without_data: solution_without_data,
       });
     }
 
-    // copy images and icon (kept from dev branch)
+    // copy images and icon
     fs.mkdirSync(`${dir}/${solution}/meta`, { recursive: true });
-
     if (fs.existsSync(`${solution}/meta/icon.png`)) {
       fs.copyFileSync(`${solution}/meta/icon.png`, `${dir}/${solution}/meta/icon.png`);
     } else if (fs.existsSync(`${solution}/meta/icon.jpg`)) {
@@ -531,7 +509,6 @@ async function generateFileForImportSolution() {
     } else if (fs.existsSync(`${solution}/meta/icon.svg`)) {
       fs.copyFileSync(`${solution}/meta/icon.svg`, `${dir}/${solution}/meta/icon.svg`);
     }
-
     if (fs.existsSync(`${solution}/meta/images`)) {
       fs.mkdirSync(`${dir}/${solution}/meta/images`, { recursive: true });
       const images = globSync([`${solution}/meta/images/*`]);
@@ -545,3 +522,4 @@ async function generateFileForImportSolution() {
   fs.writeFileSync(`${dir}/solution_list.json`, JSON.stringify(metadataList, null, 2));
   fs.writeFileSync(`${dir}/solution_data.json`, JSON.stringify(list_data, null, 2));
 }
+
