@@ -1,12 +1,12 @@
 {
     "defaultGraph": "Mule_Account_Detection",
     "iconURL": "/studio/assets/gvis/icons/builtin/64/285-asset.png",
-    "id": "fHvaU5uuocyNTvLK1hvnhZ",
+    "id": "nm7u6Gfy5RyCjFn5a4XXvX",
     "owner": "tigergraph",
     "pageConfigSeparated": true,
     "title": "Mule Account Detection",
     "userRoleForApp": "owner",
-    "version": "1718182992759391308",
+    "version": "1772468490523977939",
     "pages": [
         {
             "globalParameters": {
@@ -56,7 +56,7 @@
                 ]
             },
             "title": "Device Conflicts",
-            "version": "1718182992772794626",
+            "version": "1772468490536218944",
             "weight": 65,
             "chartMap": {
                 "bRkhvjVhY1TWQcogdN5qWX": {
@@ -156,7 +156,7 @@
                     "staticData": "{}",
                     "title": "Device Sharing Table",
                     "type": "table",
-                    "version": "1718182992806038828"
+                    "version": "1772468490570044181"
                 },
                 "bsGHYaUbye71mmcqUw73hu": {
                     "chartSettings": {
@@ -193,7 +193,7 @@
                     "staticData": "{}",
                     "title": "Device Sharing Graph",
                     "type": "internal-graph",
-                    "version": "1718182992813412007"
+                    "version": "1772468490577999522"
                 },
                 "eQZKGCXHQALSLsewAjs1ea": {
                     "chartSettings": {
@@ -220,7 +220,7 @@
                     "staticData": "{}",
                     "title": "Input Account",
                     "type": "Inputs",
-                    "version": "1718182992819392426"
+                    "version": "1772468490584087918"
                 }
             }
         },
@@ -298,7 +298,7 @@
                 ]
             },
             "title": "Account_Network_Pagerank",
-            "version": "1718182992778659189",
+            "version": "1772468490542439646",
             "weight": 20,
             "chartMap": {
                 "4QYhdJVbfoeUnGjAzhi5sG": {
@@ -359,7 +359,7 @@
                     "staticData": "{}",
                     "title": "Top Pagerank Score Account",
                     "type": "table",
-                    "version": "1718182992825778629"
+                    "version": "1772468490589993580"
                 },
                 "d3UvsqzXpUWp8BroNYLgqM": {
                     "chartSettings": {
@@ -389,7 +389,7 @@
                     "staticData": "{}",
                     "title": "Input",
                     "type": "Inputs",
-                    "version": "1718182992833516058"
+                    "version": "1772468490595807693"
                 },
                 "nLdSm9KfPcJrmCcdi8Y1gW": {
                     "chartSettings": {},
@@ -403,7 +403,7 @@
                     "staticData": "{}",
                     "title": "Account Network Pagerank",
                     "type": "internal-graph",
-                    "version": "1718182992840084316"
+                    "version": "1772468490603726226"
                 }
             }
         },
@@ -452,7 +452,7 @@
                 ]
             },
             "title": "WCC Community",
-            "version": "1718182992784492285",
+            "version": "1772468490551008026",
             "weight": 35,
             "chartMap": {
                 "jkio2L3Um2ufCJ7gkybBWw": {
@@ -529,7 +529,7 @@
                     "staticData": "{}",
                     "title": "WCC Table",
                     "type": "table",
-                    "version": "1718182992846644161"
+                    "version": "1772468490609449424"
                 },
                 "rVesAEnUrQfHxr86YV2rfy": {
                     "chartSettings": {},
@@ -543,7 +543,7 @@
                     "staticData": "{}",
                     "title": "Communities",
                     "type": "internal-graph",
-                    "version": "1718182992853827816"
+                    "version": "1772468490615273082"
                 },
                 "xsBfPK3EJ6n4J9gZMoxdhs": {
                     "chartSettings": {
@@ -573,11 +573,60 @@
                     "staticData": "{}",
                     "title": "Input",
                     "type": "Inputs",
-                    "version": "1718182992859656801"
+                    "version": "1772468490624413433"
                 }
             }
         },
         {
+            "globalParameters": {
+                "account": {
+                    "id": "input_4bVYZSdcBZcMkXxvqLiAfC",
+                    "name": "account",
+                    "type": "VERTEX",
+                    "value": {
+                        "vertexID": "0448743965",
+                        "vertexType": "Account"
+                    }
+                }
+            },
+            "iconURL": "/studio/assets/gvis/icons/builtin/64/052-cells.png",
+            "id": "sXcEF1LsFkipMZXidn8WoX",
+            "isDetail": true,
+            "isNew": false,
+            "layouts": {
+                "md": [
+                    {
+                        "h": 45,
+                        "i": "eGUYb6o4Lf5YaTokas5xi8",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 0,
+                        "y": 0
+                    },
+                    {
+                        "h": 35,
+                        "i": "m4XfGCnug9rZ6zMXUX8eth",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 10
+                    },
+                    {
+                        "h": 10,
+                        "i": "umcMFXKpivgT6ftHb3sf2R",
+                        "moved": false,
+                        "static": false,
+                        "w": 6,
+                        "x": 6,
+                        "y": 0
+                    }
+                ]
+            },
+            "title": "Shortest Path",
+            "version": "1772468490556807422",
+            "weight": 45,
             "chartMap": {
                 "eGUYb6o4Lf5YaTokas5xi8": {
                     "chartSettings": {
@@ -618,28 +667,19 @@
                         },
                         {
                             "data": "account",
-                            "id": "87a48d71-cdd3-4317-91e9-512550c26af6",
+                            "id": "ac6681b5-e84c-4694-8960-c1da25d2f256",
                             "paramGlobalInput": "account",
                             "paramName": "ver",
                             "paramType": "VERTEX",
                             "paramTypeReadonly": true,
                             "type": "PARAM",
                             "vertexType": "Account"
-                        },
-                        {
-                            "data": "number_paths",
-                            "id": "f4ee8d07-3306-4f4c-8e03-ce502c62e0e4",
-                            "paramGlobalInput": "number_paths",
-                            "paramName": "print_number",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
                         }
                     ],
                     "staticData": "{}",
                     "title": "shortest path",
                     "type": "internal-graph",
-                    "version": "1718226734254095335"
+                    "version": "1772600035200321987"
                 },
                 "m4XfGCnug9rZ6zMXUX8eth": {
                     "chartSettings": {
@@ -791,28 +831,19 @@
                         },
                         {
                             "data": "account",
-                            "id": "a8d8e336-d857-41b0-ab62-f87252703050",
+                            "id": "f1427c4b-90db-4498-a62d-b37bb466db93",
                             "paramGlobalInput": "account",
                             "paramName": "ver",
                             "paramType": "VERTEX",
                             "paramTypeReadonly": true,
                             "type": "PARAM",
                             "vertexType": "Account"
-                        },
-                        {
-                            "data": "number_paths",
-                            "id": "18491db9-f7a0-4546-a30f-45dbcc86e868",
-                            "paramGlobalInput": "number_paths",
-                            "paramName": "print_number",
-                            "paramType": "INT",
-                            "paramTypeReadonly": true,
-                            "type": "PARAM"
                         }
                     ],
                     "staticData": "{}",
                     "title": "Shortest Path Table",
                     "type": "table",
-                    "version": "1718227114441036065"
+                    "version": "1772600048009176957"
                 },
                 "umcMFXKpivgT6ftHb3sf2R": {
                     "chartSettings": {
@@ -838,58 +869,9 @@
                     "staticData": "{}",
                     "title": "Input",
                     "type": "Inputs",
-                    "version": "1718227489486288049"
+                    "version": "1772468490644947116"
                 }
-            },
-            "globalParameters": {
-                "account": {
-                    "id": "input_4bVYZSdcBZcMkXxvqLiAfC",
-                    "name": "account",
-                    "type": "VERTEX",
-                    "value": {
-                        "vertexID": "0448743965",
-                        "vertexType": "Account"
-                    }
-                }
-            },
-            "iconURL": "/studio/assets/gvis/icons/builtin/64/052-cells.png",
-            "id": "sXcEF1LsFkipMZXidn8WoX",
-            "isDetail": true,
-            "isNew": false,
-            "layouts": {
-                "md": [
-                    {
-                        "h": 45,
-                        "i": "eGUYb6o4Lf5YaTokas5xi8",
-                        "moved": false,
-                        "static": false,
-                        "w": 6,
-                        "x": 0,
-                        "y": 0
-                    },
-                    {
-                        "h": 35,
-                        "i": "m4XfGCnug9rZ6zMXUX8eth",
-                        "moved": false,
-                        "static": false,
-                        "w": 6,
-                        "x": 6,
-                        "y": 10
-                    },
-                    {
-                        "h": 10,
-                        "i": "umcMFXKpivgT6ftHb3sf2R",
-                        "moved": false,
-                        "static": false,
-                        "w": 6,
-                        "x": 6,
-                        "y": 0
-                    }
-                ]
-            },
-            "title": "Shortest Path",
-            "version": "1718227489476782113",
-            "weight": 45
+            }
         },
         {
             "globalParameters": {
@@ -939,7 +921,7 @@
                 ]
             },
             "title": "IP Conflicts",
-            "version": "1718182992797652966",
+            "version": "1772468490562837106",
             "weight": 55,
             "chartMap": {
                 "1dQRNR2aD7aFypgUHjQHRn": {
@@ -967,7 +949,7 @@
                     "staticData": "{}",
                     "title": "Input Account",
                     "type": "Inputs",
-                    "version": "1718182992883991368"
+                    "version": "1772468490652793186"
                 },
                 "2JscpDG7RsknwWoxrytfGT": {
                     "chartSettings": {
@@ -1004,7 +986,7 @@
                     "staticData": "{}",
                     "title": "IP Sharing Graph",
                     "type": "internal-graph",
-                    "version": "1718182992890948957"
+                    "version": "1772468490658972004"
                 },
                 "gFu8x13AQTuCwQdnTTn18k": {
                     "chartSettings": {
@@ -1103,7 +1085,7 @@
                     "staticData": "{}",
                     "title": "IP Sharing Table",
                     "type": "table",
-                    "version": "1718182992897871800"
+                    "version": "1772468490665221019"
                 }
             }
         }
