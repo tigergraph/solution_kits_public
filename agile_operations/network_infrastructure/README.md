@@ -58,14 +58,13 @@ model and traverse it in real time. This solution kit combines:
 
 - **Time hierarchy**  
   A time dimension for temporal analysis and visualization:
-  `Time_Year`, `Time_Date_Month`, `Time_Date`, `Time_Date_Hour`,
-  `Time_Date_Minute`.
+  `Time_Date`, `Time_Date_Minute`.
 
 - **Topology and connectivity**  
   `Connect_To` edges between devices and impact/causal relationships such as:
   `Impacts`, `Linked_With_Alert`, `Linked_With_Incident`, `From_Device`,
   `To_Device`, plus relationships along the time hierarchy
-  (`Has_Minute`, `Has_Hour`, `Has_Date`, `Has_Month`, `Has_Year`).
+  (`Has_Minute`, `Has_Date`).
 
 You can use the included queries as building blocks for operations,
 security analysis, and incident investigation - or extend the graph with

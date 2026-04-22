@@ -38,9 +38,7 @@ CREATE LOADING JOB load_event_data FOR GRAPH Network_Infrastructure {
         TO EDGE Event_Has_Type VALUES ($"event_id", $"event_type"),
         TO EDGE Has_Minute VALUES ($"event_id", $"event_date_minute"),
         TO EDGE Has_Date VALUES ($"event_date_minute", $"event_date"),
-        TO EDGE Impacts VALUES ($"event_id", $"impacted_device") WHERE gsql_is_not_empty_string($"impacted_device"),
-        TO EDGE From_Device VALUES ($"event_id", $"device_from") WHERE gsql_is_not_empty_string($"device_from"),
-        TO EDGE To_Device VALUES ($"event_id", $"device_to") WHERE gsql_is_not_empty_string($"device_to")
+        TO EDGE Impacts VALUES ($"event_id", $"impacted_device") WHERE gsql_is_not_empty_string($"impacted_device")
     ;
 }
 
