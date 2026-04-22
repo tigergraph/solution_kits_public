@@ -23,7 +23,7 @@ solution name/
 
 2. The `meta` folder contains metadata about the solution.
 
-   - `meta/schema.json` contains the API response from `/api/gsql-server/gsql/schema` for the schema. We need this in advance so we can show the schema in the UI before creating the schema.
+   - `meta/schema.json` contains the API response from `/api/gsql-server/gsql/v1/schema/graphs/${graphName}` for the schema (note that in TigerGraph version 3 or earlier, this should be `/api/gsql-server/gsql/schema`). We need this in advance so we can show the schema in the UI before creating the schema.
    - `meta/style.json` contains the API response from `/api/graph-styles/local/${graphName}` for the style. We need this in advance so we can show the style (the vertex's color and position) in the UI before creating the schema. This file is optional.
    - `meta/Insights*.json` contains the exported insights application configuration. If it exists, we will import the insights application when installing the solution.
    - `meta/icon.png`|`meta/icon.jpg` is the icon of the solution.
