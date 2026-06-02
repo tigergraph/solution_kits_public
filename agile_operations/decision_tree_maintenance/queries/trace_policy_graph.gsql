@@ -36,6 +36,11 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
     ACCUM @@nodes += t,
           @@branches += e;
 
+  level5_nodes = SELECT t
+    FROM level4_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
+    ACCUM @@nodes += t,
+          @@branches += e;
+
   nodes = {@@nodes};
 
   groups_from_nodes = SELECT g
