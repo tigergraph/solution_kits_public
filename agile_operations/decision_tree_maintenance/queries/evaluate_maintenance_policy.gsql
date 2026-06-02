@@ -118,12 +118,12 @@ CREATE OR REPLACE QUERY evaluate_maintenance_policy(
             next_action = "Dispatch maintenance in the normal queue";
             @@trace += "severity=5 and part_id=encoder_a7 -> n_schedule_repair";
           ELSE
-            IF severity <= 2 THEN
+            IF severity < 4 THEN
               terminal_node_id = "n_monitor";
               decision_code = "MONITOR_AND_CONTINUE";
               message = "Monitor and continue operations";
               next_action = "No immediate intervention";
-              @@trace += "severity<=2 -> n_monitor";
+              @@trace += "severity<4 -> n_monitor";
             ELSE
               IF inventory_denied.size() > 0 THEN
                 terminal_node_id = "n_expedite_part";
