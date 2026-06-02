@@ -6,6 +6,6 @@ c_supplier_lot_denied,supplier_lot,LOOKUP_DENY,,,,supplier_lot,Supplier lot deni
 c_after_lot_default,,DEFAULT,,,,,Default path after supplier lot watch
 c_severity_high,severity,RANGE_INT,,4,5,,,Severity range 4 through 5
 c_after_severity_default,,DEFAULT,,,,,Default path when severity is not high
-c_inventory_unavailable,part_id,LOOKUP_DENY,,,,inventory_availability,Replacement part unavailable
-c_inventory_available,part_id,LOOKUP_ALLOW,,,,inventory_availability,Replacement part available
+c_inventory_unavailable,part_id,LOOKUP_DENY,,,,part_id,Replacement part unavailable
+c_inventory_available,part_id,LOOKUP_ALLOW,,,,part_id,Replacement part available
 c_monitor_default,,DEFAULT,,,,,Default monitoring fallback
