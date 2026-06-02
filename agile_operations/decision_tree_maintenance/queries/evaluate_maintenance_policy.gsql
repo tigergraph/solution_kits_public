@@ -45,9 +45,9 @@ CREATE OR REPLACE QUERY evaluate_maintenance_policy(
 
   active_scopes = SELECT s
     FROM versions:v -(APPLIES_TO_SCOPE)-> PolicyScope:s
-    WHERE s.asset_model == asset_model
-       OR s.asset_model == "robotic_palletizing_cell";
-
+    WHERE (s.asset_model == asset_model OR s.asset_model == "robotic_palletizing_cell")
+      AND (s.region == region OR s.region == "GLOBAL")
+      AND s.line_criticality == line_criticality;
   IF versions.size() == 0 THEN
     @@rejected_conditions += "No ACTIVE version found for model_id=" + model_id;
     @@trace += "No ACTIVE version matched the request.";
