@@ -1,35 +1,35 @@
-USE GRAPH Decision_Engine_Manufacturing
+USE GRAPH Decision_Engine
 
 CREATE DATA_SOURCE s1 = """{
   "type": "s3",
   "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
   "access.key": "none",
   "secret.key": "none"
-}""" FOR GRAPH Decision_Engine_Manufacturing
+}""" FOR GRAPH Decision_Engine
 
-CREATE LOADING JOB load_all FOR GRAPH Decision_Engine_Manufacturing {
-  DEFINE FILENAME decision_models = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/decision_models.csv";
-  DEFINE FILENAME decision_model_versions = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/decision_model_versions.csv";
-  DEFINE FILENAME decision_nodes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/decision_nodes.csv";
-  DEFINE FILENAME condition_groups = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/condition_groups.csv";
-  DEFINE FILENAME conditions = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/conditions.csv";
-  DEFINE FILENAME attribute_defs = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/attribute_defs.csv";
-  DEFINE FILENAME lookup_tables = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/lookup_tables.csv";
-  DEFINE FILENAME lookup_rows = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/lookup_rows.csv";
-  DEFINE FILENAME policy_scopes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/policy_scopes.csv";
-  DEFINE FILENAME outcomes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/outcomes.csv";
-  DEFINE FILENAME execution_audits = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/execution_audits.csv";
-  DEFINE FILENAME has_versions = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_versions.csv";
-  DEFINE FILENAME has_roots = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_roots.csv";
-  DEFINE FILENAME has_branches = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_branches.csv";
-  DEFINE FILENAME guarded_by = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/guarded_by.csv";
-  DEFINE FILENAME group_contains = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/group_contains.csv";
-  DEFINE FILENAME uses_attributes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/uses_attributes.csv";
-  DEFINE FILENAME uses_lookups = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/uses_lookups.csv";
-  DEFINE FILENAME has_rows = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_rows.csv";
-  DEFINE FILENAME applies_to_scopes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/applies_to_scopes.csv";
-  DEFINE FILENAME yields = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/yields.csv";
-  DEFINE FILENAME audited_by = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/audited_by.csv";
+CREATE LOADING JOB load_all FOR GRAPH Decision_Engine {
+  DEFINE FILENAME decision_models = "$s1:s3://tigergraph-solution-kits/decision_engine/data/decision_models.csv";
+  DEFINE FILENAME decision_model_versions = "$s1:s3://tigergraph-solution-kits/decision_engine/data/decision_model_versions.csv";
+  DEFINE FILENAME decision_nodes = "$s1:s3://tigergraph-solution-kits/decision_engine/data/decision_nodes.csv";
+  DEFINE FILENAME condition_groups = "$s1:s3://tigergraph-solution-kits/decision_engine/data/condition_groups.csv";
+  DEFINE FILENAME conditions = "$s1:s3://tigergraph-solution-kits/decision_engine/data/conditions.csv";
+  DEFINE FILENAME attribute_defs = "$s1:s3://tigergraph-solution-kits/decision_engine/data/attribute_defs.csv";
+  DEFINE FILENAME lookup_tables = "$s1:s3://tigergraph-solution-kits/decision_engine/data/lookup_tables.csv";
+  DEFINE FILENAME lookup_rows = "$s1:s3://tigergraph-solution-kits/decision_engine/data/lookup_rows.csv";
+  DEFINE FILENAME policy_scopes = "$s1:s3://tigergraph-solution-kits/decision_engine/data/policy_scopes.csv";
+  DEFINE FILENAME outcomes = "$s1:s3://tigergraph-solution-kits/decision_engine/data/outcomes.csv";
+  DEFINE FILENAME execution_audits = "$s1:s3://tigergraph-solution-kits/decision_engine/data/execution_audits.csv";
+  DEFINE FILENAME has_versions = "$s1:s3://tigergraph-solution-kits/decision_engine/data/has_versions.csv";
+  DEFINE FILENAME has_roots = "$s1:s3://tigergraph-solution-kits/decision_engine/data/has_roots.csv";
+  DEFINE FILENAME has_branches = "$s1:s3://tigergraph-solution-kits/decision_engine/data/has_branches.csv";
+  DEFINE FILENAME guarded_by = "$s1:s3://tigergraph-solution-kits/decision_engine/data/guarded_by.csv";
+  DEFINE FILENAME group_contains = "$s1:s3://tigergraph-solution-kits/decision_engine/data/group_contains.csv";
+  DEFINE FILENAME uses_attributes = "$s1:s3://tigergraph-solution-kits/decision_engine/data/uses_attributes.csv";
+  DEFINE FILENAME uses_lookups = "$s1:s3://tigergraph-solution-kits/decision_engine/data/uses_lookups.csv";
+  DEFINE FILENAME has_rows = "$s1:s3://tigergraph-solution-kits/decision_engine/data/has_rows.csv";
+  DEFINE FILENAME applies_to_scopes = "$s1:s3://tigergraph-solution-kits/decision_engine/data/applies_to_scopes.csv";
+  DEFINE FILENAME yields = "$s1:s3://tigergraph-solution-kits/decision_engine/data/yields.csv";
+  DEFINE FILENAME audited_by = "$s1:s3://tigergraph-solution-kits/decision_engine/data/audited_by.csv";
 
   LOAD decision_models
     TO VERTEX DecisionModel VALUES ($"model_id", $"name", $"description", $"domain", $"owner")
@@ -64,7 +64,7 @@ CREATE LOADING JOB load_all FOR GRAPH Decision_Engine_Manufacturing {
     USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
   LOAD policy_scopes
-    TO VERTEX PolicyScope VALUES ($"scope_id", $"asset_model", $"region", $"line_criticality", $"priority")
+    TO VERTEX PolicyScope VALUES ($"scope_id", $"applies_to", $"region", $"criticality", $"priority")
     USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
 
   LOAD outcomes

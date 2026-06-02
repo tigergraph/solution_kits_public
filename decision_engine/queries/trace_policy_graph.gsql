@@ -1,4 +1,4 @@
-CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision_Engine_Manufacturing {
+CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision_Engine {
   SetAccum<VERTEX> @@nodes;
   SetAccum<EDGE> @@branches;
   SetAccum<VERTEX> @@groups;
@@ -16,30 +16,20 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
     FROM version:v -(HAS_ROOT)-> DecisionNode:n
     ACCUM @@nodes += n;
 
-  level1_nodes = SELECT t
-    FROM root_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
-    ACCUM @@nodes += t,
-          @@branches += e;
-
-  level2_nodes = SELECT t
-    FROM level1_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
-    ACCUM @@nodes += t,
-          @@branches += e;
-
-  level3_nodes = SELECT t
-    FROM level2_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
-    ACCUM @@nodes += t,
-          @@branches += e;
-
-  level4_nodes = SELECT t
-    FROM level3_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
-    ACCUM @@nodes += t,
-          @@branches += e;
-
-  level5_nodes = SELECT t
-    FROM level4_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
-    ACCUM @@nodes += t,
-          @@branches += e;
+  BOOL more = TRUE;
+  INT iter = 0;
+  WHILE more AND iter < 20 DO
+    INT before = @@nodes.size();
+    _ = SELECT t
+      FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
+      WHERE @@nodes.contains(s) AND NOT @@nodes.contains(t)
+      ACCUM @@nodes += t,
+            @@branches += e;
+    IF @@nodes.size() == before THEN
+      more = FALSE;
+    END;
+    iter += 1;
+  END;
 
   nodes = {@@nodes};
 

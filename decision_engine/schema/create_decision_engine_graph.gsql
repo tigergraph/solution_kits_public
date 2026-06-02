@@ -1,0 +1,2 @@
+CREATE GRAPH Decision_Engine (DecisionModel, DecisionModelVersion, DecisionNode, ConditionGroup, Condition, AttributeDef, LookupTable, LookupRow, PolicyScope, Outcome, ExecutionAudit, HAS_VERSION, HAS_ROOT, HAS_BRANCH, GUARDED_BY, GROUP_CONTAINS, USES_ATTRIBUTE, USES_LOOKUP, HAS_ROW, APPLIES_TO_SCOPE, YIELDS, AUDITED_BY)
+set exit_on_error = "false"

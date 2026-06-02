@@ -1,0 +1,271 @@
+CREATE OR REPLACE QUERY evaluate_decision(
+  STRING request_id,
+  STRING model_id,
+  STRING context_json,
+  DATETIME event_time
+) FOR GRAPH Decision_Engine {
+  ListAccum<STRING> @@trace;
+  ListAccum<STRING> @@rejected_conditions;
+
+  STRING terminal_node_id = "";
+  STRING decision_code = "MONITOR_AND_CONTINUE";
+  STRING message = "Monitor and continue operations";
+  STRING next_action = "Continue monitoring";
+
+  JSONOBJECT ctx = parse_json_object(context_json);
+
+  STRING applies_to_val = "";
+  IF ctx.containsKey("applies_to") THEN
+    applies_to_val = ctx.getString("applies_to");
+  ELSE IF ctx.containsKey("asset_model") THEN
+    applies_to_val = ctx.getString("asset_model");
+  END;
+
+  STRING region_val = "";
+  IF ctx.containsKey("region") THEN region_val = ctx.getString("region"); END;
+
+  STRING criticality_val = "";
+  IF ctx.containsKey("criticality") THEN
+    criticality_val = ctx.getString("criticality");
+  ELSE IF ctx.containsKey("line_criticality") THEN
+    criticality_val = ctx.getString("line_criticality");
+  END;
+
+  INT severity = 0;
+  IF ctx.containsKey("severity") THEN severity = ctx.getInt("severity"); END;
+
+  BOOL safety_interlock_triggered = FALSE;
+  IF ctx.containsKey("safety_interlock_triggered") THEN safety_interlock_triggered = ctx.getBool("safety_interlock_triggered"); END;
+
+  STRING part_id = "";
+  IF ctx.containsKey("part_id") THEN part_id = ctx.getString("part_id"); END;
+
+  STRING supplier_lot = "";
+  IF ctx.containsKey("supplier_lot") THEN supplier_lot = ctx.getString("supplier_lot"); END;
+
+  STRING fault_code = "";
+  IF ctx.containsKey("fault_code") THEN fault_code = ctx.getString("fault_code"); END;
+
+  STRING warranty_state = "";
+  IF ctx.containsKey("warranty_state") THEN warranty_state = ctx.getString("warranty_state"); END;
+
+  versions = SELECT v
+    FROM DecisionModel:m -(HAS_VERSION)-> DecisionModelVersion:v
+    WHERE m.model_id == model_id
+      AND v.status == "ACTIVE"
+      AND v.effective_from <= event_time
+      AND v.effective_to > event_time
+    ORDER BY v.priority DESC
+    LIMIT 1;
+
+  IF versions.size() == 0 THEN
+    versions = SELECT v
+      FROM DecisionModel:m -(HAS_VERSION)-> DecisionModelVersion:v
+      WHERE m.model_id == model_id
+        AND v.status == "ACTIVE"
+      ORDER BY v.priority DESC
+      LIMIT 1;
+  END;
+
+  roots = SELECT n
+    FROM versions:v -(HAS_ROOT)-> DecisionNode:n
+    LIMIT 1;
+
+  active_scopes = SELECT s
+    FROM versions:v -(APPLIES_TO_SCOPE)-> PolicyScope:s
+    WHERE (s.applies_to == applies_to_val OR s.applies_to == "robotic_palletizing_cell" OR s.applies_to == "ANY" OR s.applies_to == "*" OR s.applies_to == "GLOBAL")
+      AND (s.region == region_val OR s.region == "GLOBAL" OR region_val == "ANY" OR region_val == "*")
+      AND (s.criticality == criticality_val OR s.criticality == "ANY" OR s.criticality == "*");
+  IF versions.size() == 0 THEN
+    @@rejected_conditions += "No ACTIVE version found for model_id=" + model_id;
+    @@trace += "No ACTIVE version matched the request.";
+  ELSE
+    @@trace += "Selected active version for model " + model_id;
+    @@trace += "Root node resolved from active version";
+    @@trace += "Matched scopes: " + to_string(active_scopes.size());
+    @@trace += "request_id=" + request_id + ", event_time received, applies_to=" + applies_to_val + ", fault_code=" + fault_code;
+    @@trace += "region=" + region_val + ", warranty_state=" + warranty_state + ", criticality=" + criticality_val;
+
+    // precompute lookup results for sample policy conditions (extend here for additional lookup tables/fields in custom policies)
+    supplier_lot_denied = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "supplier_lot_watchlist"
+        AND r.lookup_key == "supplier_lot"
+        AND r.lookup_value == supplier_lot
+        AND r.allowed == FALSE
+      LIMIT 1;
+
+    supplier_lot_allowed = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "supplier_lot_watchlist"
+        AND r.lookup_key == "supplier_lot"
+        AND r.lookup_value == supplier_lot
+        AND r.allowed == TRUE
+      LIMIT 1;
+
+    inventory_denied = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "inventory_availability"
+        AND r.lookup_key == "part_id"
+        AND r.lookup_value == part_id
+        AND r.allowed == FALSE
+      LIMIT 1;
+
+    inventory_allowed = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "inventory_availability"
+        AND r.lookup_key == "part_id"
+        AND r.lookup_value == part_id
+        AND r.allowed == TRUE
+      LIMIT 1;
+
+    BOOL supplier_denied = (supplier_lot_denied.size() > 0);
+    BOOL supplier_allowed = (supplier_lot_allowed.size() > 0);
+    BOOL inventory_denied_b = (inventory_denied.size() > 0);
+    BOOL inventory_allowed_b = (inventory_allowed.size() > 0);
+
+    // data-driven tree walk (replaces hardcoded IF/ELSE chain)
+    STRING current_node_id = "";
+    root_nodes = SELECT n FROM versions:v -(HAS_ROOT)-> DecisionNode:n LIMIT 1;
+    IF root_nodes.size() > 0 THEN
+      ListAccum<STRING> @@rids;
+      _ = SELECT n FROM root_nodes:n ACCUM @@rids += n.node_id;
+      current_node_id = @@rids.get(0);
+      @@trace += "Root: " + current_node_id;
+    END;
+
+    INT depth = 0;
+    INT MAX_DEPTH = 20;
+    BOOL reached_terminal = FALSE;
+    WHILE depth < MAX_DEPTH AND NOT reached_terminal DO
+      // terminal check
+      term_check = SELECT n FROM DecisionNode:n WHERE n.node_id == current_node_id AND n.node_type == "TERMINAL";
+      IF term_check.size() > 0 THEN
+        terminal_node_id = current_node_id;
+        @@trace += "Reached TERMINAL node: " + current_node_id;
+        reached_terminal = TRUE;
+        BREAK;
+      END;
+
+      // find default branch target
+      ListAccum<STRING> @@def_nexts;
+      _ = SELECT t FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t
+          WHERE s.node_id == current_node_id AND e.is_default == TRUE
+          ACCUM @@def_nexts += t.node_id;
+      STRING default_next = "";
+      IF @@def_nexts.size() > 0 THEN default_next = @@def_nexts.get(0); END;
+
+      // collect non-default guard groups for children
+      SetAccum<VERTEX> @@cand_groups;
+      _ = SELECT g FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t -(GUARDED_BY)-> ConditionGroup:g
+          WHERE s.node_id == current_node_id AND e.is_default == FALSE
+          ACCUM @@cand_groups += g;
+      groups = {@@cand_groups};
+
+      // count conditions per group
+      SumAccum<INT> @total_conds;
+      SumAccum<INT> @true_conds;
+      _ = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
+          ACCUM g.@total_conds += 1;
+
+      // evaluate each condition; increment true count on its group if satisfied by context
+      _ = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
+        ACCUM
+          IF c.operator == "DEFAULT" THEN
+            g.@true_conds += 1
+          ELSE IF c.operator == "BOOL_EQ" THEN
+            IF c.attribute_name == "safety_interlock_triggered" AND safety_interlock_triggered == c.expected_bool THEN
+              g.@true_conds += 1
+            END
+          ELSE IF c.operator == "RANGE_INT" THEN
+            IF c.attribute_name == "severity" AND severity >= c.min_int AND severity <= c.max_int THEN
+              g.@true_conds += 1
+            END
+          ELSE IF c.operator == "LOOKUP_DENY" THEN
+            IF c.lookup_key == "supplier_lot" AND supplier_denied THEN
+              g.@true_conds += 1
+            ELSE IF c.lookup_key == "part_id" AND inventory_denied_b THEN
+              g.@true_conds += 1
+            END
+          ELSE IF c.operator == "LOOKUP_ALLOW" THEN
+            IF c.lookup_key == "part_id" AND inventory_allowed_b THEN
+              g.@true_conds += 1
+            ELSE IF c.lookup_key == "supplier_lot" AND supplier_allowed THEN
+              g.@true_conds += 1
+            END
+          ELSE IF c.operator == "STRING_EQ" THEN
+            // extend by extracting string vars from ctx for other attributes as needed
+          ELSE IF c.operator == "INT_EQ" THEN
+            // extend similarly for int equality
+          END;
+
+      // satisfied non-default groups (conjunction: all conds true)
+      satisfied_nondef = SELECT g FROM groups:g WHERE g.@true_conds == g.@total_conds;
+
+      // find targets guarded by satisfied groups, via reverse, collect by branch priority
+      ListAccum<INT> @@good_pris;
+      MapAccum<INT, STRING> @@pri_to_target;
+      _ = SELECT t FROM satisfied_nondef:g <-(GUARDED_BY)- DecisionNode:t <-[HAS_BRANCH:e]- DecisionNode:s
+          WHERE s.node_id == current_node_id
+          ACCUM
+            @@good_pris += e.priority,
+            @@pri_to_target += (e.priority -> t.node_id);
+
+      // pick highest priority satisfying non-default
+      INT best_pri = -999999;
+      FOREACH p IN @@good_pris DO
+        IF p > best_pri THEN best_pri = p; END;
+      END;
+
+      STRING next_node = "";
+      IF best_pri > -999999 THEN
+        next_node = @@pri_to_target.get(best_pri);
+        @@trace += "Took non-default branch (pri=" + to_string(best_pri) + ") to " + next_node;
+      ELSE IF default_next != "" THEN
+        next_node = default_next;
+        @@trace += "Took default branch to " + next_node;
+      ELSE
+        @@trace += "No qualifying branch or default from " + current_node_id;
+      END;
+
+      IF next_node == "" THEN
+        BREAK;
+      END;
+
+      current_node_id = next_node;
+      depth += 1;
+    END;
+
+    terminal_node = SELECT n FROM DecisionNode:n WHERE n.node_id == terminal_node_id LIMIT 1;
+
+    outcome_v = SELECT o FROM terminal_node:n -(YIELDS)-> Outcome:o LIMIT 1;
+
+    IF outcome_v.size() > 0 THEN
+      ListAccum<STRING> @@dcs;
+      _ = SELECT o FROM outcome_v:o ACCUM @@dcs += o.decision_code;
+      IF @@dcs.size() > 0 THEN decision_code = @@dcs.get(0); END;
+
+      ListAccum<STRING> @@msgs;
+      _ = SELECT o FROM outcome_v:o ACCUM @@msgs += o.message;
+      IF @@msgs.size() > 0 THEN message = @@msgs.get(0); END;
+
+      ListAccum<STRING> @@nacts;
+      _ = SELECT o FROM outcome_v:o ACCUM @@nacts += o.next_action;
+      IF @@nacts.size() > 0 THEN next_action = @@nacts.get(0); END;
+    END;
+
+    IF supplier_lot_allowed.size() == 0 AND supplier_lot_denied.size() == 0 THEN
+      @@rejected_conditions += "supplier_lot not found in supplier_lot_watchlist";
+    END;
+
+    IF inventory_allowed.size() == 0 AND inventory_denied.size() == 0 THEN
+      @@rejected_conditions += "part_id not found in inventory_availability";
+    END;
+  END;
+
+  PRINT versions[versions.version_id, versions.model_id, versions.version_label, versions.status, versions.effective_from, versions.effective_to, versions.priority] AS version_info;
+  PRINT roots[roots.node_id, roots.node_type, roots.label] AS root_node;
+  PRINT active_scopes[active_scopes.scope_id, active_scopes.applies_to, active_scopes.region, active_scopes.criticality, active_scopes.priority] AS active_scopes;
+  PRINT decision_code, message, next_action, terminal_node_id, @@trace AS trace, @@rejected_conditions AS rejected_conditions;
+  PRINT outcome_v[outcome_v.decision_code, outcome_v.severity, outcome_v.message, outcome_v.next_action] AS outcome;
+}

@@ -1,4 +1,4 @@
-CREATE OR REPLACE QUERY list_available_models() FOR GRAPH Decision_Engine_Manufacturing {
+CREATE OR REPLACE QUERY list_available_models() FOR GRAPH Decision_Engine {
   active_models = SELECT m
     FROM DecisionModel:m -(HAS_VERSION)-> DecisionModelVersion:v
     WHERE v.status == "ACTIVE";
@@ -13,5 +13,5 @@ CREATE OR REPLACE QUERY list_available_models() FOR GRAPH Decision_Engine_Manufa
 
   PRINT active_models[active_models.model_id, active_models.name, active_models.domain, active_models.owner];
   PRINT active_versions[active_versions.model_id, active_versions.version_id, active_versions.version_label, active_versions.status, active_versions.effective_from, active_versions.effective_to, active_versions.priority];
-  PRINT active_scopes[active_scopes.scope_id, active_scopes.asset_model, active_scopes.region, active_scopes.line_criticality, active_scopes.priority];
+  PRINT active_scopes[active_scopes.scope_id, active_scopes.applies_to, active_scopes.region, active_scopes.criticality, active_scopes.priority];
 }

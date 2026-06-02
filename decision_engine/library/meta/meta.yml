@@ -1,0 +1,4 @@
+metadata:
+  name: decision engine library
+  description: core global schema (vertices + edges) for graph-native decision models, versions, trees, condition groups, typed conditions, lookup tables, policy scopes, and outcomes. Run this first, then include the types in any Decision_Engine or co-located graph (Supply Chain, Customer 360, Fraud, etc.) so decision logic lives alongside operational data.
+  is_library: true

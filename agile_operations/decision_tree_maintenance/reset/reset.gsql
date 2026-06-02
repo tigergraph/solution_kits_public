@@ -1,6 +1,0 @@
-USE GRAPH Decision_Engine_Manufacturing
-
-DROP JOB ALL
-DROP DATA_SOURCE s1
-DROP QUERY ALL
-DROP GRAPH Decision_Engine_Manufacturing

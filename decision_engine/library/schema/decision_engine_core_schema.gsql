@@ -1,7 +1,4 @@
-CREATE GRAPH Decision_Engine_Manufacturing ()
-
-CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision_Engine_Manufacturing {
-  ADD VERTEX DecisionModel(
+  CREATE VERTEX DecisionModel(
     PRIMARY_ID model_id STRING,
     name STRING,
     description STRING,
@@ -9,7 +6,7 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     owner STRING
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX DecisionModelVersion(
+  CREATE VERTEX DecisionModelVersion(
     PRIMARY_ID version_id STRING,
     model_id STRING,
     version_label STRING,
@@ -19,7 +16,7 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     priority INT
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX DecisionNode(
+  CREATE VERTEX DecisionNode(
     PRIMARY_ID node_id STRING,
     node_type STRING,
     label STRING,
@@ -27,13 +24,13 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     sequence INT
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX ConditionGroup(
+  CREATE VERTEX ConditionGroup(
     PRIMARY_ID group_id STRING,
     group_type STRING,
     description STRING
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX Condition(
+  CREATE VERTEX Condition(
     PRIMARY_ID condition_id STRING,
     attribute_name STRING,
     operator STRING,
@@ -45,7 +42,7 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     description STRING
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX AttributeDef(
+  CREATE VERTEX AttributeDef(
     PRIMARY_ID attribute_id STRING,
     name STRING,
     data_type STRING,
@@ -53,7 +50,7 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     description STRING
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX LookupTable(
+  CREATE VERTEX LookupTable(
     PRIMARY_ID lookup_table_id STRING,
     name STRING,
     description STRING,
@@ -61,7 +58,7 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     valid_to DATETIME
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX LookupRow(
+  CREATE VERTEX LookupRow(
     PRIMARY_ID lookup_row_id STRING,
     lookup_key STRING,
     lookup_value STRING,
@@ -70,15 +67,15 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     description STRING
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX PolicyScope(
+  CREATE VERTEX PolicyScope(
     PRIMARY_ID scope_id STRING,
-    asset_model STRING,
+    applies_to STRING,
     region STRING,
-    line_criticality STRING,
+    criticality STRING,
     priority INT
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX Outcome(
+  CREATE VERTEX Outcome(
     PRIMARY_ID outcome_id STRING,
     decision_code STRING,
     severity STRING,
@@ -86,7 +83,7 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     next_action STRING
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD VERTEX ExecutionAudit(
+  CREATE VERTEX ExecutionAudit(
     PRIMARY_ID audit_id STRING,
     request_id STRING,
     decision_code STRING,
@@ -95,19 +92,16 @@ CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision
     trace STRING
   ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
 
-  ADD DIRECTED EDGE HAS_VERSION(FROM DecisionModel, TO DecisionModelVersion) WITH REVERSE_EDGE="reverse_HAS_VERSION";
-  ADD DIRECTED EDGE HAS_ROOT(FROM DecisionModelVersion, TO DecisionNode) WITH REVERSE_EDGE="reverse_HAS_ROOT";
-  ADD DIRECTED EDGE HAS_BRANCH(FROM DecisionNode, TO DecisionNode, branch_id STRING, branch_label STRING, priority INT, is_default BOOL) WITH REVERSE_EDGE="reverse_HAS_BRANCH";
-  ADD DIRECTED EDGE GUARDED_BY(FROM DecisionNode, TO ConditionGroup) WITH REVERSE_EDGE="reverse_GUARDED_BY";
-  ADD DIRECTED EDGE GROUP_CONTAINS(FROM ConditionGroup, TO Condition) WITH REVERSE_EDGE="reverse_GROUP_CONTAINS";
-  ADD DIRECTED EDGE USES_ATTRIBUTE(FROM Condition, TO AttributeDef) WITH REVERSE_EDGE="reverse_USES_ATTRIBUTE";
-  ADD DIRECTED EDGE USES_LOOKUP(FROM Condition, TO LookupTable) WITH REVERSE_EDGE="reverse_USES_LOOKUP";
-  ADD DIRECTED EDGE HAS_ROW(FROM LookupTable, TO LookupRow) WITH REVERSE_EDGE="reverse_HAS_ROW";
-  ADD DIRECTED EDGE APPLIES_TO_SCOPE(FROM DecisionModelVersion, TO PolicyScope) WITH REVERSE_EDGE="reverse_APPLIES_TO_SCOPE";
-  ADD DIRECTED EDGE YIELDS(FROM DecisionNode, TO Outcome) WITH REVERSE_EDGE="reverse_YIELDS";
-  ADD DIRECTED EDGE AUDITED_BY(FROM DecisionModelVersion, TO ExecutionAudit) WITH REVERSE_EDGE="reverse_AUDITED_BY";
-}
+  CREATE DIRECTED EDGE HAS_VERSION(FROM DecisionModel, TO DecisionModelVersion) WITH REVERSE_EDGE="reverse_HAS_VERSION";
+  CREATE DIRECTED EDGE HAS_ROOT(FROM DecisionModelVersion, TO DecisionNode) WITH REVERSE_EDGE="reverse_HAS_ROOT";
+  CREATE DIRECTED EDGE HAS_BRANCH(FROM DecisionNode, TO DecisionNode, branch_id STRING, branch_label STRING, priority INT, is_default BOOL) WITH REVERSE_EDGE="reverse_HAS_BRANCH";
+  CREATE DIRECTED EDGE GUARDED_BY(FROM DecisionNode, TO ConditionGroup) WITH REVERSE_EDGE="reverse_GUARDED_BY";
+  CREATE DIRECTED EDGE GROUP_CONTAINS(FROM ConditionGroup, TO Condition) WITH REVERSE_EDGE="reverse_GROUP_CONTAINS";
+  CREATE DIRECTED EDGE USES_ATTRIBUTE(FROM Condition, TO AttributeDef) WITH REVERSE_EDGE="reverse_USES_ATTRIBUTE";
+  CREATE DIRECTED EDGE USES_LOOKUP(FROM Condition, TO LookupTable) WITH REVERSE_EDGE="reverse_USES_LOOKUP";
+  CREATE DIRECTED EDGE HAS_ROW(FROM LookupTable, TO LookupRow) WITH REVERSE_EDGE="reverse_HAS_ROW";
+  CREATE DIRECTED EDGE APPLIES_TO_SCOPE(FROM DecisionModelVersion, TO PolicyScope) WITH REVERSE_EDGE="reverse_APPLIES_TO_SCOPE";
+  CREATE DIRECTED EDGE YIELDS(FROM DecisionNode, TO Outcome) WITH REVERSE_EDGE="reverse_YIELDS";
+  CREATE DIRECTED EDGE AUDITED_BY(FROM DecisionModelVersion, TO ExecutionAudit) WITH REVERSE_EDGE="reverse_AUDITED_BY";
 
-RUN SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema
-
-DROP JOB Decision_Engine_Manufacturing_schema
+  //CREATE GRAPH Decision_Engine (*)

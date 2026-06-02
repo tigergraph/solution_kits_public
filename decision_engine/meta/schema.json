@@ -2,7 +2,7 @@
   "error": false,
   "message": "",
   "results": {
-    "GraphName": "Decision_Engine_Manufacturing",
+    "GraphName": "Decision_Engine",
     "VertexTypes": [
       { "Name": "DecisionModel" },
       { "Name": "DecisionModelVersion" },

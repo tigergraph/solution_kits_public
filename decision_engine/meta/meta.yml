@@ -1,0 +1,27 @@
+metadata:
+  name: Decision Engine
+  graph: Decision_Engine
+  description: >
+    A graph-native decision engine solution kit for deterministic, explainable
+    policies and decision trees. Model logic as connected data (models, versions,
+    nodes, condition groups, typed conditions, lookup tables, scopes, outcomes).
+    Update policies by loading data only—no full app dev/deploy cycle. Works for
+    any vertical; decision data can live alongside your operational graph data
+    (include via the decision_engine/library schema).
+  categories:
+    - Decision Intelligence
+    - Operations
+    - Risk
+    - Compliance
+    - Agile Operations
+  provider: TigerGraph
+  production: false
+  is_library: false
+
+queries:
+  first:
+    - list_available_models.gsql
+    - trace_policy_graph.gsql
+    - validate_policy_structure.gsql
+  last:
+    - evaluate_decision.gsql
