@@ -1,0 +1,11 @@
+lookup_row_id,lookup_key,lookup_value,allowed,score,description
+inv_servo_motor_x1,part_id,servo_motor_x1,FALSE,0,Servo motor X1 is unavailable
+inv_encoder_a7,part_id,encoder_a7,TRUE,10,Encoder A7 is available
+inv_power_supply_p2,part_id,power_supply_p2,TRUE,8,Power supply P2 is available
+lot_red_2026,supplier_lot,lot_red_2026,FALSE,100,Red lot is blocked
+lot_green_2026,supplier_lot,lot_green_2026,TRUE,0,Green lot is cleared
+region_midwest,region,MIDWEST,TRUE,10,Midwest service coverage
+region_apac,region,APAC,TRUE,10,APAC service coverage
+region_emea,region,EMEA,FALSE,0,EMEA not in this sample
+warranty_active,warranty_state,ACTIVE,TRUE,10,Active warranty is entitled
+warranty_expired,warranty_state,EXPIRED,FALSE,0,Expired warranty is not entitled

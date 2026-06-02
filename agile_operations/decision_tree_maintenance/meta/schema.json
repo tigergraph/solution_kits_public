@@ -1,0 +1,33 @@
+{
+  "error": false,
+  "message": "",
+  "results": {
+    "GraphName": "Decision_Engine_Manufacturing",
+    "VertexTypes": [
+      { "Name": "DecisionModel" },
+      { "Name": "DecisionModelVersion" },
+      { "Name": "DecisionNode" },
+      { "Name": "ConditionGroup" },
+      { "Name": "Condition" },
+      { "Name": "AttributeDef" },
+      { "Name": "LookupTable" },
+      { "Name": "LookupRow" },
+      { "Name": "PolicyScope" },
+      { "Name": "Outcome" },
+      { "Name": "ExecutionAudit" }
+    ],
+    "EdgeTypes": [
+      { "Name": "HAS_VERSION" },
+      { "Name": "HAS_ROOT" },
+      { "Name": "HAS_BRANCH" },
+      { "Name": "GUARDED_BY" },
+      { "Name": "GROUP_CONTAINS" },
+      { "Name": "USES_ATTRIBUTE" },
+      { "Name": "USES_LOOKUP" },
+      { "Name": "HAS_ROW" },
+      { "Name": "APPLIES_TO_SCOPE" },
+      { "Name": "YIELDS" },
+      { "Name": "AUDITED_BY" }
+    ]
+  }
+}

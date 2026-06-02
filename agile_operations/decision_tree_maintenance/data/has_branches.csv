@@ -1,0 +1,11 @@
+from_id,to_id,branch_id,branch_label,priority,is_default
+n_fault_reported,n_safety_interlock_check,b_root_default,Default route to safety check,1,TRUE
+n_safety_interlock_check,n_dispatch_safety,b_safety_interlock_true,Safety interlock triggered,1,FALSE
+n_safety_interlock_check,n_supplier_lot_watch,b_safety_default,Continue to supplier lot watch,2,TRUE
+n_supplier_lot_watch,n_quarantine_lot,b_supplier_lot_denied,Supplier lot denied,1,FALSE
+n_supplier_lot_watch,n_severity_check,b_supplier_lot_default,Continue to severity check,2,TRUE
+n_severity_check,n_inventory_check,b_severity_high,Severity 4 through 5,1,FALSE
+n_severity_check,n_monitor,b_severity_default,Default monitoring,2,TRUE
+n_inventory_check,n_expedite_part,b_inventory_unavailable,Part unavailable,1,FALSE
+n_inventory_check,n_schedule_repair,b_inventory_available,Part available,2,FALSE
+n_inventory_check,n_monitor,b_inventory_default,Final default monitor,3,TRUE

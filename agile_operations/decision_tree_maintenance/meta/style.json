@@ -1,0 +1,32 @@
+{
+  "error": false,
+  "message": "",
+  "results": {
+    "vertexStyles": {
+      "DecisionModel": { "fillColor": "#1f77b4", "other": {}, "x": 0, "y": 0 },
+      "DecisionModelVersion": { "fillColor": "#2c7fb8", "other": {}, "x": 220, "y": 0 },
+      "DecisionNode": { "fillColor": "#9467bd", "other": {}, "x": 0, "y": 220 },
+      "ConditionGroup": { "fillColor": "#9467bd", "other": {}, "x": 220, "y": 220 },
+      "Condition": { "fillColor": "#ff7f0e", "other": {}, "x": 440, "y": 220 },
+      "AttributeDef": { "fillColor": "#ff9f1a", "other": {}, "x": 660, "y": 220 },
+      "LookupTable": { "fillColor": "#17a2a4", "other": {}, "x": 0, "y": 440 },
+      "LookupRow": { "fillColor": "#20c997", "other": {}, "x": 220, "y": 440 },
+      "PolicyScope": { "fillColor": "#2ca02c", "other": {}, "x": 440, "y": 440 },
+      "Outcome": { "fillColor": "#d62728", "other": {}, "x": 660, "y": 440 },
+      "ExecutionAudit": { "fillColor": "#7f7f7f", "other": {}, "x": 880, "y": 440 }
+    },
+    "edgeStyles": {
+      "HAS_VERSION": { "fillColor": "#1f77b4", "other": {} },
+      "HAS_ROOT": { "fillColor": "#2c7fb8", "other": {} },
+      "HAS_BRANCH": { "fillColor": "#9467bd", "other": {} },
+      "GUARDED_BY": { "fillColor": "#9467bd", "other": {} },
+      "GROUP_CONTAINS": { "fillColor": "#ff7f0e", "other": {} },
+      "USES_ATTRIBUTE": { "fillColor": "#ff9f1a", "other": {} },
+      "USES_LOOKUP": { "fillColor": "#17a2a4", "other": {} },
+      "HAS_ROW": { "fillColor": "#20c997", "other": {} },
+      "APPLIES_TO_SCOPE": { "fillColor": "#2ca02c", "other": {} },
+      "YIELDS": { "fillColor": "#d62728", "other": {} },
+      "AUDITED_BY": { "fillColor": "#7f7f7f", "other": {} }
+    }
+  }
+}

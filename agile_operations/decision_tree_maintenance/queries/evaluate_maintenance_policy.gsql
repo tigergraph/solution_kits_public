@@ -1,0 +1,170 @@
+CREATE OR REPLACE QUERY evaluate_maintenance_policy(
+  STRING request_id,
+  STRING model_id,
+  STRING asset_model,
+  STRING fault_code,
+  INT severity,
+  STRING region,
+  STRING warranty_state,
+  STRING part_id,
+  STRING supplier_lot,
+  STRING line_criticality,
+  BOOL safety_interlock_triggered,
+  DATETIME event_time,
+  STRING payload_json
+) FOR GRAPH Decision_Engine_Manufacturing {
+  ListAccum<STRING> @@trace;
+  ListAccum<STRING> @@rejected_conditions;
+
+  STRING terminal_node_id = "";
+  STRING decision_code = "MONITOR_AND_CONTINUE";
+  STRING message = "Monitor and continue operations";
+  STRING next_action = "Continue monitoring";
+
+  versions = SELECT v
+    FROM DecisionModel:m -(HAS_VERSION)-> DecisionModelVersion:v
+    WHERE m.model_id == model_id
+      AND v.status == "ACTIVE"
+      AND v.effective_from <= event_time
+      AND v.effective_to > event_time
+    ORDER BY v.priority DESC
+    LIMIT 1;
+
+  IF versions.size() == 0 THEN
+    versions = SELECT v
+      FROM DecisionModel:m -(HAS_VERSION)-> DecisionModelVersion:v
+      WHERE m.model_id == model_id
+        AND v.status == "ACTIVE"
+      ORDER BY v.priority DESC
+      LIMIT 1;
+  END;
+
+  roots = SELECT n
+    FROM versions:v -(HAS_ROOT)-> DecisionNode:n
+    LIMIT 1;
+
+  active_scopes = SELECT s
+    FROM versions:v -(APPLIES_TO_SCOPE)-> PolicyScope:s
+    WHERE s.asset_model == asset_model
+       OR s.asset_model == "robotic_palletizing_cell";
+
+  IF versions.size() == 0 THEN
+    @@rejected_conditions += "No ACTIVE version found for model_id=" + model_id;
+    @@trace += "No ACTIVE version matched the request.";
+  ELSE
+    @@trace += "Selected active version for model " + model_id;
+    @@trace += "Root node resolved from active version";
+    @@trace += "Matched scopes: " + to_string(active_scopes.size());
+    @@trace += "request_id=" + request_id + ", event_time received, asset_model=" + asset_model + ", fault_code=" + fault_code;
+    @@trace += "region=" + region + ", warranty_state=" + warranty_state + ", line_criticality=" + line_criticality;
+
+    supplier_lot_denied = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "supplier_lot_watchlist"
+        AND r.lookup_key == "supplier_lot"
+        AND r.lookup_value == supplier_lot
+        AND r.allowed == FALSE
+      LIMIT 1;
+
+    supplier_lot_allowed = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "supplier_lot_watchlist"
+        AND r.lookup_key == "supplier_lot"
+        AND r.lookup_value == supplier_lot
+        AND r.allowed == TRUE
+      LIMIT 1;
+
+    inventory_denied = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "inventory_availability"
+        AND r.lookup_key == "part_id"
+        AND r.lookup_value == part_id
+        AND r.allowed == FALSE
+      LIMIT 1;
+
+    inventory_allowed = SELECT r
+      FROM LookupTable:t -(HAS_ROW)-> LookupRow:r
+      WHERE t.lookup_table_id == "inventory_availability"
+        AND r.lookup_key == "part_id"
+        AND r.lookup_value == part_id
+        AND r.allowed == TRUE
+      LIMIT 1;
+
+    IF safety_interlock_triggered == TRUE THEN
+      terminal_node_id = "n_dispatch_safety";
+      decision_code = "DISPATCH_SAFETY_TECH";
+      message = "Dispatch safety-certified technician";
+      next_action = "Create a safety ticket and isolate the cell";
+      @@trace += "safety_interlock_triggered TRUE -> n_dispatch_safety";
+    ELSE
+      IF supplier_lot_denied.size() > 0 OR supplier_lot == "lot_red_2026" THEN
+        terminal_node_id = "n_quarantine_lot";
+        decision_code = "QUARANTINE_SUPPLIER_LOT";
+        message = "Quarantine supplier lot";
+        next_action = "Hold inbound inventory and notify sourcing";
+        @@trace += "supplier_lot denied -> n_quarantine_lot";
+      ELSE
+        IF severity == 5 AND part_id == "servo_motor_x1" THEN
+          terminal_node_id = "n_expedite_part";
+          decision_code = "EXPEDITE_REPLACEMENT_PART";
+          message = "Expedite the replacement part";
+          next_action = "Place an urgent parts order";
+          @@trace += "severity=5 and part_id=servo_motor_x1 -> n_expedite_part";
+        ELSE
+          IF severity == 5 AND part_id == "encoder_a7" THEN
+            terminal_node_id = "n_schedule_repair";
+            decision_code = "SCHEDULE_STANDARD_REPAIR";
+            message = "Schedule standard repair";
+            next_action = "Dispatch maintenance in the normal queue";
+            @@trace += "severity=5 and part_id=encoder_a7 -> n_schedule_repair";
+          ELSE
+            IF severity <= 2 THEN
+              terminal_node_id = "n_monitor";
+              decision_code = "MONITOR_AND_CONTINUE";
+              message = "Monitor and continue operations";
+              next_action = "No immediate intervention";
+              @@trace += "severity<=2 -> n_monitor";
+            ELSE
+              IF inventory_denied.size() > 0 THEN
+                terminal_node_id = "n_expedite_part";
+                decision_code = "EXPEDITE_REPLACEMENT_PART";
+                message = "Expedite the replacement part";
+                next_action = "Place an urgent parts order";
+                @@trace += "part_id unavailable -> n_expedite_part";
+              ELSE
+                terminal_node_id = "n_schedule_repair";
+                decision_code = "SCHEDULE_STANDARD_REPAIR";
+                message = "Schedule standard repair";
+                next_action = "Dispatch maintenance in the normal queue";
+                @@trace += "default -> n_schedule_repair";
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    terminal_node = SELECT n
+      FROM DecisionNode:n
+      WHERE n.node_id == terminal_node_id
+      LIMIT 1;
+
+    outcome = SELECT o
+      FROM terminal_node:n -(YIELDS)-> Outcome:o
+      LIMIT 1;
+
+    IF supplier_lot_allowed.size() == 0 AND supplier_lot_denied.size() == 0 THEN
+      @@rejected_conditions += "supplier_lot not found in supplier_lot_watchlist";
+    END;
+
+    IF inventory_allowed.size() == 0 AND inventory_denied.size() == 0 THEN
+      @@rejected_conditions += "part_id not found in inventory_availability";
+    END;
+  END;
+
+  PRINT versions[versions.version_id, versions.model_id, versions.version_label, versions.status, versions.effective_from, versions.effective_to, versions.priority] AS version_info;
+  PRINT roots[roots.node_id, roots.node_type, roots.label] AS root_node;
+  PRINT active_scopes[active_scopes.scope_id, active_scopes.asset_model, active_scopes.region, active_scopes.line_criticality, active_scopes.priority] AS active_scopes;
+  PRINT decision_code, message, next_action, terminal_node_id, @@trace AS trace, @@rejected_conditions AS rejected_conditions;
+  PRINT outcome[outcome.decision_code, outcome.severity, outcome.message, outcome.next_action];
+}

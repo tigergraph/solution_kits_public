@@ -1,0 +1,6 @@
+from_id,to_id
+c_safety_interlock_true,safety_interlock_triggered
+c_supplier_lot_denied,supplier_lot
+c_severity_high,severity
+c_inventory_unavailable,part_id
+c_inventory_available,part_id

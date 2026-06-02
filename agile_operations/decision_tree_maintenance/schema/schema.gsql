@@ -1,0 +1,113 @@
+CREATE GRAPH Decision_Engine_Manufacturing ()
+
+CREATE SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema FOR GRAPH Decision_Engine_Manufacturing {
+  ADD VERTEX DecisionModel(
+    PRIMARY_ID model_id STRING,
+    name STRING,
+    description STRING,
+    domain STRING,
+    owner STRING
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX DecisionModelVersion(
+    PRIMARY_ID version_id STRING,
+    model_id STRING,
+    version_label STRING,
+    status STRING,
+    effective_from DATETIME,
+    effective_to DATETIME,
+    priority INT
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX DecisionNode(
+    PRIMARY_ID node_id STRING,
+    node_type STRING,
+    label STRING,
+    description STRING,
+    sequence INT
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX ConditionGroup(
+    PRIMARY_ID group_id STRING,
+    group_type STRING,
+    description STRING
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX Condition(
+    PRIMARY_ID condition_id STRING,
+    attribute_name STRING,
+    operator STRING,
+    expected_string STRING,
+    min_int INT,
+    max_int INT,
+    expected_bool BOOL,
+    lookup_key STRING,
+    description STRING
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX AttributeDef(
+    PRIMARY_ID attribute_id STRING,
+    name STRING,
+    data_type STRING,
+    required BOOL,
+    description STRING
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX LookupTable(
+    PRIMARY_ID lookup_table_id STRING,
+    name STRING,
+    description STRING,
+    valid_from DATETIME,
+    valid_to DATETIME
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX LookupRow(
+    PRIMARY_ID lookup_row_id STRING,
+    lookup_key STRING,
+    lookup_value STRING,
+    allowed BOOL,
+    score INT,
+    description STRING
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX PolicyScope(
+    PRIMARY_ID scope_id STRING,
+    asset_model STRING,
+    region STRING,
+    line_criticality STRING,
+    priority INT
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX Outcome(
+    PRIMARY_ID outcome_id STRING,
+    decision_code STRING,
+    severity STRING,
+    message STRING,
+    next_action STRING
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD VERTEX ExecutionAudit(
+    PRIMARY_ID audit_id STRING,
+    request_id STRING,
+    decision_code STRING,
+    terminal_node_id STRING,
+    created_at DATETIME,
+    trace STRING
+  ) WITH STATS="OUTDEGREE_BY_EDGETYPE", PRIMARY_ID_AS_ATTRIBUTE="true";
+
+  ADD DIRECTED EDGE HAS_VERSION(FROM DecisionModel, TO DecisionModelVersion) WITH REVERSE_EDGE="reverse_HAS_VERSION";
+  ADD DIRECTED EDGE HAS_ROOT(FROM DecisionModelVersion, TO DecisionNode) WITH REVERSE_EDGE="reverse_HAS_ROOT";
+  ADD DIRECTED EDGE HAS_BRANCH(FROM DecisionNode, TO DecisionNode, branch_id STRING, branch_label STRING, priority INT, is_default BOOL) WITH REVERSE_EDGE="reverse_HAS_BRANCH";
+  ADD DIRECTED EDGE GUARDED_BY(FROM DecisionNode, TO ConditionGroup) WITH REVERSE_EDGE="reverse_GUARDED_BY";
+  ADD DIRECTED EDGE GROUP_CONTAINS(FROM ConditionGroup, TO Condition) WITH REVERSE_EDGE="reverse_GROUP_CONTAINS";
+  ADD DIRECTED EDGE USES_ATTRIBUTE(FROM Condition, TO AttributeDef) WITH REVERSE_EDGE="reverse_USES_ATTRIBUTE";
+  ADD DIRECTED EDGE USES_LOOKUP(FROM Condition, TO LookupTable) WITH REVERSE_EDGE="reverse_USES_LOOKUP";
+  ADD DIRECTED EDGE HAS_ROW(FROM LookupTable, TO LookupRow) WITH REVERSE_EDGE="reverse_HAS_ROW";
+  ADD DIRECTED EDGE APPLIES_TO_SCOPE(FROM DecisionModelVersion, TO PolicyScope) WITH REVERSE_EDGE="reverse_APPLIES_TO_SCOPE";
+  ADD DIRECTED EDGE YIELDS(FROM DecisionNode, TO Outcome) WITH REVERSE_EDGE="reverse_YIELDS";
+  ADD DIRECTED EDGE AUDITED_BY(FROM DecisionModelVersion, TO ExecutionAudit) WITH REVERSE_EDGE="reverse_AUDITED_BY";
+}
+
+RUN SCHEMA_CHANGE JOB Decision_Engine_Manufacturing_schema
+
+DROP JOB Decision_Engine_Manufacturing_schema

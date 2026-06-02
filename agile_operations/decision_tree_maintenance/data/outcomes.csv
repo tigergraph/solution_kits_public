@@ -1,0 +1,6 @@
+outcome_id,decision_code,severity,message,next_action
+out_dispatch_safety,DISPATCH_SAFETY_TECH,HIGH,Dispatch safety-certified technician to inspect the cell,Create a safety ticket and isolate the cell
+out_quarantine_lot,QUARANTINE_SUPPLIER_LOT,HIGH,Quarantine the implicated supplier lot,Hold inbound inventory and notify sourcing
+out_expedite_part,EXPEDITE_REPLACEMENT_PART,MEDIUM,Expedite the replacement part,Place an urgent parts order
+out_schedule_repair,SCHEDULE_STANDARD_REPAIR,MEDIUM,Schedule standard repair,Dispatch maintenance in the normal queue
+out_monitor,MONITOR_AND_CONTINUE,LOW,Monitor signals and continue operations,No immediate intervention

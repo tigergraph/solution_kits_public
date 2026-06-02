@@ -1,0 +1,11 @@
+from_id,to_id
+inventory_availability,inv_servo_motor_x1
+inventory_availability,inv_encoder_a7
+inventory_availability,inv_power_supply_p2
+supplier_lot_watchlist,lot_red_2026
+supplier_lot_watchlist,lot_green_2026
+regional_coverage,region_midwest
+regional_coverage,region_apac
+regional_coverage,region_emea
+warranty_entitlement,warranty_active
+warranty_entitlement,warranty_expired

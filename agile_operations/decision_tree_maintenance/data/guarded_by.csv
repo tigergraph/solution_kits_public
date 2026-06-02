@@ -1,0 +1,10 @@
+from_id,to_id
+n_safety_interlock_check,cg_root_default
+n_dispatch_safety,cg_safety_trigger
+n_supplier_lot_watch,cg_after_safety_default
+n_quarantine_lot,cg_supplier_lot_denied
+n_severity_check,cg_after_lot_default
+n_inventory_check,cg_severity_high
+n_expedite_part,cg_inventory_unavailable
+n_schedule_repair,cg_inventory_available
+n_monitor,cg_monitor_default

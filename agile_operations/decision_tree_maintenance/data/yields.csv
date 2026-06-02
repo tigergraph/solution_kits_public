@@ -1,0 +1,6 @@
+from_id,to_id
+n_dispatch_safety,out_dispatch_safety
+n_quarantine_lot,out_quarantine_lot
+n_expedite_part,out_expedite_part
+n_schedule_repair,out_schedule_repair
+n_monitor,out_monitor

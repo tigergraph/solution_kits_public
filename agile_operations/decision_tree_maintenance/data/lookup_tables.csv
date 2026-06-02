@@ -1,0 +1,5 @@
+lookup_table_id,name,description,valid_from,valid_to
+inventory_availability,Inventory Availability,Availability of replacement parts,2026-01-01 00:00:00,
+supplier_lot_watchlist,Supplier Lot Watchlist,Lots blocked for triage,2026-01-01 00:00:00,
+regional_coverage,Regional Coverage,Regions where the policy is deployed,2026-01-01 00:00:00,
+warranty_entitlement,Warranty Entitlement,Warranty states that qualify for coverage,2026-01-01 00:00:00,

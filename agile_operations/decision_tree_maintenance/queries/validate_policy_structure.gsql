@@ -1,0 +1,123 @@
+CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH Decision_Engine_Manufacturing {
+  ListAccum<STRING> @@findings;
+  SetAccum<VERTEX> @@nodes;
+  SetAccum<VERTEX> @@groups;
+  SetAccum<VERTEX> @@conditions;
+  OrAccum<BOOL> @has_outcome;
+  SumAccum<INT> @branch_count;
+  OrAccum<BOOL> @has_default_branch;
+  OrAccum<BOOL> @has_condition;
+  OrAccum<BOOL> @has_lookup_ref;
+
+  version = SELECT v
+    FROM DecisionModelVersion:v
+    WHERE v.version_id == version_id
+    LIMIT 1;
+
+  root_nodes = SELECT n
+    FROM version:v -(HAS_ROOT)-> DecisionNode:n
+    ACCUM @@nodes += n;
+
+  level1_nodes = SELECT t
+    FROM root_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
+    ACCUM @@nodes += t;
+
+  level2_nodes = SELECT t
+    FROM level1_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
+    ACCUM @@nodes += t;
+
+  level3_nodes = SELECT t
+    FROM level2_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
+    ACCUM @@nodes += t;
+
+  level4_nodes = SELECT t
+    FROM level3_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
+    ACCUM @@nodes += t;
+
+  nodes = {@@nodes};
+
+  terminal_nodes = SELECT n
+    FROM nodes:n
+    WHERE n.node_type == "TERMINAL";
+
+  decision_nodes = SELECT n
+    FROM nodes:n
+    WHERE n.node_type != "TERMINAL";
+
+  terminal_with_outcomes = SELECT n
+    FROM terminal_nodes:n -(YIELDS:e)-> Outcome:o
+    ACCUM n.@has_outcome += TRUE;
+
+  decision_with_branches = SELECT n
+    FROM decision_nodes:n -(HAS_BRANCH:e)-> DecisionNode:t
+    ACCUM n.@branch_count += 1,
+          n.@has_default_branch += e.is_default;
+
+  groups_from_nodes = SELECT g
+    FROM nodes:n -(GUARDED_BY:e)-> ConditionGroup:g
+    ACCUM @@groups += g;
+
+  groups = {@@groups};
+
+  groups_with_conditions = SELECT g
+    FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
+    ACCUM g.@has_condition += TRUE;
+
+  conditions_from_groups = SELECT c
+    FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
+    ACCUM @@conditions += c;
+
+  conditions = {@@conditions};
+
+  lookup_conditions = SELECT c
+    FROM conditions:c
+    WHERE c.operator == "LOOKUP_ALLOW" OR c.operator == "LOOKUP_DENY";
+
+  lookup_conditions_with_lookup = SELECT c
+    FROM lookup_conditions:c -(USES_LOOKUP:e)-> LookupTable:l
+    ACCUM c.@has_lookup_ref += TRUE;
+
+  IF terminal_nodes.size() > terminal_with_outcomes.size() THEN
+    @@findings += "Terminal nodes without YIELDS outcome: " + to_string(terminal_nodes.size() - terminal_with_outcomes.size());
+  END;
+
+  no_branch_nodes = SELECT n
+    FROM decision_nodes:n
+    WHERE n.@branch_count == 0;
+
+  IF no_branch_nodes.size() > 0 THEN
+    @@findings += "Nonterminal nodes without outgoing HAS_BRANCH: " + to_string(no_branch_nodes.size());
+  END;
+
+  no_default_nodes = SELECT n
+    FROM decision_nodes:n
+    WHERE n.@has_default_branch == FALSE;
+
+  IF no_default_nodes.size() > 0 THEN
+    @@findings += "Nonterminal nodes without a default branch: " + to_string(no_default_nodes.size());
+  END;
+
+  groups_without_conditions = SELECT g
+    FROM groups:g
+    WHERE g.group_type != "DEFAULT" AND g.@has_condition == FALSE;
+
+  IF groups_without_conditions.size() > 0 THEN
+    @@findings += "Condition groups without conditions (non-DEFAULT only): " + to_string(groups_without_conditions.size());
+  END;
+
+  lookup_conditions_without_lookup = SELECT c
+    FROM lookup_conditions:c
+    WHERE c.@has_lookup_ref == FALSE;
+
+  IF lookup_conditions_without_lookup.size() > 0 THEN
+    @@findings += "LOOKUP_ALLOW/LOOKUP_DENY conditions without USES_LOOKUP: " + to_string(lookup_conditions_without_lookup.size());
+  END;
+
+  PRINT version[version.version_id, version.model_id, version.version_label, version.status, version.priority];
+  PRINT terminal_nodes[terminal_nodes.node_id, terminal_nodes.node_type, terminal_nodes.label] AS terminal_nodes;
+  PRINT no_branch_nodes[no_branch_nodes.node_id, no_branch_nodes.node_type, no_branch_nodes.label] AS nonterminal_nodes_without_has_branch;
+  PRINT no_default_nodes[no_default_nodes.node_id, no_default_nodes.node_type, no_default_nodes.label] AS nonterminal_nodes_without_default_branch;
+  PRINT groups_without_conditions[groups_without_conditions.group_id, groups_without_conditions.group_type, groups_without_conditions.description] AS groups_without_conditions;
+  PRINT lookup_conditions_without_lookup[lookup_conditions_without_lookup.condition_id, lookup_conditions_without_lookup.operator, lookup_conditions_without_lookup.attribute_name] AS lookup_conditions_without_lookup;
+  PRINT @@findings AS findings;
+}

@@ -1,0 +1,127 @@
+USE GRAPH Decision_Engine_Manufacturing
+
+CREATE DATA_SOURCE s1 = """{
+  "type": "s3",
+  "file.reader.settings.fs.s3a.aws.credentials.provider": "org.apache.hadoop.fs.s3a.AnonymousAWSCredentialsProvider",
+  "access.key": "none",
+  "secret.key": "none"
+}""" FOR GRAPH Decision_Engine_Manufacturing
+
+CREATE LOADING JOB load_all FOR GRAPH Decision_Engine_Manufacturing {
+  DEFINE FILENAME decision_models = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/decision_models.csv";
+  DEFINE FILENAME decision_model_versions = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/decision_model_versions.csv";
+  DEFINE FILENAME decision_nodes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/decision_nodes.csv";
+  DEFINE FILENAME condition_groups = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/condition_groups.csv";
+  DEFINE FILENAME conditions = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/conditions.csv";
+  DEFINE FILENAME attribute_defs = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/attribute_defs.csv";
+  DEFINE FILENAME lookup_tables = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/lookup_tables.csv";
+  DEFINE FILENAME lookup_rows = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/lookup_rows.csv";
+  DEFINE FILENAME policy_scopes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/policy_scopes.csv";
+  DEFINE FILENAME outcomes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/outcomes.csv";
+  DEFINE FILENAME execution_audits = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/execution_audits.csv";
+  DEFINE FILENAME has_versions = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_versions.csv";
+  DEFINE FILENAME has_roots = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_roots.csv";
+  DEFINE FILENAME has_branches = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_branches.csv";
+  DEFINE FILENAME guarded_by = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/guarded_by.csv";
+  DEFINE FILENAME group_contains = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/group_contains.csv";
+  DEFINE FILENAME uses_attributes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/uses_attributes.csv";
+  DEFINE FILENAME uses_lookups = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/uses_lookups.csv";
+  DEFINE FILENAME has_rows = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/has_rows.csv";
+  DEFINE FILENAME applies_to_scopes = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/applies_to_scopes.csv";
+  DEFINE FILENAME yields = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/yields.csv";
+  DEFINE FILENAME audited_by = "$s1:s3://tigergraph-solution-kits/agile_operations/decision_tree_maintenance/data/audited_by.csv";
+
+  LOAD decision_models
+    TO VERTEX DecisionModel VALUES ($"model_id", $"name", $"description", $"domain", $"owner")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD decision_model_versions
+    TO VERTEX DecisionModelVersion VALUES ($"version_id", $"model_id", $"version_label", $"status", $"effective_from", $"effective_to", $"priority")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD decision_nodes
+    TO VERTEX DecisionNode VALUES ($"node_id", $"node_type", $"label", $"description", $"sequence")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD condition_groups
+    TO VERTEX ConditionGroup VALUES ($"group_id", $"group_type", $"description")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD conditions
+    TO VERTEX Condition VALUES ($"condition_id", $"attribute_name", $"operator", $"expected_string", $"min_int", $"max_int", $"expected_bool", $"lookup_key", $"description")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD attribute_defs
+    TO VERTEX AttributeDef VALUES ($"attribute_id", $"name", $"data_type", $"required", $"description")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD lookup_tables
+    TO VERTEX LookupTable VALUES ($"lookup_table_id", $"name", $"description", $"valid_from", $"valid_to")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD lookup_rows
+    TO VERTEX LookupRow VALUES ($"lookup_row_id", $"lookup_key", $"lookup_value", $"allowed", $"score", $"description")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD policy_scopes
+    TO VERTEX PolicyScope VALUES ($"scope_id", $"asset_model", $"region", $"line_criticality", $"priority")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD outcomes
+    TO VERTEX Outcome VALUES ($"outcome_id", $"decision_code", $"severity", $"message", $"next_action")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD execution_audits
+    TO VERTEX ExecutionAudit VALUES ($"audit_id", $"request_id", $"decision_code", $"terminal_node_id", $"created_at", $"trace")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD has_versions
+    TO EDGE HAS_VERSION VALUES ($"from_id" DecisionModel, $"to_id" DecisionModelVersion)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD has_roots
+    TO EDGE HAS_ROOT VALUES ($"from_id" DecisionModelVersion, $"to_id" DecisionNode)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD has_branches
+    TO EDGE HAS_BRANCH VALUES ($"from_id" DecisionNode, $"to_id" DecisionNode, $"branch_id", $"branch_label", $"priority", $"is_default")
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD guarded_by
+    TO EDGE GUARDED_BY VALUES ($"from_id" DecisionNode, $"to_id" ConditionGroup)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD group_contains
+    TO EDGE GROUP_CONTAINS VALUES ($"from_id" ConditionGroup, $"to_id" Condition)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD uses_attributes
+    TO EDGE USES_ATTRIBUTE VALUES ($"from_id" Condition, $"to_id" AttributeDef)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD uses_lookups
+    TO EDGE USES_LOOKUP VALUES ($"from_id" Condition, $"to_id" LookupTable)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD has_rows
+    TO EDGE HAS_ROW VALUES ($"from_id" LookupTable, $"to_id" LookupRow)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD applies_to_scopes
+    TO EDGE APPLIES_TO_SCOPE VALUES ($"from_id" DecisionModelVersion, $"to_id" PolicyScope)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD yields
+    TO EDGE YIELDS VALUES ($"from_id" DecisionNode, $"to_id" Outcome)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+
+  LOAD audited_by
+    TO EDGE AUDITED_BY VALUES ($"from_id" DecisionModelVersion, $"to_id" ExecutionAudit)
+    USING SEPARATOR=",", HEADER="true", EOL="\n", QUOTE="double";
+}
+
+RUN LOADING JOB load_all
+
+DROP JOB load_all
+
+DROP DATA_SOURCE s1

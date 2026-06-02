@@ -1,0 +1,4 @@
+from_id,to_id
+c_supplier_lot_denied,supplier_lot_watchlist
+c_inventory_unavailable,inventory_availability
+c_inventory_available,inventory_availability

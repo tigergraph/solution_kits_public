@@ -1,0 +1,11 @@
+node_id,node_type,label,description,sequence
+n_fault_reported,ROOT,Fault reported,Runtime fault context arrives,1
+n_safety_interlock_check,DECISION,Safety interlock check,Check safety interlock status,2
+n_supplier_lot_watch,DECISION,Supplier lot watch,Check supplier lot watchlist,3
+n_severity_check,DECISION,Severity check,Assess severity band,4
+n_inventory_check,DECISION,Inventory availability check,Check replacement part availability,5
+n_dispatch_safety,TERMINAL,Dispatch safety-certified technician,Dispatch safety-certified technician,6
+n_quarantine_lot,TERMINAL,Quarantine supplier lot,Quarantine supplier lot,7
+n_expedite_part,TERMINAL,Expedite replacement part,Expedite replacement part,8
+n_schedule_repair,TERMINAL,Schedule standard repair,Schedule standard repair,9
+n_monitor,TERMINAL,Monitor and continue operations,Monitor and continue operations,10

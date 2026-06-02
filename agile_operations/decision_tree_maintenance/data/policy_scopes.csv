@@ -1,0 +1,4 @@
+scope_id,asset_model,region,line_criticality,priority
+scope_global,robotic_palletizing_cell,GLOBAL,HIGH,1
+scope_midwest,robotic_palletizing_cell,MIDWEST,HIGH,2
+scope_apac,robotic_palletizing_cell,APAC,STANDARD,3

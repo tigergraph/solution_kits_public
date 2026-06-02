@@ -1,0 +1,2 @@
+audit_id,request_id,decision_code,terminal_node_id,created_at,trace
+audit_001,req_001,MONITOR_AND_CONTINUE,n_monitor,2026-06-02 08:00:00,"Fault reported -> safety interlock clear -> supplier lot green -> severity low -> monitor"

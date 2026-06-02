@@ -1,0 +1,11 @@
+group_id,group_type,description
+cg_root_default,DEFAULT,Default route from fault reported to safety check
+cg_safety_trigger,ALL,Safety interlock triggered condition
+cg_after_safety_default,DEFAULT,Default path when safety interlock is not triggered
+cg_supplier_lot_denied,ALL,Supplier lot is denied by watchlist
+cg_after_lot_default,DEFAULT,Default path after supplier lot watch
+cg_severity_high,ALL,Severity is in the high range
+cg_after_severity_default,DEFAULT,Default path when severity is not high
+cg_inventory_unavailable,ALL,Replacement part is unavailable
+cg_inventory_available,ALL,Replacement part is available
+cg_monitor_default,DEFAULT,Default monitoring path
