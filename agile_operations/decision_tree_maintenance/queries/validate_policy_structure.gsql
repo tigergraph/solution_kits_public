@@ -34,6 +34,10 @@ CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH D
     FROM level3_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
     ACCUM @@nodes += t;
 
+  level5_nodes = SELECT t
+    FROM level4_nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
+    ACCUM @@nodes += t;
+
   nodes = {@@nodes};
 
   terminal_nodes = SELECT n
