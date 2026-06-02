@@ -97,7 +97,7 @@ CREATE OR REPLACE QUERY evaluate_maintenance_policy(
       next_action = "Create a safety ticket and isolate the cell";
       @@trace += "safety_interlock_triggered TRUE -> n_dispatch_safety";
     ELSE
-      IF supplier_lot_denied.size() > 0 OR supplier_lot == "lot_red_2026" THEN
+      IF supplier_lot_denied.size() > 0 THEN
         terminal_node_id = "n_quarantine_lot";
         decision_code = "QUARANTINE_SUPPLIER_LOT";
         message = "Quarantine supplier lot";
