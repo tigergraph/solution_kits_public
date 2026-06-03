@@ -6,6 +6,16 @@ CREATE OR REPLACE QUERY evaluate_decision(
 ) FOR GRAPH Decision_Engine {
   ListAccum<STRING> @@trace;
   ListAccum<STRING> @@rejected_conditions;
+  ListAccum<STRING> @@rids;
+  ListAccum<STRING> @@def_nexts;
+  SetAccum<VERTEX> @@cand_groups;
+  SumAccum<INT> @total_conds;
+  SumAccum<INT> @true_conds;
+  ListAccum<INT> @@good_pris;
+  MapAccum<INT, STRING> @@pri_to_target;
+  ListAccum<STRING> @@dcs;
+  ListAccum<STRING> @@msgs;
+  ListAccum<STRING> @@nacts;
 
   STRING terminal_node_id = "";
   STRING decision_code = "MONITOR_AND_CONTINUE";
@@ -74,8 +84,13 @@ CREATE OR REPLACE QUERY evaluate_decision(
   active_scopes = SELECT s
     FROM versions:v -(APPLIES_TO_SCOPE)-> PolicyScope:s
     WHERE (s.applies_to == applies_to_val OR s.applies_to == "robotic_palletizing_cell" OR s.applies_to == "ANY" OR s.applies_to == "*" OR s.applies_to == "GLOBAL")
-      AND (s.region == region_val OR s.region == "GLOBAL" OR region_val == "ANY" OR region_val == "*")
+      AND (s.region == region_val OR s.region == "GLOBAL" OR s.region == "ANY" OR s.region == "*")
       AND (s.criticality == criticality_val OR s.criticality == "ANY" OR s.criticality == "*");
+
+  // initialize outcome_v as empty set so PRINT is always safe regardless of branch taken
+  terminal_node = SELECT n FROM DecisionNode:n WHERE n.node_id == "";
+  outcome_v = SELECT o FROM terminal_node:n -(YIELDS)-> Outcome:o;
+
   IF versions.size() == 0 THEN
     @@rejected_conditions += "No ACTIVE version found for model_id=" + model_id;
     @@trace += "No ACTIVE version matched the request.";
@@ -128,7 +143,6 @@ CREATE OR REPLACE QUERY evaluate_decision(
     STRING current_node_id = "";
     root_nodes = SELECT n FROM versions:v -(HAS_ROOT)-> DecisionNode:n LIMIT 1;
     IF root_nodes.size() > 0 THEN
-      ListAccum<STRING> @@rids;
       _ = SELECT n FROM root_nodes:n ACCUM @@rids += n.node_id;
       current_node_id = @@rids.get(0);
       @@trace += "Root: " + current_node_id;
@@ -147,8 +161,13 @@ CREATE OR REPLACE QUERY evaluate_decision(
         BREAK;
       END;
 
+      // reset per-iteration accumulators
+      @@def_nexts.reset();
+      @@cand_groups.reset();
+      @@good_pris.reset();
+      @@pri_to_target.reset();
+
       // find default branch target
-      ListAccum<STRING> @@def_nexts;
       _ = SELECT t FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t
           WHERE s.node_id == current_node_id AND e.is_default == TRUE
           ACCUM @@def_nexts += t.node_id;
@@ -156,15 +175,12 @@ CREATE OR REPLACE QUERY evaluate_decision(
       IF @@def_nexts.size() > 0 THEN default_next = @@def_nexts.get(0); END;
 
       // collect non-default guard groups for children
-      SetAccum<VERTEX> @@cand_groups;
       _ = SELECT g FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t -(GUARDED_BY)-> ConditionGroup:g
           WHERE s.node_id == current_node_id AND e.is_default == FALSE
           ACCUM @@cand_groups += g;
       groups = {@@cand_groups};
 
       // count conditions per group
-      SumAccum<INT> @total_conds;
-      SumAccum<INT> @true_conds;
       _ = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
           ACCUM g.@total_conds += 1;
 
@@ -203,8 +219,6 @@ CREATE OR REPLACE QUERY evaluate_decision(
       satisfied_nondef = SELECT g FROM groups:g WHERE g.@true_conds == g.@total_conds;
 
       // find targets guarded by satisfied groups, via reverse, collect by branch priority
-      ListAccum<INT> @@good_pris;
-      MapAccum<INT, STRING> @@pri_to_target;
       _ = SELECT t FROM satisfied_nondef:g <-(GUARDED_BY)- DecisionNode:t <-[HAS_BRANCH:e]- DecisionNode:s
           WHERE s.node_id == current_node_id
           ACCUM
@@ -241,15 +255,12 @@ CREATE OR REPLACE QUERY evaluate_decision(
     outcome_v = SELECT o FROM terminal_node:n -(YIELDS)-> Outcome:o LIMIT 1;
 
     IF outcome_v.size() > 0 THEN
-      ListAccum<STRING> @@dcs;
       _ = SELECT o FROM outcome_v:o ACCUM @@dcs += o.decision_code;
       IF @@dcs.size() > 0 THEN decision_code = @@dcs.get(0); END;
 
-      ListAccum<STRING> @@msgs;
       _ = SELECT o FROM outcome_v:o ACCUM @@msgs += o.message;
       IF @@msgs.size() > 0 THEN message = @@msgs.get(0); END;
 
-      ListAccum<STRING> @@nacts;
       _ = SELECT o FROM outcome_v:o ACCUM @@nacts += o.next_action;
       IF @@nacts.size() > 0 THEN next_action = @@nacts.get(0); END;
     END;

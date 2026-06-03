@@ -72,7 +72,7 @@ See `library/schema/decision_engine_core_schema.gsql` and `meta/schema.json`.
 `evaluate_decision(request_id, model_id, context_json, event_time)` does:
 
 1. Select the highest-priority ACTIVE `DecisionModelVersion` whose effective window contains event_time (fallback to latest ACTIVE if no time match).
-2. Resolve matching `PolicyScope`s using the context (applies_to / region / criticality) with wildcard support (ANY / GLOBAL / * plus fallback matching for legacy keys).
+2. Compute matching `PolicyScope`s using the context (applies_to / region / criticality) with wildcard support (`ANY` / `GLOBAL` / `*` on scope fields). Scope matches are returned in the result for inspection but do not currently filter version selection; version selection is priority-and-status based only.
 3. Start at the HAS_ROOT node and walk:
    - If TERMINAL, stop and YIELD its Outcome.
    - Otherwise, consider outgoing HAS_BRANCH children.
@@ -84,7 +84,7 @@ See `library/schema/decision_engine_core_schema.gsql` and `meta/schema.json`.
      - BOOL_EQ → context bool == expected_bool
      - RANGE_INT → min <= context int <= max
      - LOOKUP_DENY / LOOKUP_ALLOW → row exists in the linked LookupTable for the lookup_key value from context, with matching allowed flag
-     - STRING_EQ / INT_EQ (extensible)
+     - `STRING_EQ` / `INT_EQ` (stubs; extend the ACCUM block in `evaluate_decision.gsql` to add your attribute name and context value for each new operator)
    - Among non-default branches whose guard passes, take the highest priority; else the default branch on the edge.
 4. Accumulate a human-readable trace (node labels + branch taken + conditions that fired).
 5. On terminal: return decision_code / message / next_action from the Outcome, plus full trace and any rejected lookup notes.
@@ -140,8 +140,8 @@ Then load policy CSVs targeted at that graph (or use a loading job variant). You
 ## Included queries
 
 - `list_available_models()` — active models, versions, scopes.
-- `trace_policy_graph(version_id)` — full traversable structure for explainability (now walks arbitrary depth).
-- `validate_policy_structure(version_id)` — structural governance checks (missing outcomes/branches/defaults, empty non-default groups, orphan lookup refs). Now walks full reachable tree.
+- `trace_policy_graph(version_id)` — full traversable structure for explainability (walks up to a configurable depth cap; default: 20 iterations).
+- `validate_policy_structure(version_id)` — structural governance checks (missing outcomes/branches/defaults, empty non-default groups, orphan lookup refs). Walks up to a configurable depth cap (default: 20 iterations).
 - `evaluate_decision(request_id, model_id, context_json, event_time)` — the generic engine. Returns decision + rich trace + outcome.
 
 ## Example RUN QUERY commands and expected business outcomes
