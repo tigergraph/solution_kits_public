@@ -106,11 +106,12 @@ jobs:
           MANUAL_INPUT: ${{ inputs.version_dict }}
           FALLBACK_VARIABLE: ${{ vars.TG_VERSION_DICT }}
         run: |
-          # Default: scripts/versions.json, if it exists in the repo
+          # Default: pick only the first entry listed in scripts/versions.json, if it exists
           if [ -f "scripts/versions.json" ]; then
-            echo "Reading versions from scripts/versions.json..."
-            VERSIONS=$(jq -c '.' scripts/versions.json)
-            echo "RESOLVED_TG_VERSION_DICT=$VERSIONS" >> "$GITHUB_ENV"
+            echo "Reading the first version entry from scripts/versions.json..."
+            FIRST_VERSION_JSON=$(jq -c 'to_entries[0] | {(.key): .value}' scripts/versions.json)
+            echo "Picked version: $FIRST_VERSION_JSON"
+            echo "RESOLVED_TG_VERSION_DICT=$FIRST_VERSION_JSON" >> "$GITHUB_ENV"
 
           # Fallback: the original repository variable
           elif [ -n "$FALLBACK_VARIABLE" ]; then
