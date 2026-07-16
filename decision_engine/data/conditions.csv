@@ -1,11 +1,11 @@
 condition_id,attribute_name,operator,expected_string,min_int,max_int,expected_bool,lookup_key,description
-c_root_default,,DEFAULT,,,,,Root route from fault reported to safety check
-c_safety_interlock_true,safety_interlock_triggered,BOOL_EQ,,,TRUE,,Safety interlock trigger must be true
-c_after_safety_default,,DEFAULT,,,,,Default path when safety interlock is not triggered
-c_supplier_lot_denied,supplier_lot,LOOKUP_DENY,,,,supplier_lot,Supplier lot denied by watchlist
-c_after_lot_default,,DEFAULT,,,,,Default path after supplier lot watch
+c_root_default,,DEFAULT,,,,,,Root route from fault reported to safety check
+c_safety_interlock_true,safety_interlock_triggered,BOOL_EQ,,,,TRUE,,Safety interlock trigger must be true
+c_after_safety_default,,DEFAULT,,,,,,Default path when safety interlock is not triggered
+c_supplier_lot_denied,supplier_lot,LOOKUP_DENY,,,,,supplier_lot,Supplier lot denied by watchlist
+c_after_lot_default,,DEFAULT,,,,,,Default path after supplier lot watch
 c_severity_high,severity,RANGE_INT,,4,5,,,Severity range 4 through 5
-c_after_severity_default,,DEFAULT,,,,,Default path when severity is not high
-c_inventory_unavailable,part_id,LOOKUP_DENY,,,,part_id,Replacement part unavailable
-c_inventory_available,part_id,LOOKUP_ALLOW,,,,part_id,Replacement part available
-c_monitor_default,,DEFAULT,,,,,Default monitoring fallback
+c_after_severity_default,,DEFAULT,,,,,,Default path when severity is not high
+c_inventory_unavailable,part_id,LOOKUP_DENY,,,,,part_id,Replacement part unavailable
+c_inventory_available,part_id,LOOKUP_ALLOW,,,,,part_id,Replacement part available
+c_monitor_default,,DEFAULT,,,,,,Default monitoring fallback

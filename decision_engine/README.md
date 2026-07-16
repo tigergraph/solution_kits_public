@@ -94,10 +94,10 @@ Build the importable archive:
 
 ```bash
 python packaging/build_graphstudio_package.py
-# produces decision_engine_graphstudio.tar at the repo root
+# produces decision_engine_graphstudio.tar.gz at the repo root
 ```
 
-Then: GraphStudio Home → **Import an Existing Solution** → upload `decision_engine_graphstudio.tar`.
+Then: GraphStudio Home → **Import an Existing Solution** → upload `decision_engine_graphstudio.tar.gz`.
 
 That archive contains `graph/ExportedGraph.zip` + `gui/` (see `packaging/README.md`). Uploading a raw `decision_engine/` kit tarball fails with `ExportedGraph.zip: no such file or directory`.
 

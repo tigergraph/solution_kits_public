@@ -3,53 +3,125 @@ CREATE OR REPLACE QUERY evaluate_decision(
   STRING model_id,
   STRING context_json,
   DATETIME event_time,
-  BOOL write_audit = FALSE
+  BOOL write_audit
 ) FOR GRAPH Decision_Engine {
   /*
-   * Generic, fail-closed decision evaluator.
-   * Interprets HAS_BRANCH / GUARDED_BY / GROUP_CONTAINS / Condition / Lookup* at runtime.
-   * See docs/API_CONTRACT.md.
-   *
-   * Accumulators are declared at query scope (GSQL requirement) and reset per walk step.
+   * Generic fail-closed evaluator.
+   * All scalars declared at query top (GraphStudio GSQL requirement).
+   * No Accum.reset/clear; use bag indices and depth-scoped map keys.
    */
   ListAccum<STRING> @@trace;
   ListAccum<STRING> @@findings;
   ListAccum<STRING> @@info_findings;
   ListAccum<STRING> @@fired_conditions;
   ListAccum<STRING> @@path_steps;
-  ListAccum<STRING> @@vids;
-  ListAccum<STRING> @@rids;
-  ListAccum<STRING> @@rlabels;
-  ListAccum<STRING> @@def_nexts;
-  ListAccum<STRING> @@def_bids;
-  ListAccum<STRING> @@def_blabels;
-  ListAccum<STRING> @@uops;
-  ListAccum<STRING> @@nlbls;
-  ListAccum<STRING> @@dcs;
-  ListAccum<STRING> @@msgs;
-  ListAccum<STRING> @@nacts;
-  ListAccum<STRING> @@sevs;
-  ListAccum<INT> @@good_pris;
-  SetAccum<VERTEX> @@cand_groups;
+  ListAccum<STRING> @@strbag;
+  ListAccum<INT> @@intbag;
   MapAccum<INT, STRING> @@pri_to_target;
   MapAccum<INT, STRING> @@pri_to_bid;
   MapAccum<INT, STRING> @@pri_to_blabel;
   MapAccum<INT, INT> @@pri_counts;
   SumAccum<INT> @total_conds;
   SumAccum<INT> @true_conds;
+  SumAccum<INT> @@missing_req;
 
-  STRING status = "NO_DECISION";
-  STRING decision_code = "NO_DECISION";
-  STRING message = "No decision produced";
-  STRING next_action = "";
-  STRING severity = "";
-  STRING terminal_node_id = "";
-  STRING selected_version_id = "";
-  BOOL evaluation_ok = FALSE;
-  BOOL hard_fail = FALSE;
-
+  STRING status;
+  STRING decision_code;
+  STRING message;
+  STRING next_action;
+  STRING severity;
+  STRING terminal_node_id;
+  STRING selected_version_id;
+  STRING applies_to_val;
+  STRING region_val;
+  STRING criticality_val;
+  STRING current_node_id;
+  STRING root_label;
+  STRING default_next;
+  STRING default_bid;
+  STRING default_blabel;
+  STRING next_node;
+  STRING next_bid;
+  STRING next_blabel;
+  STRING next_label;
+  STRING def_flag;
+  STRING lkey;
+  STRING lval;
+  STRING audit_id;
+  STRING trace_joined;
+  BOOL evaluation_ok;
+  BOOL hard_fail;
+  BOOL ctx_ok;
+  BOOL reached_terminal;
+  BOOL next_is_default;
+  BOOL has_val;
+  BOOL want_allowed;
+  INT depth;
+  INT MAX_DEPTH;
+  INT vi;
+  INT ri;
+  INT di;
+  INT li;
+  INT oi;
+  INT pi0;
+  INT pidx;
+  INT best_pri;
+  INT path_pri;
+  INT key_base;
+  INT map_key;
+  INT match_count;
+  INT ii;
+  INT ti;
   JSONOBJECT ctx;
-  BOOL ctx_ok = FALSE;
+
+  status = "NO_DECISION";
+  decision_code = "NO_DECISION";
+  message = "No decision produced";
+  next_action = "";
+  severity = "";
+  terminal_node_id = "";
+  selected_version_id = "";
+  applies_to_val = "";
+  region_val = "";
+  criticality_val = "";
+  current_node_id = "";
+  root_label = "";
+  default_next = "";
+  default_bid = "";
+  default_blabel = "";
+  next_node = "";
+  next_bid = "";
+  next_blabel = "";
+  next_label = "";
+  def_flag = "false";
+  lkey = "";
+  lval = "";
+  audit_id = "";
+  trace_joined = "";
+  evaluation_ok = FALSE;
+  hard_fail = FALSE;
+  ctx_ok = FALSE;
+  reached_terminal = FALSE;
+  next_is_default = FALSE;
+  has_val = FALSE;
+  want_allowed = FALSE;
+  depth = 0;
+  MAX_DEPTH = 20;
+  vi = 0;
+  ri = 0;
+  di = 0;
+  li = 0;
+  oi = 0;
+  pi0 = 0;
+  pidx = 0;
+  best_pri = -999999;
+  path_pri = 0;
+  key_base = 0;
+  map_key = 0;
+  match_count = 0;
+  ii = 0;
+  ti = 0;
+
   IF context_json != "" THEN
     ctx = parse_json_object(context_json);
     ctx_ok = TRUE;
@@ -61,32 +133,24 @@ CREATE OR REPLACE QUERY evaluate_decision(
     hard_fail = TRUE;
   END;
 
-  STRING applies_to_val = "";
-  STRING region_val = "";
-  STRING criticality_val = "";
   IF ctx_ok THEN
     IF ctx.containsKey("applies_to") THEN applies_to_val = ctx.getString("applies_to"); END;
     IF ctx.containsKey("region") THEN region_val = ctx.getString("region"); END;
     IF ctx.containsKey("criticality") THEN criticality_val = ctx.getString("criticality"); END;
   END;
 
-  // Required attributes: AttributeDef.required, excluding event_time (query param)
   IF NOT hard_fail THEN
-    required_attrs = SELECT a
-      FROM AttributeDef:a
-      WHERE a.required == TRUE AND a.name != "event_time";
-    FOREACH a IN required_attrs DO
-      IF NOT ctx.containsKey(a.name) THEN
-        @@findings += "MISSING_REQUIRED_ATTRIBUTE: " + a.name;
-        hard_fail = TRUE;
-      END;
-    END;
-    IF hard_fail THEN
+    tmp = SELECT a FROM AttributeDef:a
+      WHERE a.required == TRUE AND a.name != "event_time"
+      ACCUM
+        IF NOT ctx.containsKey(a.name) THEN @@findings += "MISSING_REQUIRED_ATTRIBUTE: " + a.name END,
+        IF NOT ctx.containsKey(a.name) THEN @@missing_req += 1 END;
+    IF @@missing_req > 0 THEN
+      hard_fail = TRUE;
       @@trace += "Missing one or more required context attributes";
     END;
   END;
 
-  // Initialize vertex sets so PRINT is always safe (review feedback)
   SeedVersion = SELECT v FROM DecisionModelVersion:v WHERE v.version_id == "__none__";
   versions = SeedVersion;
   SeedNode = SELECT n FROM DecisionNode:n WHERE n.node_id == "__none__";
@@ -109,26 +173,15 @@ CREATE OR REPLACE QUERY evaluate_decision(
       @@trace += "No ACTIVE version in effective window for model_id=" + model_id;
       hard_fail = TRUE;
     ELSE
-      // Scope wildcards on scope fields: ANY / GLOBAL / *
       scoped_versions = SELECT v
         FROM active_in_window:v -(APPLIES_TO_SCOPE)-> PolicyScope:s
-        WHERE (s.applies_to == applies_to_val
-            OR s.applies_to == "ANY"
-            OR s.applies_to == "GLOBAL"
-            OR s.applies_to == "*")
-          AND (s.region == region_val
-            OR s.region == "ANY"
-            OR s.region == "GLOBAL"
-            OR s.region == "*")
-          AND (s.criticality == criticality_val
-            OR s.criticality == "ANY"
-            OR s.criticality == "GLOBAL"
-            OR s.criticality == "*");
+        WHERE (s.applies_to == applies_to_val OR s.applies_to == "ANY" OR s.applies_to == "GLOBAL" OR s.applies_to == "*")
+          AND (s.region == region_val OR s.region == "ANY" OR s.region == "GLOBAL" OR s.region == "*")
+          AND (s.criticality == criticality_val OR s.criticality == "ANY" OR s.criticality == "GLOBAL" OR s.criticality == "*");
 
       IF scoped_versions.size() == 0 THEN
         @@findings += "NO_SCOPE_MATCH: ACTIVE versions exist but none matched applies_to/region/criticality";
-        @@trace += "No PolicyScope match for applies_to=" + applies_to_val
-          + ", region=" + region_val + ", criticality=" + criticality_val;
+        @@trace += "No PolicyScope match";
         hard_fail = TRUE;
       ELSE
         versions = SELECT v
@@ -136,39 +189,25 @@ CREATE OR REPLACE QUERY evaluate_decision(
           ORDER BY v.priority DESC, v.version_id ASC
           LIMIT 1;
 
-        @@vids.reset();
-        _ = SELECT v FROM versions:v ACCUM @@vids += v.version_id;
-        IF @@vids.size() > 0 THEN
-          selected_version_id = @@vids.get(0);
+        vi = @@strbag.size();
+        tmp = SELECT v FROM versions:v ACCUM @@strbag += v.version_id;
+        IF @@strbag.size() > vi THEN
+          selected_version_id = @@strbag.get(vi);
         END;
-        @@trace += "Selected version " + selected_version_id + " for model " + model_id;
+        @@trace += "Selected version " + selected_version_id;
 
-        roots = SELECT n
-          FROM versions:v -(HAS_ROOT)-> DecisionNode:n
-          LIMIT 1;
+        roots = SELECT n FROM versions:v -(HAS_ROOT)-> DecisionNode:n LIMIT 1;
 
         active_scopes = SELECT s
           FROM versions:v -(APPLIES_TO_SCOPE)-> PolicyScope:s
-          WHERE (s.applies_to == applies_to_val
-              OR s.applies_to == "ANY"
-              OR s.applies_to == "GLOBAL"
-              OR s.applies_to == "*")
-            AND (s.region == region_val
-              OR s.region == "ANY"
-              OR s.region == "GLOBAL"
-              OR s.region == "*")
-            AND (s.criticality == criticality_val
-              OR s.criticality == "ANY"
-              OR s.criticality == "GLOBAL"
-              OR s.criticality == "*");
+          WHERE (s.applies_to == applies_to_val OR s.applies_to == "ANY" OR s.applies_to == "GLOBAL" OR s.applies_to == "*")
+            AND (s.region == region_val OR s.region == "ANY" OR s.region == "GLOBAL" OR s.region == "*")
+            AND (s.criticality == criticality_val OR s.criticality == "ANY" OR s.criticality == "GLOBAL" OR s.criticality == "*");
 
         @@trace += "Matched scopes: " + to_string(active_scopes.size());
-        @@trace += "request_id=" + request_id + ", applies_to=" + applies_to_val
-          + ", region=" + region_val + ", criticality=" + criticality_val;
 
         IF roots.size() == 0 THEN
           @@findings += "NO_ROOT: selected version has no HAS_ROOT";
-          @@trace += "No root node on version " + selected_version_id;
           hard_fail = TRUE;
         END;
       END;
@@ -176,20 +215,18 @@ CREATE OR REPLACE QUERY evaluate_decision(
   END;
 
   IF NOT hard_fail THEN
-    STRING current_node_id = "";
-    @@rids.reset();
-    @@rlabels.reset();
-    _ = SELECT n FROM roots:n
-      ACCUM @@rids += n.node_id, @@rlabels += n.label;
-    current_node_id = @@rids.get(0);
-    STRING root_label = @@rlabels.get(0);
+    ri = @@strbag.size();
+    tmp = SELECT n FROM roots:n ACCUM @@strbag += n.node_id, @@strbag += n.label;
+    IF @@strbag.size() >= ri + 2 THEN
+      current_node_id = @@strbag.get(ri);
+      root_label = @@strbag.get(ri + 1);
+    END;
 
-    @@trace += "Root: " + current_node_id + " (" + root_label + ")";
+    @@trace += "Root: " + current_node_id;
     @@path_steps += current_node_id + "|" + root_label + "|||0|false";
 
-    INT depth = 0;
-    INT MAX_DEPTH = 20;
-    BOOL reached_terminal = FALSE;
+    depth = 0;
+    reached_terminal = FALSE;
 
     WHILE depth < MAX_DEPTH AND NOT hard_fail AND NOT reached_terminal DO
       term_check = SELECT n
@@ -198,266 +235,223 @@ CREATE OR REPLACE QUERY evaluate_decision(
 
       IF term_check.size() > 0 THEN
         terminal_node_id = current_node_id;
-        @@trace += "Reached TERMINAL node: " + current_node_id;
+        @@trace += "Reached TERMINAL: " + current_node_id;
         reached_terminal = TRUE;
-        BREAK;
-      END;
+      ELSE
+        default_next = "";
+        default_bid = "";
+        default_blabel = "";
+        di = @@strbag.size();
+        tmp = SELECT t
+          FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
+          WHERE s.node_id == current_node_id AND e.is_default == TRUE
+          ACCUM @@strbag += t.node_id, @@strbag += e.branch_id, @@strbag += e.branch_label;
+        IF @@strbag.size() >= di + 3 THEN
+          default_next = @@strbag.get(di);
+          default_bid = @@strbag.get(di + 1);
+          default_blabel = @@strbag.get(di + 2);
+        END;
 
-      // Reset per-iteration accumulators (review feedback)
-      @@def_nexts.reset();
-      @@def_bids.reset();
-      @@def_blabels.reset();
-      @@cand_groups.reset();
-      @@good_pris.reset();
-      @@pri_to_target.reset();
-      @@pri_to_bid.reset();
-      @@pri_to_blabel.reset();
-      @@pri_counts.reset();
-      @@uops.reset();
-      @@nlbls.reset();
+        groups = SELECT g
+          FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t -(GUARDED_BY)-> ConditionGroup:g
+          WHERE s.node_id == current_node_id AND e.is_default == FALSE;
 
-      _ = SELECT t
-        FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t
-        WHERE s.node_id == current_node_id AND e.is_default == TRUE
-        ACCUM
-          @@def_nexts += t.node_id,
-          @@def_bids += e.branch_id,
-          @@def_blabels += e.branch_label;
+        tmp = SELECT g FROM groups:g
+          ACCUM g.@total_conds = 0, g.@true_conds = 0;
 
-      STRING default_next = "";
-      STRING default_bid = "";
-      STRING default_blabel = "";
-      IF @@def_nexts.size() > 0 THEN
-        default_next = @@def_nexts.get(0);
-        default_bid = @@def_bids.get(0);
-        default_blabel = @@def_blabels.get(0);
-      END;
+        tmp = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
+          ACCUM g.@total_conds += 1;
 
-      _ = SELECT g
-        FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t -(GUARDED_BY)-> ConditionGroup:g
-        WHERE s.node_id == current_node_id AND e.is_default == FALSE
-        ACCUM @@cand_groups += g;
-      groups = {@@cand_groups};
-
-      _ = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
-        ACCUM g.@total_conds += 1;
-
-      // Non-lookup operators (generic attribute resolution from JSON)
-      _ = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
-        ACCUM
-          IF c.operator == "DEFAULT" THEN
-            g.@true_conds += 1
-          ELSE IF c.operator == "BOOL_EQ" THEN
-            IF ctx.containsKey(c.attribute_name)
-              AND ctx.getBool(c.attribute_name) == c.expected_bool THEN
+        tmp = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
+          ACCUM
+            IF c.operator == "DEFAULT" THEN
               g.@true_conds += 1
-            END
-          ELSE IF c.operator == "STRING_EQ" THEN
-            IF ctx.containsKey(c.attribute_name)
-              AND ctx.getString(c.attribute_name) == c.expected_string THEN
-              g.@true_conds += 1
-            END
-          ELSE IF c.operator == "INT_EQ" THEN
-            IF ctx.containsKey(c.attribute_name)
-              AND ctx.getInt(c.attribute_name) == c.min_int THEN
-              g.@true_conds += 1
-            END
-          ELSE IF c.operator == "RANGE_INT" THEN
-            IF ctx.containsKey(c.attribute_name)
-              AND ctx.getInt(c.attribute_name) >= c.min_int
-              AND ctx.getInt(c.attribute_name) <= c.max_int THEN
-              g.@true_conds += 1
-            END
+            ELSE IF c.operator == "BOOL_EQ" THEN
+              IF ctx.containsKey(c.attribute_name) AND ctx.getBool(c.attribute_name) == c.expected_bool THEN
+                g.@true_conds += 1
+              END
+            ELSE IF c.operator == "STRING_EQ" THEN
+              IF ctx.containsKey(c.attribute_name) AND ctx.getString(c.attribute_name) == c.expected_string THEN
+                g.@true_conds += 1
+              END
+            ELSE IF c.operator == "INT_EQ" THEN
+              IF ctx.containsKey(c.attribute_name) AND ctx.getInt(c.attribute_name) == c.min_int THEN
+                g.@true_conds += 1
+              END
+            ELSE IF c.operator == "RANGE_INT" THEN
+              IF ctx.containsKey(c.attribute_name)
+                AND ctx.getInt(c.attribute_name) >= c.min_int
+                AND ctx.getInt(c.attribute_name) <= c.max_int THEN
+                g.@true_conds += 1
+              END
+            END;
+
+        unsupported = SELECT c
+          FROM groups:g -(GROUP_CONTAINS)-> Condition:c
+          WHERE c.operator != "DEFAULT"
+            AND c.operator != "BOOL_EQ"
+            AND c.operator != "STRING_EQ"
+            AND c.operator != "INT_EQ"
+            AND c.operator != "RANGE_INT"
+            AND c.operator != "LOOKUP_DENY"
+            AND c.operator != "LOOKUP_ALLOW";
+
+        IF unsupported.size() > 0 THEN
+          tmp = SELECT c FROM unsupported:c
+            ACCUM @@findings += "UNSUPPORTED_OPERATOR: " + c.condition_id + ":" + c.operator;
+          hard_fail = TRUE;
+        ELSE
+          lookup_conds = SELECT c
+            FROM groups:g -(GROUP_CONTAINS)-> Condition:c
+            WHERE c.operator == "LOOKUP_DENY" OR c.operator == "LOOKUP_ALLOW";
+
+          FOREACH lc IN lookup_conds DO
+            lkey = lc.lookup_key;
+            lval = "";
+            has_val = FALSE;
+            IF lkey != "" AND ctx.containsKey(lkey) THEN
+              lval = ctx.getString(lkey);
+              has_val = TRUE;
+            END;
+            want_allowed = FALSE;
+            IF lc.operator == "LOOKUP_ALLOW" THEN
+              want_allowed = TRUE;
+            END;
+            match_count = 0;
+            IF has_val THEN
+              matched_rows = SELECT r
+                FROM Condition:cond -(USES_LOOKUP)-> LookupTable:t -(HAS_ROW)-> LookupRow:r
+                WHERE cond.condition_id == lc.condition_id
+                  AND r.lookup_key == lkey
+                  AND r.lookup_value == lval
+                  AND r.allowed == want_allowed
+                LIMIT 1;
+              match_count = matched_rows.size();
+            END;
+            IF match_count > 0 THEN
+              tmp = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
+                WHERE c.condition_id == lc.condition_id
+                ACCUM g.@true_conds += 1;
+              @@fired_conditions += lc.condition_id;
+            ELSE
+              @@info_findings += "LOOKUP_MISS: " + lc.condition_id;
+            END;
           END;
 
-      unsupported = SELECT c
-        FROM groups:g -(GROUP_CONTAINS)-> Condition:c
-        WHERE c.operator != "DEFAULT"
-          AND c.operator != "BOOL_EQ"
-          AND c.operator != "STRING_EQ"
-          AND c.operator != "INT_EQ"
-          AND c.operator != "RANGE_INT"
-          AND c.operator != "LOOKUP_DENY"
-          AND c.operator != "LOOKUP_ALLOW";
+          satisfied_nondef = SELECT g
+            FROM groups:g
+            WHERE g.@total_conds > 0 AND g.@true_conds == g.@total_conds;
 
-      IF unsupported.size() > 0 THEN
-        _ = SELECT c FROM unsupported:c
-          ACCUM @@uops += (c.condition_id + ":" + c.operator);
-        INT ui = 0;
-        WHILE ui < @@uops.size() DO
-          @@findings += "UNSUPPORTED_OPERATOR: " + @@uops.get(ui);
-          ui = ui + 1;
-        END;
-        hard_fail = TRUE;
-        @@trace += "Unsupported operator encountered";
-        BREAK;
-      END;
+          tmp = SELECT c FROM satisfied_nondef:g -(GROUP_CONTAINS)-> Condition:c
+            WHERE c.operator != "LOOKUP_DENY" AND c.operator != "LOOKUP_ALLOW" AND c.operator != "DEFAULT"
+            ACCUM @@fired_conditions += c.condition_id;
 
-      // LOOKUP_* via USES_LOOKUP -> LookupTable -> HAS_ROW
-      lookup_conds = SELECT c
-        FROM groups:g -(GROUP_CONTAINS)-> Condition:c
-        WHERE c.operator == "LOOKUP_DENY" OR c.operator == "LOOKUP_ALLOW";
+          key_base = depth * 100000;
+          pi0 = @@intbag.size();
+          // Reverse hops via reverse_* edge types (no <- syntax on this TG build)
+          tmp = SELECT t
+            FROM satisfied_nondef:g -(reverse_GUARDED_BY)-> DecisionNode:t
+              -(reverse_HAS_BRANCH:e)-> DecisionNode:s
+            WHERE s.node_id == current_node_id AND e.is_default == FALSE
+            ACCUM
+              @@intbag += e.priority,
+              @@pri_to_target += ((key_base + e.priority) -> t.node_id),
+              @@pri_to_bid += ((key_base + e.priority) -> e.branch_id),
+              @@pri_to_blabel += ((key_base + e.priority) -> e.branch_label),
+              @@pri_counts += ((key_base + e.priority) -> 1);
 
-      FOREACH lc IN lookup_conds DO
-        STRING lkey = lc.lookup_key;
-        STRING lval = "";
-        BOOL has_val = FALSE;
-        IF lkey != "" AND ctx.containsKey(lkey) THEN
-          lval = ctx.getString(lkey);
-          has_val = TRUE;
-        END;
+          best_pri = -999999;
+          pidx = pi0;
+          WHILE pidx < @@intbag.size() DO
+            IF @@intbag.get(pidx) > best_pri THEN
+              best_pri = @@intbag.get(pidx);
+            END;
+            pidx = pidx + 1;
+          END;
 
-        BOOL want_allowed = FALSE;
-        IF lc.operator == "LOOKUP_ALLOW" THEN
-          want_allowed = TRUE;
-        END;
+          next_node = "";
+          next_bid = "";
+          next_blabel = "";
+          next_is_default = FALSE;
+          path_pri = 0;
 
-        INT match_count = 0;
-        IF has_val THEN
-          matched_rows = SELECT r
-            FROM Condition:cond -(USES_LOOKUP)-> LookupTable:t -(HAS_ROW)-> LookupRow:r
-            WHERE cond.condition_id == lc.condition_id
-              AND r.lookup_key == lkey
-              AND r.lookup_value == lval
-              AND r.allowed == want_allowed
-            LIMIT 1;
-          match_count = matched_rows.size();
-        END;
+          IF best_pri > -999999 THEN
+            map_key = key_base + best_pri;
+            IF @@pri_counts.get(map_key) > 1 THEN
+              @@findings += "AMBIGUOUS_BRANCH_PRIORITY: " + to_string(best_pri);
+              hard_fail = TRUE;
+            ELSE
+              next_node = @@pri_to_target.get(map_key);
+              next_bid = @@pri_to_bid.get(map_key);
+              next_blabel = @@pri_to_blabel.get(map_key);
+              path_pri = best_pri;
+              @@trace += "Non-default branch to " + next_node;
+            END;
+          ELSE IF default_next != "" THEN
+            next_node = default_next;
+            next_bid = default_bid;
+            next_blabel = default_blabel;
+            next_is_default = TRUE;
+            @@trace += "Default branch to " + next_node;
+          ELSE
+            @@findings += "NO_QUALIFYING_BRANCH: from " + current_node_id;
+            hard_fail = TRUE;
+          END;
 
-        IF match_count > 0 THEN
-          _ = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
-            WHERE c.condition_id == lc.condition_id
-            ACCUM g.@true_conds += 1;
-          @@fired_conditions += lc.condition_id;
-        ELSE
-          @@info_findings += "LOOKUP_MISS: condition=" + lc.condition_id
-            + " key=" + lkey + " value=" + lval + " op=" + lc.operator;
-        END;
-      END;
-
-      satisfied_nondef = SELECT g
-        FROM groups:g
-        WHERE g.@total_conds > 0 AND g.@true_conds == g.@total_conds;
-
-      _ = SELECT c FROM satisfied_nondef:g -(GROUP_CONTAINS)-> Condition:c
-        WHERE c.operator != "LOOKUP_DENY" AND c.operator != "LOOKUP_ALLOW"
-          AND c.operator != "DEFAULT"
-        ACCUM @@fired_conditions += c.condition_id;
-
-      _ = SELECT t
-        FROM satisfied_nondef:g <-(GUARDED_BY)- DecisionNode:t <-[HAS_BRANCH:e]- DecisionNode:s
-        WHERE s.node_id == current_node_id AND e.is_default == FALSE
-        ACCUM
-          @@good_pris += e.priority,
-          @@pri_to_target += (e.priority -> t.node_id),
-          @@pri_to_bid += (e.priority -> e.branch_id),
-          @@pri_to_blabel += (e.priority -> e.branch_label),
-          @@pri_counts += (e.priority -> 1);
-
-      INT best_pri = -999999;
-      FOREACH p IN @@good_pris DO
-        IF p > best_pri THEN
-          best_pri = p;
+          IF NOT hard_fail THEN
+            next_label = "";
+            li = @@strbag.size();
+            tmp = SELECT n FROM DecisionNode:n
+              WHERE n.node_id == next_node
+              ACCUM @@strbag += n.label;
+            IF @@strbag.size() > li THEN
+              next_label = @@strbag.get(li);
+            END;
+            def_flag = "false";
+            IF next_is_default THEN
+              def_flag = "true";
+            END;
+            @@path_steps += next_node + "|" + next_label + "|" + next_bid + "|" + next_blabel
+              + "|" + to_string(path_pri) + "|" + def_flag;
+            current_node_id = next_node;
+            depth = depth + 1;
+          END;
         END;
       END;
-
-      STRING next_node = "";
-      STRING next_bid = "";
-      STRING next_blabel = "";
-      BOOL next_is_default = FALSE;
-      INT path_pri = 0;
-
-      IF best_pri > -999999 THEN
-        IF @@pri_counts.get(best_pri) > 1 THEN
-          @@findings += "AMBIGUOUS_BRANCH_PRIORITY: priority=" + to_string(best_pri)
-            + " from node=" + current_node_id;
-          @@trace += "Ambiguous branch priority " + to_string(best_pri) + " at " + current_node_id;
-          hard_fail = TRUE;
-          BREAK;
-        END;
-        next_node = @@pri_to_target.get(best_pri);
-        next_bid = @@pri_to_bid.get(best_pri);
-        next_blabel = @@pri_to_blabel.get(best_pri);
-        next_is_default = FALSE;
-        path_pri = best_pri;
-        @@trace += "Took non-default branch pri=" + to_string(best_pri)
-          + " (" + next_blabel + ") to " + next_node;
-      ELSE IF default_next != "" THEN
-        next_node = default_next;
-        next_bid = default_bid;
-        next_blabel = default_blabel;
-        next_is_default = TRUE;
-        path_pri = 0;
-        @@trace += "Took default branch (" + next_blabel + ") to " + next_node;
-      ELSE
-        @@findings += "NO_QUALIFYING_BRANCH: from node=" + current_node_id;
-        @@trace += "No qualifying branch or default from " + current_node_id;
-        hard_fail = TRUE;
-        BREAK;
-      END;
-
-      _ = SELECT n FROM DecisionNode:n
-        WHERE n.node_id == next_node
-        ACCUM @@nlbls += n.label;
-      STRING next_label = "";
-      IF @@nlbls.size() > 0 THEN
-        next_label = @@nlbls.get(0);
-      END;
-
-      STRING def_flag = "false";
-      IF next_is_default THEN
-        def_flag = "true";
-      END;
-      @@path_steps += next_node + "|" + next_label + "|" + next_bid + "|" + next_blabel
-        + "|" + to_string(path_pri) + "|" + def_flag;
-
-      current_node_id = next_node;
-      depth = depth + 1;
     END;
 
     IF NOT hard_fail AND NOT reached_terminal THEN
       IF depth >= MAX_DEPTH THEN
-        @@findings += "MAX_DEPTH: exceeded " + to_string(MAX_DEPTH) + " steps";
-        @@trace += "Max walk depth exceeded";
+        @@findings += "MAX_DEPTH exceeded";
         hard_fail = TRUE;
       END;
     END;
 
     IF NOT hard_fail AND reached_terminal THEN
-      terminal_node = SELECT n
-        FROM DecisionNode:n
-        WHERE n.node_id == terminal_node_id
-        LIMIT 1;
+      terminal_node = SELECT n FROM DecisionNode:n WHERE n.node_id == terminal_node_id LIMIT 1;
       outcome_v = SELECT o FROM terminal_node:n -(YIELDS)-> Outcome:o LIMIT 1;
 
       IF outcome_v.size() == 0 THEN
-        @@findings += "NO_OUTCOME: terminal=" + terminal_node_id;
-        @@trace += "Terminal has no YIELDS outcome";
+        @@findings += "NO_OUTCOME: " + terminal_node_id;
         hard_fail = TRUE;
       ELSE
-        @@dcs.reset();
-        @@msgs.reset();
-        @@nacts.reset();
-        @@sevs.reset();
-        _ = SELECT o FROM outcome_v:o
-          ACCUM
-            @@dcs += o.decision_code,
-            @@msgs += o.message,
-            @@nacts += o.next_action,
-            @@sevs += o.severity;
-        decision_code = @@dcs.get(0);
-        message = @@msgs.get(0);
-        next_action = @@nacts.get(0);
-        severity = @@sevs.get(0);
-        status = "OK";
-        evaluation_ok = TRUE;
-        @@trace += "Outcome " + decision_code;
+        oi = @@strbag.size();
+        tmp = SELECT o FROM outcome_v:o
+          ACCUM @@strbag += o.decision_code, @@strbag += o.message, @@strbag += o.next_action, @@strbag += o.severity;
+        IF @@strbag.size() >= oi + 4 THEN
+          decision_code = @@strbag.get(oi);
+          message = @@strbag.get(oi + 1);
+          next_action = @@strbag.get(oi + 2);
+          severity = @@strbag.get(oi + 3);
+          status = "OK";
+          evaluation_ok = TRUE;
+          @@trace += "Outcome " + decision_code;
+        END;
       END;
     END;
   END;
 
-  // Merge informational findings (LOOKUP_MISS) for explainability; not hard fails
-  INT ii = 0;
+  ii = 0;
   WHILE ii < @@info_findings.size() DO
     @@findings += @@info_findings.get(ii);
     ii = ii + 1;
@@ -476,9 +470,9 @@ CREATE OR REPLACE QUERY evaluate_decision(
   END;
 
   IF write_audit THEN
-    STRING audit_id = "audit_" + request_id;
-    STRING trace_joined = "";
-    INT ti = 0;
+    audit_id = "audit_" + request_id;
+    trace_joined = "";
+    ti = 0;
     WHILE ti < @@trace.size() DO
       IF ti > 0 THEN
         trace_joined = trace_joined + " | ";
@@ -486,20 +480,10 @@ CREATE OR REPLACE QUERY evaluate_decision(
       trace_joined = trace_joined + @@trace.get(ti);
       ti = ti + 1;
     END;
-
-    INSERT INTO ExecutionAudit VALUES (
-      audit_id,
-      request_id,
-      decision_code,
-      terminal_node_id,
-      now(),
-      trace_joined
-    );
-
+    INSERT INTO ExecutionAudit VALUES (audit_id, request_id, decision_code, terminal_node_id, now(), trace_joined);
     IF selected_version_id != "" THEN
       INSERT INTO AUDITED_BY VALUES (selected_version_id, audit_id);
     END;
-    @@trace += "Wrote ExecutionAudit " + audit_id;
   END;
 
   PRINT status, decision_code, message, next_action, severity, terminal_node_id,

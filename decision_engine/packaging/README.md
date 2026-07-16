@@ -39,10 +39,10 @@ Sibling kits in this monorepo share the catalog layout; they are normally instal
 ```bash
 cd solution_kits/decision_engine
 python packaging/build_graphstudio_package.py
-# default output: <repo>/decision_engine_graphstudio.tar
+# default output: <repo>/decision_engine_graphstudio.tar.gz
 ```
 
-Then in TGCloud GraphStudio: **Home → Import an Existing Solution** → select `decision_engine_graphstudio.tar`.
+Then in TGCloud GraphStudio: **Home → Import an Existing Solution** → select `decision_engine_graphstudio.tar.gz` (or `.tgz`).
 
 ## Warning
 

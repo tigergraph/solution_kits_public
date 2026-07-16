@@ -1,7 +1,7 @@
 CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH Decision_Engine {
   /*
    * Structural governance checks for a DecisionModelVersion.
-   * See docs/API_CONTRACT.md.
+   * All locals declared at query top (GSQL / GraphStudio requirement).
    */
   ListAccum<STRING> @@findings;
   SetAccum<VERTEX> @@nodes;
@@ -14,6 +14,18 @@ CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH D
   OrAccum<BOOL> @has_lookup_ref;
   MapAccum<STRING, INT> @@priority_counts;
   ListAccum<STRING> @@dup_priority_keys;
+  SetAccum<STRING> @@seen_dups;
+  BOOL more;
+  INT iter;
+  INT before;
+  INT di;
+  STRING dk;
+
+  more = TRUE;
+  iter = 0;
+  before = 0;
+  di = 0;
+  dk = "";
 
   version = SELECT v
     FROM DecisionModelVersion:v
@@ -36,12 +48,9 @@ CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH D
       @@findings += "MULTIPLE_ROOTS: " + to_string(root_nodes.size());
     END;
 
-    // BFS walk for reachability; detect growth stall and bounded cycle risk
-    BOOL more = TRUE;
-    INT iter = 0;
     WHILE more AND iter < 50 DO
-      INT before = @@nodes.size();
-      _ = SELECT t
+      before = @@nodes.size();
+      tmp = SELECT t
         FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
         WHERE @@nodes.contains(s) AND NOT @@nodes.contains(t)
         ACCUM @@nodes += t;
@@ -71,15 +80,11 @@ CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH D
 
     decision_with_branches = SELECT n
       FROM decision_nodes:n -(HAS_BRANCH:e)-> DecisionNode:t
-      ACCUM
-        n.@branch_count += 1,
-        IF e.is_default == TRUE THEN
-          n.@default_branch_count += 1
-        END;
+      ACCUM n.@branch_count += 1,
+            IF e.is_default == TRUE THEN n.@default_branch_count += 1 END;
 
-    // Duplicate priorities per parent (non-default only)
-    _ = SELECT t
-      FROM decision_nodes:n -[HAS_BRANCH:e]-> DecisionNode:t
+    tmp = SELECT t
+      FROM decision_nodes:n -(HAS_BRANCH:e)-> DecisionNode:t
       WHERE e.is_default == FALSE
       ACCUM @@priority_counts += ((n.node_id + "|" + to_string(e.priority)) -> 1);
 
@@ -139,19 +144,17 @@ CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH D
         + to_string(multi_default_nodes.size());
     END;
 
-    // Collect keys that appear more than once (re-scan edges)
-    _ = SELECT t
-      FROM decision_nodes:n -[HAS_BRANCH:e]-> DecisionNode:t
+    tmp = SELECT t
+      FROM decision_nodes:n -(HAS_BRANCH:e)-> DecisionNode:t
       WHERE e.is_default == FALSE
       ACCUM
         IF @@priority_counts.get(n.node_id + "|" + to_string(e.priority)) > 1 THEN
           @@dup_priority_keys += (n.node_id + "|" + to_string(e.priority))
         END;
 
-    INT di = 0;
-    SetAccum<STRING> @@seen_dups;
+    di = 0;
     WHILE di < @@dup_priority_keys.size() DO
-      STRING dk = @@dup_priority_keys.get(di);
+      dk = @@dup_priority_keys.get(di);
       IF NOT @@seen_dups.contains(dk) THEN
         @@seen_dups += dk;
         @@findings += "DUPLICATE_BRANCH_PRIORITY: " + dk

@@ -1,6 +1,7 @@
 CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision_Engine {
   /*
-   * Authoring-friendly dump of a policy version tree and related artifacts.
+   * Authoring-friendly dump of a policy version tree.
+   * All locals declared at query top (GSQL / GraphStudio requirement).
    */
   SetAccum<VERTEX> @@nodes;
   SetAccum<EDGE> @@branches;
@@ -13,6 +14,13 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
   ListAccum<STRING> @@branch_rows;
   ListAccum<STRING> @@guard_rows;
   ListAccum<STRING> @@member_rows;
+  BOOL more;
+  INT iter;
+  INT before;
+
+  more = TRUE;
+  iter = 0;
+  before = 0;
 
   version = SELECT v
     FROM DecisionModelVersion:v
@@ -23,18 +31,13 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
     FROM version:v -(HAS_ROOT)-> DecisionNode:n
     ACCUM @@nodes += n;
 
-  BOOL more = TRUE;
-  INT iter = 0;
   WHILE more AND iter < 50 DO
-    INT before = @@nodes.size();
-    _ = SELECT t
+    before = @@nodes.size();
+    tmp = SELECT t
       FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
       WHERE @@nodes.contains(s) AND NOT @@nodes.contains(t)
-      ACCUM
-        @@nodes += t,
-        @@branches += e;
-    // Also capture edges even when target already seen (diamond DAG)
-    _ = SELECT t
+      ACCUM @@nodes += t, @@branches += e;
+    tmp = SELECT t
       FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
       WHERE @@nodes.contains(s)
       ACCUM @@branches += e;
@@ -46,10 +49,8 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
 
   nodes = {@@nodes};
 
-  // Structured branch rows: from|to|branch_id|label|priority|is_default
-  _ = SELECT t
-    FROM nodes:s -[HAS_BRANCH:e]-> DecisionNode:t
-    WHERE @@nodes.contains(t) OR TRUE
+  tmp = SELECT t
+    FROM nodes:s -(HAS_BRANCH:e)-> DecisionNode:t
     ACCUM @@branch_rows += (
       s.node_id + "|" + t.node_id + "|" + e.branch_id + "|" + e.branch_label
       + "|" + to_string(e.priority) + "|" + to_string(e.is_default)
@@ -57,17 +58,13 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
 
   groups_from_nodes = SELECT g
     FROM nodes:n -(GUARDED_BY:e)-> ConditionGroup:g
-    ACCUM
-      @@groups += g,
-      @@guard_rows += (n.node_id + "|" + g.group_id);
+    ACCUM @@groups += g, @@guard_rows += (n.node_id + "|" + g.group_id);
 
   groups = {@@groups};
 
   conditions_from_groups = SELECT c
     FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
-    ACCUM
-      @@conditions += c,
-      @@member_rows += (g.group_id + "|" + c.condition_id);
+    ACCUM @@conditions += c, @@member_rows += (g.group_id + "|" + c.condition_id);
 
   conditions = {@@conditions};
 
@@ -90,7 +87,6 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
     FROM conditions:c -(USES_ATTRIBUTE:e)-> AttributeDef:a
     ACCUM @@attributes += a;
 
-  // Include all AttributeDefs for form builders
   all_attrs = SELECT a FROM AttributeDef:a ACCUM @@attributes += a;
   attributes = {@@attributes};
 

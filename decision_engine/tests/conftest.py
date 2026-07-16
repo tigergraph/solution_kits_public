@@ -67,7 +67,7 @@ def run_evaluate(conn, request_id: str, model_id: str, context: dict, event_time
         "model_id": model_id,
         "context_json": json.dumps(context),
         "event_time": event_time,
-        "write_audit": False,
+        "write_audit": False,  # required param (no default in GSQL for TG compatibility)
     }
     return conn.runInstalledQuery("evaluate_decision", params)
 
