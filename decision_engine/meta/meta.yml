@@ -2,12 +2,13 @@ metadata:
   name: Decision Engine
   graph: Decision_Engine
   description: >
-    A graph-native decision engine solution kit for deterministic, explainable
-    policies and decision trees. Model logic as connected data (models, versions,
-    nodes, condition groups, typed conditions, lookup tables, scopes, outcomes).
-    Update policies by loading data only—no full app dev/deploy cycle. Works for
-    any vertical; decision data can live alongside your operational graph data
-    (include via the decision_engine/library schema).
+    A graph-native decision engine solution kit for deterministic, explainable,
+    fail-closed policies and decision trees. Model logic as connected data
+    (models, versions, nodes, condition groups, typed conditions, lookup tables,
+    scopes, outcomes). Update policies by loading data only—no full app dev/deploy
+    cycle. Generic evaluate_decision interpreter; optional execution audits.
+    Works for any vertical; co-locate types via the decision_engine/library schema.
+    Authoring workstation: apps/decision_workstation.
   categories:
     - Decision Intelligence
     - Operations

@@ -1,11 +1,11 @@
 attribute_id,name,data_type,required,description
-asset_model,asset_model,STRING,TRUE,Robot or cell model identifier
+applies_to,applies_to,STRING,TRUE,Asset model or policy subject identifier
 fault_code,fault_code,STRING,TRUE,Reported fault code
 severity,severity,INT,TRUE,Fault severity from runtime context
 region,region,STRING,TRUE,Operating region
 warranty_state,warranty_state,STRING,TRUE,Warranty state
 part_id,part_id,STRING,TRUE,Replacement part identifier
 supplier_lot,supplier_lot,STRING,TRUE,Inbound supplier lot identifier
-line_criticality,line_criticality,STRING,TRUE,Line criticality indicator
+criticality,criticality,STRING,TRUE,Line or asset criticality indicator
 safety_interlock_triggered,safety_interlock_triggered,BOOL,TRUE,Safety interlock status
-event_time,event_time,DATETIME,TRUE,Event timestamp
+event_time,event_time,DATETIME,FALSE,Event timestamp (passed as evaluate query parameter)

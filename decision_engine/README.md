@@ -69,32 +69,39 @@ See `library/schema/decision_engine_core_schema.gsql` and `meta/schema.json`.
 
 ## How the generic evaluator works
 
-`evaluate_decision(request_id, model_id, context_json, event_time)` does:
+`evaluate_decision(request_id, model_id, context_json, event_time, write_audit)` is **fail-closed** and vertical-agnostic (see `docs/API_CONTRACT.md`):
 
-1. Select the highest-priority ACTIVE `DecisionModelVersion` whose effective window contains event_time (fallback to latest ACTIVE if no time match).
-2. Resolve matching `PolicyScope`s using the context (applies_to / region / criticality) with wildcard support (ANY / GLOBAL / * plus fallback matching for legacy keys).
-3. Start at the HAS_ROOT node and walk:
-   - If TERMINAL, stop and YIELD its Outcome.
-   - Otherwise, consider outgoing HAS_BRANCH children.
-   - Each child is guarded by a ConditionGroup (via GUARDED_BY on the target node).
-   - DEFAULT groups always qualify as fallback.
-   - For ALL groups: every Condition in GROUP_CONTAINS must evaluate true.
-   - Condition evaluation (data-driven):
-     - DEFAULT → true
-     - BOOL_EQ → context bool == expected_bool
-     - RANGE_INT → min <= context int <= max
-     - LOOKUP_DENY / LOOKUP_ALLOW → row exists in the linked LookupTable for the lookup_key value from context, with matching allowed flag
-     - STRING_EQ / INT_EQ (extensible)
-   - Among non-default branches whose guard passes, take the highest priority; else the default branch on the edge.
-4. Accumulate a human-readable trace (node labels + branch taken + conditions that fired).
-5. On terminal: return decision_code / message / next_action from the Outcome, plus full trace and any rejected lookup notes.
-6. Result shape is stable for easy integration and explainability.
+1. Parse `context_json`. Missing required `AttributeDef` keys → `NO_DECISION` / `MISSING_REQUIRED_ATTRIBUTE`.
+2. Select ACTIVE `DecisionModelVersion` rows in the effective window for `model_id`. None → `NO_ACTIVE_VERSION`.
+3. Keep only versions with ≥1 matching `PolicyScope` (`applies_to` / `region` / `criticality`, wildcards `ANY` / `GLOBAL` / `*`). None → `NO_SCOPE_MATCH`. Pick highest version `priority`.
+4. Start at `HAS_ROOT` and walk (max depth 20):
+   - TERMINAL → require `YIELDS` Outcome; else `NO_OUTCOME`.
+   - Non-default `HAS_BRANCH` children guarded by `GUARDED_BY` → `ConditionGroup` (`ALL` = all conditions true).
+   - Operators: `DEFAULT`, `BOOL_EQ`, `STRING_EQ`, `INT_EQ`, `RANGE_INT`, `LOOKUP_ALLOW`, `LOOKUP_DENY` (lookups via `USES_LOOKUP` → `HAS_ROW`, not hard-coded table ids).
+   - Highest unique branch `priority` among satisfied non-defaults; collision → `AMBIGUOUS_BRANCH_PRIORITY`. Else unique `is_default` branch; none → `NO_QUALIFYING_BRANCH`.
+5. Return `status` (`OK` | `NO_DECISION`), outcome fields, `path_steps`, `fired_conditions`, `findings`, `trace`.
+6. Optional `write_audit=true` inserts `ExecutionAudit` + `AUDITED_BY`.
 
-The evaluator never interprets arbitrary expressions at runtime; the finite operator vocabulary keeps decisions deterministic and auditable.
-
-(For the full flow, see the mermaid in the source plan or the GSQL in `queries/evaluate_decision.gsql`.)
+The engine never invents a business decision when it cannot safely produce one (no silent `MONITOR_AND_CONTINUE` fallback).
 
 ## Setup instructions
+
+### GraphStudio / TGCloud import (recommended without shell access)
+
+GraphStudio **Import an Existing Solution** requires a **GraphStudio export package**, not this catalog folder as-is.
+
+Build the importable archive:
+
+```bash
+python packaging/build_graphstudio_package.py
+# produces decision_engine_graphstudio.tar at the repo root
+```
+
+Then: GraphStudio Home → **Import an Existing Solution** → upload `decision_engine_graphstudio.tar`.
+
+That archive contains `graph/ExportedGraph.zip` + `gui/` (see `packaging/README.md`). Uploading a raw `decision_engine/` kit tarball fails with `ExportedGraph.zip: no such file or directory`.
+
+### GSQL / catalog setup (console or automation)
 
 Prerequisites (same as other kits):
 - Running TigerGraph (Cloud or Enterprise).
@@ -113,9 +120,14 @@ What it does:
 1. `gsql library/schema/decision_engine_core_schema.gsql` — creates the global vertex/edge types (the "library").
 2. `gsql schema/create_decision_engine_graph.gsql` — creates the `Decision_Engine` graph referencing those types.
 3. `gsql loading_job/load_jobs.gsql` — loads the sample manufacturing policy from the public S3 bucket.
+   - Offline / TGCloud file upload: copy CSVs to the server and run `gsql loading_job/load_jobs_local.gsql` (adjust paths).
 4. `bash queries/install_queries.sh` — installs the four queries and does `INSTALL QUERY ALL`.
 
-After setup you can explore in GraphStudio or via GSQL shell / REST.
+**Authoring workstation (UI):** see [`apps/decision_workstation/`](../../apps/decision_workstation/) for the FastAPI + React policy console (tree view, validate, evaluate).
+
+**Tests:** see [`tests/`](tests/) (pytest + pyTigerGraph against TGCloud).
+
+After setup you can explore in GraphStudio, the workstation UI, or via GSQL shell / REST.
 
 > **Graph name:** `Decision_Engine`
 
@@ -220,18 +232,19 @@ This drops the local graph, queries, loading job, and data source. Global types 
 
 ## Limitations and next steps
 
-- Finite, deterministic operators only (no arbitrary expression eval at runtime). This is intentional for auditability.
-- Bounded walk depth (20). Increase in the query if your policies are deeper.
-- No cycles in the decision graph (validation assumes trees/DAGs).
-- Lookup and scope matching use exact + simple wildcards. Extend as needed.
-- The evaluator does not yet auto-insert ExecutionAudit rows (you can load them or add DML).
+- Finite, deterministic operators only (no arbitrary expression eval at runtime). Intentional for auditability.
+- Bounded walk depth (20).
+- Validation catches many structural issues; not a full theorem prover for policy equivalence.
+- Scope dimensions are currently `applies_to` / `region` / `criticality` (wildcards supported).
+- Co-location with Supply Chain and large synthetic data packs are medium-term (see `colocation/supply_chain/`, plan Phases 4–5).
+- Full tree CRUD authoring in the workstation is Phase 3 (Phase 1B is read/validate/evaluate).
 
-Next steps commonly requested:
-- Additional operators (IN lists, date ranges, regex, etc.) while staying declarative.
-- Policy authoring UI / import from decision tables or PMML.
-- In-graph tree learning / optimization against historical outcomes.
-- Pre-built Insights dashboards for policy simulation and audit.
-- Multi-language outcome messages or localization via lookup tables.
+Next steps:
+- Mutation APIs + visual tree editor (promote/deprecate versions).
+- Co-located SCM demo graph + context builder.
+- Large synthetic generator (lookups, audits, domain rows).
+- Additional operators (`IN`, date ranges) while staying declarative.
+- Insights dashboards for decision volume and audit timelines.
 
 Contributions and extensions are welcome—change the policy data, not the engine.
 

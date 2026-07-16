@@ -1,4 +1,7 @@
 CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision_Engine {
+  /*
+   * Authoring-friendly dump of a policy version tree and related artifacts.
+   */
   SetAccum<VERTEX> @@nodes;
   SetAccum<EDGE> @@branches;
   SetAccum<VERTEX> @@groups;
@@ -6,6 +9,10 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
   SetAccum<VERTEX> @@lookups;
   SetAccum<VERTEX> @@rows;
   SetAccum<VERTEX> @@outcomes;
+  SetAccum<VERTEX> @@attributes;
+  ListAccum<STRING> @@branch_rows;
+  ListAccum<STRING> @@guard_rows;
+  ListAccum<STRING> @@member_rows;
 
   version = SELECT v
     FROM DecisionModelVersion:v
@@ -18,30 +25,49 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
 
   BOOL more = TRUE;
   INT iter = 0;
-  WHILE more AND iter < 20 DO
+  WHILE more AND iter < 50 DO
     INT before = @@nodes.size();
     _ = SELECT t
       FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
       WHERE @@nodes.contains(s) AND NOT @@nodes.contains(t)
-      ACCUM @@nodes += t,
-            @@branches += e;
+      ACCUM
+        @@nodes += t,
+        @@branches += e;
+    // Also capture edges even when target already seen (diamond DAG)
+    _ = SELECT t
+      FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
+      WHERE @@nodes.contains(s)
+      ACCUM @@branches += e;
     IF @@nodes.size() == before THEN
       more = FALSE;
     END;
-    iter += 1;
+    iter = iter + 1;
   END;
 
   nodes = {@@nodes};
 
+  // Structured branch rows: from|to|branch_id|label|priority|is_default
+  _ = SELECT t
+    FROM nodes:s -[HAS_BRANCH:e]-> DecisionNode:t
+    WHERE @@nodes.contains(t) OR TRUE
+    ACCUM @@branch_rows += (
+      s.node_id + "|" + t.node_id + "|" + e.branch_id + "|" + e.branch_label
+      + "|" + to_string(e.priority) + "|" + to_string(e.is_default)
+    );
+
   groups_from_nodes = SELECT g
     FROM nodes:n -(GUARDED_BY:e)-> ConditionGroup:g
-    ACCUM @@groups += g;
+    ACCUM
+      @@groups += g,
+      @@guard_rows += (n.node_id + "|" + g.group_id);
 
   groups = {@@groups};
 
   conditions_from_groups = SELECT c
     FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
-    ACCUM @@conditions += c;
+    ACCUM
+      @@conditions += c,
+      @@member_rows += (g.group_id + "|" + c.condition_id);
 
   conditions = {@@conditions};
 
@@ -54,17 +80,49 @@ CREATE OR REPLACE QUERY trace_policy_graph(STRING version_id) FOR GRAPH Decision
   rows_from_lookups = SELECT r
     FROM lookups:l -(HAS_ROW:e)-> LookupRow:r
     ACCUM @@rows += r;
+  rows = {@@rows};
 
   outcomes_from_nodes = SELECT o
     FROM nodes:n -(YIELDS:e)-> Outcome:o
     ACCUM @@outcomes += o;
 
-  PRINT version[version.version_id, version.model_id, version.version_label, version.status, version.priority];
-  PRINT nodes[nodes.node_id, nodes.node_type, nodes.label, nodes.sequence];
-  PRINT @@branches AS branches;
-  PRINT groups[groups.group_id, groups.group_type, groups.description] AS condition_groups;
-  PRINT conditions[conditions.condition_id, conditions.attribute_name, conditions.operator, conditions.expected_string, conditions.min_int, conditions.max_int, conditions.expected_bool, conditions.lookup_key, conditions.description];
-  PRINT lookups[lookups.lookup_table_id, lookups.name, lookups.description, lookups.valid_from, lookups.valid_to];
-  PRINT rows[rows.lookup_row_id, rows.lookup_key, rows.lookup_value, rows.allowed, rows.score, rows.description];
+  attrs_from_conditions = SELECT a
+    FROM conditions:c -(USES_ATTRIBUTE:e)-> AttributeDef:a
+    ACCUM @@attributes += a;
+
+  // Include all AttributeDefs for form builders
+  all_attrs = SELECT a FROM AttributeDef:a ACCUM @@attributes += a;
+  attributes = {@@attributes};
+
+  PRINT version[
+    version.version_id, version.model_id, version.version_label,
+    version.status, version.priority, version.effective_from, version.effective_to
+  ];
+  PRINT nodes[
+    nodes.node_id, nodes.node_type, nodes.label, nodes.description, nodes.sequence
+  ];
+  PRINT @@branch_rows AS branches;
+  PRINT @@guard_rows AS guards;
+  PRINT @@member_rows AS group_members;
+  PRINT groups[
+    groups.group_id, groups.group_type, groups.description
+  ] AS condition_groups;
+  PRINT conditions[
+    conditions.condition_id, conditions.attribute_name, conditions.operator,
+    conditions.expected_string, conditions.min_int, conditions.max_int,
+    conditions.expected_bool, conditions.lookup_key, conditions.description
+  ];
+  PRINT lookups[
+    lookups.lookup_table_id, lookups.name, lookups.description,
+    lookups.valid_from, lookups.valid_to
+  ];
+  PRINT rows[
+    rows.lookup_row_id, rows.lookup_key, rows.lookup_value,
+    rows.allowed, rows.score, rows.description
+  ];
   PRINT @@outcomes AS outcomes;
+  PRINT attributes[
+    attributes.attribute_id, attributes.name, attributes.data_type,
+    attributes.required, attributes.description
+  ] AS attributes;
 }

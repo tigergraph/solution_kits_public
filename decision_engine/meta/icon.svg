@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Decision Engine">
+  <rect width="128" height="128" rx="20" fill="#1a222d"/>
+  <circle cx="64" cy="28" r="12" fill="#3d8bfd"/>
+  <circle cx="32" cy="72" r="12" fill="#9467bd"/>
+  <circle cx="96" cy="72" r="12" fill="#d62728"/>
+  <circle cx="64" cy="104" r="10" fill="#3dd68c"/>
+  <path d="M64 40 V56 M64 56 L32 60 M64 56 L96 60 M32 84 L64 94 M96 84 L64 94"
+        stroke="#8b9bb0" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

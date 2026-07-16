@@ -1,0 +1,16 @@
+// Scaffold: co-located graph combining Decision Engine types with a SCM subset.
+// Prerequisite: run decision_engine library schema (global Decision* types).
+// Also create or import SCM global/local types as required by your TG edition.
+//
+// This file is intentionally conservative: it only creates a graph that
+// references Decision* types so the co-location path can be validated before
+// pulling in full SCM. Extend the type list with Material, Plant, etc. once
+// those globals exist on the instance.
+
+CREATE GRAPH Supply_Chain_Decisions (
+  DecisionModel, DecisionModelVersion, DecisionNode, ConditionGroup, Condition,
+  AttributeDef, LookupTable, LookupRow, PolicyScope, Outcome, ExecutionAudit,
+  HAS_VERSION, HAS_ROOT, HAS_BRANCH, GUARDED_BY, GROUP_CONTAINS,
+  USES_ATTRIBUTE, USES_LOOKUP, HAS_ROW, APPLIES_TO_SCOPE, YIELDS, AUDITED_BY
+)
+set exit_on_error = "false"

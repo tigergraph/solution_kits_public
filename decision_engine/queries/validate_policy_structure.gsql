@@ -1,121 +1,209 @@
 CREATE OR REPLACE QUERY validate_policy_structure(STRING version_id) FOR GRAPH Decision_Engine {
+  /*
+   * Structural governance checks for a DecisionModelVersion.
+   * See docs/API_CONTRACT.md.
+   */
   ListAccum<STRING> @@findings;
   SetAccum<VERTEX> @@nodes;
   SetAccum<VERTEX> @@groups;
   SetAccum<VERTEX> @@conditions;
   OrAccum<BOOL> @has_outcome;
   SumAccum<INT> @branch_count;
-  OrAccum<BOOL> @has_default_branch;
+  SumAccum<INT> @default_branch_count;
   OrAccum<BOOL> @has_condition;
   OrAccum<BOOL> @has_lookup_ref;
+  MapAccum<STRING, INT> @@priority_counts;
+  ListAccum<STRING> @@dup_priority_keys;
 
   version = SELECT v
     FROM DecisionModelVersion:v
     WHERE v.version_id == version_id
     LIMIT 1;
 
-  root_nodes = SELECT n
-    FROM version:v -(HAS_ROOT)-> DecisionNode:n
-    ACCUM @@nodes += n;
+  IF version.size() == 0 THEN
+    @@findings += "VERSION_NOT_FOUND: " + version_id;
+    PRINT @@findings AS findings;
+    PRINT version;
+  ELSE
+    root_nodes = SELECT n
+      FROM version:v -(HAS_ROOT)-> DecisionNode:n
+      ACCUM @@nodes += n;
 
-  BOOL more = TRUE;
-  INT iter = 0;
-  WHILE more AND iter < 20 DO
-    INT before = @@nodes.size();
-    _ = SELECT t
-      FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
-      WHERE @@nodes.contains(s) AND NOT @@nodes.contains(t)
-      ACCUM @@nodes += t;
-    IF @@nodes.size() == before THEN
-      more = FALSE;
+    IF root_nodes.size() == 0 THEN
+      @@findings += "MISSING_ROOT: version has no HAS_ROOT";
     END;
-    iter += 1;
+    IF root_nodes.size() > 1 THEN
+      @@findings += "MULTIPLE_ROOTS: " + to_string(root_nodes.size());
+    END;
+
+    // BFS walk for reachability; detect growth stall and bounded cycle risk
+    BOOL more = TRUE;
+    INT iter = 0;
+    WHILE more AND iter < 50 DO
+      INT before = @@nodes.size();
+      _ = SELECT t
+        FROM DecisionNode:s -(HAS_BRANCH:e)-> DecisionNode:t
+        WHERE @@nodes.contains(s) AND NOT @@nodes.contains(t)
+        ACCUM @@nodes += t;
+      IF @@nodes.size() == before THEN
+        more = FALSE;
+      END;
+      iter = iter + 1;
+    END;
+
+    IF iter >= 50 THEN
+      @@findings += "CYCLE_OR_TOO_DEEP: BFS exceeded 50 iterations (possible cycle)";
+    END;
+
+    nodes = {@@nodes};
+
+    terminal_nodes = SELECT n
+      FROM nodes:n
+      WHERE n.node_type == "TERMINAL";
+
+    decision_nodes = SELECT n
+      FROM nodes:n
+      WHERE n.node_type != "TERMINAL";
+
+    terminal_with_outcomes = SELECT n
+      FROM terminal_nodes:n -(YIELDS:e)-> Outcome:o
+      ACCUM n.@has_outcome += TRUE;
+
+    decision_with_branches = SELECT n
+      FROM decision_nodes:n -(HAS_BRANCH:e)-> DecisionNode:t
+      ACCUM
+        n.@branch_count += 1,
+        IF e.is_default == TRUE THEN
+          n.@default_branch_count += 1
+        END;
+
+    // Duplicate priorities per parent (non-default only)
+    _ = SELECT t
+      FROM decision_nodes:n -[HAS_BRANCH:e]-> DecisionNode:t
+      WHERE e.is_default == FALSE
+      ACCUM @@priority_counts += ((n.node_id + "|" + to_string(e.priority)) -> 1);
+
+    groups_from_nodes = SELECT g
+      FROM nodes:n -(GUARDED_BY:e)-> ConditionGroup:g
+      ACCUM @@groups += g;
+
+    groups = {@@groups};
+
+    groups_with_conditions = SELECT g
+      FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
+      ACCUM g.@has_condition += TRUE;
+
+    conditions_from_groups = SELECT c
+      FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
+      ACCUM @@conditions += c;
+
+    conditions = {@@conditions};
+
+    lookup_conditions = SELECT c
+      FROM conditions:c
+      WHERE c.operator == "LOOKUP_ALLOW" OR c.operator == "LOOKUP_DENY";
+
+    lookup_conditions_with_lookup = SELECT c
+      FROM lookup_conditions:c -(USES_LOOKUP:e)-> LookupTable:l
+      ACCUM c.@has_lookup_ref += TRUE;
+
+    IF terminal_nodes.size() > terminal_with_outcomes.size() THEN
+      @@findings += "Terminal nodes without YIELDS outcome: "
+        + to_string(terminal_nodes.size() - terminal_with_outcomes.size());
+    END;
+
+    no_branch_nodes = SELECT n
+      FROM decision_nodes:n
+      WHERE n.@branch_count == 0;
+
+    IF no_branch_nodes.size() > 0 THEN
+      @@findings += "Nonterminal nodes without outgoing HAS_BRANCH: "
+        + to_string(no_branch_nodes.size());
+    END;
+
+    no_default_nodes = SELECT n
+      FROM decision_nodes:n
+      WHERE n.@default_branch_count == 0;
+
+    IF no_default_nodes.size() > 0 THEN
+      @@findings += "Nonterminal nodes without a default branch: "
+        + to_string(no_default_nodes.size());
+    END;
+
+    multi_default_nodes = SELECT n
+      FROM decision_nodes:n
+      WHERE n.@default_branch_count > 1;
+
+    IF multi_default_nodes.size() > 0 THEN
+      @@findings += "Nonterminal nodes with multiple default branches: "
+        + to_string(multi_default_nodes.size());
+    END;
+
+    // Collect keys that appear more than once (re-scan edges)
+    _ = SELECT t
+      FROM decision_nodes:n -[HAS_BRANCH:e]-> DecisionNode:t
+      WHERE e.is_default == FALSE
+      ACCUM
+        IF @@priority_counts.get(n.node_id + "|" + to_string(e.priority)) > 1 THEN
+          @@dup_priority_keys += (n.node_id + "|" + to_string(e.priority))
+        END;
+
+    INT di = 0;
+    SetAccum<STRING> @@seen_dups;
+    WHILE di < @@dup_priority_keys.size() DO
+      STRING dk = @@dup_priority_keys.get(di);
+      IF NOT @@seen_dups.contains(dk) THEN
+        @@seen_dups += dk;
+        @@findings += "DUPLICATE_BRANCH_PRIORITY: " + dk
+          + " count=" + to_string(@@priority_counts.get(dk));
+      END;
+      di = di + 1;
+    END;
+
+    groups_without_conditions = SELECT g
+      FROM groups:g
+      WHERE g.group_type != "DEFAULT" AND g.@has_condition == FALSE;
+
+    IF groups_without_conditions.size() > 0 THEN
+      @@findings += "Condition groups without conditions (non-DEFAULT only): "
+        + to_string(groups_without_conditions.size());
+    END;
+
+    lookup_conditions_without_lookup = SELECT c
+      FROM lookup_conditions:c
+      WHERE c.@has_lookup_ref == FALSE;
+
+    IF lookup_conditions_without_lookup.size() > 0 THEN
+      @@findings += "LOOKUP_ALLOW/LOOKUP_DENY conditions without USES_LOOKUP: "
+        + to_string(lookup_conditions_without_lookup.size());
+    END;
+
+    PRINT version[
+      version.version_id, version.model_id, version.version_label,
+      version.status, version.priority
+    ];
+    PRINT terminal_nodes[
+      terminal_nodes.node_id, terminal_nodes.node_type, terminal_nodes.label
+    ] AS terminal_nodes;
+    PRINT no_branch_nodes[
+      no_branch_nodes.node_id, no_branch_nodes.node_type, no_branch_nodes.label
+    ] AS nonterminal_nodes_without_has_branch;
+    PRINT no_default_nodes[
+      no_default_nodes.node_id, no_default_nodes.node_type, no_default_nodes.label
+    ] AS nonterminal_nodes_without_default_branch;
+    PRINT multi_default_nodes[
+      multi_default_nodes.node_id, multi_default_nodes.node_type, multi_default_nodes.label
+    ] AS nonterminal_nodes_with_multiple_defaults;
+    PRINT groups_without_conditions[
+      groups_without_conditions.group_id,
+      groups_without_conditions.group_type,
+      groups_without_conditions.description
+    ] AS groups_without_conditions;
+    PRINT lookup_conditions_without_lookup[
+      lookup_conditions_without_lookup.condition_id,
+      lookup_conditions_without_lookup.operator,
+      lookup_conditions_without_lookup.attribute_name
+    ] AS lookup_conditions_without_lookup;
+    PRINT @@findings AS findings;
   END;
-
-  nodes = {@@nodes};
-
-  terminal_nodes = SELECT n
-    FROM nodes:n
-    WHERE n.node_type == "TERMINAL";
-
-  decision_nodes = SELECT n
-    FROM nodes:n
-    WHERE n.node_type != "TERMINAL";
-
-  terminal_with_outcomes = SELECT n
-    FROM terminal_nodes:n -(YIELDS:e)-> Outcome:o
-    ACCUM n.@has_outcome += TRUE;
-
-  decision_with_branches = SELECT n
-    FROM decision_nodes:n -(HAS_BRANCH:e)-> DecisionNode:t
-    ACCUM n.@branch_count += 1,
-          n.@has_default_branch += e.is_default;
-
-  groups_from_nodes = SELECT g
-    FROM nodes:n -(GUARDED_BY:e)-> ConditionGroup:g
-    ACCUM @@groups += g;
-
-  groups = {@@groups};
-
-  groups_with_conditions = SELECT g
-    FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
-    ACCUM g.@has_condition += TRUE;
-
-  conditions_from_groups = SELECT c
-    FROM groups:g -(GROUP_CONTAINS:e)-> Condition:c
-    ACCUM @@conditions += c;
-
-  conditions = {@@conditions};
-
-  lookup_conditions = SELECT c
-    FROM conditions:c
-    WHERE c.operator == "LOOKUP_ALLOW" OR c.operator == "LOOKUP_DENY";
-
-  lookup_conditions_with_lookup = SELECT c
-    FROM lookup_conditions:c -(USES_LOOKUP:e)-> LookupTable:l
-    ACCUM c.@has_lookup_ref += TRUE;
-
-  IF terminal_nodes.size() > terminal_with_outcomes.size() THEN
-    @@findings += "Terminal nodes without YIELDS outcome: " + to_string(terminal_nodes.size() - terminal_with_outcomes.size());
-  END;
-
-  no_branch_nodes = SELECT n
-    FROM decision_nodes:n
-    WHERE n.@branch_count == 0;
-
-  IF no_branch_nodes.size() > 0 THEN
-    @@findings += "Nonterminal nodes without outgoing HAS_BRANCH: " + to_string(no_branch_nodes.size());
-  END;
-
-  no_default_nodes = SELECT n
-    FROM decision_nodes:n
-    WHERE n.@has_default_branch == FALSE;
-
-  IF no_default_nodes.size() > 0 THEN
-    @@findings += "Nonterminal nodes without a default branch: " + to_string(no_default_nodes.size());
-  END;
-
-  groups_without_conditions = SELECT g
-    FROM groups:g
-    WHERE g.group_type != "DEFAULT" AND g.@has_condition == FALSE;
-
-  IF groups_without_conditions.size() > 0 THEN
-    @@findings += "Condition groups without conditions (non-DEFAULT only): " + to_string(groups_without_conditions.size());
-  END;
-
-  lookup_conditions_without_lookup = SELECT c
-    FROM lookup_conditions:c
-    WHERE c.@has_lookup_ref == FALSE;
-
-  IF lookup_conditions_without_lookup.size() > 0 THEN
-    @@findings += "LOOKUP_ALLOW/LOOKUP_DENY conditions without USES_LOOKUP: " + to_string(lookup_conditions_without_lookup.size());
-  END;
-
-  PRINT version[version.version_id, version.model_id, version.version_label, version.status, version.priority];
-  PRINT terminal_nodes[terminal_nodes.node_id, terminal_nodes.node_type, terminal_nodes.label] AS terminal_nodes;
-  PRINT no_branch_nodes[no_branch_nodes.node_id, no_branch_nodes.node_type, no_branch_nodes.label] AS nonterminal_nodes_without_has_branch;
-  PRINT no_default_nodes[no_default_nodes.node_id, no_default_nodes.node_type, no_default_nodes.label] AS nonterminal_nodes_without_default_branch;
-  PRINT groups_without_conditions[groups_without_conditions.group_id, groups_without_conditions.group_type, groups_without_conditions.description] AS groups_without_conditions;
-  PRINT lookup_conditions_without_lookup[lookup_conditions_without_lookup.condition_id, lookup_conditions_without_lookup.operator, lookup_conditions_without_lookup.attribute_name] AS lookup_conditions_without_lookup;
-  PRINT @@findings AS findings;
 }
