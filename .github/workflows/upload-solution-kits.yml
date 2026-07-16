@@ -9,10 +9,7 @@ on:
     inputs:
       version_dict:
         type: string
-        description: >
-          (Optional override) build version dict for solutions e.g.{"4.1.3":"4.1.3-02130900"}.
-          Leave blank to use scripts/versions.json by default, which falls back to the
-          TG_VERSION_DICT repo variable if scripts/versions.json is not found.
+        description: build version dict for solutions e.g.{"4.1.3":"4.1.3-02130900"}
         required: false
 
 env:
@@ -109,24 +106,24 @@ jobs:
           MANUAL_INPUT: ${{ inputs.version_dict }}
           FALLBACK_VARIABLE: ${{ vars.TG_VERSION_DICT }}
         run: |
-          # 1. Highest priority: a manual override typed into the GitHub UI
-          if [ -n "$MANUAL_INPUT" ]; then
-            echo "Manual override detected. Using provided input."
-            echo "RESOLVED_TG_VERSION_DICT=$MANUAL_INPUT" >> "$GITHUB_ENV"
-
-          # 2. Default: scripts/versions.json, if it exists in the repo
-          elif [ -f "scripts/versions.json" ]; then
-            echo "No manual override. Reading default versions from scripts/versions.json..."
+          # Default: scripts/versions.json, if it exists in the repo
+          if [ -f "scripts/versions.json" ]; then
+            echo "Reading versions from scripts/versions.json..."
             VERSIONS=$(jq -c '.' scripts/versions.json)
             echo "RESOLVED_TG_VERSION_DICT=$VERSIONS" >> "$GITHUB_ENV"
 
-          # 3. Fallback: the original repository variable
+          # Fallback: the original repository variable
           elif [ -n "$FALLBACK_VARIABLE" ]; then
-            echo "scripts/versions.json not found! Falling back to TG_VERSION_DICT repository variable..."
+            echo "scripts/versions.json not found. Falling back to TG_VERSION_DICT repository variable..."
             echo "RESOLVED_TG_VERSION_DICT=$FALLBACK_VARIABLE" >> "$GITHUB_ENV"
 
+          # Manual override: a value typed into the GitHub UI
+          elif [ -n "$MANUAL_INPUT" ]; then
+            echo "No file or variable found. Using manual override input."
+            echo "RESOLVED_TG_VERSION_DICT=$MANUAL_INPUT" >> "$GITHUB_ENV"
+
           else
-            echo "Error: No version source found! Manual input, JSON file, and fallback variable are all missing."
+            echo "Error: No version source found! JSON file, fallback variable, and manual input are all missing."
             exit 1
           fi
 
