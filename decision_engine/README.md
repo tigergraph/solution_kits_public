@@ -73,7 +73,7 @@ See `library/schema/decision_engine_core_schema.gsql` and `meta/schema.json`.
 
 1. Parse `context_json`. Missing required `AttributeDef` keys → `NO_DECISION` / `MISSING_REQUIRED_ATTRIBUTE`.
 2. Select ACTIVE `DecisionModelVersion` rows in the effective window for `model_id`. None → `NO_ACTIVE_VERSION`.
-3. Keep only versions with ≥1 matching `PolicyScope` (`applies_to` / `region` / `criticality`, wildcards `ANY` / `GLOBAL` / `*`). None → `NO_SCOPE_MATCH`. Pick highest version `priority`.
+3. Keep only versions with ≥1 matching `PolicyScope` (`applies_to` / `region` / `criticality`, wildcards `ANY` / `GLOBAL` / `*` on **scope fields**). None → `NO_SCOPE_MATCH`. Pick highest version `priority`.
 4. Start at `HAS_ROOT` and walk (max depth 20):
    - TERMINAL → require `YIELDS` Outcome; else `NO_OUTCOME`.
    - Non-default `HAS_BRANCH` children guarded by `GUARDED_BY` → `ConditionGroup` (`ALL` = all conditions true).
@@ -82,7 +82,7 @@ See `library/schema/decision_engine_core_schema.gsql` and `meta/schema.json`.
 5. Return `status` (`OK` | `NO_DECISION`), outcome fields, `path_steps`, `fired_conditions`, `findings`, `trace`.
 6. Optional `write_audit=true` inserts `ExecutionAudit` + `AUDITED_BY`.
 
-The engine never invents a business decision when it cannot safely produce one (no silent `MONITOR_AND_CONTINUE` fallback).
+The engine never invents a business decision when it cannot safely produce one (no silent `MONITOR_AND_CONTINUE` fallback). Accumulators are declared at query scope and reset per walk step (GSQL compile requirements).
 
 ## Setup instructions
 
@@ -152,8 +152,8 @@ Then load policy CSVs targeted at that graph (or use a loading job variant). You
 ## Included queries
 
 - `list_available_models()` — active models, versions, scopes.
-- `trace_policy_graph(version_id)` — full traversable structure for explainability (now walks arbitrary depth).
-- `validate_policy_structure(version_id)` — structural governance checks (missing outcomes/branches/defaults, empty non-default groups, orphan lookup refs). Now walks full reachable tree.
+- `trace_policy_graph(version_id)` — full traversable structure for explainability (walks up to a configurable depth cap; default: 20 iterations).
+- `validate_policy_structure(version_id)` — structural governance checks (missing outcomes/branches/defaults, empty non-default groups, orphan lookup refs). Walks up to a configurable depth cap (default: 20 iterations).
 - `evaluate_decision(request_id, model_id, context_json, event_time)` — the generic engine. Returns decision + rich trace + outcome.
 
 ## Example RUN QUERY commands and expected business outcomes

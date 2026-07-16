@@ -9,12 +9,34 @@ CREATE OR REPLACE QUERY evaluate_decision(
    * Generic, fail-closed decision evaluator.
    * Interprets HAS_BRANCH / GUARDED_BY / GROUP_CONTAINS / Condition / Lookup* at runtime.
    * See docs/API_CONTRACT.md.
+   *
+   * Accumulators are declared at query scope (GSQL requirement) and reset per walk step.
    */
   ListAccum<STRING> @@trace;
   ListAccum<STRING> @@findings;
   ListAccum<STRING> @@info_findings;
   ListAccum<STRING> @@fired_conditions;
   ListAccum<STRING> @@path_steps;
+  ListAccum<STRING> @@vids;
+  ListAccum<STRING> @@rids;
+  ListAccum<STRING> @@rlabels;
+  ListAccum<STRING> @@def_nexts;
+  ListAccum<STRING> @@def_bids;
+  ListAccum<STRING> @@def_blabels;
+  ListAccum<STRING> @@uops;
+  ListAccum<STRING> @@nlbls;
+  ListAccum<STRING> @@dcs;
+  ListAccum<STRING> @@msgs;
+  ListAccum<STRING> @@nacts;
+  ListAccum<STRING> @@sevs;
+  ListAccum<INT> @@good_pris;
+  SetAccum<VERTEX> @@cand_groups;
+  MapAccum<INT, STRING> @@pri_to_target;
+  MapAccum<INT, STRING> @@pri_to_bid;
+  MapAccum<INT, STRING> @@pri_to_blabel;
+  MapAccum<INT, INT> @@pri_counts;
+  SumAccum<INT> @total_conds;
+  SumAccum<INT> @true_conds;
 
   STRING status = "NO_DECISION";
   STRING decision_code = "NO_DECISION";
@@ -64,6 +86,7 @@ CREATE OR REPLACE QUERY evaluate_decision(
     END;
   END;
 
+  // Initialize vertex sets so PRINT is always safe (review feedback)
   SeedVersion = SELECT v FROM DecisionModelVersion:v WHERE v.version_id == "__none__";
   versions = SeedVersion;
   SeedNode = SELECT n FROM DecisionNode:n WHERE n.node_id == "__none__";
@@ -86,6 +109,7 @@ CREATE OR REPLACE QUERY evaluate_decision(
       @@trace += "No ACTIVE version in effective window for model_id=" + model_id;
       hard_fail = TRUE;
     ELSE
+      // Scope wildcards on scope fields: ANY / GLOBAL / *
       scoped_versions = SELECT v
         FROM active_in_window:v -(APPLIES_TO_SCOPE)-> PolicyScope:s
         WHERE (s.applies_to == applies_to_val
@@ -112,7 +136,7 @@ CREATE OR REPLACE QUERY evaluate_decision(
           ORDER BY v.priority DESC, v.version_id ASC
           LIMIT 1;
 
-        ListAccum<STRING> @@vids;
+        @@vids.reset();
         _ = SELECT v FROM versions:v ACCUM @@vids += v.version_id;
         IF @@vids.size() > 0 THEN
           selected_version_id = @@vids.get(0);
@@ -153,8 +177,8 @@ CREATE OR REPLACE QUERY evaluate_decision(
 
   IF NOT hard_fail THEN
     STRING current_node_id = "";
-    ListAccum<STRING> @@rids;
-    ListAccum<STRING> @@rlabels;
+    @@rids.reset();
+    @@rlabels.reset();
     _ = SELECT n FROM roots:n
       ACCUM @@rids += n.node_id, @@rlabels += n.label;
     current_node_id = @@rids.get(0);
@@ -179,9 +203,19 @@ CREATE OR REPLACE QUERY evaluate_decision(
         BREAK;
       END;
 
-      ListAccum<STRING> @@def_nexts;
-      ListAccum<STRING> @@def_bids;
-      ListAccum<STRING> @@def_blabels;
+      // Reset per-iteration accumulators (review feedback)
+      @@def_nexts.reset();
+      @@def_bids.reset();
+      @@def_blabels.reset();
+      @@cand_groups.reset();
+      @@good_pris.reset();
+      @@pri_to_target.reset();
+      @@pri_to_bid.reset();
+      @@pri_to_blabel.reset();
+      @@pri_counts.reset();
+      @@uops.reset();
+      @@nlbls.reset();
+
       _ = SELECT t
         FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t
         WHERE s.node_id == current_node_id AND e.is_default == TRUE
@@ -199,15 +233,11 @@ CREATE OR REPLACE QUERY evaluate_decision(
         default_blabel = @@def_blabels.get(0);
       END;
 
-      SetAccum<VERTEX> @@cand_groups;
       _ = SELECT g
         FROM DecisionNode:s -[HAS_BRANCH:e]-> DecisionNode:t -(GUARDED_BY)-> ConditionGroup:g
         WHERE s.node_id == current_node_id AND e.is_default == FALSE
         ACCUM @@cand_groups += g;
       groups = {@@cand_groups};
-
-      SumAccum<INT> @total_conds;
-      SumAccum<INT> @true_conds;
 
       _ = SELECT g FROM groups:g -(GROUP_CONTAINS)-> Condition:c
         ACCUM g.@total_conds += 1;
@@ -251,7 +281,6 @@ CREATE OR REPLACE QUERY evaluate_decision(
           AND c.operator != "LOOKUP_ALLOW";
 
       IF unsupported.size() > 0 THEN
-        ListAccum<STRING> @@uops;
         _ = SELECT c FROM unsupported:c
           ACCUM @@uops += (c.condition_id + ":" + c.operator);
         INT ui = 0;
@@ -315,12 +344,6 @@ CREATE OR REPLACE QUERY evaluate_decision(
           AND c.operator != "DEFAULT"
         ACCUM @@fired_conditions += c.condition_id;
 
-      ListAccum<INT> @@good_pris;
-      MapAccum<INT, STRING> @@pri_to_target;
-      MapAccum<INT, STRING> @@pri_to_bid;
-      MapAccum<INT, STRING> @@pri_to_blabel;
-      MapAccum<INT, INT> @@pri_counts;
-
       _ = SELECT t
         FROM satisfied_nondef:g <-(GUARDED_BY)- DecisionNode:t <-[HAS_BRANCH:e]- DecisionNode:s
         WHERE s.node_id == current_node_id AND e.is_default == FALSE
@@ -373,7 +396,6 @@ CREATE OR REPLACE QUERY evaluate_decision(
         BREAK;
       END;
 
-      ListAccum<STRING> @@nlbls;
       _ = SELECT n FROM DecisionNode:n
         WHERE n.node_id == next_node
         ACCUM @@nlbls += n.label;
@@ -413,10 +435,10 @@ CREATE OR REPLACE QUERY evaluate_decision(
         @@trace += "Terminal has no YIELDS outcome";
         hard_fail = TRUE;
       ELSE
-        ListAccum<STRING> @@dcs;
-        ListAccum<STRING> @@msgs;
-        ListAccum<STRING> @@nacts;
-        ListAccum<STRING> @@sevs;
+        @@dcs.reset();
+        @@msgs.reset();
+        @@nacts.reset();
+        @@sevs.reset();
         _ = SELECT o FROM outcome_v:o
           ACCUM
             @@dcs += o.decision_code,
